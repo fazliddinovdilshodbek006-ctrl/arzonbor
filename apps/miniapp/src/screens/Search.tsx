@@ -3,17 +3,14 @@ import { ArrowUp, Search as SearchIcon } from 'lucide-react';
 import type { ProductWithFromPriceDto } from '@arzonbor/shared';
 import { api } from '../api.js';
 import { useCart } from '../state/CartContext.js';
-
-const EXAMPLES = ['Sut', 'Tuxum', "Yog'"];
-
-function formatSum(amount: number): string {
-  return amount.toLocaleString('uz-UZ').replace(/,/g, ' ');
-}
+import { useLanguage } from '../i18n/LanguageContext.js';
+import { formatSum } from '../i18n/format.js';
 
 export function Search() {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<ProductWithFromPriceDto[]>([]);
   const { addToCart } = useCart();
+  const { t } = useLanguage();
 
   useEffect(() => {
     const q = query.trim();
@@ -35,7 +32,7 @@ export function Search() {
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Masalan: Gurunch"
+            placeholder={t.search.placeholder}
             style={{ border: 'none', outline: 'none', background: 'none', fontSize: 15, flex: 1, color: 'var(--color-ink)' }}
           />
         </div>
@@ -47,14 +44,13 @@ export function Search() {
           <div className="icon-tile" style={{ width: 96, height: 96, borderRadius: '50%' }}>
             <SearchIcon size={38} />
           </div>
-          <h2 style={{ fontSize: 22, fontWeight: 900, margin: '18px 0 10px' }}>Arzonroq va yaqinroq toping</h2>
+          <h2 style={{ fontSize: 22, fontWeight: 900, margin: '18px 0 10px' }}>{t.search.title}</h2>
           <p style={{ fontSize: 14, color: 'var(--color-muted)', lineHeight: 1.5 }}>
-            Yuqoridagi satrga mahsulot nomini yozishni boshlang — biz uchinchi harfdan boshlab variantlarni taklif
-            qilamiz va yaqin atrofdagi do'konlardagi narxlarni solishtiramiz.
+            {t.search.body}
           </p>
-          <div style={{ fontWeight: 800, fontSize: 14, color: 'var(--color-muted-dark)', marginTop: 16 }}>Masalan:</div>
+          <div style={{ fontWeight: 800, fontSize: 14, color: 'var(--color-muted-dark)', marginTop: 16 }}>{t.search.examplesLabel}</div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'center', marginTop: 12 }}>
-            {EXAMPLES.map((ex) => (
+            {t.search.examples.map((ex) => (
               <button
                 key={ex}
                 onClick={() => setQuery(ex)}
@@ -70,7 +66,7 @@ export function Search() {
         <div style={{ flex: 1, padding: '12px 20px 20px', display: 'flex', flexDirection: 'column', gap: 10 }}>
           {results.length === 0 && (
             <div style={{ textAlign: 'center', color: 'var(--color-muted)', fontSize: 14, marginTop: 24 }}>
-              Hech narsa topilmadi
+              {t.search.noResults}
             </div>
           )}
           {results.map((p) => (
@@ -79,17 +75,17 @@ export function Search() {
               <div style={{ flex: 1 }}>
                 <div style={{ fontSize: 14, fontWeight: 800 }}>{p.name}</div>
                 <div style={{ fontSize: 12, color: 'var(--color-muted)', marginTop: 2 }}>
-                  {p.storeCount} ta do'konda
+                  {t.search.storesCount(p.storeCount)}
                 </div>
                 <div style={{ fontSize: 14, fontWeight: 900, marginTop: 4 }}>
-                  {p.fromPrice ? `${formatSum(p.fromPrice)} so'm dan` : 'Narx yo‘q'}
+                  {p.fromPrice ? t.common.fromPrice(formatSum(p.fromPrice)) : t.common.noPrice}
                 </div>
               </div>
               <button
                 onClick={() => addToCart(p)}
                 style={{ height: 36, padding: '0 14px', background: 'var(--color-primary)', color: '#fff', border: 'none', borderRadius: 10, fontWeight: 800, fontSize: 12 }}
               >
-                Savatga
+                {t.common.addToCart}
               </button>
             </div>
           ))}

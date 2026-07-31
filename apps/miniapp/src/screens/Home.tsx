@@ -3,6 +3,8 @@ import { ChevronDown, MapPin, Pencil, Search as SearchIcon, Store } from 'lucide
 import type { ProductWithFromPriceDto } from '@arzonbor/shared';
 import { api } from '../api.js';
 import { useCart } from '../state/CartContext.js';
+import { useLanguage } from '../i18n/LanguageContext.js';
+import { formatSum } from '../i18n/format.js';
 
 interface HomeProps {
   cityName: string;
@@ -10,13 +12,10 @@ interface HomeProps {
   onGoToSearch: () => void;
 }
 
-function formatSum(amount: number): string {
-  return amount.toLocaleString('uz-UZ').replace(/,/g, ' ');
-}
-
 export function Home({ cityName, onOpenCityPicker, onGoToSearch }: HomeProps) {
   const [products, setProducts] = useState<ProductWithFromPriceDto[]>([]);
   const { addToCart } = useCart();
+  const { t } = useLanguage();
 
   useEffect(() => {
     api.getProducts().then(setProducts).catch(() => setProducts([]));
@@ -41,40 +40,40 @@ export function Home({ cityName, onOpenCityPicker, onGoToSearch }: HomeProps) {
 
         <button className="search-field" style={{ width: '100%', marginTop: 14, textAlign: 'left' }} onClick={onGoToSearch}>
           <SearchIcon size={17} color="var(--color-primary)" />
-          <span style={{ fontSize: 14, fontWeight: 800, color: 'var(--color-primary)' }}>Qidirish usuli:</span>
-          <span style={{ fontSize: 14, color: 'var(--color-muted)' }}>nomi</span>
+          <span style={{ fontSize: 14, fontWeight: 800, color: 'var(--color-primary)' }}>{t.home.searchLabelPrefix}</span>
+          <span style={{ fontSize: 14, color: 'var(--color-muted)' }}>{t.home.searchLabelValue}</span>
         </button>
       </div>
 
       <div style={{ flex: 1, padding: '16px 20px 20px', display: 'flex', flexDirection: 'column', gap: 14 }}>
         <div className="card">
           <div style={{ fontSize: 20, fontWeight: 900, color: 'var(--color-primary)' }}>ArzonBor</div>
-          <div style={{ fontSize: 17, fontWeight: 800, marginTop: 8 }}>2 500 ta do'kon — bitta qidiruv</div>
-          <div style={{ fontSize: 13, color: 'var(--color-muted)', marginTop: 2 }}>Yaqinrog'ini va arzonrog'ini topamiz</div>
+          <div style={{ fontSize: 17, fontWeight: 800, marginTop: 8 }}>{t.home.tagline}</div>
+          <div style={{ fontSize: 13, color: 'var(--color-muted)', marginTop: 2 }}>{t.home.taglineSub}</div>
           <button
             onClick={onGoToSearch}
             style={{ width: '100%', height: 48, marginTop: 14, background: 'var(--color-primary)', color: '#fff', border: 'none', borderRadius: 14, fontWeight: 800, fontSize: 14, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}
           >
-            <SearchIcon size={15} /> nomi bo'yicha
+            <SearchIcon size={15} /> {t.home.searchByName}
           </button>
         </div>
 
-        <div style={{ fontSize: 16, fontWeight: 900 }}>Ommabop</div>
+        <div style={{ fontSize: 16, fontWeight: 900 }}>{t.home.popular}</div>
         <div style={{ display: 'flex', gap: 12, overflowX: 'auto', paddingBottom: 4 }}>
           {products.map((p) => (
             <div key={p.id} style={{ width: 140, flex: 'none', background: '#fff', borderRadius: 18, padding: 12 }}>
               <div style={{ width: '100%', height: 96, borderRadius: 12, background: 'var(--color-border-alt)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, color: 'var(--color-muted)' }}>
-                Mahsulot rasmi
+                {t.home.productImage}
               </div>
               <div style={{ fontSize: 13, fontWeight: 800, marginTop: 8, lineHeight: 1.3 }}>{p.name}</div>
               <div style={{ fontSize: 14, fontWeight: 900, marginTop: 6 }}>
-                {p.fromPrice ? `${formatSum(p.fromPrice)} so'm dan` : 'Narx yo‘q'}
+                {p.fromPrice ? t.common.fromPrice(formatSum(p.fromPrice)) : t.common.noPrice}
               </div>
               <button
                 onClick={() => addToCart(p)}
                 style={{ width: '100%', height: 36, marginTop: 8, background: 'var(--color-primary)', color: '#fff', border: 'none', borderRadius: 10, fontWeight: 800, fontSize: 12 }}
               >
-                Savatga
+                {t.common.addToCart}
               </button>
             </div>
           ))}
@@ -85,8 +84,8 @@ export function Home({ cityName, onOpenCityPicker, onGoToSearch }: HomeProps) {
             <Store size={26} />
           </div>
           <div>
-            <div style={{ fontSize: 14, fontWeight: 900 }}>ArzonBor loyihasida 2 500 dan ortiq do'kon</div>
-            <div style={{ fontSize: 12, color: 'var(--color-primary)', fontWeight: 800, marginTop: 4 }}>Barcha do'konlar</div>
+            <div style={{ fontSize: 14, fontWeight: 900 }}>{t.home.storesCardTitle}</div>
+            <div style={{ fontSize: 12, color: 'var(--color-primary)', fontWeight: 800, marginTop: 4 }}>{t.home.allStores}</div>
           </div>
         </div>
       </div>

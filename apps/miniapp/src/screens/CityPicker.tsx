@@ -3,6 +3,7 @@ import { Check, ChevronDown, X } from 'lucide-react';
 import type { RegionNode } from '@arzonbor/shared';
 import { api } from '../api.js';
 import { useTelegramBackButton } from '../telegram.js';
+import { useLanguage } from '../i18n/LanguageContext.js';
 
 interface CityPickerProps {
   onClose: () => void;
@@ -75,6 +76,7 @@ function RegionRow({
 
 export function CityPicker({ onClose, onSelect, selectedRegionId }: CityPickerProps) {
   const [regions, setRegions] = useState<RegionNode[]>([]);
+  const { t } = useLanguage();
 
   useEffect(() => {
     api.getRegions().then(setRegions).catch(() => setRegions([]));
@@ -88,7 +90,7 @@ export function CityPicker({ onClose, onSelect, selectedRegionId }: CityPickerPr
       <div className="sheet">
         <div style={{ width: 44, height: 5, background: '#E4E4E7', borderRadius: 3, margin: '0 auto 14px' }} />
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-          <h2 style={{ fontSize: 22, fontWeight: 900, margin: 0 }}>Shaharni tanlang</h2>
+          <h2 style={{ fontSize: 22, fontWeight: 900, margin: 0 }}>{t.cityPicker.title}</h2>
           <button
             onClick={onClose}
             style={{ width: 30, height: 30, background: 'var(--color-border-alt)', border: 'none', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
@@ -108,7 +110,7 @@ export function CityPicker({ onClose, onSelect, selectedRegionId }: CityPickerPr
             marginBottom: 4,
           }}
         >
-          <span style={{ fontWeight: 900, color: 'var(--color-primary)' }}>O'zbekiston</span>
+          <span style={{ fontWeight: 900, color: 'var(--color-primary)' }}>{t.cityPicker.country}</span>
           <Check size={16} color="var(--color-primary)" strokeWidth={3} />
         </div>
 

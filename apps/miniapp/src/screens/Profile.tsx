@@ -1,21 +1,23 @@
-import { CircleUserRound, Globe, LogOut } from 'lucide-react';
+import { useState } from 'react';
+import { CircleUserRound, FileText, Globe, LogOut, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../state/AuthContext.js';
+import { useLanguage } from '../i18n/LanguageContext.js';
+import { LANGUAGE_LABELS } from '../i18n/translations.js';
+import { LegalDocument, type LegalDocKind } from './LegalDocument.js';
 
-/**
- * Not detailed in the design handoff — the bottom tab bar includes Profil
- * but no screen for it was mocked. Built minimally here, matching the
- * README's own convention for stubbed areas (e.g. Katalog/Foydalanuvchilar
- * in the admin panel): Telegram user identity + language + logout.
- */
-export function Profile({ language }: { language: string }) {
+export function Profile() {
   const { user, logout } = useAuth();
+  const { language, t } = useLanguage();
+  const [openDoc, setOpenDoc] = useState<LegalDocKind | null>(null);
 
-  const languageLabel = { uz: "O'zbekcha", ru: 'Русский', en: 'English' }[language] ?? language;
+  if (openDoc) {
+    return <LegalDocument kind={openDoc} onBack={() => setOpenDoc(null)} />;
+  }
 
   return (
     <div className="screen" style={{ background: 'var(--color-surface-alt)' }}>
       <div style={{ background: '#fff', padding: '10px 20px 18px', borderRadius: '0 0 20px 20px' }}>
-        <h2 style={{ fontSize: 22, fontWeight: 900, margin: 0 }}>Profil</h2>
+        <h2 style={{ fontSize: 22, fontWeight: 900, margin: 0 }}>{t.profile.title}</h2>
       </div>
       <div style={{ flex: 1, padding: '20px' }}>
         <div className="card" style={{ display: 'flex', alignItems: 'center', gap: 14, padding: 20 }}>
@@ -24,10 +26,10 @@ export function Profile({ language }: { language: string }) {
           </div>
           <div>
             <div style={{ fontSize: 16, fontWeight: 900 }}>
-              {user ? [user.firstName, user.lastName].filter(Boolean).join(' ') || 'Foydalanuvchi' : 'Mehmon'}
+              {user ? [user.firstName, user.lastName].filter(Boolean).join(' ') || t.common.user : t.common.guest}
             </div>
             <div style={{ fontSize: 13, color: 'var(--color-muted)', marginTop: 2 }}>
-              {user?.phone ?? (user ? 'Telegram orqali' : 'Tizimga kirmagansiz')}
+              {user?.phone ?? (user ? t.profile.viaTelegram : t.profile.guestSubtitle)}
             </div>
           </div>
         </div>
@@ -35,9 +37,28 @@ export function Profile({ language }: { language: string }) {
         <div style={{ marginTop: 14, display: 'flex', flexDirection: 'column', gap: 10 }}>
           <div className="card" style={{ display: 'flex', alignItems: 'center', gap: 12, padding: 16 }}>
             <Globe size={18} color="var(--color-primary)" />
-            <span style={{ fontWeight: 700, fontSize: 14 }}>Til</span>
-            <span style={{ marginLeft: 'auto', fontSize: 14, color: 'var(--color-muted)' }}>{languageLabel}</span>
+            <span style={{ fontWeight: 700, fontSize: 14 }}>{t.profile.languageLabel}</span>
+            <span style={{ marginLeft: 'auto', fontSize: 14, color: 'var(--color-muted)' }}>{LANGUAGE_LABELS[language]}</span>
           </div>
+
+          <button
+            onClick={() => setOpenDoc('terms')}
+            className="card"
+            style={{ display: 'flex', alignItems: 'center', gap: 12, padding: 16, border: 'none', textAlign: 'left' }}
+          >
+            <FileText size={18} color="var(--color-primary)" />
+            <span style={{ fontWeight: 700, fontSize: 14 }}>{t.profile.termsLink}</span>
+          </button>
+
+          <button
+            onClick={() => setOpenDoc('privacy')}
+            className="card"
+            style={{ display: 'flex', alignItems: 'center', gap: 12, padding: 16, border: 'none', textAlign: 'left' }}
+          >
+            <ShieldCheck size={18} color="var(--color-primary)" />
+            <span style={{ fontWeight: 700, fontSize: 14 }}>{t.profile.privacyLink}</span>
+          </button>
+
           {user && (
             <button
               onClick={logout}
@@ -45,7 +66,7 @@ export function Profile({ language }: { language: string }) {
               style={{ display: 'flex', alignItems: 'center', gap: 12, padding: 16, border: 'none', textAlign: 'left', color: 'var(--color-danger)' }}
             >
               <LogOut size={18} />
-              <span style={{ fontWeight: 800, fontSize: 14 }}>Chiqish</span>
+              <span style={{ fontWeight: 800, fontSize: 14 }}>{t.profile.logout}</span>
             </button>
           )}
         </div>

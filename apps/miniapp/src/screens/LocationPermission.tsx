@@ -2,11 +2,13 @@ import { useState } from 'react';
 import { MapPin, RotateCw } from 'lucide-react';
 import { ProgressDots } from '../components/ProgressDots.js';
 import { requestTelegramLocation, useTelegramBackButton } from '../telegram.js';
+import { useLanguage } from '../i18n/LanguageContext.js';
 
 type CheckState = 'idle' | 'checking' | 'granted' | 'unavailable';
 
 export function LocationPermission({ onStart, onBack }: { onStart: () => void; onBack: () => void }) {
   const [state, setState] = useState<CheckState>('idle');
+  const { t } = useLanguage();
 
   useTelegramBackButton(onBack, true);
 
@@ -22,9 +24,9 @@ export function LocationPermission({ onStart, onBack }: { onStart: () => void; o
         <div className="icon-tile" style={{ width: 80, height: 80, borderRadius: '50%' }}>
           <MapPin size={32} />
         </div>
-        <h1 style={{ fontSize: 24, fontWeight: 900, margin: '18px 0 10px' }}>Yaqin atrofdagi do'konlar</h1>
+        <h1 style={{ fontSize: 24, fontWeight: 900, margin: '18px 0 10px' }}>{t.onboarding.location.title}</h1>
         <p style={{ fontSize: 14, color: 'var(--color-muted)', lineHeight: 1.5 }}>
-          Geolokatsiya eng yaqin va eng arzon do'konlarni topishga yordam beradi.
+          {t.onboarding.location.body}
         </p>
 
         {state !== 'granted' && (
@@ -41,19 +43,18 @@ export function LocationPermission({ onStart, onBack }: { onStart: () => void; o
               textAlign: 'left',
             }}
           >
-            Telegram'da <strong>@Arzon_bor_bot</strong> botini oching va bot sozlamalarida geolokatsiyaga ruxsat
-            bering.
+            {t.onboarding.location.hint}
           </div>
         )}
 
         {state === 'checking' && (
           <div style={{ marginTop: 20, color: 'var(--color-muted)', fontSize: 14, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6 }}>
-            <RotateCw size={16} className="spin" /> Tanlovingiz kutilmoqda…
+            <RotateCw size={16} className="spin" /> {t.onboarding.location.checking}
           </div>
         )}
         {state === 'granted' && (
           <div style={{ marginTop: 20, color: 'var(--color-primary)', fontSize: 14, fontWeight: 800 }}>
-            Joylashuv aniqlandi
+            {t.onboarding.location.granted}
           </div>
         )}
 
@@ -69,14 +70,14 @@ export function LocationPermission({ onStart, onBack }: { onStart: () => void; o
             fontSize: 14,
           }}
         >
-          Geolokatsiyani tekshirish
+          {t.onboarding.location.checkButton}
         </button>
       </div>
 
       <ProgressDots total={3} activeIndex={2} />
       <div style={{ padding: '0 20px 26px' }}>
         <button className="btn btn-primary" onClick={onStart}>
-          Boshlash
+          {t.onboarding.location.start}
         </button>
       </div>
     </div>

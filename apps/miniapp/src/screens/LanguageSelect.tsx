@@ -2,8 +2,7 @@ import { useState } from 'react';
 import { Check, Globe } from 'lucide-react';
 import { UzbekistanFlag, RussiaFlag, UkFlag } from '../components/Flags.js';
 import { ProgressDots } from '../components/ProgressDots.js';
-
-export type Language = 'uz' | 'ru' | 'en';
+import type { Language } from '../i18n/translations.js';
 
 const OPTIONS: { id: Language; label: string; Flag: typeof UzbekistanFlag }[] = [
   { id: 'uz', label: "O'zbekcha", Flag: UzbekistanFlag },

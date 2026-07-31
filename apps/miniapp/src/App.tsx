@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { AuthProvider } from './state/AuthContext.js';
 import { CartProvider } from './state/CartContext.js';
+import { LanguageProvider, useLanguage } from './i18n/LanguageContext.js';
 import { initTelegram } from './telegram.js';
 import { BottomTabBar, type MainTab } from './components/BottomTabBar.js';
-import { LanguageSelect, type Language } from './screens/LanguageSelect.js';
+import { LanguageSelect } from './screens/LanguageSelect.js';
 import { Welcome } from './screens/Welcome.js';
 import { Terms } from './screens/Terms.js';
 import { LocationPermission } from './screens/LocationPermission.js';
@@ -21,16 +22,13 @@ type OnboardingStep = 'language' | 'welcome' | 'terms' | 'location';
 type Screen = { kind: 'onboarding'; step: OnboardingStep } | { kind: 'main' } | { kind: 'login-phone' } | { kind: 'otp'; phone: string };
 
 const ONBOARDING_KEY = 'arzonbor_onboarding_complete';
-const LANGUAGE_KEY = 'arzonbor_language';
 const DEFAULT_CITY = { id: 'toshkent-shahri', name: 'Toshkent' };
 
 function AppShell() {
   const [screen, setScreen] = useState<Screen>(() =>
     localStorage.getItem(ONBOARDING_KEY) === 'true' ? { kind: 'main' } : { kind: 'onboarding', step: 'language' },
   );
-  const [language, setLanguage] = useState<Language>(
-    (localStorage.getItem(LANGUAGE_KEY) as Language | null) ?? 'uz',
-  );
+  const { setLanguage } = useLanguage();
   const [tab, setTab] = useState<MainTab>('home');
   const [cityPickerOpen, setCityPickerOpen] = useState(false);
   const [city, setCity] = useState(DEFAULT_CITY);
@@ -52,7 +50,6 @@ function AppShell() {
           <LanguageSelect
             onContinue={(lang) => {
               setLanguage(lang);
-              localStorage.setItem(LANGUAGE_KEY, lang);
               setScreen({ kind: 'onboarding', step: 'welcome' });
             }}
           />
@@ -112,7 +109,7 @@ function AppShell() {
       {tab === 'search' && <Search />}
       {tab === 'cart' && <Cart onGoToSearch={() => setTab('search')} />}
       {tab === 'orders' && <Orders onLogin={() => setScreen({ kind: 'login-phone' })} />}
-      {tab === 'profile' && <Profile language={language} />}
+      {tab === 'profile' && <Profile />}
 
       <BottomTabBar active={tab} onChange={setTab} />
 
@@ -132,12 +129,14 @@ function AppShell() {
 
 export function App() {
   return (
-    <AuthProvider>
-      <CartProvider>
-        <div className="app-shell">
-          <AppShell />
-        </div>
-      </CartProvider>
-    </AuthProvider>
+    <LanguageProvider>
+      <AuthProvider>
+        <CartProvider>
+          <div className="app-shell">
+            <AppShell />
+          </div>
+        </CartProvider>
+      </AuthProvider>
+    </LanguageProvider>
   );
 }

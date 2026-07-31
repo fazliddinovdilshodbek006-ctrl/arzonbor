@@ -1,14 +1,7 @@
 import { Home, Search, ShoppingCart, ClipboardList, CircleUserRound } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext.js';
 
 export type MainTab = 'home' | 'search' | 'cart' | 'orders' | 'profile';
-
-const TABS: { id: MainTab; label: string; Icon: typeof Home }[] = [
-  { id: 'home', label: 'Asosiy', Icon: Home },
-  { id: 'search', label: 'Qidiruv', Icon: Search },
-  { id: 'cart', label: 'Savat', Icon: ShoppingCart },
-  { id: 'orders', label: 'Buyurtmalar', Icon: ClipboardList },
-  { id: 'profile', label: 'Profil', Icon: CircleUserRound },
-];
 
 interface BottomTabBarProps {
   active: MainTab;
@@ -16,6 +9,16 @@ interface BottomTabBarProps {
 }
 
 export function BottomTabBar({ active, onChange }: BottomTabBarProps) {
+  const { t } = useLanguage();
+
+  const TABS: { id: MainTab; label: string; Icon: typeof Home }[] = [
+    { id: 'home', label: t.tabs.home, Icon: Home },
+    { id: 'search', label: t.tabs.search, Icon: Search },
+    { id: 'cart', label: t.tabs.cart, Icon: ShoppingCart },
+    { id: 'orders', label: t.tabs.orders, Icon: ClipboardList },
+    { id: 'profile', label: t.tabs.profile, Icon: CircleUserRound },
+  ];
+
   return (
     <div className="tab-bar">
       {TABS.map(({ id, label, Icon }) => (

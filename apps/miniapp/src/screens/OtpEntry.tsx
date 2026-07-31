@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft } from 'lucide-react';
 import { useTelegramBackButton } from '../telegram.js';
+import { useLanguage } from '../i18n/LanguageContext.js';
 
 const CODE_LENGTH = 6;
 const RESEND_SECONDS = 56;
@@ -18,6 +19,7 @@ export function OtpEntry({
   const [secondsLeft, setSecondsLeft] = useState(RESEND_SECONDS);
   const [error, setError] = useState<string | null>(null);
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
+  const { t } = useLanguage();
 
   useTelegramBackButton(onBack, true);
 
@@ -37,7 +39,7 @@ export function OtpEntry({
     if (digit && index < CODE_LENGTH - 1) inputRefs.current[index + 1]?.focus();
 
     if (next.every((d) => d !== '')) {
-      onVerify(next.join('')).catch(() => setError('Kod noto\'g\'ri. Qaytadan urinib ko\'ring.'));
+      onVerify(next.join('')).catch(() => setError(t.otp.wrongCode));
     }
   };
 
@@ -58,8 +60,8 @@ export function OtpEntry({
         </button>
       </div>
       <div style={{ padding: '20px 24px 26px', flex: 1, display: 'flex', flexDirection: 'column' }}>
-        <h1 style={{ fontSize: 26, fontWeight: 900, margin: '0 0 10px' }}>SMS-kod</h1>
-        <div style={{ fontSize: 14, color: 'var(--color-muted)' }}>6 xonali kod yuborildi:</div>
+        <h1 style={{ fontSize: 26, fontWeight: 900, margin: '0 0 10px' }}>{t.otp.title}</h1>
+        <div style={{ fontSize: 14, color: 'var(--color-muted)' }}>{t.otp.subtitle}</div>
         <div style={{ fontSize: 16, fontWeight: 900, marginTop: 2 }}>{phone}</div>
 
         <div style={{ display: 'flex', gap: 10, marginTop: 22 }}>
@@ -91,7 +93,7 @@ export function OtpEntry({
 
         <div style={{ marginTop: 'auto', textAlign: 'center', fontSize: 14, color: 'var(--color-muted)', fontWeight: 700 }}>
           {secondsLeft > 0
-            ? `Kodni qayta yuborish: ${minutes}:${seconds}`
+            ? t.otp.resendLabel(`${minutes}:${seconds}`)
             : null}
         </div>
         {secondsLeft <= 0 && (
@@ -100,7 +102,7 @@ export function OtpEntry({
             className="pill"
             style={{ textAlign: 'center', marginTop: 14, background: 'var(--color-surface-alt)', border: 'none', padding: 12, fontWeight: 800, fontSize: 14 }}
           >
-            SMS kelmadimi?
+            {t.otp.resendButton}
           </button>
         )}
       </div>
