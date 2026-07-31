@@ -1,4 +1,5 @@
 import { env } from './env.js';
+import { setupMenuButton, handleUpdate, type TelegramUpdate } from './telegram/bot.js';
 
 if (!env.telegramBotToken) {
   throw new Error('Missing required env var: TELEGRAM_BOT_TOKEN');
@@ -6,62 +7,32 @@ if (!env.telegramBotToken) {
 
 const apiBase = `https://api.telegram.org/bot${env.telegramBotToken}`;
 
-async function callTelegram<T>(method: string, params: Record<string, unknown>): Promise<T> {
-  const res = await fetch(`${apiBase}/${method}`, {
+async function getUpdates(offset: number): Promise<TelegramUpdate[]> {
+  const res = await fetch(`${apiBase}/getUpdates`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(params),
+    body: JSON.stringify({ offset, timeout: 30 }),
   });
-  const body = (await res.json()) as { ok: boolean; description?: string; result: T };
+  const body = (await res.json()) as { ok: boolean; description?: string; result: TelegramUpdate[] };
   if (!body.ok) {
-    throw new Error(`Telegram API ${method} failed: ${body.description ?? res.statusText}`);
+    throw new Error(`Telegram API getUpdates failed: ${body.description ?? res.statusText}`);
   }
   return body.result;
 }
 
-async function setupMenuButton() {
-  if (!env.miniappUrl) {
-    console.warn('MINIAPP_URL is not set — skipping mini app menu button setup.');
-    return;
-  }
-  await callTelegram('setChatMenuButton', {
-    menu_button: { type: 'web_app', text: 'ArzonBor', web_app: { url: env.miniappUrl } },
-  });
-}
-
-async function handleStart(chatId: number) {
-  await callTelegram('sendMessage', {
-    chat_id: chatId,
-    text: "ArzonBor'ga xush kelibsiz! Eng arzon narxlarni ko'rish uchun quyidagi tugmani bosing.",
-    reply_markup: env.miniappUrl
-      ? {
-          inline_keyboard: [[{ text: "ArzonBor'ni ochish", web_app: { url: env.miniappUrl } }]],
-        }
-      : undefined,
-  });
-}
-
-interface TelegramUpdate {
-  update_id: number;
-  message?: { chat: { id: number }; text?: string };
-}
-
+/**
+ * Local-dev-only polling loop. Production uses the /telegram/webhook route
+ * instead — Vercel's serverless functions can't run a long-lived loop.
+ */
 async function pollUpdates() {
   let offset = 0;
   console.log('ArzonBor bot polling started.');
   for (;;) {
     try {
-      const updates = await callTelegram<TelegramUpdate[]>('getUpdates', {
-        offset,
-        timeout: 30,
-      });
+      const updates = await getUpdates(offset);
       for (const update of updates) {
         offset = update.update_id + 1;
-        const text = update.message?.text;
-        const chatId = update.message?.chat.id;
-        if (chatId && text?.startsWith('/start')) {
-          await handleStart(chatId);
-        }
+        await handleUpdate(update);
       }
     } catch (err) {
       console.error('Bot polling error:', err);

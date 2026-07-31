@@ -11,7 +11,8 @@
     "bot:start": "node --env-file=.env dist/bot.js",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
-    "prisma:seed": "tsx --env-file=.env prisma/seed.ts"
+    "prisma:seed": "tsx --env-file=.env prisma/seed.ts",
+    "set-webhook": "tsx --env-file=.env scripts/set-webhook.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
