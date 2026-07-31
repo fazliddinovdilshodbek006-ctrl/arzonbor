@@ -1,5 +1,6 @@
 import { Home, Search, ShoppingCart, ClipboardList, CircleUserRound } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext.js';
+import { useCart } from '../state/CartContext.js';
 
 export type MainTab = 'home' | 'search' | 'cart' | 'orders' | 'profile';
 
@@ -10,24 +11,28 @@ interface BottomTabBarProps {
 
 export function BottomTabBar({ active, onChange }: BottomTabBarProps) {
   const { t } = useLanguage();
+  const { count } = useCart();
 
-  const TABS: { id: MainTab; label: string; Icon: typeof Home }[] = [
+  const TABS: { id: MainTab; label: string; Icon: typeof Home; badge?: number }[] = [
     { id: 'home', label: t.tabs.home, Icon: Home },
     { id: 'search', label: t.tabs.search, Icon: Search },
-    { id: 'cart', label: t.tabs.cart, Icon: ShoppingCart },
+    { id: 'cart', label: t.tabs.cart, Icon: ShoppingCart, badge: count },
     { id: 'orders', label: t.tabs.orders, Icon: ClipboardList },
     { id: 'profile', label: t.tabs.profile, Icon: CircleUserRound },
   ];
 
   return (
     <div className="tab-bar">
-      {TABS.map(({ id, label, Icon }) => (
+      {TABS.map(({ id, label, Icon, badge }) => (
         <button
           key={id}
           className={`tab-item${active === id ? ' active' : ''}`}
           onClick={() => onChange(id)}
         >
-          <Icon size={20} strokeWidth={active === id ? 2 : 1.8} />
+          <span className="tab-icon">
+            <Icon size={20} strokeWidth={active === id ? 2 : 1.8} />
+            {!!badge && <span className="tab-badge">{badge > 9 ? '9+' : badge}</span>}
+          </span>
           <span>{label}</span>
         </button>
       ))}

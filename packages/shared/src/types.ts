@@ -17,6 +17,7 @@ export interface StoreDto {
   brand: string;
   address: string;
   regionId: string;
+  regionName: string;
   workingHoursStart: string;
   workingHoursEnd: string;
   status: StoreStatus;

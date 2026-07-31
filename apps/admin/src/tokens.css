@@ -168,6 +168,17 @@ td {
   width: 100%;
 }
 
+.btn-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
 .login-page {
   min-height: 100vh;
   display: flex;

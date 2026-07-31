@@ -43,6 +43,8 @@ export interface AdminStoreDto {
   workingHoursStart: string;
   workingHoursEnd: string;
   status: 'ACTIVE' | 'PENDING';
+  lat: number | null;
+  lng: number | null;
   priceSource: 'MANUAL' | 'POS';
   posIp: string | null;
 }
@@ -59,7 +61,11 @@ export const api = {
     regionId: string;
     workingHoursStart: string;
     workingHoursEnd: string;
+    lat?: number | null;
+    lng?: number | null;
   }) => request<AdminStoreDto>('/stores', { method: 'POST', body: JSON.stringify(store) }),
+  updateStore: (id: string, patch: Partial<{ lat: number | null; lng: number | null }>) =>
+    request<AdminStoreDto>(`/stores/${id}`, { method: 'PATCH', body: JSON.stringify(patch) }),
   getRegions: () => request<{ id: string; name: string; children: { id: string; name: string }[] }[]>('/regions'),
   getProducts: () => request<ProductWithFromPriceDto[]>('/products'),
   addProduct: (product: { name: string; unit: string }) =>

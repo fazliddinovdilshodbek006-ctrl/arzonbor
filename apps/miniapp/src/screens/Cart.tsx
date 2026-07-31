@@ -10,7 +10,7 @@ export function Cart({ onGoToSearch }: { onGoToSearch: () => void }) {
   if (items.length === 0) {
     return (
       <div className="screen" style={{ background: 'var(--color-surface-alt)' }}>
-        <div style={{ background: '#fff', padding: '10px 20px 18px', textAlign: 'center', borderRadius: '0 0 20px 20px' }}>
+        <div className="page-header" style={{ textAlign: 'center' }}>
           <h2 style={{ fontSize: 22, fontWeight: 900, margin: 0 }}>{t.cart.title}</h2>
         </div>
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0 32px', textAlign: 'center' }}>
@@ -36,7 +36,7 @@ export function Cart({ onGoToSearch }: { onGoToSearch: () => void }) {
 
   return (
     <div className="screen" style={{ background: 'var(--color-surface-alt)' }}>
-      <div style={{ background: '#fff', padding: '10px 20px 18px', textAlign: 'center', borderRadius: '0 0 20px 20px' }}>
+      <div className="page-header" style={{ textAlign: 'center' }}>
         <h2 style={{ fontSize: 22, fontWeight: 900, margin: 0 }}>{t.cart.title}</h2>
       </div>
       <div style={{ flex: 1, padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: 10 }}>

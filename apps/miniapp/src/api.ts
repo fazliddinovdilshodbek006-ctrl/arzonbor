@@ -4,6 +4,7 @@ import type {
   ProductPriceDto,
   ProductWithFromPriceDto,
   RegionNode,
+  StoreDto,
 } from '@arzonbor/shared';
 
 const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:4000';
@@ -41,6 +42,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 
 export const api = {
   getRegions: () => request<RegionNode[]>('/regions'),
+  getStores: () => request<StoreDto[]>('/stores'),
   getProducts: () => request<ProductWithFromPriceDto[]>('/products'),
   searchProducts: (q: string) => request<ProductWithFromPriceDto[]>(`/products/search?q=${encodeURIComponent(q)}`),
   getProductPrices: (productId: string) => request<ProductPriceDto[]>(`/products/${productId}/prices`),

@@ -1,22 +1,20 @@
-import { useState } from 'react';
+import { useEffect } from 'react';
 import { MapPin, RotateCw } from 'lucide-react';
 import { ProgressDots } from '../components/ProgressDots.js';
-import { requestTelegramLocation, useTelegramBackButton } from '../telegram.js';
+import { useTelegramBackButton } from '../telegram.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
-
-type CheckState = 'idle' | 'checking' | 'granted' | 'unavailable';
+import { useLocation } from '../state/LocationContext.js';
 
 export function LocationPermission({ onStart, onBack }: { onStart: () => void; onBack: () => void }) {
-  const [state, setState] = useState<CheckState>('idle');
   const { t } = useLanguage();
+  const { status, refresh } = useLocation();
 
   useTelegramBackButton(onBack, true);
 
-  const checkLocation = async () => {
-    setState('checking');
-    const location = await requestTelegramLocation();
-    setState(location ? 'granted' : 'unavailable');
-  };
+  useEffect(() => {
+    refresh();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <div className="screen">
@@ -29,7 +27,7 @@ export function LocationPermission({ onStart, onBack }: { onStart: () => void; o
           {t.onboarding.location.body}
         </p>
 
-        {state !== 'granted' && (
+        {status !== 'granted' && (
           <div
             style={{
               width: '100%',
@@ -47,31 +45,33 @@ export function LocationPermission({ onStart, onBack }: { onStart: () => void; o
           </div>
         )}
 
-        {state === 'checking' && (
+        {status === 'checking' && (
           <div style={{ marginTop: 20, color: 'var(--color-muted)', fontSize: 14, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6 }}>
             <RotateCw size={16} className="spin" /> {t.onboarding.location.checking}
           </div>
         )}
-        {state === 'granted' && (
+        {status === 'granted' && (
           <div style={{ marginTop: 20, color: 'var(--color-primary)', fontSize: 14, fontWeight: 800 }}>
             {t.onboarding.location.granted}
           </div>
         )}
 
-        <button
-          onClick={checkLocation}
-          className="pill"
-          style={{
-            marginTop: 14,
-            background: 'var(--color-surface-alt)',
-            border: 'none',
-            padding: '12px 20px',
-            fontWeight: 800,
-            fontSize: 14,
-          }}
-        >
-          {t.onboarding.location.checkButton}
-        </button>
+        {status === 'unavailable' && (
+          <button
+            onClick={refresh}
+            className="pill"
+            style={{
+              marginTop: 14,
+              background: 'var(--color-surface-alt)',
+              border: 'none',
+              padding: '12px 20px',
+              fontWeight: 800,
+              fontSize: 14,
+            }}
+          >
+            {t.onboarding.location.checkButton}
+          </button>
+        )}
       </div>
 
       <ProgressDots total={3} activeIndex={2} />

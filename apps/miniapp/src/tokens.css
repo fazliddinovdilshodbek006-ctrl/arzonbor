@@ -53,7 +53,11 @@ button {
   display: flex;
   flex-direction: column;
   position: relative;
-  overflow-x: hidden;
+  /* `clip` (not `hidden`) so this box doesn't get promoted to a scroll
+     container — that would silently break `position: sticky` on the
+     header/tab-bar below, since the page actually scrolls at the
+     document level, not inside .app-shell. */
+  overflow-x: clip;
 }
 
 .screen {
@@ -143,7 +147,35 @@ button {
   flex: none;
   position: sticky;
   bottom: 0;
+  z-index: 20;
   border-top: 1px solid var(--color-border-alt);
+}
+
+.tab-badge {
+  position: absolute;
+  top: -2px;
+  right: -10px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--color-danger);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page-header {
+  background: var(--color-surface);
+  padding: 10px 20px 18px;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  flex: none;
 }
 
 .tab-item {
@@ -156,6 +188,12 @@ button {
   font-weight: 700;
   background: none;
   border: none;
+  position: relative;
+}
+
+.tab-icon {
+  position: relative;
+  display: flex;
 }
 
 .tab-item.active {
@@ -173,6 +211,10 @@ button {
   background: var(--color-surface);
   padding: 8px 20px 16px;
   border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  flex: none;
 }
 
 .search-field {

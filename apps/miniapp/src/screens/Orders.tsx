@@ -8,7 +8,7 @@ export function Orders({ onLogin }: { onLogin: () => void }) {
 
   return (
     <div className="screen" style={{ background: 'var(--color-surface-alt)' }}>
-      <div style={{ background: '#fff', padding: '10px 20px 18px', borderRadius: '0 0 20px 20px' }}>
+      <div className="page-header">
         <h2 style={{ fontSize: 22, fontWeight: 900, margin: 0 }}>{t.orders.title}</h2>
       </div>
 

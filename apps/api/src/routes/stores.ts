@@ -18,6 +18,8 @@ export async function registerStoreRoutes(app: FastifyInstance) {
       workingHoursStart: s.workingHoursStart,
       workingHoursEnd: s.workingHoursEnd,
       status: s.status,
+      lat: s.lat,
+      lng: s.lng,
       priceSource: s.priceSource,
       posIp: s.posIp,
     }));
@@ -31,12 +33,14 @@ export async function registerStoreRoutes(app: FastifyInstance) {
       regionId: string;
       workingHoursStart: string;
       workingHoursEnd: string;
+      lat?: number | null;
+      lng?: number | null;
     };
   }>('/stores', async (req, reply) => {
     if (!(await requireAdmin(req, reply))) return;
-    const { name, brand, address, regionId, workingHoursStart, workingHoursEnd } = req.body;
+    const { name, brand, address, regionId, workingHoursStart, workingHoursEnd, lat, lng } = req.body;
     const store = await prisma.store.create({
-      data: { name, brand, address, regionId, workingHoursStart, workingHoursEnd },
+      data: { name, brand, address, regionId, workingHoursStart, workingHoursEnd, lat, lng },
     });
     reply.code(201);
     return store;
@@ -54,6 +58,8 @@ export async function registerStoreRoutes(app: FastifyInstance) {
       status: 'ACTIVE' | 'PENDING';
       priceSource: 'MANUAL' | 'POS';
       posIp: string | null;
+      lat: number | null;
+      lng: number | null;
     }>;
   }>('/stores/:id', async (req, reply) => {
     if (!(await requireAdmin(req, reply))) return;

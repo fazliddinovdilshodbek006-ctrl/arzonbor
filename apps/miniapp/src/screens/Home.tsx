@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react';
-import { ChevronDown, MapPin, Pencil, Search as SearchIcon, Store } from 'lucide-react';
-import type { ProductWithFromPriceDto } from '@arzonbor/shared';
+import { useEffect, useMemo, useState } from 'react';
+import { ChevronDown, Clock, MapPin, Navigation, Pencil, Search as SearchIcon, Store } from 'lucide-react';
+import type { ProductWithFromPriceDto, StoreDto } from '@arzonbor/shared';
 import { api } from '../api.js';
 import { useCart } from '../state/CartContext.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { formatSum } from '../i18n/format.js';
+import { useLocation, distanceKm } from '../state/LocationContext.js';
+import { twoGisLink } from '../maps.js';
 
 interface HomeProps {
   cityName: string;
@@ -14,12 +16,25 @@ interface HomeProps {
 
 export function Home({ cityName, onOpenCityPicker, onGoToSearch }: HomeProps) {
   const [products, setProducts] = useState<ProductWithFromPriceDto[]>([]);
+  const [stores, setStores] = useState<StoreDto[]>([]);
   const { addToCart } = useCart();
   const { t } = useLanguage();
+  const { coords } = useLocation();
 
   useEffect(() => {
     api.getProducts().then(setProducts).catch(() => setProducts([]));
+    api.getStores().then(setStores).catch(() => setStores([]));
   }, []);
+
+  const nearbyStores = useMemo(() => {
+    const active = stores.filter((s) => s.status === 'ACTIVE');
+    if (!coords) return active;
+    return [...active].sort((a, b) => {
+      const da = a.lat != null && a.lng != null ? distanceKm(coords, { lat: a.lat, lng: a.lng }) : Infinity;
+      const db = b.lat != null && b.lng != null ? distanceKm(coords, { lat: b.lat, lng: b.lng }) : Infinity;
+      return da - db;
+    });
+  }, [stores, coords]);
 
   return (
     <div className="screen" style={{ background: 'var(--color-surface-alt)' }}>
@@ -88,6 +103,47 @@ export function Home({ cityName, onOpenCityPicker, onGoToSearch }: HomeProps) {
             <div style={{ fontSize: 12, color: 'var(--color-primary)', fontWeight: 800, marginTop: 4 }}>{t.home.allStores}</div>
           </div>
         </div>
+
+        <div style={{ fontSize: 16, fontWeight: 900 }}>
+          {coords ? t.home.nearbyStoresTitle : t.home.storesSectionTitle}
+        </div>
+        {nearbyStores.length === 0 ? (
+          <div style={{ fontSize: 13, color: 'var(--color-muted)' }}>{t.home.noStores}</div>
+        ) : (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            {nearbyStores.map((s) => {
+              const dist = coords && s.lat != null && s.lng != null ? distanceKm(coords, { lat: s.lat, lng: s.lng }) : null;
+              return (
+                <div key={s.id} className="card" style={{ padding: 14 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
+                    <div style={{ fontSize: 14, fontWeight: 800 }}>{s.name}</div>
+                    {dist != null && (
+                      <div style={{ fontSize: 12, fontWeight: 800, color: 'var(--color-primary)', flex: 'none' }}>
+                        {t.home.distanceLabel(dist < 10 ? dist.toFixed(1) : Math.round(dist).toString())}
+                      </div>
+                    )}
+                  </div>
+                  <div style={{ fontSize: 12, color: 'var(--color-muted)', marginTop: 4 }}>{s.address}</div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--color-muted-dark)', fontWeight: 700 }}>
+                      <Clock size={13} /> {t.home.workingHoursLabel(s.workingHoursStart, s.workingHoursEnd)}
+                    </div>
+                    {s.lat != null && s.lng != null && (
+                      <a
+                        href={twoGisLink(s.lat, s.lng)}
+                        target="_blank"
+                        rel="noreferrer"
+                        style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 12, fontWeight: 800, color: 'var(--color-primary)' }}
+                      >
+                        <Navigation size={13} /> {t.home.viewOnMap}
+                      </a>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
       </div>
     </div>
   );
