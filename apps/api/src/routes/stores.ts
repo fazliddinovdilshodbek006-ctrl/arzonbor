@@ -1,0 +1,66 @@
+import type { FastifyInstance } from 'fastify';
+import { prisma } from '../db.js';
+import { requireAdmin } from '../auth/middleware.js';
+
+export async function registerStoreRoutes(app: FastifyInstance) {
+  app.get('/stores', async () => {
+    const stores = await prisma.store.findMany({
+      include: { region: { select: { name: true } } },
+      orderBy: { createdAt: 'desc' },
+    });
+    return stores.map((s) => ({
+      id: s.id,
+      name: s.name,
+      brand: s.brand,
+      address: s.address,
+      regionId: s.regionId,
+      regionName: s.region.name,
+      workingHoursStart: s.workingHoursStart,
+      workingHoursEnd: s.workingHoursEnd,
+      status: s.status,
+      priceSource: s.priceSource,
+      posIp: s.posIp,
+    }));
+  });
+
+  app.post<{
+    Body: {
+      name: string;
+      brand: string;
+      address: string;
+      regionId: string;
+      workingHoursStart: string;
+      workingHoursEnd: string;
+    };
+  }>('/stores', async (req, reply) => {
+    if (!(await requireAdmin(req, reply))) return;
+    const { name, brand, address, regionId, workingHoursStart, workingHoursEnd } = req.body;
+    const store = await prisma.store.create({
+      data: { name, brand, address, regionId, workingHoursStart, workingHoursEnd },
+    });
+    reply.code(201);
+    return store;
+  });
+
+  app.patch<{
+    Params: { id: string };
+    Body: Partial<{
+      name: string;
+      brand: string;
+      address: string;
+      regionId: string;
+      workingHoursStart: string;
+      workingHoursEnd: string;
+      status: 'ACTIVE' | 'PENDING';
+      priceSource: 'MANUAL' | 'POS';
+      posIp: string | null;
+    }>;
+  }>('/stores/:id', async (req, reply) => {
+    if (!(await requireAdmin(req, reply))) return;
+    const store = await prisma.store.update({
+      where: { id: req.params.id },
+      data: req.body,
+    });
+    return store;
+  });
+}

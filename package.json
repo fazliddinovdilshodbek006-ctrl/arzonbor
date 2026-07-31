@@ -1,0 +1,14 @@
+{
+  "name": "arzonbor",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev -w apps/api",
+    "dev:miniapp": "npm run dev -w apps/miniapp",
+    "dev:admin": "npm run dev -w apps/admin",
+    "build": "npm run build -w packages/shared && npm run build -w apps/api && npm run build -w apps/miniapp && npm run build -w apps/admin"
+  }
+}

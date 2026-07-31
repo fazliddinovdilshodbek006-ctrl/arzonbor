@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: arzonbor
+      POSTGRES_PASSWORD: arzonbor
+      POSTGRES_DB: arzonbor
+    ports:
+      - "5433:5432"
+    volumes:
+      - arzonbor-postgres:/var/lib/postgresql/data
+
+volumes:
+  arzonbor-postgres:

@@ -1,0 +1,94 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum StoreStatus {
+  ACTIVE
+  PENDING
+}
+
+enum PriceSourceKind {
+  MANUAL
+  POS
+}
+
+model Region {
+  id       String   @id
+  name     String
+  parentId String?
+  parent   Region?  @relation("RegionToRegion", fields: [parentId], references: [id])
+  children Region[] @relation("RegionToRegion")
+  stores   Store[]
+}
+
+model Store {
+  id                 String          @id @default(cuid())
+  name               String
+  brand              String
+  address            String
+  regionId           String
+  region             Region          @relation(fields: [regionId], references: [id])
+  workingHoursStart  String
+  workingHoursEnd    String
+  status             StoreStatus     @default(PENDING)
+  lat                Float?
+  lng                Float?
+  // Seam for future POS-by-IP integration: MANUAL stores are priced via the
+  // admin panel (Price table below); POS stores would be polled via posIp.
+  // No POS polling is implemented yet — see src/pricing/priceSource.ts.
+  priceSource        PriceSourceKind @default(MANUAL)
+  posIp              String?
+  prices             Price[]
+  createdAt          DateTime        @default(now())
+}
+
+model Product {
+  id        String   @id @default(cuid())
+  name      String
+  unit      String
+  imageUrl  String?
+  prices    Price[]
+  cartItems CartItem[]
+  createdAt DateTime @default(now())
+}
+
+model Price {
+  id        String   @id @default(cuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id])
+  storeId   String
+  store     Store    @relation(fields: [storeId], references: [id])
+  amount    Int
+  currency  String   @default("UZS")
+  updatedAt DateTime @updatedAt
+
+  @@unique([productId, storeId])
+}
+
+model User {
+  id           String     @id @default(cuid())
+  telegramId   String?    @unique
+  firstName    String?
+  lastName     String?
+  phone        String?
+  languageCode String?
+  cartItems    CartItem[]
+  createdAt    DateTime   @default(now())
+}
+
+model CartItem {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  productId String
+  product   Product  @relation(fields: [productId], references: [id])
+  quantity  Int      @default(1)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, productId])
+}

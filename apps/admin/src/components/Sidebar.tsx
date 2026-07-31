@@ -1,0 +1,44 @@
+import { NavLink } from 'react-router-dom';
+import { BarChart3, Store, LayoutGrid, ArrowLeftRight, Users } from 'lucide-react';
+import { useAdminAuth } from '../state/AdminAuthContext.js';
+
+const LINKS = [
+  { to: '/', label: 'Statistika', Icon: BarChart3, end: true },
+  { to: '/stores', label: "Do'konlar", Icon: Store, end: false },
+  { to: '/catalog', label: 'Katalog', Icon: LayoutGrid, end: false },
+  { to: '/prices', label: 'Narxlar', Icon: ArrowLeftRight, end: false },
+];
+
+export function Sidebar() {
+  const { logout } = useAdminAuth();
+
+  return (
+    <div className="sidebar">
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '0 8px 20px' }}>
+        <div style={{ width: 28, height: 28, background: 'var(--color-primary)', borderRadius: 9, display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none' }}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M6 8h12l-1 12H7L6 8z" />
+            <path d="M9 8a3 3 0 0 1 6 0" />
+          </svg>
+        </div>
+        <div style={{ fontSize: 19, fontWeight: 900, color: 'var(--color-primary)' }}>ArzonBor</div>
+      </div>
+
+      {LINKS.map(({ to, label, Icon, end }) => (
+        <NavLink key={to} to={to} end={end} className={({ isActive }) => `sidebar-link${isActive ? ' active' : ''}`}>
+          <Icon size={17} />
+          {label}
+        </NavLink>
+      ))}
+
+      <div className="sidebar-link disabled">
+        <Users size={17} />
+        Foydalanuvchilar
+      </div>
+
+      <button onClick={logout} style={{ marginTop: 'auto', padding: '12px 14px', fontSize: 13, fontWeight: 800, color: 'var(--color-danger)', background: 'none', border: 'none', textAlign: 'left' }}>
+        Chiqish
+      </button>
+    </div>
+  );
+}

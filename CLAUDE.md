@@ -1,0 +1,87 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+Arzonbor — a grocery/goods price-comparison platform for Uzbekistan. Users browse products, see the cheapest store for each item across nearby stores, and build a cart, primarily through a Telegram Mini App. An admin back-office manages stores, the product catalog, and a manual price matrix.
+
+npm workspaces monorepo:
+- `apps/api` — Fastify + Prisma/PostgreSQL backend
+- `apps/miniapp` — Telegram Mini App (React + Vite), the customer-facing client
+- `apps/admin` — Back-office SPA (React + Vite + react-router), for managing stores/catalog/prices
+- `packages/shared` — Types, region data, and design tokens shared by all three
+
+## Commands
+
+Run from the repo root (npm workspaces):
+
+```bash
+npm run dev:api               # apps/api dev server (tsx watch, port 4000)
+npm run dev:miniapp           # apps/miniapp Vite dev server
+npm run dev:admin             # apps/admin Vite dev server
+npm run build                 # builds shared -> api -> miniapp -> admin, in that order
+```
+
+Per-workspace, run with `npm run <script> -w <workspace>` (e.g. `npm run build -w apps/api`), or `cd` into the workspace directory.
+
+Database (apps/api):
+```bash
+docker compose -f apps/api/docker-compose.yml up -d   # local Postgres on port 5433
+npm run prisma:generate -w apps/api
+npm run prisma:migrate -w apps/api     # prisma migrate dev
+npm run prisma:seed -w apps/api        # seeds regions, a few stores, products, prices
+```
+
+There is no lint or test tooling configured in this repo (no eslint/vitest/jest configs or scripts). Don't invent commands for these — verify against each `package.json` if that changes.
+
+Each app needs a `.env` (see `.env.example` in `apps/api`, `apps/miniapp`, `apps/admin`). The api's `.env.example` documents required vars: `DATABASE_URL`, `PORT`, `JWT_SECRET`, `TELEGRAM_BOT_TOKEN`, `ADMIN_EMAIL`/`ADMIN_PASSWORD`.
+
+## Architecture
+
+### Monorepo wiring
+
+All three apps depend on `@arzonbor/shared` via the `*` workspace protocol — it is **not** prebuilt during dev (`main`/`types` in its `package.json` point straight at `src/index.ts`), so editing shared code is immediately visible to `tsx watch` / Vite without a rebuild step. `npm run build` at the root builds `shared` first specifically so the three consuming apps see compiled output when built for production.
+
+`packages/shared/src` holds:
+- `types.ts` — every DTO shape exchanged between api and the frontends (`RegionDto`/`RegionNode`, `StoreDto`, `ProductDto`/`ProductWithFromPriceDto`, `CartItemDto`, `AuthResponse`, `DashboardStatsDto`, etc.). When changing an API response shape, update the type here first — both frontends' `api.ts` import from it.
+- `regions.ts` — the full Uzbekistan administrative region/district tree (`UZBEKISTAN_REGIONS`), plus `buildFlatRegions()` (used by `prisma/seed.ts` to seed the `Region` table) and `buildRegionTree()` (used by `GET /regions` to nest flat DB rows into a tree). This is the single source of truth for region/district names — don't duplicate region data elsewhere.
+- `tokens.ts` — shared design tokens (colors, radii, spacing, font). Both `miniapp` and `admin` have their own `tokens.css`, styled to match these values, rather than importing them directly (Vite CSS vs. TS token split — keep both in sync by hand when changing brand colors).
+
+### API (`apps/api`)
+
+Fastify app (`src/index.ts`) registers one route module per resource under `src/routes/` (`auth`, `regions`, `stores`, `products`, `prices`, `cart`, `stats`), each exporting a `registerXRoutes(app)` function. `src/db.ts` exports a single shared `PrismaClient` instance (`prisma`) imported everywhere — don't instantiate a second client.
+
+**Auth model**: two independent JWT "kinds" signed by the same secret (`src/auth/jwt.ts`):
+- `{ kind: 'user', userId }` — Mini App end users, obtained via `POST /auth/telegram` (verifies Telegram WebApp `initData` HMAC per `src/auth/telegram.ts`) or `POST /auth/phone` (dev-only stub: any 6-digit OTP is accepted, no real SMS provider wired up).
+- `{ kind: 'admin', email }` — back-office login via `POST /auth/admin`, checked against `ADMIN_EMAIL`/`ADMIN_PASSWORD` env vars (no admin table in the DB — MVP-only, plaintext env comparison per the comment in `.env.example`).
+
+`src/auth/middleware.ts` provides `requireUser`/`requireAdmin` guards — call at the top of a route handler, they write the 401 response and return `null`/`false` themselves, so the handler should `if (!x) return;` and just keep going.
+
+**Pricing abstraction** (`src/pricing/priceSource.ts`): `PriceSource` interface with `getPrices(productId)`. `DatabasePriceSource` (reads the `Price` table) is the only implementation in active use, wired into `GET /products/:id/prices`. `PosPriceSource` is a deliberate stub (throws) for a planned direct POS-by-IP integration — `Store.priceSource` (`MANUAL`/`POS`) and `Store.posIp` already exist in the schema for this, but no POS protocol is implemented. When adding POS support, implement it behind this same interface and dispatch on `Store.priceSource`; don't special-case it in route handlers.
+
+**Data model** (`prisma/schema.prisma`): `Region` (self-referential tree) → `Store` → `Price` ← `Product`; `User` → `CartItem` → `Product`. Notable constraints: `Price` is unique per `(productId, storeId)`; `CartItem` is unique per `(userId, productId)` (so "add to cart" is an upsert that sets quantity, not an increment).
+
+### Frontends (`apps/miniapp`, `apps/admin`)
+
+Both are plain Vite + React SPAs with hand-rolled state (no React Query/Redux) and a thin `src/api.ts` fetch wrapper: reads a bearer token from `localStorage` (different keys per app — `arzonbor_token` vs `arzonbor_admin_token`), attaches it as `Authorization: Bearer`, throws on non-2xx using the JSON body's `error` field. `VITE_API_URL` (default `http://localhost:4000`) points at the api.
+
+**miniapp** (`apps/miniapp/src`): screen-based navigation via a hand-rolled `Screen` union in `App.tsx` (no router) — onboarding (`language` → `welcome` → `terms` → `location`) gated by `localStorage` flags, then a `main` state with bottom-tab navigation (`home`/`search`/`cart`/`orders`/`profile`) plus modal-style `login-phone`/`otp` screens layered on top. `state/AuthContext.tsx` and `state/CartContext.tsx` hold cross-screen state. `src/telegram.ts` wraps the Telegram WebApp JS SDK (loaded via `<script>` in `index.html`, not an npm package, so the runtime surface matches what Telegram actually ships) — `initTelegram()`, `useTelegramBackButton`, `useTelegramMainButton`, `requestTelegramLocation` for the native Telegram UI chrome and geolocation.
+
+**admin** (`apps/admin/src`): standard `react-router-dom` routing (`App.tsx`) with a `ProtectedLayout` that redirects to `/login` when `AdminAuthContext`'s `isAuthenticated` is false. Pages under `src/pages/`: `Dashboard` (stats), `Stores`, `Catalog` (products), `PriceMatrix` (bulk price editing via `PUT /prices/matrix`).
+
+Both apps' UI text is in Uzbek (Latin script) — match that when adding user-facing strings.
+
+## Git workflow
+
+- After each logically complete change (a route, a component, a schema migration,
+  a bugfix), run `git add`, `git commit` with a short conventional message
+  (e.g. `feat(api): add price matrix bulk update endpoint`), and
+  `git push origin <current-branch>`.
+- Do NOT ask for confirmation before committing/pushing — just do it.
+- NEVER push directly to `main`. Work on a feature branch
+  (e.g. `dev`, or `feat/<short-name>`); `main` only gets updated via PR,
+  reviewed by hand.
+- NEVER run `git push --force` or rewrite history on any shared branch.
+- If a migration (`prisma migrate dev`) is involved, commit the generated
+  migration files together with the schema change in the same commit.

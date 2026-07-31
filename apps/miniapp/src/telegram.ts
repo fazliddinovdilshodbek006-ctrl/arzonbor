@@ -1,0 +1,135 @@
+import { useEffect } from 'react';
+
+/**
+ * Minimal typing over the official Telegram WebApp JS SDK
+ * (loaded via <script src="https://telegram.org/js/telegram-web-app.js">
+ * in index.html — see README's platform notes). We talk to
+ * window.Telegram.WebApp directly rather than a wrapper npm package so the
+ * exact runtime surface is always what Telegram actually ships.
+ */
+interface TelegramThemeParams {
+  bg_color?: string;
+  text_color?: string;
+  hint_color?: string;
+  button_color?: string;
+  button_text_color?: string;
+}
+
+interface TelegramWebAppUser {
+  id: number;
+  first_name: string;
+  last_name?: string;
+  language_code?: string;
+}
+
+interface TelegramLocationManager {
+  init(callback?: () => void): void;
+  isInited: boolean;
+  isLocationAvailable: boolean;
+  getLocation(callback: (location: { latitude: number; longitude: number } | null) => void): void;
+}
+
+interface TelegramWebApp {
+  ready(): void;
+  expand(): void;
+  initData: string;
+  initDataUnsafe: { user?: TelegramWebAppUser };
+  themeParams: TelegramThemeParams;
+  colorScheme: 'light' | 'dark';
+  BackButton: {
+    show(): void;
+    hide(): void;
+    onClick(cb: () => void): void;
+    offClick(cb: () => void): void;
+  };
+  MainButton: {
+    show(): void;
+    hide(): void;
+    setText(text: string): void;
+    onClick(cb: () => void): void;
+    offClick(cb: () => void): void;
+    enable(): void;
+    disable(): void;
+  };
+  LocationManager?: TelegramLocationManager;
+  HapticFeedback?: { impactOccurred(style: string): void };
+}
+
+declare global {
+  interface Window {
+    Telegram?: { WebApp: TelegramWebApp };
+  }
+}
+
+export function getTelegramWebApp(): TelegramWebApp | null {
+  return typeof window !== 'undefined' ? window.Telegram?.WebApp ?? null : null;
+}
+
+export function initTelegram(): void {
+  const webApp = getTelegramWebApp();
+  if (!webApp) return;
+  webApp.ready();
+  webApp.expand();
+}
+
+export function getTelegramUser(): TelegramWebAppUser | null {
+  return getTelegramWebApp()?.initDataUnsafe.user ?? null;
+}
+
+export function getTelegramInitData(): string | null {
+  const data = getTelegramWebApp()?.initData;
+  return data && data.length > 0 ? data : null;
+}
+
+/** Shows the native Back Button while `active`, wiring it to `onBack`. */
+export function useTelegramBackButton(onBack: () => void, active: boolean): void {
+  useEffect(() => {
+    const webApp = getTelegramWebApp();
+    if (!webApp || !active) return;
+    webApp.BackButton.show();
+    webApp.BackButton.onClick(onBack);
+    return () => {
+      webApp.BackButton.offClick(onBack);
+      webApp.BackButton.hide();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active, onBack]);
+}
+
+interface MainButtonOptions {
+  text: string;
+  onClick: () => void;
+  disabled?: boolean;
+  active: boolean;
+}
+
+/** Shows the native Main Button while `active`, wiring text/click/disabled. */
+export function useTelegramMainButton({ text, onClick, disabled, active }: MainButtonOptions): void {
+  useEffect(() => {
+    const webApp = getTelegramWebApp();
+    if (!webApp || !active) return;
+    webApp.MainButton.setText(text);
+    disabled ? webApp.MainButton.disable() : webApp.MainButton.enable();
+    webApp.MainButton.show();
+    webApp.MainButton.onClick(onClick);
+    return () => {
+      webApp.MainButton.offClick(onClick);
+      webApp.MainButton.hide();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active, text, disabled, onClick]);
+}
+
+export function requestTelegramLocation(): Promise<{ latitude: number; longitude: number } | null> {
+  return new Promise((resolve) => {
+    const webApp = getTelegramWebApp();
+    const lm = webApp?.LocationManager;
+    if (!lm) {
+      resolve(null);
+      return;
+    }
+    const run = () => lm.getLocation((loc) => resolve(lm.isLocationAvailable ? loc : null));
+    if (lm.isInited) run();
+    else lm.init(run);
+  });
+}
