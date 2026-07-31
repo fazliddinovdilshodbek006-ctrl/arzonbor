@@ -53,7 +53,7 @@ export const PRIVACY_POLICY: Record<Language, LegalDoc> = {
         body: "Ushbu siyosat vaqti-vaqti bilan yangilanishi mumkin. O'zgarishlar botda e'lon qilinadi; ilovadan foydalanishni davom ettirish yangi shartlarga rozilik hisoblanadi.",
       },
     ],
-    contact: "Savol va so'rovlar uchun: support@arzonbor.uz yoki @Arzon_bor_bot orqali murojaat qiling.",
+    contact: "Savol va so'rovlar uchun: support@arzonbor.uz, @Arzon_bor_bot yoki @fazliddinovdilshodbek ga murojaat qiling.",
   },
   ru: {
     title: 'Политика конфиденциальности',
@@ -94,7 +94,7 @@ export const PRIVACY_POLICY: Record<Language, LegalDoc> = {
         body: 'Политика может периодически обновляться. Изменения публикуются в боте; дальнейшее использование приложения означает согласие с новыми условиями.',
       },
     ],
-    contact: 'По вопросам обращайтесь: support@arzonbor.uz или через бота @Arzon_bor_bot.',
+    contact: 'По вопросам обращайтесь: support@arzonbor.uz, бота @Arzon_bor_bot или @fazliddinovdilshodbek.',
   },
   en: {
     title: 'Privacy Policy',
@@ -135,7 +135,7 @@ export const PRIVACY_POLICY: Record<Language, LegalDoc> = {
         body: 'This policy may be updated from time to time. Changes are announced in the bot; continued use of the app means you accept the new terms.',
       },
     ],
-    contact: 'For questions, contact: support@arzonbor.uz or via @Arzon_bor_bot.',
+    contact: 'For questions, contact: support@arzonbor.uz, @Arzon_bor_bot, or @fazliddinovdilshodbek.',
   },
 };
 
@@ -183,7 +183,7 @@ export const TERMS_OF_USE: Record<Language, LegalDoc> = {
         body: "ArzonBor ushbu qoidalarni bir tomonlama o'zgartirish huquqiga ega. O'zgarishlar botda e'lon qilinadi va e'lon qilingan kundan kuchga kiradi.",
       },
     ],
-    contact: "Savol va so'rovlar uchun: support@arzonbor.uz yoki @Arzon_bor_bot orqali murojaat qiling.",
+    contact: "Savol va so'rovlar uchun: support@arzonbor.uz, @Arzon_bor_bot yoki @fazliddinovdilshodbek ga murojaat qiling.",
   },
   ru: {
     title: 'Условия использования сервиса',
@@ -228,7 +228,7 @@ export const TERMS_OF_USE: Record<Language, LegalDoc> = {
         body: 'ArzonBor вправе в одностороннем порядке изменять настоящие условия. Изменения публикуются в боте и вступают в силу с момента публикации.',
       },
     ],
-    contact: 'По вопросам обращайтесь: support@arzonbor.uz или через бота @Arzon_bor_bot.',
+    contact: 'По вопросам обращайтесь: support@arzonbor.uz, бота @Arzon_bor_bot или @fazliddinovdilshodbek.',
   },
   en: {
     title: 'Terms of Use',
@@ -273,6 +273,6 @@ export const TERMS_OF_USE: Record<Language, LegalDoc> = {
         body: 'ArzonBor may amend these terms unilaterally. Changes are announced in the bot and take effect upon publication.',
       },
     ],
-    contact: 'For questions, contact: support@arzonbor.uz or via @Arzon_bor_bot.',
+    contact: 'For questions, contact: support@arzonbor.uz, @Arzon_bor_bot, or @fazliddinovdilshodbek.',
   },
 };
