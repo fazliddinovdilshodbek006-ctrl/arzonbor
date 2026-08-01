@@ -7,6 +7,7 @@ import { useLanguage } from '../i18n/LanguageContext.js';
 import { formatSum } from '../i18n/format.js';
 import { useLocation, distanceKm } from '../state/LocationContext.js';
 import { twoGisLink } from '../maps.js';
+import { StoreMap } from '../components/StoreMap.js';
 
 interface HomeProps {
   cityName: string;
@@ -103,6 +104,8 @@ export function Home({ cityName, onOpenCityPicker, onGoToSearch }: HomeProps) {
             <div style={{ fontSize: 12, color: 'var(--color-primary)', fontWeight: 800, marginTop: 4 }}>{t.home.allStores}</div>
           </div>
         </div>
+
+        <StoreMap stores={nearbyStores} />
 
         <div style={{ fontSize: 16, fontWeight: 900 }}>
           {coords ? t.home.nearbyStoresTitle : t.home.storesSectionTitle}

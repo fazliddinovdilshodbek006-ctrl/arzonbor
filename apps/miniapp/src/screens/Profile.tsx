@@ -1,14 +1,16 @@
 import { useState } from 'react';
-import { CircleUserRound, FileText, Globe, LogOut, ShieldCheck } from 'lucide-react';
+import { ChevronRight, CircleUserRound, FileText, Globe, LogOut, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../state/AuthContext.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { LANGUAGE_LABELS } from '../i18n/translations.js';
 import { LegalDocument, type LegalDocKind } from './LegalDocument.js';
+import { LanguagePicker } from '../components/LanguagePicker.js';
 
 export function Profile() {
   const { user, logout } = useAuth();
   const { language, t } = useLanguage();
   const [openDoc, setOpenDoc] = useState<LegalDocKind | null>(null);
+  const [languagePickerOpen, setLanguagePickerOpen] = useState(false);
 
   if (openDoc) {
     return <LegalDocument kind={openDoc} onBack={() => setOpenDoc(null)} />;
@@ -35,11 +37,18 @@ export function Profile() {
         </div>
 
         <div style={{ marginTop: 14, display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <div className="card" style={{ display: 'flex', alignItems: 'center', gap: 12, padding: 16 }}>
+          <button
+            onClick={() => setLanguagePickerOpen(true)}
+            className="card"
+            style={{ display: 'flex', alignItems: 'center', gap: 12, padding: 16, border: 'none', textAlign: 'left', width: '100%' }}
+          >
             <Globe size={18} color="var(--color-primary)" />
             <span style={{ fontWeight: 700, fontSize: 14 }}>{t.profile.languageLabel}</span>
-            <span style={{ marginLeft: 'auto', fontSize: 14, color: 'var(--color-muted)' }}>{LANGUAGE_LABELS[language]}</span>
-          </div>
+            <span style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 4, fontSize: 14, color: 'var(--color-muted)' }}>
+              {LANGUAGE_LABELS[language]}
+              <ChevronRight size={16} color="var(--color-muted)" />
+            </span>
+          </button>
 
           <button
             onClick={() => setOpenDoc('terms')}
@@ -71,6 +80,7 @@ export function Profile() {
           )}
         </div>
       </div>
+      {languagePickerOpen && <LanguagePicker onClose={() => setLanguagePickerOpen(false)} />}
     </div>
   );
 }
