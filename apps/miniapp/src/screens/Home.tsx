@@ -1,27 +1,30 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronDown, Clock, MapPin, Navigation, Pencil, Search as SearchIcon, Store } from 'lucide-react';
-import type { ProductWithFromPriceDto, StoreDto } from '@arzonbor/shared';
+import { getRegionCenter, type ProductWithFromPriceDto, type StoreDto } from '@arzonbor/shared';
 import { api } from '../api.js';
 import { useCart } from '../state/CartContext.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { formatSum } from '../i18n/format.js';
 import { useLocation, distanceKm } from '../state/LocationContext.js';
-import { twoGisLink } from '../maps.js';
-import { StoreMap } from '../components/StoreMap.js';
+import { StoreMap, type StoreMapHandle } from '../components/StoreMap.js';
 import { ProductImage } from '../components/ProductImage.js';
 
 interface HomeProps {
+  cityId: string;
   cityName: string;
   onOpenCityPicker: () => void;
   onGoToSearch: () => void;
 }
 
-export function Home({ cityName, onOpenCityPicker, onGoToSearch }: HomeProps) {
+export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch }: HomeProps) {
   const [products, setProducts] = useState<ProductWithFromPriceDto[]>([]);
   const [stores, setStores] = useState<StoreDto[]>([]);
   const { addToCart } = useCart();
   const { t } = useLanguage();
   const { coords } = useLocation();
+  const mapRef = useRef<StoreMapHandle>(null);
+  const mapSectionRef = useRef<HTMLDivElement>(null);
+  const mapCenter = useMemo(() => getRegionCenter(cityId), [cityId]);
 
   useEffect(() => {
     api.getProducts().then(setProducts).catch(() => setProducts([]));
@@ -109,7 +112,9 @@ export function Home({ cityName, onOpenCityPicker, onGoToSearch }: HomeProps) {
           </div>
         </div>
 
-        <StoreMap stores={nearbyStores} />
+        <div ref={mapSectionRef}>
+          <StoreMap ref={mapRef} stores={nearbyStores} center={mapCenter} />
+        </div>
 
         <div style={{ fontSize: 16, fontWeight: 900 }}>
           {coords ? t.home.nearbyStoresTitle : t.home.storesSectionTitle}
@@ -136,14 +141,15 @@ export function Home({ cityName, onOpenCityPicker, onGoToSearch }: HomeProps) {
                       <Clock size={13} /> {t.home.workingHoursLabel(s.workingHoursStart, s.workingHoursEnd)}
                     </div>
                     {s.lat != null && s.lng != null && (
-                      <a
-                        href={twoGisLink(s.lat, s.lng)}
-                        target="_blank"
-                        rel="noreferrer"
-                        style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 12, fontWeight: 800, color: 'var(--color-primary)' }}
+                      <button
+                        onClick={() => {
+                          mapSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                          mapRef.current?.flyTo([s.lng as number, s.lat as number]);
+                        }}
+                        style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 12, fontWeight: 800, color: 'var(--color-primary)', background: 'none', border: 'none', padding: 0 }}
                       >
                         <Navigation size={13} /> {t.home.viewOnMap}
-                      </a>
+                      </button>
                     )}
                   </div>
                 </div>

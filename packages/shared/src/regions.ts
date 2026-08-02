@@ -80,6 +80,35 @@ export const UZBEKISTAN_REGIONS: RegionSeed[] = [
   ] },
 ];
 
+/**
+ * Approximate [lng, lat] map center for each of the 14 top-level regions
+ * (their administrative center city) — used to point the map at the region
+ * the user picked instead of always defaulting to Tashkent, even when no
+ * stores exist there yet.
+ */
+export const REGION_CENTERS: Record<string, [number, number]> = {
+  'toshkent-shahri': [69.2401, 41.2995],
+  'toshkent-viloyati': [69.3417, 41.0294],
+  'andijon-viloyati': [72.3442, 40.7821],
+  'buxoro-viloyati': [64.4207, 39.7747],
+  'fargona-viloyati': [71.7864, 40.3894],
+  'jizzax-viloyati': [67.8422, 40.1158],
+  'namangan-viloyati': [71.6726, 40.9983],
+  'navoiy-viloyati': [65.3792, 40.0844],
+  'qashqadaryo-viloyati': [65.7891, 38.8606],
+  'qoraqalpogiston-respublikasi': [59.6103, 42.4531],
+  'samarqand-viloyati': [66.9597, 39.627],
+  'sirdaryo-viloyati': [68.7844, 40.4897],
+  'surxondaryo-viloyati': [67.2783, 37.2242],
+  'xorazm-viloyati': [60.6333, 41.55],
+};
+
+/** Resolves a region OR district id to its region's map center. */
+export function getRegionCenter(regionOrDistrictId: string): [number, number] {
+  const regionId = regionOrDistrictId.split('--')[0];
+  return REGION_CENTERS[regionId] ?? REGION_CENTERS['toshkent-shahri'];
+}
+
 function slugify(name: string): string {
   return name
     .toLowerCase()

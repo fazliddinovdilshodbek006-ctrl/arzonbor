@@ -114,7 +114,7 @@ function AppShell() {
   return (
     <>
       {tab === 'home' && (
-        <Home cityName={city.name} onOpenCityPicker={() => setCityPickerOpen(true)} onGoToSearch={() => setTab('search')} />
+        <Home cityId={city.id} cityName={city.name} onOpenCityPicker={() => setCityPickerOpen(true)} onGoToSearch={() => setTab('search')} />
       )}
       {tab === 'search' && <Search />}
       {tab === 'cart' && <Cart onGoToSearch={() => setTab('search')} />}

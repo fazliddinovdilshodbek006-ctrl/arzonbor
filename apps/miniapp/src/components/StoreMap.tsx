@@ -1,15 +1,30 @@
-import { useEffect, useRef } from 'react';
+import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
 import { load } from '@2gis/mapgl';
 import type { Map as MapGLMap } from '@2gis/mapgl/types';
 import type { StoreDto } from '@arzonbor/shared';
 
 const API_KEY = import.meta.env.VITE_2GIS_MAP_API_KEY as string | undefined;
-/** Tashkent — used only until we have a real user location to center on. */
-const DEFAULT_CENTER: [number, number] = [69.2401, 41.2995];
 
-export function StoreMap({ stores }: { stores: StoreDto[] }) {
+export interface StoreMapHandle {
+  flyTo: (coords: [number, number]) => void;
+}
+
+interface StoreMapProps {
+  stores: StoreDto[];
+  /** [lng, lat] to center on — the selected city/region, not a hardcoded default. */
+  center: [number, number];
+}
+
+export const StoreMap = forwardRef<StoreMapHandle, StoreMapProps>(function StoreMap({ stores, center }, ref) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapGLMap | null>(null);
+
+  useImperativeHandle(ref, () => ({
+    flyTo: (coords) => {
+      mapRef.current?.setCenter(coords);
+      mapRef.current?.setZoom(15);
+    },
+  }));
 
   useEffect(() => {
     if (!API_KEY || !containerRef.current) return;
@@ -17,8 +32,6 @@ export function StoreMap({ stores }: { stores: StoreDto[] }) {
 
     load().then((mapglAPI) => {
       if (cancelled || !containerRef.current) return;
-      const withCoords = stores.filter((s) => s.lat != null && s.lng != null);
-      const center = withCoords[0] ? ([withCoords[0].lng, withCoords[0].lat] as [number, number]) : DEFAULT_CENTER;
 
       const map = new mapglAPI.Map(containerRef.current, {
         center,
@@ -27,9 +40,11 @@ export function StoreMap({ stores }: { stores: StoreDto[] }) {
       });
       mapRef.current = map;
 
-      withCoords.forEach((s) => {
-        new mapglAPI.Marker(map, { coordinates: [s.lng as number, s.lat as number] });
-      });
+      stores
+        .filter((s) => s.lat != null && s.lng != null)
+        .forEach((s) => {
+          new mapglAPI.Marker(map, { coordinates: [s.lng as number, s.lat as number] });
+        });
     });
 
     return () => {
@@ -37,9 +52,10 @@ export function StoreMap({ stores }: { stores: StoreDto[] }) {
       mapRef.current?.destroy();
       mapRef.current = null;
     };
-  }, [stores]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stores, center[0], center[1]]);
 
   if (!API_KEY) return null;
 
   return <div ref={containerRef} style={{ width: '100%', height: 220, borderRadius: 18, overflow: 'hidden' }} />;
-}
+});
