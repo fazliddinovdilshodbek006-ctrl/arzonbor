@@ -68,7 +68,7 @@ export const api = {
     request<AdminStoreDto>(`/stores/${id}`, { method: 'PATCH', body: JSON.stringify(patch) }),
   getRegions: () => request<{ id: string; name: string; children: { id: string; name: string }[] }[]>('/regions'),
   getProducts: () => request<ProductWithFromPriceDto[]>('/products'),
-  addProduct: (product: { name: string; unit: string }) =>
+  addProduct: (product: { name: string; unit: string; imageUrl?: string; isApproximate?: boolean }) =>
     request<ProductWithFromPriceDto>('/products', { method: 'POST', body: JSON.stringify(product) }),
   getProductPrices: (productId: string) =>
     request<{ storeId: string; storeName: string; amount: number }[]>(`/products/${productId}/prices`),
