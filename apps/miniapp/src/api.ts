@@ -52,6 +52,11 @@ export const api = {
   removeFromCart: (productId: string) => request<void>(`/cart/${productId}`, { method: 'DELETE' }),
   authTelegram: (initData: string) =>
     request<AuthResponse>('/auth/telegram', { method: 'POST', body: JSON.stringify({ initData }) }),
-  authPhone: (phone: string, otp: string) =>
-    request<AuthResponse>('/auth/phone', { method: 'POST', body: JSON.stringify({ phone, otp }) }),
+  sendPhoneOtp: (phone: string, initData: string | null) =>
+    request<{ ok: boolean; delivery: 'telegram' | 'dev' }>('/auth/phone/send-otp', {
+      method: 'POST',
+      body: JSON.stringify({ phone, initData }),
+    }),
+  authPhone: (phone: string, otp: string, initData: string | null) =>
+    request<AuthResponse>('/auth/phone', { method: 'POST', body: JSON.stringify({ phone, otp, initData }) }),
 };

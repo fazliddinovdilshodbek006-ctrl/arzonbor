@@ -9,10 +9,12 @@ const RESEND_SECONDS = 56;
 export function OtpEntry({
   phone,
   onVerify,
+  onResend,
   onBack,
 }: {
   phone: string;
   onVerify: (otp: string) => Promise<void>;
+  onResend: () => Promise<void>;
   onBack: () => void;
 }) {
   const [digits, setDigits] = useState<string[]>(Array(CODE_LENGTH).fill(''));
@@ -98,7 +100,10 @@ export function OtpEntry({
         </div>
         {secondsLeft <= 0 && (
           <button
-            onClick={() => setSecondsLeft(RESEND_SECONDS)}
+            onClick={() => {
+              setSecondsLeft(RESEND_SECONDS);
+              onResend().catch(() => setError(t.loginPhone.sendError));
+            }}
             className="pill"
             style={{ textAlign: 'center', marginTop: 14, background: 'var(--color-surface-alt)', border: 'none', padding: 12, fontWeight: 800, fontSize: 14 }}
           >

@@ -34,7 +34,7 @@ function AppShell() {
   const [tab, setTab] = useState<MainTab>('home');
   const [cityPickerOpen, setCityPickerOpen] = useState(false);
   const [city, setCity] = useState(DEFAULT_CITY);
-  const { loginWithPhone } = useAuth();
+  const { sendPhoneOtp, loginWithPhone } = useAuth();
 
   useEffect(() => {
     initTelegram();
@@ -87,7 +87,10 @@ function AppShell() {
   if (screen.kind === 'login-phone') {
     return (
       <LoginPhone
-        onSubmit={(phone) => setScreen({ kind: 'otp', phone })}
+        onSubmit={async (phone) => {
+          await sendPhoneOtp(phone);
+          setScreen({ kind: 'otp', phone });
+        }}
         onBack={() => setScreen({ kind: 'main' })}
       />
     );
@@ -102,6 +105,7 @@ function AppShell() {
           setTab('orders');
           setScreen({ kind: 'main' });
         }}
+        onResend={() => sendPhoneOtp(screen.phone).then(() => undefined)}
         onBack={() => setScreen({ kind: 'login-phone' })}
       />
     );

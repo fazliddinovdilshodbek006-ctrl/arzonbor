@@ -12,6 +12,7 @@ interface AuthUser {
 interface AuthContextValue {
   user: AuthUser | null;
   loading: boolean;
+  sendPhoneOtp: (phone: string) => Promise<'telegram' | 'dev'>;
   loginWithPhone: (phone: string, otp: string) => Promise<void>;
   logout: () => void;
 }
@@ -56,8 +57,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     })();
   }, []);
 
+  const sendPhoneOtp = async (phone: string) => {
+    const res = await api.sendPhoneOtp(phone, getTelegramInitData());
+    return res.delivery;
+  };
+
   const loginWithPhone = async (phone: string, otp: string) => {
-    const res = await api.authPhone(phone, otp);
+    const res = await api.authPhone(phone, otp, getTelegramInitData());
     setToken(res.token);
     setUser(res.user);
   };
@@ -68,7 +74,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, loginWithPhone, logout }}>
+    <AuthContext.Provider value={{ user, loading, sendPhoneOtp, loginWithPhone, logout }}>
       {children}
     </AuthContext.Provider>
   );

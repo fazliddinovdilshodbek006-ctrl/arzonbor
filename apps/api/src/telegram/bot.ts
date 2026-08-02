@@ -15,6 +15,10 @@ async function callTelegram<T>(method: string, params: Record<string, unknown>):
   return body.result;
 }
 
+export async function sendMessage(chatId: string | number, text: string): Promise<void> {
+  await callTelegram('sendMessage', { chat_id: chatId, text });
+}
+
 export async function setupMenuButton(): Promise<void> {
   if (!env.miniappUrl) {
     console.warn('MINIAPP_URL is not set — skipping mini app menu button setup.');

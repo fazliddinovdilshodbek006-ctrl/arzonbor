@@ -78,6 +78,8 @@ model User {
   lastName     String?
   phone        String?
   languageCode String?
+  otpCode      String?
+  otpExpiresAt DateTime?
   cartItems    CartItem[]
   createdAt    DateTime   @default(now())
 }

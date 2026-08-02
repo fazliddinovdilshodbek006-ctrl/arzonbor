@@ -6,8 +6,16 @@ import { useLanguage } from '../i18n/LanguageContext.js';
 
 const BENEFIT_ICONS = [SearchIcon, BookmarkCheck, ShoppingBag];
 
-export function LoginPhone({ onSubmit, onBack }: { onSubmit: (phone: string) => void; onBack: () => void }) {
+export function LoginPhone({
+  onSubmit,
+  onBack,
+}: {
+  onSubmit: (phone: string) => Promise<void>;
+  onBack: () => void;
+}) {
   const [phone, setPhone] = useState('');
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const { t } = useLanguage();
   const benefits = t.loginPhone.benefits.map((b, i) => ({ ...b, Icon: BENEFIT_ICONS[i] }));
 
@@ -56,10 +64,23 @@ export function LoginPhone({ onSubmit, onBack }: { onSubmit: (phone: string) => 
         </div>
       </div>
       <div style={{ padding: '16px 24px 26px' }}>
+        {error && (
+          <div style={{ color: 'var(--color-danger)', fontSize: 13, fontWeight: 700, marginBottom: 10 }}>{error}</div>
+        )}
         <button
           className="btn btn-primary"
-          disabled={phone.length < 9}
-          onClick={() => onSubmit(`+998${phone}`)}
+          disabled={phone.length < 9 || sending}
+          onClick={async () => {
+            setError(null);
+            setSending(true);
+            try {
+              await onSubmit(`+998${phone}`);
+            } catch {
+              setError(t.loginPhone.sendError);
+            } finally {
+              setSending(false);
+            }
+          }}
         >
           {t.loginPhone.submit}
         </button>
