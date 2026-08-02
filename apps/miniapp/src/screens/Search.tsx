@@ -1,17 +1,30 @@
-import { useEffect, useState } from 'react';
-import { ArrowUp, Search as SearchIcon } from 'lucide-react';
-import type { ProductWithFromPriceDto } from '@arzonbor/shared';
+import { useEffect, useMemo, useState } from 'react';
+import { ArrowUp, SlidersHorizontal, Search as SearchIcon, TriangleAlert } from 'lucide-react';
+import type { ProductWithFromPriceDto, StoreDto } from '@arzonbor/shared';
 import { api } from '../api.js';
 import { useCart } from '../state/CartContext.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { formatSum } from '../i18n/format.js';
 import { ProductImage } from '../components/ProductImage.js';
+import { FilterSheet, EMPTY_FILTERS, countActiveFilters, type SearchFilters } from '../components/FilterSheet.js';
+import { useTypewriter } from '../hooks/useTypewriter.js';
 
 export function Search() {
   const [query, setQuery] = useState('');
+  const [focused, setFocused] = useState(false);
   const [results, setResults] = useState<ProductWithFromPriceDto[]>([]);
+  const [stores, setStores] = useState<StoreDto[]>([]);
+  const [storePricesByProduct, setStorePricesByProduct] = useState<Record<string, string[]>>({});
+  const [filters, setFilters] = useState<SearchFilters>(EMPTY_FILTERS);
+  const [filterSheetOpen, setFilterSheetOpen] = useState(false);
   const { addToCart } = useCart();
   const { t } = useLanguage();
+
+  const typedPlaceholder = useTypewriter(t.search.examples, query.length === 0 && !focused);
+
+  useEffect(() => {
+    api.getStores().then(setStores).catch(() => setStores([]));
+  }, []);
 
   useEffect(() => {
     const q = query.trim();
@@ -25,17 +38,64 @@ export function Search() {
     return () => clearTimeout(timer);
   }, [query]);
 
+  // Store filter needs per-store price data, which search results don't
+  // carry (only the aggregate fromPrice) — fetch it lazily, only for the
+  // products currently shown, only once a store filter is actually active.
+  useEffect(() => {
+    if (filters.storeIds.length === 0 || results.length === 0) return;
+    let cancelled = false;
+    Promise.all(
+      results.map((p) =>
+        api
+          .getProductPrices(p.id)
+          .then((prices) => [p.id, prices.map((price) => price.storeId)] as const)
+          .catch(() => [p.id, []] as const),
+      ),
+    ).then((entries) => {
+      if (!cancelled) setStorePricesByProduct(Object.fromEntries(entries));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [filters.storeIds, results]);
+
+  const activeFilterCount = countActiveFilters(filters);
+
+  const visibleResults = useMemo(() => {
+    let list = results.filter((p) => {
+      if (filters.minPrice != null && (p.fromPrice == null || p.fromPrice < filters.minPrice)) return false;
+      if (filters.maxPrice != null && (p.fromPrice == null || p.fromPrice > filters.maxPrice)) return false;
+      if (filters.storeIds.length > 0) {
+        const productStoreIds = storePricesByProduct[p.id];
+        if (!productStoreIds || !productStoreIds.some((id) => filters.storeIds.includes(id))) return false;
+      }
+      return true;
+    });
+    list = [...list].sort((a, b) => (a.fromPrice ?? Infinity) - (b.fromPrice ?? Infinity));
+    return list;
+  }, [results, filters, storePricesByProduct]);
+
   return (
     <div className="screen" style={{ background: 'var(--color-surface-alt)' }}>
       <div className="top-header">
-        <div className="search-field">
+        <div className="search-field" style={{ position: 'relative' }}>
           <SearchIcon size={17} color="var(--color-primary)" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={t.search.placeholder}
+            onFocus={() => setFocused(true)}
+            onBlur={() => setFocused(false)}
             style={{ border: 'none', outline: 'none', background: 'none', fontSize: 15, flex: 1, color: 'var(--color-ink)' }}
           />
+          {query.length === 0 && (
+            <div
+              aria-hidden
+              style={{ position: 'absolute', left: 43, top: 0, bottom: 0, display: 'flex', alignItems: 'center', pointerEvents: 'none', fontSize: 15, color: 'var(--color-muted)' }}
+            >
+              {typedPlaceholder}
+              <span className="typewriter-caret" />
+            </div>
+          )}
         </div>
       </div>
 
@@ -65,32 +125,71 @@ export function Search() {
         </div>
       ) : (
         <div style={{ flex: 1, padding: '12px 20px 20px', display: 'flex', flexDirection: 'column', gap: 10 }}>
-          {results.length === 0 && (
+          <div style={{ display: 'flex', gap: 8 }}>
+            <div
+              className="pill"
+              style={{ background: 'var(--color-primary-tint)', border: '1.5px solid var(--color-primary)', color: 'var(--color-primary)', padding: '9px 14px', fontWeight: 800, fontSize: 12.5 }}
+            >
+              {t.search.sortByPrice}
+            </div>
+            <button
+              onClick={() => setFilterSheetOpen(true)}
+              className="pill"
+              style={{
+                background: activeFilterCount > 0 ? 'var(--color-primary-tint)' : '#fff',
+                border: activeFilterCount > 0 ? '1.5px solid var(--color-primary)' : 'none',
+                color: activeFilterCount > 0 ? 'var(--color-primary)' : 'var(--color-ink)',
+                padding: '9px 14px',
+                fontWeight: 800,
+                fontSize: 12.5,
+                display: 'flex',
+                alignItems: 'center',
+                gap: 6,
+              }}
+            >
+              <SlidersHorizontal size={13} />
+              {activeFilterCount > 0 ? t.search.filtersActiveButton(activeFilterCount) : t.search.filtersButton}
+            </button>
+          </div>
+
+          {visibleResults.length === 0 && (
             <div style={{ textAlign: 'center', color: 'var(--color-muted)', fontSize: 14, marginTop: 24 }}>
               {t.search.noResults}
             </div>
           )}
-          {results.map((p) => (
-            <div key={p.id} className="card" style={{ display: 'flex', gap: 14, alignItems: 'center', padding: 14 }}>
-              <ProductImage src={p.imageUrl} alt={p.name} isApproximate={p.isApproximate} size={56} radius={12} />
-              <div style={{ flex: 1 }}>
-                <div style={{ fontSize: 14, fontWeight: 800 }}>{p.name}</div>
-                <div style={{ fontSize: 12, color: 'var(--color-muted)', marginTop: 2 }}>
-                  {t.search.storesCount(p.storeCount)}
+          {visibleResults.map((p) => (
+            <div key={p.id} className="card" style={{ padding: 14 }}>
+              <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
+                <ProductImage src={p.imageUrl} alt={p.name} isApproximate={p.isApproximate} size={56} radius={12} />
+                <div style={{ flex: 1 }}>
+                  <div style={{ fontSize: 14, fontWeight: 800 }}>{p.name}</div>
+                  <div style={{ fontSize: 12, color: 'var(--color-muted)', marginTop: 2 }}>
+                    {t.search.storesCount(p.storeCount)}
+                  </div>
+                  <div style={{ fontSize: 14, fontWeight: 900, marginTop: 4 }}>
+                    {p.fromPrice ? t.common.fromPrice(formatSum(p.fromPrice)) : t.common.noPrice}
+                  </div>
                 </div>
-                <div style={{ fontSize: 14, fontWeight: 900, marginTop: 4 }}>
-                  {p.fromPrice ? t.common.fromPrice(formatSum(p.fromPrice)) : t.common.noPrice}
-                </div>
+                <button
+                  onClick={() => addToCart(p)}
+                  style={{ height: 36, padding: '0 14px', background: 'var(--color-primary)', color: 'var(--color-on-primary)', border: 'none', borderRadius: 10, fontWeight: 800, fontSize: 12 }}
+                >
+                  {t.common.addToCart}
+                </button>
               </div>
-              <button
-                onClick={() => addToCart(p)}
-                style={{ height: 36, padding: '0 14px', background: 'var(--color-primary)', color: '#fff', border: 'none', borderRadius: 10, fontWeight: 800, fontSize: 12 }}
-              >
-                {t.common.addToCart}
-              </button>
+              {p.isApproximate && (
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6, marginTop: 10, paddingTop: 10, borderTop: '1px solid var(--color-border-alt)' }}>
+                  <TriangleAlert size={13} color="#B87A0E" style={{ flex: 'none', marginTop: 1 }} />
+                  <span style={{ fontSize: 11.5, color: '#B87A0E', fontWeight: 700, lineHeight: 1.4 }}>{t.search.variablePriceNote}</span>
+                </div>
+              )}
             </div>
           ))}
         </div>
+      )}
+
+      {filterSheetOpen && (
+        <FilterSheet stores={stores} value={filters} onApply={setFilters} onClose={() => setFilterSheetOpen(false)} />
       )}
     </div>
   );

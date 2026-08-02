@@ -15,6 +15,7 @@
   --color-border-strong: #D9DCDB;
   --color-tab-inactive: #B7BBBE;
   --color-danger: #E5484D;
+  --color-on-primary: #ffffff;
 
   --radius-sm: 12px;
   --radius-md: 16px;
@@ -242,6 +243,19 @@ button {
 
 .spin {
   animation: spin 1s linear infinite;
+}
+
+.typewriter-caret {
+  display: inline-block;
+  width: 1.5px;
+  height: 1em;
+  margin-left: 2px;
+  background: var(--color-muted);
+  animation: caret-blink 1s step-start infinite;
+}
+
+@keyframes caret-blink {
+  50% { opacity: 0; }
 }
 
 .sheet {
