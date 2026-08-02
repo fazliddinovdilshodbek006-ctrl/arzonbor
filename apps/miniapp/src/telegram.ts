@@ -124,12 +124,23 @@ export function requestTelegramLocation(): Promise<{ latitude: number; longitude
   return new Promise((resolve) => {
     const webApp = getTelegramWebApp();
     const lm = webApp?.LocationManager;
-    if (!lm) {
+    if (lm) {
+      const run = () => lm.getLocation((loc) => resolve(lm.isLocationAvailable ? loc : null));
+      if (lm.isInited) run();
+      else lm.init(run);
+      return;
+    }
+    // LocationManager was only added in Bot API 8.0 — older Telegram clients
+    // (and any regular browser) don't have it. Fall back to the standard
+    // browser Geolocation API, which Telegram's in-app webview also supports.
+    if (!navigator.geolocation) {
       resolve(null);
       return;
     }
-    const run = () => lm.getLocation((loc) => resolve(lm.isLocationAvailable ? loc : null));
-    if (lm.isInited) run();
-    else lm.init(run);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => resolve({ latitude: pos.coords.latitude, longitude: pos.coords.longitude }),
+      () => resolve(null),
+      { timeout: 10000 },
+    );
   });
 }
