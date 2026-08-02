@@ -6,12 +6,17 @@
 // build. So this script hides vercel.json for the duration of the deploy.
 //
 // Usage: node scripts/deploy-app.mjs <miniapp|admin> [--prod]
-import { execSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { existsSync, renameSync } from 'node:fs';
 
+// Windows' "vercel" npm-bin shim is a .cmd file, which Node can only launch
+// via a shell (shell: true below) — safe here since every arg passed to it
+// is either a hardcoded constant or matched from a strict regex against
+// Vercel's own JSON output, never raw user input.
+
 const PROJECTS = {
-  miniapp: 'prj_8L8pDzlyGJtcdH3WCsafyb9Fuu0A',
-  admin: 'prj_XrjFA1Ue3IsAa6AQZPrktlxKbHvI',
+  miniapp: { id: 'prj_8L8pDzlyGJtcdH3WCsafyb9Fuu0A', domain: 'arzonbor-miniapp.vercel.app' },
+  admin: { id: 'prj_XrjFA1Ue3IsAa6AQZPrktlxKbHvI', domain: 'arzonbor-admin.vercel.app' },
 };
 const ORG_ID = 'team_VVISmHFl8tPNVjd4nj8pkpyG';
 
@@ -27,11 +32,22 @@ const disabled = 'vercel.json.disabled';
 const hid = existsSync(vercelJson);
 if (hid) renameSync(vercelJson, disabled);
 
+const env = { ...process.env, VERCEL_ORG_ID: ORG_ID, VERCEL_PROJECT_ID: PROJECTS[app].id };
+
 try {
-  execSync(`vercel deploy ${prod ? '--prod' : ''} --yes`, {
-    stdio: 'inherit',
-    env: { ...process.env, VERCEL_ORG_ID: ORG_ID, VERCEL_PROJECT_ID: PROJECTS[app] },
-  });
+  const args = ['deploy', ...(prod ? ['--prod'] : []), '--yes'];
+  const output = execFileSync('vercel', args, { encoding: 'utf8', env, shell: true });
+  process.stdout.write(output);
+
+  // `vercel deploy` doesn't reliably auto-alias the short project domain to
+  // the new deployment (observed on both miniapp and admin) — the deploy
+  // reports READY while the production domain keeps serving a stale,
+  // CDN-cached build. Alias explicitly every time so this can't happen silently.
+  if (prod) {
+    const match = output.match(/"deployment":\s*{\s*"id":\s*"[^"]+",\s*"url":\s*"([^"]+)"/);
+    if (!match) throw new Error('Could not find deployment URL in `vercel deploy` output to alias.');
+    execFileSync('vercel', ['alias', 'set', match[1], PROJECTS[app].domain], { stdio: 'inherit', env, shell: true });
+  }
 } finally {
   if (hid) renameSync(disabled, vercelJson);
 }

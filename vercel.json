@@ -1,6 +1,6 @@
 {
   "installCommand": "npm install",
-  "buildCommand": "node scripts/vercel-prebuild.mjs && npm run build -w packages/shared && npx prisma generate --schema apps/api/prisma/schema.prisma && mkdir -p public && echo ok > public/index.html",
+  "buildCommand": "node scripts/vercel-build.mjs",
   "outputDirectory": "public",
   "rewrites": [{ "source": "/(.*)", "destination": "/api" }],
   "functions": {
