@@ -49,13 +49,16 @@ model Store {
 }
 
 model Product {
-  id        String   @id @default(cuid())
-  name      String
-  unit      String
-  imageUrl  String?
-  prices    Price[]
-  cartItems CartItem[]
-  createdAt DateTime @default(now())
+  id            String     @id @default(cuid())
+  name          String
+  unit          String
+  imageUrl      String?
+  // Produce/bulk items (fruit, vegetables) where price/quality can vary by
+  // batch, as opposed to packaged branded goods with a fixed, exact price.
+  isApproximate Boolean    @default(false)
+  prices        Price[]
+  cartItems     CartItem[]
+  createdAt     DateTime   @default(now())
 }
 
 model Price {

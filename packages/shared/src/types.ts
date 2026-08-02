@@ -32,6 +32,7 @@ export interface ProductDto {
   name: string;
   unit: string;
   imageUrl: string | null;
+  isApproximate: boolean;
 }
 
 export interface ProductPriceDto {
