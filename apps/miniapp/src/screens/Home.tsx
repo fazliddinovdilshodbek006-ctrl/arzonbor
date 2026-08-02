@@ -8,6 +8,7 @@ import { formatSum } from '../i18n/format.js';
 import { useLocation, distanceKm } from '../state/LocationContext.js';
 import { twoGisLink } from '../maps.js';
 import { StoreMap } from '../components/StoreMap.js';
+import { ProductImage } from '../components/ProductImage.js';
 
 interface HomeProps {
   cityName: string;
@@ -78,10 +79,13 @@ export function Home({ cityName, onOpenCityPicker, onGoToSearch }: HomeProps) {
         <div style={{ display: 'flex', gap: 12, overflowX: 'auto', paddingBottom: 4 }}>
           {products.map((p) => (
             <div key={p.id} style={{ width: 140, flex: 'none', background: '#fff', borderRadius: 18, padding: 12 }}>
-              <div style={{ width: '100%', height: 96, borderRadius: 12, background: 'var(--color-border-alt)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, color: 'var(--color-muted)' }}>
-                {t.home.productImage}
-              </div>
+              <ProductImage src={p.imageUrl} alt={p.name} isApproximate={p.isApproximate} size={116} radius={12} />
               <div style={{ fontSize: 13, fontWeight: 800, marginTop: 8, lineHeight: 1.3 }}>{p.name}</div>
+              {p.isApproximate && (
+                <div style={{ fontSize: 10, color: '#B87A0E', fontWeight: 700, marginTop: 3, lineHeight: 1.3 }}>
+                  {t.common.approximateNote}
+                </div>
+              )}
               <div style={{ fontSize: 14, fontWeight: 900, marginTop: 6 }}>
                 {p.fromPrice ? t.common.fromPrice(formatSum(p.fromPrice)) : t.common.noPrice}
               </div>

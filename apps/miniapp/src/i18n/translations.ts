@@ -14,6 +14,7 @@ const uz = {
     currency: "so'm",
     guest: 'Mehmon',
     user: 'Foydalanuvchi',
+    approximateNote: "O'lchami/sifati narxiga ta'sir qilishi mumkin",
   },
   tabs: {
     home: 'Asosiy',
@@ -66,7 +67,6 @@ const uz = {
     taglineSub: "Yaqinrog'ini va arzonrog'ini topamiz",
     searchByName: "nomi bo'yicha",
     popular: 'Ommabop',
-    productImage: 'Mahsulot rasmi',
     storesCardTitle: "ArzonBor loyihasida 2 500 dan ortiq do'kon",
     allStores: "Barcha do'konlar",
     nearbyStoresTitle: "Yaqin atrofdagi do'konlar",
@@ -153,6 +153,7 @@ const ru: Copy = {
     currency: 'сум',
     guest: 'Гость',
     user: 'Пользователь',
+    approximateNote: 'Размер/качество может повлиять на цену',
   },
   tabs: {
     home: 'Главная',
@@ -205,7 +206,6 @@ const ru: Copy = {
     taglineSub: 'Находим ближе и дешевле',
     searchByName: 'по названию',
     popular: 'Популярное',
-    productImage: 'Фото товара',
     storesCardTitle: 'В ArzonBor более 2 500 магазинов',
     allStores: 'Все магазины',
     nearbyStoresTitle: 'Ближайшие магазины',
@@ -290,6 +290,7 @@ const en: Copy = {
     currency: 'UZS',
     guest: 'Guest',
     user: 'User',
+    approximateNote: 'Size/quality may affect the price',
   },
   tabs: {
     home: 'Home',
@@ -342,7 +343,6 @@ const en: Copy = {
     taglineSub: "We find what's closer and cheaper",
     searchByName: 'by name',
     popular: 'Popular',
-    productImage: 'Product image',
     storesCardTitle: 'ArzonBor covers 2,500+ stores',
     allStores: 'All stores',
     nearbyStoresTitle: 'Nearby stores',

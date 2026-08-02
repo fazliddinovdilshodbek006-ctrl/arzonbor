@@ -6,6 +6,7 @@ import { useLanguage } from '../i18n/LanguageContext.js';
 import { formatSum } from '../i18n/format.js';
 import { api } from '../api.js';
 import { computeCartComparison } from '../cartCompare.js';
+import { ProductImage } from '../components/ProductImage.js';
 
 export function Cart({ onGoToSearch }: { onGoToSearch: () => void }) {
   const { items, removeFromCart } = useCart();
@@ -70,7 +71,7 @@ export function Cart({ onGoToSearch }: { onGoToSearch: () => void }) {
       <div style={{ flex: 1, padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: 10 }}>
         {items.map(({ product, quantity }) => (
           <div key={product.id} className="card" style={{ display: 'flex', alignItems: 'center', gap: 12, padding: 14 }}>
-            <div style={{ width: 52, height: 52, borderRadius: 12, background: 'var(--color-border-alt)', flex: 'none' }} />
+            <ProductImage src={product.imageUrl} alt={product.name} isApproximate={product.isApproximate} size={52} radius={12} />
             <div style={{ flex: 1 }}>
               <div style={{ fontSize: 14, fontWeight: 800 }}>{product.name}</div>
               <div style={{ fontSize: 12, color: 'var(--color-muted)', marginTop: 2 }}>

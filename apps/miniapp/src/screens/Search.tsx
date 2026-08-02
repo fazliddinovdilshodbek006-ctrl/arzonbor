@@ -5,6 +5,7 @@ import { api } from '../api.js';
 import { useCart } from '../state/CartContext.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { formatSum } from '../i18n/format.js';
+import { ProductImage } from '../components/ProductImage.js';
 
 export function Search() {
   const [query, setQuery] = useState('');
@@ -71,7 +72,7 @@ export function Search() {
           )}
           {results.map((p) => (
             <div key={p.id} className="card" style={{ display: 'flex', gap: 14, alignItems: 'center', padding: 14 }}>
-              <div style={{ width: 56, height: 56, borderRadius: 12, background: 'var(--color-border-alt)', flex: 'none' }} />
+              <ProductImage src={p.imageUrl} alt={p.name} isApproximate={p.isApproximate} size={56} radius={12} />
               <div style={{ flex: 1 }}>
                 <div style={{ fontSize: 14, fontWeight: 800 }}>{p.name}</div>
                 <div style={{ fontSize: 12, color: 'var(--color-muted)', marginTop: 2 }}>
