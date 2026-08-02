@@ -82,3 +82,22 @@ export function computeCartComparison(
 
   return { splitTotal, splitBreakdown, splitStoreCount: splitStoreIds.size, bestSingleStore, sameAsSplit };
 }
+
+export interface StoreGroup {
+  storeId: string;
+  storeName: string;
+  items: SplitBreakdownItem[];
+  subtotal: number;
+}
+
+/** Groups the optimal per-item split by store, for a "go here for X, there for Y" view. */
+export function groupSplitByStore(breakdown: SplitBreakdownItem[]): StoreGroup[] {
+  const byStore = new Map<string, StoreGroup>();
+  for (const item of breakdown) {
+    const group = byStore.get(item.storeId) ?? { storeId: item.storeId, storeName: item.storeName, items: [], subtotal: 0 };
+    group.items.push(item);
+    group.subtotal += item.amount * item.quantity;
+    byStore.set(item.storeId, group);
+  }
+  return [...byStore.values()];
+}

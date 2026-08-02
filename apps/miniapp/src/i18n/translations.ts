@@ -99,6 +99,10 @@ const uz = {
     noSingleStoreOption: "Hech bir do'kon barcha mahsulotlaringizni birga taklif etolmaydi",
     recommended: 'Tavsiya etiladi',
     perItemStoreLabel: 'do\'kon',
+    byStoreTitle: "Do'konlar bo'yicha",
+    subtotalLabel: 'Jami',
+    itemsCount: (n: number) => `${n} ta mahsulot`,
+    nearestBadge: 'Eng yaqin',
   },
   orders: {
     title: 'Buyurtmalar',
@@ -238,6 +242,10 @@ const ru: Copy = {
     noSingleStoreOption: 'Ни один магазин не предлагает сразу все ваши товары',
     recommended: 'Рекомендуем',
     perItemStoreLabel: 'магазин',
+    byStoreTitle: 'По магазинам',
+    subtotalLabel: 'Итого',
+    itemsCount: (n) => `${n} товар(ов)`,
+    nearestBadge: 'Ближайший',
   },
   orders: {
     title: 'Заказы',
@@ -375,6 +383,10 @@ const en: Copy = {
     noSingleStoreOption: 'No single store offers all of your items together',
     recommended: 'Recommended',
     perItemStoreLabel: 'store',
+    byStoreTitle: 'By store',
+    subtotalLabel: 'Subtotal',
+    itemsCount: (n) => `${n} item(s)`,
+    nearestBadge: 'Nearest',
   },
   orders: {
     title: 'Orders',
