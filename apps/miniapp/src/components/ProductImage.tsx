@@ -33,7 +33,7 @@ export function ProductImage({ src, alt, isApproximate, size = 96, radius = 12 }
             height: 20,
             borderRadius: '50%',
             background: '#F5A623',
-            border: '2px solid #fff',
+            border: '2px solid var(--color-surface)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',

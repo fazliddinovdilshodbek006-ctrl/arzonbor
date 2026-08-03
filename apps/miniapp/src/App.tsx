@@ -3,6 +3,7 @@ import { AuthProvider } from './state/AuthContext.js';
 import { CartProvider } from './state/CartContext.js';
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext.js';
 import { LocationProvider, useLocation } from './state/LocationContext.js';
+import { ThemeProvider } from './state/ThemeContext.js';
 import { initTelegram } from './telegram.js';
 import { BottomTabBar, type MainTab } from './components/BottomTabBar.js';
 import { LanguageSelect } from './screens/LanguageSelect.js';
@@ -139,16 +140,18 @@ function AppShell() {
 
 export function App() {
   return (
-    <LanguageProvider>
-      <LocationProvider>
-        <AuthProvider>
-          <CartProvider>
-            <div className="app-shell">
-              <AppShell />
-            </div>
-          </CartProvider>
-        </AuthProvider>
-      </LocationProvider>
-    </LanguageProvider>
+    <ThemeProvider>
+      <LanguageProvider>
+        <LocationProvider>
+          <AuthProvider>
+            <CartProvider>
+              <div className="app-shell">
+                <AppShell />
+              </div>
+            </CartProvider>
+          </AuthProvider>
+        </LocationProvider>
+      </LanguageProvider>
+    </ThemeProvider>
   );
 }

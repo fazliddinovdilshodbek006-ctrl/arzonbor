@@ -1,14 +1,16 @@
 import { useState } from 'react';
-import { ChevronRight, CircleUserRound, FileText, Globe, LogOut, ShieldCheck } from 'lucide-react';
+import { ChevronRight, CircleUserRound, FileText, Globe, LogOut, Moon, ShieldCheck, Sun } from 'lucide-react';
 import { useAuth } from '../state/AuthContext.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { LANGUAGE_LABELS } from '../i18n/translations.js';
 import { LegalDocument, type LegalDocKind } from './LegalDocument.js';
 import { LanguagePicker } from '../components/LanguagePicker.js';
+import { useTheme } from '../state/ThemeContext.js';
 
 export function Profile() {
   const { user, logout } = useAuth();
   const { language, t } = useLanguage();
+  const { theme, toggleTheme } = useTheme();
   const [openDoc, setOpenDoc] = useState<LegalDocKind | null>(null);
   const [languagePickerOpen, setLanguagePickerOpen] = useState(false);
 
@@ -17,9 +19,16 @@ export function Profile() {
   }
 
   return (
-    <div className="screen" style={{ background: 'var(--color-surface-alt)' }}>
-      <div className="page-header">
+    <div className="screen" style={{ background: 'var(--color-page-bg)' }}>
+      <div className="page-header" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <h2 style={{ fontSize: 22, fontWeight: 900, margin: 0 }}>{t.profile.title}</h2>
+        <button
+          onClick={toggleTheme}
+          aria-label={t.profile.themeToggle}
+          style={{ width: 36, height: 36, background: 'var(--color-surface-alt)', border: 'none', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-primary)' }}
+        >
+          {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+        </button>
       </div>
       <div style={{ flex: 1, padding: '20px' }}>
         <div className="card" style={{ display: 'flex', alignItems: 'center', gap: 14, padding: 20 }}>

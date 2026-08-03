@@ -73,19 +73,19 @@ export function Cart({ cityId, onGoToSearch }: { cityId: string; onGoToSearch: (
 
   if (items.length === 0) {
     return (
-      <div className="screen" style={{ background: 'var(--color-surface-alt)' }}>
+      <div className="screen" style={{ background: 'var(--color-page-bg)' }}>
         <div className="page-header" style={{ textAlign: 'center' }}>
           <h2 style={{ fontSize: 22, fontWeight: 900, margin: 0 }}>{t.cart.title}</h2>
         </div>
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0 32px', textAlign: 'center' }}>
-          <div style={{ width: 96, height: 96, background: '#E9EBEC', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-muted)' }}>
+          <div style={{ width: 96, height: 96, background: 'var(--color-neutral-tile)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-muted)' }}>
             <ShoppingBag size={38} />
           </div>
           <h2 style={{ fontSize: 22, fontWeight: 900, margin: '18px 0 10px' }}>{t.cart.emptyTitle}</h2>
           <p style={{ fontSize: 14, color: 'var(--color-muted)', lineHeight: 1.5 }}>{t.cart.emptyBody}</p>
           <button
             onClick={onGoToSearch}
-            style={{ marginTop: 18, height: 52, padding: '0 26px', background: 'var(--color-primary)', color: '#fff', border: 'none', borderRadius: 16, fontWeight: 800, fontSize: 15 }}
+            style={{ marginTop: 18, height: 52, padding: '0 26px', background: 'var(--color-primary)', color: 'var(--color-on-primary)', border: 'none', borderRadius: 16, fontWeight: 800, fontSize: 15 }}
           >
             {t.cart.findProducts}
           </button>
@@ -95,7 +95,7 @@ export function Cart({ cityId, onGoToSearch }: { cityId: string; onGoToSearch: (
   }
 
   return (
-    <div className="screen" style={{ background: 'var(--color-surface-alt)' }}>
+    <div className="screen" style={{ background: 'var(--color-page-bg)' }}>
       <div className="page-header" style={{ textAlign: 'center' }}>
         <h2 style={{ fontSize: 22, fontWeight: 900, margin: 0 }}>{t.cart.title}</h2>
       </div>
@@ -129,7 +129,7 @@ export function Cart({ cityId, onGoToSearch }: { cityId: string; onGoToSearch: (
                   style={{
                     fontSize: 11,
                     fontWeight: 800,
-                    color: '#fff',
+                    color: 'var(--color-on-primary)',
                     background: 'var(--color-primary)',
                     borderRadius: 999,
                     padding: '3px 10px',
@@ -168,7 +168,7 @@ export function Cart({ cityId, onGoToSearch }: { cityId: string; onGoToSearch: (
                             style={{
                               fontSize: 10,
                               fontWeight: 800,
-                              color: '#fff',
+                              color: 'var(--color-on-primary)',
                               background: 'var(--color-primary)',
                               borderRadius: 999,
                               padding: '2px 8px',

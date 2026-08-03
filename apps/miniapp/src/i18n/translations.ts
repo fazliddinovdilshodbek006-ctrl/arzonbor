@@ -133,6 +133,7 @@ const uz = {
     viaTelegram: 'Telegram orqali',
     termsLink: 'Xizmatdan foydalanish qoidalari',
     privacyLink: 'Maxfiylik siyosati',
+    themeToggle: 'Tungi mavzu',
   },
   loginPhone: {
     title: "Tizimga kirish yoki Ro'yxatdan o'tish",
@@ -289,6 +290,7 @@ const ru: Copy = {
     viaTelegram: 'Через Telegram',
     termsLink: 'Условия использования сервиса',
     privacyLink: 'Политика конфиденциальности',
+    themeToggle: 'Тёмная тема',
   },
   loginPhone: {
     title: 'Вход или регистрация',
@@ -443,6 +445,7 @@ const en: Copy = {
     viaTelegram: 'Via Telegram',
     termsLink: 'Terms of use',
     privacyLink: 'Privacy policy',
+    themeToggle: 'Dark theme',
   },
   loginPhone: {
     title: 'Sign in or sign up',

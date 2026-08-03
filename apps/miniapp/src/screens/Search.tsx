@@ -76,7 +76,7 @@ export function Search() {
   }, [results, filters, storePricesByProduct]);
 
   return (
-    <div className="screen" style={{ background: 'var(--color-surface-alt)' }}>
+    <div className="screen" style={{ background: 'var(--color-page-bg)' }}>
       <div className="top-header">
         <div className="search-field" style={{ position: 'relative' }}>
           <SearchIcon size={17} color="var(--color-primary)" />
@@ -116,7 +116,7 @@ export function Search() {
                 key={ex}
                 onClick={() => setQuery(ex)}
                 className="pill"
-                style={{ background: '#fff', border: 'none', padding: '11px 16px', fontWeight: 800, fontSize: 13, display: 'flex', alignItems: 'center', gap: 6 }}
+                style={{ background: 'var(--color-surface)', border: 'none', padding: '11px 16px', fontWeight: 800, fontSize: 13, display: 'flex', alignItems: 'center', gap: 6 }}
               >
                 <SearchIcon size={13} color="var(--color-primary)" /> {ex}
               </button>
@@ -136,7 +136,7 @@ export function Search() {
               onClick={() => setFilterSheetOpen(true)}
               className="pill"
               style={{
-                background: activeFilterCount > 0 ? 'var(--color-primary-tint)' : '#fff',
+                background: activeFilterCount > 0 ? 'var(--color-primary-tint)' : 'var(--color-surface)',
                 border: activeFilterCount > 0 ? '1.5px solid var(--color-primary)' : 'none',
                 color: activeFilterCount > 0 ? 'var(--color-primary)' : 'var(--color-ink)',
                 padding: '9px 14px',

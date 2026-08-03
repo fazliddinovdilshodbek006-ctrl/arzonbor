@@ -42,7 +42,7 @@ export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch }: HomeP
   }, [stores, coords]);
 
   return (
-    <div className="screen" style={{ background: 'var(--color-surface-alt)' }}>
+    <div className="screen" style={{ background: 'var(--color-page-bg)' }}>
       <div className="top-header">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <button
@@ -72,7 +72,7 @@ export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch }: HomeP
           <div style={{ fontSize: 13, color: 'var(--color-muted)', marginTop: 2 }}>{t.home.taglineSub}</div>
           <button
             onClick={onGoToSearch}
-            style={{ width: '100%', height: 48, marginTop: 14, background: 'var(--color-primary)', color: '#fff', border: 'none', borderRadius: 14, fontWeight: 800, fontSize: 14, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}
+            style={{ width: '100%', height: 48, marginTop: 14, background: 'var(--color-primary)', color: 'var(--color-on-primary)', border: 'none', borderRadius: 14, fontWeight: 800, fontSize: 14, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}
           >
             <SearchIcon size={15} /> {t.home.searchByName}
           </button>
@@ -81,7 +81,7 @@ export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch }: HomeP
         <div style={{ fontSize: 16, fontWeight: 900 }}>{t.home.popular}</div>
         <div style={{ display: 'flex', gap: 12, overflowX: 'auto', paddingBottom: 4 }}>
           {products.map((p) => (
-            <div key={p.id} style={{ width: 140, flex: 'none', background: '#fff', borderRadius: 18, padding: 12 }}>
+            <div key={p.id} style={{ width: 140, flex: 'none', background: 'var(--color-surface)', borderRadius: 18, padding: 12 }}>
               <ProductImage src={p.imageUrl} alt={p.name} isApproximate={p.isApproximate} size={116} radius={12} />
               <div style={{ fontSize: 13, fontWeight: 800, marginTop: 8, lineHeight: 1.3 }}>{p.name}</div>
               {p.isApproximate && (
@@ -94,7 +94,7 @@ export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch }: HomeP
               </div>
               <button
                 onClick={() => addToCart(p)}
-                style={{ width: '100%', height: 36, marginTop: 8, background: 'var(--color-primary)', color: '#fff', border: 'none', borderRadius: 10, fontWeight: 800, fontSize: 12 }}
+                style={{ width: '100%', height: 36, marginTop: 8, background: 'var(--color-primary)', color: 'var(--color-on-primary)', border: 'none', borderRadius: 10, fontWeight: 800, fontSize: 12 }}
               >
                 {t.common.addToCart}
               </button>

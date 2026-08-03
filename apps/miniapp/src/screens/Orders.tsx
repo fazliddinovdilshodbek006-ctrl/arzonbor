@@ -7,7 +7,7 @@ export function Orders({ onLogin }: { onLogin: () => void }) {
   const { t } = useLanguage();
 
   return (
-    <div className="screen" style={{ background: 'var(--color-surface-alt)' }}>
+    <div className="screen" style={{ background: 'var(--color-page-bg)' }}>
       <div className="page-header">
         <h2 style={{ fontSize: 22, fontWeight: 900, margin: 0 }}>{t.orders.title}</h2>
       </div>
@@ -24,7 +24,7 @@ export function Orders({ onLogin }: { onLogin: () => void }) {
             </p>
             <button
               onClick={onLogin}
-              style={{ width: '100%', height: 52, marginTop: 16, background: 'var(--color-primary)', color: '#fff', border: 'none', borderRadius: 16, fontWeight: 800, fontSize: 15 }}
+              style={{ width: '100%', height: 52, marginTop: 16, background: 'var(--color-primary)', color: 'var(--color-on-primary)', border: 'none', borderRadius: 16, fontWeight: 800, fontSize: 15 }}
             >
               {t.orders.loginButton}
             </button>

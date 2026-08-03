@@ -84,7 +84,7 @@ export function OtpEntry({
                 fontSize: 20,
                 fontWeight: 800,
                 border: i === 0 || digit ? '2px solid var(--color-primary)' : 'none',
-                background: i === 0 || digit ? '#fff' : 'var(--color-surface-alt)',
+                background: i === 0 || digit ? 'var(--color-surface)' : 'var(--color-surface-alt)',
                 outline: 'none',
               }}
             />

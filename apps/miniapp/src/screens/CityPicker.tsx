@@ -88,7 +88,7 @@ export function CityPicker({ onClose, onSelect, selectedRegionId }: CityPickerPr
     <>
       <div className="sheet-scrim" onClick={onClose} />
       <div className="sheet">
-        <div style={{ width: 44, height: 5, background: '#E4E4E7', borderRadius: 3, margin: '0 auto 14px' }} />
+        <div style={{ width: 44, height: 5, background: 'var(--color-drag-handle)', borderRadius: 3, margin: '0 auto 14px' }} />
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
           <h2 style={{ fontSize: 22, fontWeight: 900, margin: 0 }}>{t.cityPicker.title}</h2>
           <button

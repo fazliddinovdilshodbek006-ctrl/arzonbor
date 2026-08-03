@@ -27,11 +27,11 @@ function CheckboxRow({ label, checked, onOpen }: { label: string; checked: boole
             height: 24,
             borderRadius: '50%',
             border: checked ? 'none' : '2px solid var(--color-border-strong)',
-            background: checked ? 'var(--color-primary)' : '#fff',
+            background: checked ? 'var(--color-primary)' : 'var(--color-surface)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            color: '#fff',
+            color: 'var(--color-on-primary)',
             fontSize: 12,
             flex: 'none',
           }}

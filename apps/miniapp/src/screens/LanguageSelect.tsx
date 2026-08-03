@@ -48,7 +48,7 @@ export function LanguageSelect({ onContinue }: { onContinue: (lang: Language) =>
                       justifyContent: 'center',
                     }}
                   >
-                    <Check size={12} color="#fff" strokeWidth={3} />
+                    <Check size={12} color="var(--color-on-primary)" strokeWidth={3} />
                   </span>
                 )}
               </button>

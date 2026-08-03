@@ -15,7 +15,7 @@ export function LanguagePicker({ onClose }: { onClose: () => void }) {
     <>
       <div className="sheet-scrim" onClick={onClose} />
       <div className="sheet" style={{ top: 'auto', bottom: 0, height: 'auto', borderRadius: '26px 26px 0 0' }}>
-        <div style={{ width: 44, height: 5, background: '#E4E4E7', borderRadius: 3, margin: '0 auto 14px' }} />
+        <div style={{ width: 44, height: 5, background: 'var(--color-drag-handle)', borderRadius: 3, margin: '0 auto 14px' }} />
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
           <h2 style={{ fontSize: 20, fontWeight: 900, margin: 0 }}>{t.profile.languageLabel}</h2>
           <button
@@ -55,7 +55,7 @@ export function LanguagePicker({ onClose }: { onClose: () => void }) {
                       justifyContent: 'center',
                     }}
                   >
-                    <Check size={12} color="#fff" strokeWidth={3} />
+                    <Check size={12} color="var(--color-on-primary)" strokeWidth={3} />
                   </span>
                 )}
               </button>

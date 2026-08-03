@@ -9,6 +9,7 @@
   --color-disabled-text: #9AA8A2;
   --color-surface: #ffffff;
   --color-surface-alt: #F6F6FA;
+  --color-page-bg: #F6F6FA;
   --color-background: #EEF0EF;
   --color-border: #ECEFEE;
   --color-border-alt: #F0F0F3;
@@ -16,6 +17,8 @@
   --color-tab-inactive: #B7BBBE;
   --color-danger: #E5484D;
   --color-on-primary: #ffffff;
+  --color-drag-handle: #E4E4E7;
+  --color-neutral-tile: #E9EBEC;
 
   --radius-sm: 12px;
   --radius-md: 16px;
@@ -23,6 +26,32 @@
   --radius-xl: 26px;
 
   --font-family: 'Nunito', -apple-system, sans-serif;
+}
+
+/* Dark theme token remap — see design handoff README's "Dark mode" section.
+   Toggled by ThemeContext setting data-theme on <html>; values not spelled
+   out explicitly there (hover states, tints, disabled colors) are derived
+   to stay consistent with the anchor colors it does specify. */
+:root[data-theme='dark'] {
+  --color-primary: #22C58B;
+  --color-primary-hover: #1CA876;
+  --color-primary-tint: #17342A;
+  --color-ink: #F2F3F4;
+  --color-muted-dark: #C3C7CB;
+  --color-muted: #8B9198;
+  --color-disabled-bg: #2A2E31;
+  --color-disabled-text: #6B7177;
+  --color-surface: #1C1F22;
+  --color-surface-alt: #26292D;
+  --color-page-bg: #14171A;
+  --color-background: #14171A;
+  --color-border: #2A2E31;
+  --color-border-alt: #24272B;
+  --color-border-strong: #33373B;
+  --color-tab-inactive: #6B7177;
+  --color-on-primary: #0B0D0E;
+  --color-drag-handle: #3A3E42;
+  --color-neutral-tile: #2A2E31;
 }
 
 * {
@@ -80,7 +109,7 @@ button {
 
 .btn-primary {
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-on-primary);
 }
 
 .btn-primary:disabled {
