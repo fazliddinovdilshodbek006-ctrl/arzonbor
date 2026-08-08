@@ -287,6 +287,16 @@ button {
   50% { opacity: 0; }
 }
 
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+.skeleton {
+  background: var(--color-border-alt);
+  animation: skeleton-pulse 1.3s ease-in-out infinite;
+}
+
 .sheet {
   position: fixed;
   left: 0;

@@ -18,6 +18,7 @@ interface HomeProps {
 
 export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch }: HomeProps) {
   const [products, setProducts] = useState<ProductWithFromPriceDto[]>([]);
+  const [productsLoading, setProductsLoading] = useState(true);
   const [stores, setStores] = useState<StoreDto[]>([]);
   const { addToCart } = useCart();
   const { t } = useLanguage();
@@ -27,7 +28,10 @@ export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch }: HomeP
   const mapCenter = useMemo(() => getRegionCenter(cityId), [cityId]);
 
   useEffect(() => {
-    api.getProducts().then(setProducts).catch(() => setProducts([]));
+    api.getProducts()
+      .then(setProducts)
+      .catch(() => setProducts([]))
+      .finally(() => setProductsLoading(false));
     api.getStores().then(setStores).catch(() => setStores([]));
   }, []);
 
@@ -80,7 +84,15 @@ export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch }: HomeP
 
         <div style={{ fontSize: 16, fontWeight: 900 }}>{t.home.popular}</div>
         <div style={{ display: 'flex', gap: 12, overflowX: 'auto', paddingBottom: 4 }}>
-          {products.map((p) => (
+          {productsLoading && Array.from({ length: 5 }).map((_, i) => (
+            <div key={i} style={{ width: 140, flex: 'none', background: 'var(--color-surface)', borderRadius: 18, padding: 12 }}>
+              <div className="skeleton" style={{ width: 116, height: 116, borderRadius: 12 }} />
+              <div className="skeleton" style={{ width: '90%', height: 12, borderRadius: 6, marginTop: 10 }} />
+              <div className="skeleton" style={{ width: '60%', height: 12, borderRadius: 6, marginTop: 6 }} />
+              <div className="skeleton" style={{ width: '100%', height: 36, borderRadius: 10, marginTop: 10 }} />
+            </div>
+          ))}
+          {!productsLoading && products.map((p) => (
             <div key={p.id} style={{ width: 140, flex: 'none', background: 'var(--color-surface)', borderRadius: 18, padding: 12 }}>
               <ProductImage src={p.imageUrl} alt={p.name} isApproximate={p.isApproximate} size={116} radius={12} />
               <div style={{ fontSize: 13, fontWeight: 800, marginTop: 8, lineHeight: 1.3 }}>{p.name}</div>
