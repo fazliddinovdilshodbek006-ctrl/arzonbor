@@ -84,6 +84,10 @@ const uz = {
     searchPlaceholder: "Do'kon nomini qidiring",
     noResults: "Do'kon topilmadi",
     directions: "Mo'ljal",
+    listView: "Ro'yxat",
+    mapView: 'Xaritada',
+    nearestSort: 'Yaqinlari',
+    openNow: 'Hozir ochiq',
   },
   search: {
     placeholder: 'Masalan: Gurunch',
@@ -254,6 +258,10 @@ const ru: Copy = {
     searchPlaceholder: 'Поиск по названию магазина',
     noResults: 'Магазины не найдены',
     directions: 'Маршрут',
+    listView: 'Список',
+    mapView: 'На карте',
+    nearestSort: 'Ближайшие',
+    openNow: 'Открыто сейчас',
   },
   search: {
     placeholder: 'Например: Рис',
@@ -422,6 +430,10 @@ const en: Copy = {
     searchPlaceholder: 'Search store name',
     noResults: 'No stores found',
     directions: 'Directions',
+    listView: 'List',
+    mapView: 'Map',
+    nearestSort: 'Nearest',
+    openNow: 'Open now',
   },
   search: {
     placeholder: 'e.g. Rice',

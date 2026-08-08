@@ -16,7 +16,7 @@ interface HomeProps {
   onGoToSearch: () => void;
 }
 
-export function Home({ cityName, onOpenCityPicker, onGoToSearch }: HomeProps) {
+export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch }: HomeProps) {
   const [products, setProducts] = useState<ProductWithFromPriceDto[]>([]);
   const [productsLoading, setProductsLoading] = useState(true);
   const [storesListOpen, setStoresListOpen] = useState(false);
@@ -31,7 +31,7 @@ export function Home({ cityName, onOpenCityPicker, onGoToSearch }: HomeProps) {
   }, []);
 
   if (storesListOpen) {
-    return <StoresList onBack={() => setStoresListOpen(false)} />;
+    return <StoresList cityId={cityId} onBack={() => setStoresListOpen(false)} />;
   }
 
   return (
