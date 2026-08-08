@@ -1,13 +1,13 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronDown, Clock, MapPin, Navigation, Pencil, Search as SearchIcon, Store } from 'lucide-react';
-import { getRegionCenter, type ProductWithFromPriceDto, type StoreDto } from '@arzonbor/shared';
+import { useEffect, useState } from 'react';
+import { ChevronDown, ChevronRight, MapPin, Pencil, Search as SearchIcon, Store } from 'lucide-react';
+import type { ProductWithFromPriceDto } from '@arzonbor/shared';
 import { api } from '../api.js';
 import { useCart } from '../state/CartContext.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { formatSum } from '../i18n/format.js';
-import { useLocation, distanceKm } from '../state/LocationContext.js';
-import { StoreMap, type StoreMapHandle } from '../components/StoreMap.js';
 import { ProductImage } from '../components/ProductImage.js';
+import { BannerCarousel } from '../components/BannerCarousel.js';
+import { StoresList } from './StoresList.js';
 
 interface HomeProps {
   cityId: string;
@@ -16,34 +16,23 @@ interface HomeProps {
   onGoToSearch: () => void;
 }
 
-export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch }: HomeProps) {
+export function Home({ cityName, onOpenCityPicker, onGoToSearch }: HomeProps) {
   const [products, setProducts] = useState<ProductWithFromPriceDto[]>([]);
   const [productsLoading, setProductsLoading] = useState(true);
-  const [stores, setStores] = useState<StoreDto[]>([]);
+  const [storesListOpen, setStoresListOpen] = useState(false);
   const { addToCart } = useCart();
   const { t } = useLanguage();
-  const { coords } = useLocation();
-  const mapRef = useRef<StoreMapHandle>(null);
-  const mapSectionRef = useRef<HTMLDivElement>(null);
-  const mapCenter = useMemo(() => getRegionCenter(cityId), [cityId]);
 
   useEffect(() => {
     api.getProducts()
       .then(setProducts)
       .catch(() => setProducts([]))
       .finally(() => setProductsLoading(false));
-    api.getStores().then(setStores).catch(() => setStores([]));
   }, []);
 
-  const nearbyStores = useMemo(() => {
-    const active = stores.filter((s) => s.status === 'ACTIVE');
-    if (!coords) return active;
-    return [...active].sort((a, b) => {
-      const da = a.lat != null && a.lng != null ? distanceKm(coords, { lat: a.lat, lng: a.lng }) : Infinity;
-      const db = b.lat != null && b.lng != null ? distanceKm(coords, { lat: b.lat, lng: b.lng }) : Infinity;
-      return da - db;
-    });
-  }, [stores, coords]);
+  if (storesListOpen) {
+    return <StoresList onBack={() => setStoresListOpen(false)} />;
+  }
 
   return (
     <div className="screen" style={{ background: 'var(--color-page-bg)' }}>
@@ -70,17 +59,18 @@ export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch }: HomeP
       </div>
 
       <div style={{ flex: 1, padding: '16px 20px 20px', display: 'flex', flexDirection: 'column', gap: 14 }}>
-        <div className="card">
-          <div style={{ fontSize: 20, fontWeight: 900, color: 'var(--color-primary)' }}>ArzonBor</div>
-          <div style={{ fontSize: 17, fontWeight: 800, marginTop: 8 }}>{t.home.tagline}</div>
-          <div style={{ fontSize: 13, color: 'var(--color-muted)', marginTop: 2 }}>{t.home.taglineSub}</div>
-          <button
-            onClick={onGoToSearch}
-            style={{ width: '100%', height: 48, marginTop: 14, background: 'var(--color-primary)', color: 'var(--color-on-primary)', border: 'none', borderRadius: 14, fontWeight: 800, fontSize: 14, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}
-          >
-            <SearchIcon size={15} /> {t.home.searchByName}
-          </button>
-        </div>
+        <BannerCarousel
+          slides={t.home.bannersPrimary.map((b, i) => ({
+            ...b,
+            gradient: ['linear-gradient(135deg, #149E6B, #0F7C55)', 'linear-gradient(135deg, #22C58B, #149E6B)', 'linear-gradient(135deg, #0F7C55, #0B5E41)'][i % 3],
+          }))}
+        />
+        <BannerCarousel
+          slides={t.home.bannersSecondary.map((b, i) => ({
+            ...b,
+            gradient: ['linear-gradient(135deg, #F0A73D, #D6862A)', 'linear-gradient(135deg, #E8933A, #C9701F)', 'linear-gradient(135deg, #2B2D30, #17181A)'][i % 3],
+          }))}
+        />
 
         <div style={{ fontSize: 16, fontWeight: 900 }}>{t.home.popular}</div>
         <div style={{ display: 'flex', gap: 12, overflowX: 'auto', paddingBottom: 4 }}>
@@ -111,61 +101,17 @@ export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch }: HomeP
           ))}
         </div>
 
-        <div className="card" style={{ display: 'flex', gap: 14, alignItems: 'center', padding: 16, borderRadius: 18 }}>
-          <div style={{ width: 64, height: 64, background: 'var(--color-border-alt)', borderRadius: 14, flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-primary)' }}>
-            <Store size={26} />
+        <button
+          onClick={() => setStoresListOpen(true)}
+          className="card"
+          style={{ display: 'flex', gap: 12, alignItems: 'center', padding: '14px 16px', borderRadius: 18, width: '100%', border: 'none', textAlign: 'left' }}
+        >
+          <div style={{ width: 44, height: 44, background: 'var(--color-primary-tint)', borderRadius: 12, flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-primary)' }}>
+            <Store size={20} />
           </div>
-          <div>
-            <div style={{ fontSize: 14, fontWeight: 900 }}>{t.home.storesCardTitle}</div>
-            <div style={{ fontSize: 12, color: 'var(--color-primary)', fontWeight: 800, marginTop: 4 }}>{t.home.allStores}</div>
-          </div>
-        </div>
-
-        <div ref={mapSectionRef}>
-          <StoreMap ref={mapRef} stores={nearbyStores} center={mapCenter} />
-        </div>
-
-        <div style={{ fontSize: 16, fontWeight: 900 }}>
-          {coords ? t.home.nearbyStoresTitle : t.home.storesSectionTitle}
-        </div>
-        {nearbyStores.length === 0 ? (
-          <div style={{ fontSize: 13, color: 'var(--color-muted)' }}>{t.home.noStores}</div>
-        ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            {nearbyStores.map((s) => {
-              const dist = coords && s.lat != null && s.lng != null ? distanceKm(coords, { lat: s.lat, lng: s.lng }) : null;
-              return (
-                <div key={s.id} className="card" style={{ padding: 14 }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
-                    <div style={{ fontSize: 14, fontWeight: 800 }}>{s.name}</div>
-                    {dist != null && (
-                      <div style={{ fontSize: 12, fontWeight: 800, color: 'var(--color-primary)', flex: 'none' }}>
-                        {t.home.distanceLabel(dist < 10 ? dist.toFixed(1) : Math.round(dist).toString())}
-                      </div>
-                    )}
-                  </div>
-                  <div style={{ fontSize: 12, color: 'var(--color-muted)', marginTop: 4 }}>{s.address}</div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--color-muted-dark)', fontWeight: 700 }}>
-                      <Clock size={13} /> {t.home.workingHoursLabel(s.workingHoursStart, s.workingHoursEnd)}
-                    </div>
-                    {s.lat != null && s.lng != null && (
-                      <button
-                        onClick={() => {
-                          mapSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                          mapRef.current?.flyTo([s.lng as number, s.lat as number]);
-                        }}
-                        style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 12, fontWeight: 800, color: 'var(--color-primary)', background: 'none', border: 'none', padding: 0 }}
-                      >
-                        <Navigation size={13} /> {t.home.viewOnMap}
-                      </button>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
+          <div style={{ flex: 1, fontSize: 13, fontWeight: 800 }}>{t.home.storesCardTitle}</div>
+          <ChevronRight size={16} color="var(--color-muted)" />
+        </button>
       </div>
     </div>
   );

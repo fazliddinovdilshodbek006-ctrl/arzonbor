@@ -287,6 +287,10 @@ button {
   50% { opacity: 0; }
 }
 
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @keyframes skeleton-pulse {
   0%, 100% { opacity: 0.55; }
   50% { opacity: 1; }
