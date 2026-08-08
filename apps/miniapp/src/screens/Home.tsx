@@ -97,11 +97,6 @@ export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch }: HomeP
               <div style={{ flex: 1 }}>
                 <ProductImage src={p.imageUrl} alt={p.name} isApproximate={p.isApproximate} size={148} radius={14} />
                 <div style={{ fontSize: 14, fontWeight: 800, marginTop: 9, lineHeight: 1.3 }}>{p.name}</div>
-                {p.isApproximate && (
-                  <div style={{ fontSize: 10, color: '#B87A0E', fontWeight: 700, marginTop: 3, lineHeight: 1.3 }}>
-                    {t.common.approximateNote}
-                  </div>
-                )}
                 <div style={{ fontSize: 15, fontWeight: 900, marginTop: 6 }}>
                   {p.fromPrice ? t.common.fromPrice(formatSum(p.fromPrice)) : t.common.noPrice}
                 </div>
