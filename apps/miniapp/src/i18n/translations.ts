@@ -97,6 +97,9 @@ const uz = {
     filtersButton: 'Filtrlar',
     filtersActiveButton: (n: number) => `Filtrlar (${n})`,
     variablePriceNote: 'Narxi va sifati navi hamda og\'irligiga qarab farqlanishi mumkin',
+    similarProducts: "O'xshash mahsulotlar",
+    similarProductsTitle: "O'xshash mahsulotlar",
+    noSimilarProducts: "Bu bo'limda boshqa mahsulot yo'q",
   },
   filters: {
     title: 'Filtrlar',
@@ -264,6 +267,9 @@ const ru: Copy = {
     filtersButton: 'Фильтры',
     filtersActiveButton: (n) => `Фильтры (${n})`,
     variablePriceNote: 'Цена и качество могут отличаться в зависимости от сорта и веса',
+    similarProducts: 'Похожие товары',
+    similarProductsTitle: 'Похожие товары',
+    noSimilarProducts: 'В этом разделе больше нет товаров',
   },
   filters: {
     title: 'Фильтры',
@@ -429,6 +435,9 @@ const en: Copy = {
     filtersButton: 'Filters',
     filtersActiveButton: (n) => `Filters (${n})`,
     variablePriceNote: 'Price and quality may vary by grade and weight',
+    similarProducts: 'Similar products',
+    similarProductsTitle: 'Similar products',
+    noSimilarProducts: 'No other products in this department',
   },
   filters: {
     title: 'Filters',

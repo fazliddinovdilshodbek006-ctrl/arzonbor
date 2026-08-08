@@ -7,6 +7,7 @@ import { useLanguage } from '../i18n/LanguageContext.js';
 import { formatSum } from '../i18n/format.js';
 import { ProductImage } from '../components/ProductImage.js';
 import { FilterSheet, EMPTY_FILTERS, countActiveFilters, type SearchFilters } from '../components/FilterSheet.js';
+import { SimilarProductsSheet } from '../components/SimilarProductsSheet.js';
 import { useTypewriter } from '../hooks/useTypewriter.js';
 
 export function Search() {
@@ -17,6 +18,7 @@ export function Search() {
   const [storePricesByProduct, setStorePricesByProduct] = useState<Record<string, string[]>>({});
   const [filters, setFilters] = useState<SearchFilters>(EMPTY_FILTERS);
   const [filterSheetOpen, setFilterSheetOpen] = useState(false);
+  const [similarProductsFor, setSimilarProductsFor] = useState<ProductWithFromPriceDto | null>(null);
   const { addToCart } = useCart();
   const { t } = useLanguage();
 
@@ -178,6 +180,12 @@ export function Search() {
                   {t.common.addToCart}
                 </button>
               </div>
+              <button
+                onClick={() => setSimilarProductsFor(p)}
+                style={{ width: '100%', height: 34, marginTop: 10, background: 'var(--color-surface-alt)', color: 'var(--color-muted-dark)', border: 'none', borderRadius: 10, fontWeight: 800, fontSize: 12 }}
+              >
+                {t.search.similarProducts}
+              </button>
               {p.isApproximate && (
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6, marginTop: 10, paddingTop: 10, borderTop: '1px solid var(--color-border-alt)' }}>
                   <TriangleAlert size={13} color="#B87A0E" style={{ flex: 'none', marginTop: 1 }} />
@@ -191,6 +199,9 @@ export function Search() {
 
       {filterSheetOpen && (
         <FilterSheet stores={stores} value={filters} onApply={setFilters} onClose={() => setFilterSheetOpen(false)} />
+      )}
+      {similarProductsFor && (
+        <SimilarProductsSheet product={similarProductsFor} onClose={() => setSimilarProductsFor(null)} />
       )}
     </div>
   );
