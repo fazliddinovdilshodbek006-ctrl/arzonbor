@@ -1,4 +1,4 @@
-import type { DashboardStatsDto, ProductWithFromPriceDto } from '@arzonbor/shared';
+import type { DashboardStatsDto, ProductCategoryId, ProductWithFromPriceDto } from '@arzonbor/shared';
 
 const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:4000';
 const TOKEN_KEY = 'arzonbor_admin_token';
@@ -68,8 +68,10 @@ export const api = {
     request<AdminStoreDto>(`/stores/${id}`, { method: 'PATCH', body: JSON.stringify(patch) }),
   getRegions: () => request<{ id: string; name: string; children: { id: string; name: string }[] }[]>('/regions'),
   getProducts: () => request<ProductWithFromPriceDto[]>('/products'),
-  addProduct: (product: { name: string; unit: string; imageUrl?: string; isApproximate?: boolean }) =>
+  addProduct: (product: { name: string; unit: string; imageUrl?: string; isApproximate?: boolean; category?: ProductCategoryId }) =>
     request<ProductWithFromPriceDto>('/products', { method: 'POST', body: JSON.stringify(product) }),
+  updateProductCategory: (id: string, category: ProductCategoryId) =>
+    request<ProductWithFromPriceDto>(`/products/${id}`, { method: 'PATCH', body: JSON.stringify({ category }) }),
   getProductPrices: (productId: string) =>
     request<{ storeId: string; storeName: string; amount: number }[]>(`/products/${productId}/prices`),
   putPriceMatrix: (entries: { productId: string; storeId: string; amount: number }[]) =>

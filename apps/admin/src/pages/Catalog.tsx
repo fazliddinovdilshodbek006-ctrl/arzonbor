@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { ProductWithFromPriceDto } from '@arzonbor/shared';
+import { PRODUCT_CATEGORIES, productCategoryLabel, type ProductCategoryId, type ProductWithFromPriceDto } from '@arzonbor/shared';
 import { api } from '../api.js';
 
 /**
@@ -11,7 +11,7 @@ import { api } from '../api.js';
 export function Catalog() {
   const [products, setProducts] = useState<ProductWithFromPriceDto[]>([]);
   const [showForm, setShowForm] = useState(false);
-  const [form, setForm] = useState({ name: '', unit: '', imageUrl: '', isApproximate: false });
+  const [form, setForm] = useState({ name: '', unit: '', imageUrl: '', isApproximate: false, category: '' as ProductCategoryId | '' });
 
   const load = () => {
     api.getProducts().then(setProducts).catch(() => setProducts([]));
@@ -21,10 +21,15 @@ export function Catalog() {
 
   const handleAdd = async (e: React.FormEvent) => {
     e.preventDefault();
-    await api.addProduct({ ...form, imageUrl: form.imageUrl || undefined });
+    await api.addProduct({ ...form, imageUrl: form.imageUrl || undefined, category: form.category || undefined });
     setShowForm(false);
-    setForm({ name: '', unit: '', imageUrl: '', isApproximate: false });
+    setForm({ name: '', unit: '', imageUrl: '', isApproximate: false, category: '' });
     load();
+  };
+
+  const handleCategoryChange = async (productId: string, category: ProductCategoryId) => {
+    setProducts((prev) => prev.map((p) => (p.id === productId ? { ...p, category } : p)));
+    await api.updateProductCategory(productId, category);
   };
 
   return (
@@ -53,6 +58,17 @@ export function Catalog() {
             <input type="checkbox" checked={form.isApproximate} onChange={(e) => setForm({ ...form, isApproximate: e.target.checked })} />
             Meva/sabzavot kabi — narx/sifat taxminiy (partiyaga qarab farq qiladi)
           </label>
+          <label style={{ gridColumn: '1 / -1', display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13, fontWeight: 700, color: 'var(--color-muted-dark)' }}>
+            Bo'lim
+            <select className="input" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value as ProductCategoryId | '' })}>
+              <option value="">Avtomatik aniqlansin (nomiga qarab)</option>
+              {PRODUCT_CATEGORIES.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.label.uz}
+                </option>
+              ))}
+            </select>
+          </label>
           <button className="btn btn-primary" type="submit" style={{ gridColumn: '1 / -1' }}>
             Saqlash
           </button>
@@ -67,6 +83,7 @@ export function Catalog() {
               <th>O'lchov</th>
               <th>Eng arzon narx</th>
               <th>Do'konlar soni</th>
+              <th>Bo'lim</th>
               <th>Turi</th>
             </tr>
           </thead>
@@ -77,6 +94,20 @@ export function Catalog() {
                 <td>{p.unit}</td>
                 <td>{p.fromPrice ? `${p.fromPrice.toLocaleString('uz-UZ')} so'm` : '—'}</td>
                 <td>{p.storeCount}</td>
+                <td>
+                  <select
+                    className="input"
+                    style={{ padding: '4px 8px', fontSize: 12 }}
+                    value={p.category}
+                    onChange={(e) => handleCategoryChange(p.id, e.target.value as ProductCategoryId)}
+                  >
+                    {PRODUCT_CATEGORIES.map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {productCategoryLabel(c.id)}
+                      </option>
+                    ))}
+                  </select>
+                </td>
                 <td>
                   {p.isApproximate ? (
                     <span style={{ fontSize: 12, fontWeight: 800, color: '#B87A0E' }}>Taxminiy</span>
