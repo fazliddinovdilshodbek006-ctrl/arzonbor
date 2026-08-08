@@ -1,3 +1,5 @@
+import type { ProductCategoryId } from './categories.js';
+
 export type StoreStatus = 'ACTIVE' | 'PENDING';
 export type PriceSourceKind = 'MANUAL' | 'POS';
 
@@ -33,6 +35,7 @@ export interface ProductDto {
   unit: string;
   imageUrl: string | null;
   isApproximate: boolean;
+  category: ProductCategoryId;
 }
 
 export interface ProductPriceDto {

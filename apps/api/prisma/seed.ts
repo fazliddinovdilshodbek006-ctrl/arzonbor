@@ -1,5 +1,5 @@
 import { PrismaClient } from '@prisma/client';
-import { buildFlatRegions } from '@arzonbor/shared';
+import { buildFlatRegions, guessProductCategory } from '@arzonbor/shared';
 
 const prisma = new PrismaClient();
 
@@ -179,7 +179,13 @@ async function main() {
   ];
   const productIdBySlug: Record<string, string> = {};
   for (const p of products) {
-    const data = { name: p.name, unit: p.unit, imageUrl: p.image, isApproximate: p.isApproximate ?? false };
+    const data = {
+      name: p.name,
+      unit: p.unit,
+      imageUrl: p.image,
+      isApproximate: p.isApproximate ?? false,
+      category: guessProductCategory(p.name),
+    };
     const product = await prisma.product.upsert({
       where: { id: p.slug },
       create: { id: p.slug, ...data },

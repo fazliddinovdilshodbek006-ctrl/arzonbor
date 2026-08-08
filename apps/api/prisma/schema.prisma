@@ -18,6 +18,17 @@ enum PriceSourceKind {
   POS
 }
 
+enum ProductCategory {
+  MEVA_SABZAVOT
+  SUT_TUXUM
+  NON
+  YORMA_DON
+  ICHIMLIK
+  MAISHIY_KIMYO
+  GOSHT_KOLBASA
+  SHIRINLIK_GAZAK
+}
+
 model Region {
   id       String   @id
   name     String
@@ -56,6 +67,7 @@ model Product {
   // Produce/bulk items (fruit, vegetables) where price/quality can vary by
   // batch, as opposed to packaged branded goods with a fixed, exact price.
   isApproximate Boolean    @default(false)
+  category      ProductCategory @default(YORMA_DON)
   prices        Price[]
   cartItems     CartItem[]
   createdAt     DateTime   @default(now())
