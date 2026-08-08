@@ -69,6 +69,7 @@ export function Search() {
         const productStoreIds = storePricesByProduct[p.id];
         if (!productStoreIds || !productStoreIds.some((id) => filters.storeIds.includes(id))) return false;
       }
+      if (filters.categoryIds.length > 0 && !filters.categoryIds.includes(p.category)) return false;
       return true;
     });
     list = [...list].sort((a, b) => (a.fromPrice ?? Infinity) - (b.fromPrice ?? Infinity));
