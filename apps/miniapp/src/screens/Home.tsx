@@ -93,16 +93,18 @@ export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch }: HomeP
             </div>
           ))}
           {!productsLoading && products.map((p) => (
-            <div key={p.id} style={{ width: 140, flex: 'none', background: 'var(--color-surface)', borderRadius: 18, padding: 12 }}>
-              <ProductImage src={p.imageUrl} alt={p.name} isApproximate={p.isApproximate} size={116} radius={12} />
-              <div style={{ fontSize: 13, fontWeight: 800, marginTop: 8, lineHeight: 1.3 }}>{p.name}</div>
-              {p.isApproximate && (
-                <div style={{ fontSize: 10, color: '#B87A0E', fontWeight: 700, marginTop: 3, lineHeight: 1.3 }}>
-                  {t.common.approximateNote}
+            <div key={p.id} style={{ width: 140, flex: 'none', display: 'flex', flexDirection: 'column', background: 'var(--color-surface)', borderRadius: 18, padding: 12 }}>
+              <div style={{ flex: 1 }}>
+                <ProductImage src={p.imageUrl} alt={p.name} isApproximate={p.isApproximate} size={116} radius={12} />
+                <div style={{ fontSize: 13, fontWeight: 800, marginTop: 8, lineHeight: 1.3 }}>{p.name}</div>
+                {p.isApproximate && (
+                  <div style={{ fontSize: 10, color: '#B87A0E', fontWeight: 700, marginTop: 3, lineHeight: 1.3 }}>
+                    {t.common.approximateNote}
+                  </div>
+                )}
+                <div style={{ fontSize: 14, fontWeight: 900, marginTop: 6 }}>
+                  {p.fromPrice ? t.common.fromPrice(formatSum(p.fromPrice)) : t.common.noPrice}
                 </div>
-              )}
-              <div style={{ fontSize: 14, fontWeight: 900, marginTop: 6 }}>
-                {p.fromPrice ? t.common.fromPrice(formatSum(p.fromPrice)) : t.common.noPrice}
               </div>
               <button
                 onClick={() => addToCart(p)}
