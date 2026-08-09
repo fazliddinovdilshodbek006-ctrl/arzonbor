@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, Clock, List, Map as MapIcon, MapPin, Navigation, Search as SearchIcon } from 'lucide-react';
 import { getRegionCenter, type StoreDto } from '@arzonbor/shared';
 import { api } from '../api.js';
@@ -32,12 +32,24 @@ export function StoresList({ cityId, onBack }: StoresListProps) {
   const { t } = useLanguage();
   const { coords } = useLocation();
   const mapCenter = useMemo(() => getRegionCenter(cityId), [cityId]);
+  const mapWrapRef = useRef<HTMLDivElement>(null);
+  const [mapHeight, setMapHeight] = useState(0);
 
   useEffect(() => {
     api.getStores().then(setStores).catch(() => setStores([]));
   }, []);
 
   useTelegramBackButton(onBack, true);
+
+  useEffect(() => {
+    if (view !== 'map' || !mapWrapRef.current) return;
+    const el = mapWrapRef.current;
+    const update = () => setMapHeight(el.clientHeight);
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [view]);
 
   const visibleStores = useMemo(() => {
     let list = stores.filter((s) => s.status === 'ACTIVE');
@@ -57,8 +69,8 @@ export function StoresList({ cityId, onBack }: StoresListProps) {
   }, [stores, query, openNowOnly, nearestFirst, coords]);
 
   return (
-    <div className="screen" style={{ background: 'var(--color-page-bg)' }}>
-      <div className="top-header">
+    <div className="screen" style={{ background: 'var(--color-page-bg)', height: '100vh', overflow: 'hidden' }}>
+      <div className="top-header" style={{ position: 'static' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
           <button onClick={onBack} style={{ background: 'none', border: 'none', display: 'flex', padding: 0 }}>
             <ChevronLeft size={22} />
@@ -119,11 +131,11 @@ export function StoresList({ cityId, onBack }: StoresListProps) {
       </div>
 
       {view === 'map' ? (
-        <div style={{ flex: 1, padding: '14px 20px 20px' }}>
-          <StoreMap stores={visibleStores} center={mapCenter} />
+        <div ref={mapWrapRef} style={{ flex: 1, minHeight: 0 }}>
+          {mapHeight > 0 && <StoreMap stores={visibleStores} center={mapCenter} height={mapHeight} radius={0} />}
         </div>
       ) : (
-        <div style={{ flex: 1, padding: '14px 20px 20px', display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '14px 20px 20px', display: 'flex', flexDirection: 'column', gap: 10 }}>
           {visibleStores.length === 0 ? (
             <div style={{ fontSize: 13, color: 'var(--color-muted)', textAlign: 'center', marginTop: 24 }}>
               {t.storesList.noResults}

@@ -7,13 +7,24 @@ interface ProductImageProps {
   alt: string;
   isApproximate?: boolean;
   size?: number;
+  /** Overrides `size` for width only — lets a card use a taller-than-wide photo. */
+  width?: number;
+  /** Overrides `size` for height only — lets a card use a taller-than-wide photo. */
+  height?: number;
   radius?: number;
 }
 
-export function ProductImage({ src, alt, isApproximate, size = 96, radius = 12 }: ProductImageProps) {
+const BADGE_LIGHT_BG = '#FFF7EA';
+const BADGE_LIGHT_BORDER = '#F3CD8C';
+const BADGE_LIGHT_TEXT = '#92400E';
+
+export function ProductImage({ src, alt, isApproximate, size = 96, width, height, radius = 12 }: ProductImageProps) {
   const { t } = useLanguage();
   const [tipOpen, setTipOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
+  const w = width ?? size;
+  const h = height ?? size;
+  const compact = w < 90;
 
   useEffect(() => {
     if (!tipOpen) return;
@@ -29,15 +40,15 @@ export function ProductImage({ src, alt, isApproximate, size = 96, radius = 12 }
   }, [tipOpen]);
 
   return (
-    <div ref={wrapRef} style={{ position: 'relative', width: size, height: size, flex: 'none' }}>
+    <div ref={wrapRef} style={{ position: 'relative', width: w, height: h, flex: 'none' }}>
       {src ? (
         <img
           src={src}
           alt={alt}
-          style={{ width: size, height: size, borderRadius: radius, objectFit: 'cover', display: 'block' }}
+          style={{ width: w, height: h, borderRadius: radius, objectFit: 'cover', display: 'block' }}
         />
       ) : (
-        <div style={{ width: size, height: size, borderRadius: radius, background: 'var(--color-border-alt)' }} />
+        <div style={{ width: w, height: h, borderRadius: radius, background: 'var(--color-border-alt)' }} />
       )}
       {isApproximate && (
         <>
@@ -48,29 +59,35 @@ export function ProductImage({ src, alt, isApproximate, size = 96, radius = 12 }
             }}
             style={{
               position: 'absolute',
-              bottom: -3,
-              right: -3,
-              width: 17,
-              height: 17,
-              borderRadius: '50%',
-              background: '#F0A73D',
-              border: '1.5px solid var(--color-surface)',
+              top: 6,
+              left: 6,
               display: 'flex',
               alignItems: 'center',
+              gap: 3,
+              height: compact ? 18 : 20,
+              padding: compact ? 0 : '0 7px 0 5px',
+              width: compact ? 18 : undefined,
               justifyContent: 'center',
-              padding: 0,
-              boxShadow: '0 1px 3px rgba(0,0,0,0.18)',
+              borderRadius: compact ? '50%' : 999,
+              background: BADGE_LIGHT_BG,
+              border: `1px solid ${BADGE_LIGHT_BORDER}`,
+              boxShadow: '0 1px 3px rgba(0,0,0,0.15)',
             }}
           >
-            <TriangleAlert size={9.5} color="#fff" strokeWidth={2.8} />
+            <TriangleAlert size={compact ? 10 : 11} color={BADGE_LIGHT_TEXT} strokeWidth={2.6} />
+            {!compact && (
+              <span style={{ fontSize: 10, fontWeight: 800, color: BADGE_LIGHT_TEXT, whiteSpace: 'nowrap' }}>
+                {t.common.approximateBadge}
+              </span>
+            )}
           </button>
           {tipOpen && (
             <div
               onClick={(e) => e.stopPropagation()}
               style={{
                 position: 'absolute',
-                bottom: size + 8,
-                right: -8,
+                top: compact ? 24 : 28,
+                left: 0,
                 width: 168,
                 background: '#2B2D30',
                 color: '#fff',
@@ -87,8 +104,8 @@ export function ProductImage({ src, alt, isApproximate, size = 96, radius = 12 }
               <div
                 style={{
                   position: 'absolute',
-                  bottom: -5,
-                  right: 12,
+                  top: -5,
+                  left: 12,
                   width: 10,
                   height: 10,
                   background: '#2B2D30',

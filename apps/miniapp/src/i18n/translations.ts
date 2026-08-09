@@ -15,6 +15,7 @@ const uz = {
     guest: 'Mehmon',
     user: 'Foydalanuvchi',
     approximateNote: "O'lchami/sifati narxiga ta'sir qilishi mumkin",
+    approximateBadge: 'Taxminiy',
   },
   tabs: {
     home: 'Asosiy',
@@ -133,6 +134,7 @@ const uz = {
     subtotalLabel: 'Jami',
     itemsCount: (n: number) => `${n} ta mahsulot`,
     nearestBadge: 'Eng yaqin',
+    browseStores: "Do'konlardan izlash",
   },
   orders: {
     title: 'Buyurtmalar',
@@ -189,6 +191,7 @@ const ru: Copy = {
     guest: 'Гость',
     user: 'Пользователь',
     approximateNote: 'Размер/качество может повлиять на цену',
+    approximateBadge: 'Примерно',
   },
   tabs: {
     home: 'Главная',
@@ -307,6 +310,7 @@ const ru: Copy = {
     subtotalLabel: 'Итого',
     itemsCount: (n) => `${n} товар(ов)`,
     nearestBadge: 'Ближайший',
+    browseStores: 'Искать по магазинам',
   },
   orders: {
     title: 'Заказы',
@@ -361,6 +365,7 @@ const en: Copy = {
     guest: 'Guest',
     user: 'User',
     approximateNote: 'Size/quality may affect the price',
+    approximateBadge: 'Approx.',
   },
   tabs: {
     home: 'Home',
@@ -479,6 +484,7 @@ const en: Copy = {
     subtotalLabel: 'Subtotal',
     itemsCount: (n) => `${n} item(s)`,
     nearestBadge: 'Nearest',
+    browseStores: 'Browse by store',
   },
   orders: {
     title: 'Orders',

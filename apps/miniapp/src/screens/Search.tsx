@@ -104,7 +104,7 @@ export function Search() {
 
       {query.trim().length < 3 ? (
         <div style={{ flex: 1, padding: '36px 24px 0', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          <ArrowUp size={24} color="var(--color-primary)" strokeWidth={2.4} style={{ marginBottom: 16 }} />
+          <ArrowUp size={24} color="var(--color-primary)" strokeWidth={2.4} className="arrow-hint" style={{ marginBottom: 16 }} />
           <div className="icon-tile" style={{ width: 96, height: 96, borderRadius: '50%' }}>
             <SearchIcon size={38} />
           </div>
@@ -119,7 +119,7 @@ export function Search() {
                 key={ex}
                 onClick={() => setQuery(ex)}
                 className="pill"
-                style={{ background: 'var(--color-surface)', border: 'none', padding: '11px 16px', fontWeight: 800, fontSize: 13, display: 'flex', alignItems: 'center', gap: 6 }}
+                style={{ background: 'var(--color-surface)', border: '1.5px solid var(--color-border-strong)', padding: '11px 16px', fontWeight: 800, fontSize: 13, color: 'var(--color-ink)', display: 'flex', alignItems: 'center', gap: 6 }}
               >
                 <SearchIcon size={13} color="var(--color-primary)" /> {ex}
               </button>

@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
+import type { LucideIcon } from 'lucide-react';
 
 export interface BannerSlide {
   title: string;
   subtitle: string;
   gradient: string;
+  Icon: LucideIcon;
 }
 
 interface BannerCarouselProps {
@@ -55,6 +57,7 @@ export function BannerCarousel({ slides, intervalMs = 4500 }: BannerCarouselProp
           <div
             key={i}
             style={{
+              position: 'relative',
               flex: 'none',
               width: '100%',
               scrollSnapAlign: 'start',
@@ -65,10 +68,43 @@ export function BannerCarousel({ slides, intervalMs = 4500 }: BannerCarouselProp
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'center',
+              overflow: 'hidden',
             }}
           >
-            <div style={{ fontSize: 16, fontWeight: 900, color: '#fff' }}>{slide.title}</div>
-            <div style={{ fontSize: 12.5, fontWeight: 700, color: 'rgba(255,255,255,0.9)', marginTop: 4 }}>{slide.subtitle}</div>
+            <div
+              aria-hidden
+              style={{
+                position: 'absolute',
+                top: -30,
+                right: -26,
+                width: 128,
+                height: 128,
+                borderRadius: '50%',
+                background: 'rgba(255,255,255,0.10)',
+              }}
+            />
+            <div
+              aria-hidden
+              style={{
+                position: 'absolute',
+                top: 14,
+                right: 14,
+                width: 52,
+                height: 52,
+                borderRadius: '50%',
+                background: 'rgba(255,255,255,0.16)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: '#fff',
+              }}
+            >
+              <slide.Icon size={26} strokeWidth={2} />
+            </div>
+            <div style={{ position: 'relative', maxWidth: '72%' }}>
+              <div style={{ fontSize: 16, fontWeight: 900, color: '#fff', lineHeight: 1.25 }}>{slide.title}</div>
+              <div style={{ fontSize: 12.5, fontWeight: 700, color: 'rgba(255,255,255,0.9)', marginTop: 4 }}>{slide.subtitle}</div>
+            </div>
           </div>
         ))}
       </div>

@@ -14,6 +14,7 @@ import { Home } from './screens/Home.js';
 import { CityPicker } from './screens/CityPicker.js';
 import { Search } from './screens/Search.js';
 import { Cart } from './screens/Cart.js';
+import { StoresList } from './screens/StoresList.js';
 import { Orders } from './screens/Orders.js';
 import { Profile } from './screens/Profile.js';
 import { LoginPhone } from './screens/LoginPhone.js';
@@ -34,6 +35,7 @@ function AppShell() {
   const { refresh: refreshLocation } = useLocation();
   const [tab, setTab] = useState<MainTab>('home');
   const [cityPickerOpen, setCityPickerOpen] = useState(false);
+  const [storesListOpen, setStoresListOpen] = useState(false);
   const [city, setCity] = useState(DEFAULT_CITY);
   const { sendPhoneOtp, loginWithPhone } = useAuth();
 
@@ -112,13 +114,24 @@ function AppShell() {
     );
   }
 
+  if (storesListOpen) {
+    return <StoresList cityId={city.id} onBack={() => setStoresListOpen(false)} />;
+  }
+
   return (
     <>
       {tab === 'home' && (
-        <Home cityId={city.id} cityName={city.name} onOpenCityPicker={() => setCityPickerOpen(true)} onGoToSearch={() => setTab('search')} />
+        <Home
+          cityId={city.id}
+          cityName={city.name}
+          onOpenCityPicker={() => setCityPickerOpen(true)}
+          onGoToSearch={() => setTab('search')}
+          onGoToProfile={() => setTab('profile')}
+          onOpenStoresList={() => setStoresListOpen(true)}
+        />
       )}
       {tab === 'search' && <Search />}
-      {tab === 'cart' && <Cart cityId={city.id} onGoToSearch={() => setTab('search')} />}
+      {tab === 'cart' && <Cart onGoToSearch={() => setTab('search')} onOpenStoresList={() => setStoresListOpen(true)} />}
       {tab === 'orders' && <Orders onLogin={() => setScreen({ kind: 'login-phone' })} />}
       {tab === 'profile' && <Profile />}
 

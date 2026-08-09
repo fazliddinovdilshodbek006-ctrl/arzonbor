@@ -30,7 +30,7 @@ export function BottomTabBar({ active, onChange }: BottomTabBarProps) {
           onClick={() => onChange(id)}
         >
           <span className="tab-icon">
-            <Icon size={20} strokeWidth={active === id ? 2 : 1.8} />
+            <Icon size={25} strokeWidth={active === id ? 2.3 : 2} />
             {!!badge && <span className="tab-badge">{badge > 9 ? '9+' : badge}</span>}
           </span>
           <span>{label}</span>
