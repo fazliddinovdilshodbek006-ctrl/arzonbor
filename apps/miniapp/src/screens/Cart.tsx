@@ -98,7 +98,7 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
 
       </div>
 
-      <div style={{ background: 'var(--color-surface)', borderRadius: '24px 24px 0 0', padding: 20, flex: 'none' }}>
+      <div className="sticky-footer" style={{ background: 'var(--color-surface)', borderRadius: '24px 24px 0 0', padding: 20, flex: 'none' }}>
         {selectedStore && (
           <button
             onClick={onOpenStoresList}

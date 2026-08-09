@@ -28,6 +28,8 @@
   --radius-xl: 26px;
 
   --font-family: 'Nunito', -apple-system, sans-serif;
+  /* Fallback until BottomTabBar measures its real height on mount. */
+  --tab-bar-height: 78px;
 }
 
 /* Dark theme token remap — see design handoff README's "Dark mode" section.
@@ -183,6 +185,13 @@ button {
   position: sticky;
   bottom: 0;
   z-index: 20;
+  border-top: 1px solid var(--color-border-alt);
+}
+
+.sticky-footer {
+  position: sticky;
+  bottom: var(--tab-bar-height);
+  z-index: 16;
   border-top: 1px solid var(--color-border-alt);
 }
 

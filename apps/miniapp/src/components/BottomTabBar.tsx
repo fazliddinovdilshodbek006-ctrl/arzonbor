@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { Home, Search, ShoppingCart, ClipboardList, CircleUserRound } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { useCart } from '../state/CartContext.js';
@@ -14,6 +15,19 @@ export function BottomTabBar({ active, onChange }: BottomTabBarProps) {
   const { t } = useLanguage();
   const { count } = useCart();
   const { registerCartTarget } = useCartFly();
+  const barRef = useRef<HTMLDivElement>(null);
+
+  // Publishes the tab bar's real (device-dependent, safe-area-inclusive)
+  // height as a CSS var so other screens can pin content directly above it.
+  useEffect(() => {
+    const el = barRef.current;
+    if (!el) return;
+    const update = () => document.documentElement.style.setProperty('--tab-bar-height', `${el.offsetHeight}px`);
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   const TABS: { id: MainTab; label: string; Icon: typeof Home; badge?: number }[] = [
     { id: 'home', label: t.tabs.home, Icon: Home },
@@ -24,7 +38,7 @@ export function BottomTabBar({ active, onChange }: BottomTabBarProps) {
   ];
 
   return (
-    <div className="tab-bar">
+    <div className="tab-bar" ref={barRef}>
       {TABS.map(({ id, label, Icon, badge }) => (
         <button
           key={id}
