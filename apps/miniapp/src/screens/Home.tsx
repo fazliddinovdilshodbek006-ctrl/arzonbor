@@ -60,22 +60,23 @@ export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch }: HomeP
 
       <div style={{ flex: 1, padding: '16px 20px 20px', display: 'flex', flexDirection: 'column', gap: 14 }}>
         <BannerCarousel
-          slides={t.home.bannersPrimary.map((b, i) => ({
+          slides={[...t.home.bannersPrimary, ...t.home.bannersSecondary].map((b, i) => ({
             ...b,
-            gradient: ['linear-gradient(135deg, #149E6B, #0F7C55)', 'linear-gradient(135deg, #22C58B, #149E6B)', 'linear-gradient(135deg, #0F7C55, #0B5E41)'][i % 3],
-          }))}
-        />
-        <BannerCarousel
-          slides={t.home.bannersSecondary.map((b, i) => ({
-            ...b,
-            gradient: ['linear-gradient(135deg, #F0A73D, #D6862A)', 'linear-gradient(135deg, #E8933A, #C9701F)', 'linear-gradient(135deg, #2B2D30, #17181A)'][i % 3],
+            gradient: [
+              'linear-gradient(135deg, #149E6B, #0F7C55)',
+              'linear-gradient(135deg, #F0A73D, #D6862A)',
+              'linear-gradient(135deg, #22C58B, #149E6B)',
+              'linear-gradient(135deg, #E8933A, #C9701F)',
+              'linear-gradient(135deg, #0F7C55, #0B5E41)',
+              'linear-gradient(135deg, #2B2D30, #17181A)',
+            ][i % 6],
           }))}
         />
 
         <div style={{ fontSize: 16, fontWeight: 900 }}>{t.home.popular}</div>
         <div style={{ display: 'flex', gap: 12, overflowX: 'auto', paddingBottom: 4 }}>
           {productsLoading && Array.from({ length: 5 }).map((_, i) => (
-            <div key={i} style={{ width: 168, flex: 'none', background: 'var(--color-surface)', borderRadius: 20, padding: 14 }}>
+            <div key={i} style={{ width: 176, flex: 'none', background: 'var(--color-surface)', borderRadius: 20, padding: 14 }}>
               <div className="skeleton" style={{ width: 148, height: 148, borderRadius: 14 }} />
               <div className="skeleton" style={{ width: '90%', height: 13, borderRadius: 6, marginTop: 10 }} />
               <div className="skeleton" style={{ width: '60%', height: 13, borderRadius: 6, marginTop: 6 }} />
@@ -83,7 +84,7 @@ export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch }: HomeP
             </div>
           ))}
           {!productsLoading && products.map((p) => (
-            <div key={p.id} style={{ width: 168, flex: 'none', display: 'flex', flexDirection: 'column', background: 'var(--color-surface)', borderRadius: 20, padding: 14 }}>
+            <div key={p.id} style={{ width: 176, flex: 'none', display: 'flex', flexDirection: 'column', background: 'var(--color-surface)', borderRadius: 20, padding: 14 }}>
               <div style={{ flex: 1 }}>
                 <ProductImage src={p.imageUrl} alt={p.name} isApproximate={p.isApproximate} size={148} radius={14} />
                 <div style={{ fontSize: 14, fontWeight: 800, marginTop: 9, lineHeight: 1.3 }}>{p.name}</div>
