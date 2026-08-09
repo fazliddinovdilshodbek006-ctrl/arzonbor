@@ -16,6 +16,7 @@
   --color-border-strong: #D9DCDB;
   --color-tab-inactive: #B7BBBE;
   --color-danger: #E5484D;
+  --color-warning: #92400E;
   --color-on-primary: #ffffff;
   --color-drag-handle: #E4E4E7;
   --color-neutral-tile: #E9EBEC;
@@ -49,6 +50,7 @@
   --color-border-alt: #24272B;
   --color-border-strong: #33373B;
   --color-tab-inactive: #6B7177;
+  --color-warning: #F0A73D;
   --color-on-primary: #0B0D0E;
   --color-drag-handle: #3A3E42;
   --color-neutral-tile: #2A2E31;

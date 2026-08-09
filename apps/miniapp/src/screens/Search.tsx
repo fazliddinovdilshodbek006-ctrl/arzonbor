@@ -188,8 +188,8 @@ export function Search() {
               </button>
               {p.isApproximate && (
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6, marginTop: 10, paddingTop: 10, borderTop: '1px solid var(--color-border-alt)' }}>
-                  <TriangleAlert size={13} color="#B87A0E" style={{ flex: 'none', marginTop: 1 }} />
-                  <span style={{ fontSize: 11.5, color: '#B87A0E', fontWeight: 700, lineHeight: 1.4 }}>{t.search.variablePriceNote}</span>
+                  <TriangleAlert size={13} color="var(--color-warning)" style={{ flex: 'none', marginTop: 1 }} />
+                  <span style={{ fontSize: 11.5, color: 'var(--color-warning)', fontWeight: 700, lineHeight: 1.4 }}>{t.search.variablePriceNote}</span>
                 </div>
               )}
             </div>
