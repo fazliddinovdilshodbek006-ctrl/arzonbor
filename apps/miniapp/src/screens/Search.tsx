@@ -3,6 +3,7 @@ import { ArrowUp, SlidersHorizontal, Search as SearchIcon, TriangleAlert } from 
 import type { ProductWithFromPriceDto, StoreDto } from '@arzonbor/shared';
 import { api } from '../api.js';
 import { useCart } from '../state/CartContext.js';
+import { useCartFly } from '../state/CartFlyContext.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { formatSum } from '../i18n/format.js';
 import { ProductImage } from '../components/ProductImage.js';
@@ -20,6 +21,7 @@ export function Search() {
   const [filterSheetOpen, setFilterSheetOpen] = useState(false);
   const [similarProductsFor, setSimilarProductsFor] = useState<ProductWithFromPriceDto | null>(null);
   const { addToCart } = useCart();
+  const { flyToCart } = useCartFly();
   const { t } = useLanguage();
 
   const typedPlaceholder = useTypewriter(t.search.examples, query.length === 0 && !focused);
@@ -103,8 +105,8 @@ export function Search() {
       </div>
 
       {query.trim().length < 3 ? (
-        <div style={{ flex: 1, padding: '36px 24px 0', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          <ArrowUp size={24} color="var(--color-primary)" strokeWidth={2.4} className="arrow-hint" style={{ marginBottom: 16 }} />
+        <div style={{ flex: 1, padding: '20px 24px 0', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+          <ArrowUp size={34} color="var(--color-primary)" strokeWidth={2.6} className="arrow-hint" style={{ alignSelf: 'flex-start', marginLeft: 10, marginBottom: 8 }} />
           <div className="icon-tile" style={{ width: 96, height: 96, borderRadius: '50%' }}>
             <SearchIcon size={38} />
           </div>
@@ -174,7 +176,10 @@ export function Search() {
                   </div>
                 </div>
                 <button
-                  onClick={() => addToCart(p)}
+                  onClick={(e) => {
+                    addToCart(p);
+                    flyToCart(e.currentTarget, p.imageUrl);
+                  }}
                   style={{ height: 36, padding: '0 14px', background: 'var(--color-primary)', color: 'var(--color-on-primary)', border: 'none', borderRadius: 10, fontWeight: 800, fontSize: 12 }}
                 >
                   {t.common.addToCart}

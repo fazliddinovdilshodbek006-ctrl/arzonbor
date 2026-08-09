@@ -88,7 +88,10 @@ const uz = {
     listView: "Ro'yxat",
     mapView: 'Xaritada',
     nearestSort: 'Yaqinlari',
+    cheapestSort: 'Arzonlari',
     openNow: 'Hozir ochiq',
+    bestPriceBadge: 'Eng yaxshi narx',
+    selectStore: 'Tanlash',
   },
   search: {
     placeholder: 'Masalan: Gurunch',
@@ -135,6 +138,9 @@ const uz = {
     itemsCount: (n: number) => `${n} ta mahsulot`,
     nearestBadge: 'Eng yaqin',
     browseStores: "Do'konlardan izlash",
+    finalValueNote: "Yakuniy qiymat tanlangan do'konga bog'liq",
+    selectedStoreLabel: "Tanlangan do'kon",
+    changeStore: "O'zgartirish",
   },
   orders: {
     title: 'Buyurtmalar',
@@ -264,7 +270,10 @@ const ru: Copy = {
     listView: 'Список',
     mapView: 'На карте',
     nearestSort: 'Ближайшие',
+    cheapestSort: 'Дешевле',
     openNow: 'Открыто сейчас',
+    bestPriceBadge: 'Лучшая цена',
+    selectStore: 'Выбрать',
   },
   search: {
     placeholder: 'Например: Рис',
@@ -311,6 +320,9 @@ const ru: Copy = {
     itemsCount: (n) => `${n} товар(ов)`,
     nearestBadge: 'Ближайший',
     browseStores: 'Искать по магазинам',
+    finalValueNote: 'Итоговая цена зависит от выбранного магазина',
+    selectedStoreLabel: 'Выбранный магазин',
+    changeStore: 'Изменить',
   },
   orders: {
     title: 'Заказы',
@@ -438,7 +450,10 @@ const en: Copy = {
     listView: 'List',
     mapView: 'Map',
     nearestSort: 'Nearest',
+    cheapestSort: 'Cheapest',
     openNow: 'Open now',
+    bestPriceBadge: 'Best price',
+    selectStore: 'Select',
   },
   search: {
     placeholder: 'e.g. Rice',
@@ -485,6 +500,9 @@ const en: Copy = {
     itemsCount: (n) => `${n} item(s)`,
     nearestBadge: 'Nearest',
     browseStores: 'Browse by store',
+    finalValueNote: 'Final price depends on the store you choose',
+    selectedStoreLabel: 'Selected store',
+    changeStore: 'Change',
   },
   orders: {
     title: 'Orders',

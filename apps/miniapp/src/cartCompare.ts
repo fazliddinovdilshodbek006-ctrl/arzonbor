@@ -101,3 +101,46 @@ export function groupSplitByStore(breakdown: SplitBreakdownItem[]): StoreGroup[]
   }
   return [...byStore.values()];
 }
+
+export interface StoreOption {
+  storeId: string;
+  storeName: string;
+  items: SplitBreakdownItem[];
+  total: number;
+}
+
+/**
+ * Every store that carries the whole cart, each with what the whole cart
+ * would cost there — for a "pick one store and buy it all there" picker
+ * (as opposed to computeCartComparison's optimal per-item split).
+ */
+export function computeStoreOptions(
+  items: CartLine[],
+  pricesByProduct: Record<string, ProductPriceDto[]>,
+): StoreOption[] {
+  const withPrices = items.filter((i) => (pricesByProduct[i.product.id] ?? []).length > 0);
+  if (withPrices.length === 0) return [];
+
+  const allStoreIds = new Set<string>();
+  withPrices.forEach((i) => pricesByProduct[i.product.id].forEach((p) => allStoreIds.add(p.storeId)));
+
+  const options: StoreOption[] = [];
+  for (const storeId of allStoreIds) {
+    const lineItems: SplitBreakdownItem[] = [];
+    let total = 0;
+    let coversAll = true;
+    let storeName = '';
+    for (const i of withPrices) {
+      const match = pricesByProduct[i.product.id].find((p) => p.storeId === storeId);
+      if (!match) {
+        coversAll = false;
+        break;
+      }
+      storeName = match.storeName;
+      total += match.amount * i.quantity;
+      lineItems.push({ productId: i.product.id, productName: i.product.name, storeId, storeName: match.storeName, amount: match.amount, quantity: i.quantity });
+    }
+    if (coversAll) options.push({ storeId, storeName, items: lineItems, total });
+  }
+  return options;
+}

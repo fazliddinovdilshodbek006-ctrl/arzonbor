@@ -1,6 +1,7 @@
 import { Home, Search, ShoppingCart, ClipboardList, CircleUserRound } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { useCart } from '../state/CartContext.js';
+import { useCartFly } from '../state/CartFlyContext.js';
 
 export type MainTab = 'home' | 'search' | 'cart' | 'orders' | 'profile';
 
@@ -12,6 +13,7 @@ interface BottomTabBarProps {
 export function BottomTabBar({ active, onChange }: BottomTabBarProps) {
   const { t } = useLanguage();
   const { count } = useCart();
+  const { registerCartTarget } = useCartFly();
 
   const TABS: { id: MainTab; label: string; Icon: typeof Home; badge?: number }[] = [
     { id: 'home', label: t.tabs.home, Icon: Home },
@@ -29,7 +31,7 @@ export function BottomTabBar({ active, onChange }: BottomTabBarProps) {
           className={`tab-item${active === id ? ' active' : ''}`}
           onClick={() => onChange(id)}
         >
-          <span className="tab-icon">
+          <span className="tab-icon" ref={id === 'cart' ? registerCartTarget : undefined}>
             <Icon size={25} strokeWidth={active === id ? 2.3 : 2} />
             {!!badge && <span className="tab-badge">{badge > 9 ? '9+' : badge}</span>}
           </span>

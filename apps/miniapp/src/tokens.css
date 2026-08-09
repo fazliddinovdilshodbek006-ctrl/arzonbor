@@ -17,6 +17,7 @@
   --color-tab-inactive: #9AA1A6;
   --color-danger: #E5484D;
   --color-warning: #92400E;
+  --color-amber: #E8A526;
   --color-on-primary: #ffffff;
   --color-drag-handle: #E4E4E7;
   --color-neutral-tile: #E9EBEC;
@@ -51,6 +52,7 @@
   --color-border-strong: #3D4247;
   --color-tab-inactive: #7C838A;
   --color-warning: #F0A73D;
+  --color-amber: #E8A526;
   --color-on-primary: #0B0D0E;
   --color-drag-handle: #3A3E42;
   --color-neutral-tile: #2A2E31;
@@ -311,6 +313,17 @@ button {
 .skeleton {
   background: var(--color-border-alt);
   animation: skeleton-pulse 1.3s ease-in-out infinite;
+}
+
+@keyframes cart-icon-bump {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.35); }
+  60% { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+
+.cart-icon-bump {
+  animation: cart-icon-bump 0.4s cubic-bezier(.34,1.56,.64,1);
 }
 
 .sheet {

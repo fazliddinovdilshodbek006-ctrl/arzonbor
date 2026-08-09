@@ -8,16 +8,25 @@ interface LocalCartItem {
   quantity: number;
 }
 
+export interface SelectedStore {
+  storeId: string;
+  storeName: string;
+  total: number;
+}
+
 interface CartContextValue {
   items: LocalCartItem[];
   addToCart: (product: ProductWithFromPriceDto) => void;
   removeFromCart: (productId: string) => void;
   setQuantity: (productId: string, quantity: number) => void;
   count: number;
+  selectedStore: SelectedStore | null;
+  selectStore: (store: SelectedStore | null) => void;
 }
 
 const CartContext = createContext<CartContextValue | null>(null);
 const STORAGE_KEY = 'arzonbor_cart';
+const SELECTED_STORE_KEY = 'arzonbor_cart_selected_store';
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const { user } = useAuth();
@@ -29,10 +38,26 @@ export function CartProvider({ children }: { children: ReactNode }) {
       return [];
     }
   });
+  const [selectedStore, setSelectedStore] = useState<SelectedStore | null>(() => {
+    try {
+      const raw = localStorage.getItem(SELECTED_STORE_KEY);
+      return raw ? (JSON.parse(raw) as SelectedStore) : null;
+    } catch {
+      return null;
+    }
+  });
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    // A stale store pick doesn't mean anything once the cart it was chosen for is gone.
+    if (items.length === 0 && selectedStore) setSelectedStore(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [items]);
+
+  useEffect(() => {
+    if (selectedStore) localStorage.setItem(SELECTED_STORE_KEY, JSON.stringify(selectedStore));
+    else localStorage.removeItem(SELECTED_STORE_KEY);
+  }, [selectedStore]);
 
   const addToCart = (product: ProductWithFromPriceDto) => {
     setItems((prev) => {
@@ -62,7 +87,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const count = items.reduce((sum, i) => sum + i.quantity, 0);
 
   return (
-    <CartContext.Provider value={{ items, addToCart, removeFromCart, setQuantity, count }}>
+    <CartContext.Provider value={{ items, addToCart, removeFromCart, setQuantity, count, selectedStore, selectStore: setSelectedStore }}>
       {children}
     </CartContext.Provider>
   );

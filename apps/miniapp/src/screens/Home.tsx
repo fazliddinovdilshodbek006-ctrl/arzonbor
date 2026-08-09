@@ -14,6 +14,7 @@ import {
 import type { ProductWithFromPriceDto } from '@arzonbor/shared';
 import { api } from '../api.js';
 import { useCart } from '../state/CartContext.js';
+import { useCartFly } from '../state/CartFlyContext.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { formatSum } from '../i18n/format.js';
 import { ProductImage } from '../components/ProductImage.js';
@@ -32,6 +33,7 @@ export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch, onGoToP
   const [products, setProducts] = useState<ProductWithFromPriceDto[]>([]);
   const [productsLoading, setProductsLoading] = useState(true);
   const { addToCart } = useCart();
+  const { flyToCart } = useCartFly();
   const { t } = useLanguage();
 
   useEffect(() => {
@@ -103,7 +105,10 @@ export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch, onGoToP
                 </div>
               </div>
               <button
-                onClick={() => addToCart(p)}
+                onClick={(e) => {
+                  addToCart(p);
+                  flyToCart(e.currentTarget, p.imageUrl);
+                }}
                 style={{ width: '100%', height: 40, marginTop: 12, background: 'var(--color-primary)', color: 'var(--color-on-primary)', border: 'none', borderRadius: 12, fontWeight: 800, fontSize: 13 }}
               >
                 {t.common.addToCart}
