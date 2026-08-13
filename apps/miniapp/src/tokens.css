@@ -301,6 +301,36 @@ button {
   50% { opacity: 0; }
 }
 
+/* Custom scrollbar — replaces each browser/OS's own look with one consistent,
+   thin, brand-green bar everywhere the app scrolls. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-primary) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--color-primary);
+  border-radius: 999px;
+  border: none;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
