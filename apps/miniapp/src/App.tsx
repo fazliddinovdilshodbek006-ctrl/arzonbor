@@ -6,6 +6,7 @@ import { LanguageProvider, useLanguage } from './i18n/LanguageContext.js';
 import { LocationProvider, useLocation } from './state/LocationContext.js';
 import { ThemeProvider } from './state/ThemeContext.js';
 import { initTelegram } from './telegram.js';
+import { useScrollReset } from './hooks/useScrollReset.js';
 import { BottomTabBar, type MainTab } from './components/BottomTabBar.js';
 import { LanguageSelect } from './screens/LanguageSelect.js';
 import { Welcome } from './screens/Welcome.js';
@@ -39,6 +40,8 @@ function AppShell() {
   const [storesListOpen, setStoresListOpen] = useState(false);
   const [city, setCity] = useState(DEFAULT_CITY);
   const { sendPhoneOtp, loginWithPhone } = useAuth();
+
+  useScrollReset([screen.kind, screen.kind === 'onboarding' ? screen.step : null, tab, storesListOpen]);
 
   useEffect(() => {
     initTelegram();

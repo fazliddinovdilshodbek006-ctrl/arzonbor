@@ -4,6 +4,7 @@ import { ProgressDots } from '../components/ProgressDots.js';
 import { useTelegramBackButton } from '../telegram.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { LegalDocument, type LegalDocKind } from './LegalDocument.js';
+import { useScrollReset } from '../hooks/useScrollReset.js';
 
 function CheckboxRow({ label, checked, onOpen }: { label: string; checked: boolean; onOpen: () => void }) {
   return (
@@ -51,6 +52,8 @@ export function Terms({ onNext, onBack }: { onNext: () => void; onBack: () => vo
   const [openDoc, setOpenDoc] = useState<LegalDocKind | null>(null);
   const canContinue = acceptedTerms && acceptedPrivacy;
   const { t } = useLanguage();
+
+  useScrollReset([openDoc]);
 
   useTelegramBackButton(onBack, openDoc === null);
 

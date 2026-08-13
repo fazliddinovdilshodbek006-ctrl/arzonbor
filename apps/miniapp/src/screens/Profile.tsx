@@ -6,6 +6,7 @@ import { LANGUAGE_LABELS } from '../i18n/translations.js';
 import { LegalDocument, type LegalDocKind } from './LegalDocument.js';
 import { LanguagePicker } from '../components/LanguagePicker.js';
 import { useTheme } from '../state/ThemeContext.js';
+import { useScrollReset } from '../hooks/useScrollReset.js';
 
 export function Profile() {
   const { user, logout } = useAuth();
@@ -13,6 +14,8 @@ export function Profile() {
   const { theme, toggleTheme } = useTheme();
   const [openDoc, setOpenDoc] = useState<LegalDocKind | null>(null);
   const [languagePickerOpen, setLanguagePickerOpen] = useState(false);
+
+  useScrollReset([openDoc]);
 
   if (openDoc) {
     return <LegalDocument kind={openDoc} onBack={() => setOpenDoc(null)} />;
