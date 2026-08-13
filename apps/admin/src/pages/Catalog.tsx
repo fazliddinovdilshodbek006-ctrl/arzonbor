@@ -37,6 +37,9 @@ export function Catalog() {
   const [products, setProducts] = useState<ProductWithFromPriceDto[]>([]);
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState({ name: '', unit: '', imageUrl: '', isApproximate: false, category: '' as ProductCategoryId | '' });
+  const [backfilling, setBackfilling] = useState(false);
+  const [backfillResult, setBackfillResult] = useState<{ total: number; translated: number; failed: number } | null>(null);
+  const missingTranslations = products.filter((p) => !p.nameRu || !p.nameEn).length;
 
   const load = () => {
     api.getProducts().then(setProducts).catch(() => setProducts([]));
@@ -65,16 +68,42 @@ export function Catalog() {
     await api.updateProductTranslation(productId, { [field]: trimmed });
   };
 
+  const handleBackfill = async () => {
+    setBackfilling(true);
+    setBackfillResult(null);
+    try {
+      const result = await api.backfillProductTranslations();
+      setBackfillResult(result);
+      load();
+    } finally {
+      setBackfilling(false);
+    }
+  };
+
   return (
     <div className="main-content">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <h1 style={{ fontSize: 20, fontWeight: 900, margin: 0 }}>
           Katalog <span style={{ color: 'var(--color-muted)', fontWeight: 700, fontSize: 14 }}>· {products.length} ta</span>
         </h1>
-        <button className="btn btn-primary" onClick={() => setShowForm((v) => !v)}>
-          + Mahsulot qo'shish
-        </button>
+        <div style={{ display: 'flex', gap: 10 }}>
+          {missingTranslations > 0 && (
+            <button className="btn btn-secondary" onClick={handleBackfill} disabled={backfilling}>
+              {backfilling ? 'Tarjima qilinmoqda…' : `Tarjimalarni to'ldirish (${missingTranslations})`}
+            </button>
+          )}
+          <button className="btn btn-primary" onClick={() => setShowForm((v) => !v)}>
+            + Mahsulot qo'shish
+          </button>
+        </div>
       </div>
+
+      {backfillResult && (
+        <div className="card" style={{ padding: 14, fontSize: 13, fontWeight: 700 }}>
+          {backfillResult.translated} ta mahsulot tarjima qilindi
+          {backfillResult.failed > 0 ? `, ${backfillResult.failed} tasi muvaffaqiyatsiz (keyinroq qayta urinib ko'ring)` : ''}.
+        </div>
+      )}
 
       {showForm && (
         <form className="card" onSubmit={handleAdd} style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 10 }}>

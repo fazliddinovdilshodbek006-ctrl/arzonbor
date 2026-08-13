@@ -74,6 +74,8 @@ export const api = {
     request<ProductWithFromPriceDto>(`/products/${id}`, { method: 'PATCH', body: JSON.stringify({ category }) }),
   updateProductTranslation: (id: string, patch: Partial<{ nameRu: string | null; nameEn: string | null }>) =>
     request<ProductWithFromPriceDto>(`/products/${id}`, { method: 'PATCH', body: JSON.stringify(patch) }),
+  backfillProductTranslations: () =>
+    request<{ total: number; translated: number; failed: number }>('/products/backfill-translations', { method: 'POST' }),
   getProductPrices: (productId: string) =>
     request<{ storeId: string; storeName: string; amount: number }[]>(`/products/${productId}/prices`),
   putPriceMatrix: (entries: { productId: string; storeId: string; amount: number }[]) =>

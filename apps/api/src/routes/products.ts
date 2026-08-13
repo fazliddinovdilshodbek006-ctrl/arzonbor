@@ -105,4 +105,37 @@ export async function registerProductRoutes(app: FastifyInstance) {
       return product;
     },
   );
+
+  // One-click catch-up for products created before auto-translation existed
+  // (or where the AI Gateway was down/unbilled at creation time). Safe to
+  // call repeatedly — only touches products still missing a translation.
+  app.post('/products/backfill-translations', async (req, reply) => {
+    if (!(await requireAdmin(req, reply))) return;
+    const untranslated = await prisma.product.findMany({
+      where: { OR: [{ nameRu: null }, { nameEn: null }] },
+    });
+
+    const CONCURRENCY = 5;
+    let translated = 0;
+    let failed = 0;
+    for (let i = 0; i < untranslated.length; i += CONCURRENCY) {
+      const batch = untranslated.slice(i, i + CONCURRENCY);
+      await Promise.all(
+        batch.map(async (product) => {
+          const translation = await translateProductName(product.name);
+          if (!translation) {
+            failed += 1;
+            return;
+          }
+          await prisma.product.update({
+            where: { id: product.id },
+            data: { nameRu: translation.ru, nameEn: translation.en },
+          });
+          translated += 1;
+        }),
+      );
+    }
+
+    return { total: untranslated.length, translated, failed };
+  });
 }
