@@ -15,7 +15,7 @@ const translationSchema = z.object({
 export async function translateProductName(name: string): Promise<{ ru: string; en: string } | null> {
   try {
     const { object } = await generateObject({
-      model: 'anthropic/claude-haiku-4.5',
+      model: 'openai/gpt-5-mini',
       schema: translationSchema,
       prompt: `Translate this Uzbek grocery/goods product name into Russian and English. Keep it short and natural — how a shopper would actually search for or recognize this item, not a literal word-for-word translation. If the name is already a brand name or a loanword commonly used as-is, keep it as-is.\n\nProduct name (Uzbek): "${name}"`,
     });
