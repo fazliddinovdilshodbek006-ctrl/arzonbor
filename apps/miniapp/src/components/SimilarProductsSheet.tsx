@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
-import type { ProductWithFromPriceDto } from '@arzonbor/shared';
+import { localizedProductName, type ProductWithFromPriceDto } from '@arzonbor/shared';
 import { api } from '../api.js';
 import { useCart } from '../state/CartContext.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
@@ -16,7 +16,7 @@ interface SimilarProductsSheetProps {
 export function SimilarProductsSheet({ product, onClose }: SimilarProductsSheetProps) {
   const [similar, setSimilar] = useState<ProductWithFromPriceDto[] | null>(null);
   const { addToCart } = useCart();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   useEffect(() => {
     api
@@ -50,9 +50,9 @@ export function SimilarProductsSheet({ product, onClose }: SimilarProductsSheetP
           ) : (
             similar.map((p) => (
               <div key={p.id} className="card" style={{ padding: 12, display: 'flex', gap: 12, alignItems: 'center' }}>
-                <ProductImage src={p.imageUrl} alt={p.name} isApproximate={p.isApproximate} size={52} radius={12} />
+                <ProductImage src={p.imageUrl} alt={localizedProductName(p, language)} isApproximate={p.isApproximate} size={52} radius={12} />
                 <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: 13, fontWeight: 800 }}>{p.name}</div>
+                  <div style={{ fontSize: 13, fontWeight: 800 }}>{localizedProductName(p, language)}</div>
                   <div style={{ fontSize: 13, fontWeight: 900, marginTop: 2 }}>
                     {p.fromPrice ? t.common.fromPrice(formatSum(p.fromPrice)) : t.common.noPrice}
                   </div>

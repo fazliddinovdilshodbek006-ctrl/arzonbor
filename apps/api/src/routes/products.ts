@@ -1,29 +1,26 @@
 import type { FastifyInstance } from 'fastify';
+import type { Product } from '@prisma/client';
 import type { ProductCategoryId } from '@arzonbor/shared';
 import { guessProductCategory } from '@arzonbor/shared';
 import { prisma } from '../db.js';
 import { requireAdmin } from '../auth/middleware.js';
 import { databasePriceSource } from '../pricing/priceSource.js';
+import { translateProductName } from '../ai/translateProductName.js';
 
-async function withFromPrice(
-  productId: string,
-  name: string,
-  unit: string,
-  imageUrl: string | null,
-  isApproximate: boolean,
-  category: ProductCategoryId,
-) {
+async function withFromPrice(product: Product) {
   const prices = await prisma.price.findMany({
-    where: { productId },
+    where: { productId: product.id },
     orderBy: { amount: 'asc' },
   });
   return {
-    id: productId,
-    name,
-    unit,
-    imageUrl,
-    isApproximate,
-    category,
+    id: product.id,
+    name: product.name,
+    nameRu: product.nameRu,
+    nameEn: product.nameEn,
+    unit: product.unit,
+    imageUrl: product.imageUrl,
+    isApproximate: product.isApproximate,
+    category: product.category,
     fromPrice: prices[0]?.amount ?? null,
     currency: prices[0]?.currency ?? 'UZS',
     storeCount: prices.length,
@@ -33,7 +30,7 @@ async function withFromPrice(
 export async function registerProductRoutes(app: FastifyInstance) {
   app.get('/products', async () => {
     const products = await prisma.product.findMany({ orderBy: { createdAt: 'desc' } });
-    return Promise.all(products.map((p) => withFromPrice(p.id, p.name, p.unit, p.imageUrl, p.isApproximate, p.category)));
+    return Promise.all(products.map(withFromPrice));
   });
 
   app.get<{ Querystring: { q?: string } }>('/products/search', async (req) => {
@@ -44,7 +41,7 @@ export async function registerProductRoutes(app: FastifyInstance) {
       orderBy: { name: 'asc' },
       take: 20,
     });
-    return Promise.all(products.map((p) => withFromPrice(p.id, p.name, p.unit, p.imageUrl, p.isApproximate, p.category)));
+    return Promise.all(products.map(withFromPrice));
   });
 
   app.get<{ Params: { id: string } }>('/products/:id/prices', async (req) => {
@@ -72,19 +69,40 @@ export async function registerProductRoutes(app: FastifyInstance) {
     async (req, reply) => {
       if (!(await requireAdmin(req, reply))) return;
       const { name, unit, imageUrl, isApproximate, category } = req.body;
+      const translation = await translateProductName(name);
       const product = await prisma.product.create({
-        data: { name, unit, imageUrl, isApproximate: isApproximate ?? false, category: category ?? guessProductCategory(name) },
+        data: {
+          name,
+          unit,
+          imageUrl,
+          isApproximate: isApproximate ?? false,
+          category: category ?? guessProductCategory(name),
+          nameRu: translation?.ru ?? null,
+          nameEn: translation?.en ?? null,
+        },
       });
       reply.code(201);
       return product;
     },
   );
 
-  app.patch<{ Params: { id: string }; Body: { category?: ProductCategoryId } }>('/products/:id', async (req, reply) => {
-    if (!(await requireAdmin(req, reply))) return;
-    const { category } = req.body;
-    if (!category) return reply.code(400).send({ error: 'category is required' });
-    const product = await prisma.product.update({ where: { id: req.params.id }, data: { category } });
-    return product;
-  });
+  app.patch<{ Params: { id: string }; Body: { category?: ProductCategoryId; nameRu?: string | null; nameEn?: string | null } }>(
+    '/products/:id',
+    async (req, reply) => {
+      if (!(await requireAdmin(req, reply))) return;
+      const { category, nameRu, nameEn } = req.body;
+      if (category === undefined && nameRu === undefined && nameEn === undefined) {
+        return reply.code(400).send({ error: 'category, nameRu, or nameEn is required' });
+      }
+      const product = await prisma.product.update({
+        where: { id: req.params.id },
+        data: {
+          ...(category !== undefined ? { category } : {}),
+          ...(nameRu !== undefined ? { nameRu } : {}),
+          ...(nameEn !== undefined ? { nameEn } : {}),
+        },
+      });
+      return product;
+    },
+  );
 }

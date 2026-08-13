@@ -62,6 +62,11 @@ model Store {
 model Product {
   id            String     @id @default(cuid())
   name          String
+  // Auto-translated from `name` (the Uzbek source of truth) via AI Gateway
+  // when a product is created/renamed — see src/ai/translateProductName.ts.
+  // Null until translation succeeds; the frontend falls back to `name`.
+  nameRu        String?
+  nameEn        String?
   unit          String
   imageUrl      String?
   // Produce/bulk items (fruit, vegetables) where price/quality can vary by

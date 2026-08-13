@@ -4,10 +4,11 @@ import { useCart } from '../state/CartContext.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { formatSum } from '../i18n/format.js';
 import { ProductImage } from '../components/ProductImage.js';
+import { localizedProductName } from '@arzonbor/shared';
 
 export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => void; onOpenStoresList: () => void }) {
   const { items, removeFromCart, setQuantity, count, selectedStore } = useCart();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [deselected, setDeselected] = useState<Record<string, boolean>>({});
 
   const isSelected = (productId: string) => !deselected[productId];
@@ -63,9 +64,9 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
               >
                 {selected && <Check size={14} color="var(--color-on-primary)" strokeWidth={3} />}
               </button>
-              <ProductImage src={product.imageUrl} alt={product.name} isApproximate={product.isApproximate} size={52} radius={12} />
+              <ProductImage src={product.imageUrl} alt={localizedProductName(product, language)} isApproximate={product.isApproximate} size={52} radius={12} />
               <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontSize: 14, fontWeight: 800, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{product.name}</div>
+                <div style={{ fontSize: 14, fontWeight: 800, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{localizedProductName(product, language)}</div>
                 <div style={{ fontSize: 12, color: 'var(--color-muted)', marginTop: 2 }}>
                   {product.fromPrice ? `${formatSum(product.fromPrice)} ${t.common.currency}` : '—'}
                 </div>

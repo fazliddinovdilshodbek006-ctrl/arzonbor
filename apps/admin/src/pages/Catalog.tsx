@@ -8,6 +8,31 @@ import { api } from '../api.js';
  * Do'konlar. It's necessary functionally: Narxlar matritsasi needs products
  * to price, and there was no other way to add one.
  */
+function TranslationInput({
+  value,
+  placeholder,
+  onSave,
+}: {
+  value: string | null;
+  placeholder: string;
+  onSave: (value: string) => void;
+}) {
+  const [draft, setDraft] = useState(value ?? '');
+
+  useEffect(() => setDraft(value ?? ''), [value]);
+
+  return (
+    <input
+      className="input"
+      style={{ padding: '4px 8px', fontSize: 12, width: 130 }}
+      placeholder={placeholder}
+      value={draft}
+      onChange={(e) => setDraft(e.target.value)}
+      onBlur={() => onSave(draft)}
+    />
+  );
+}
+
 export function Catalog() {
   const [products, setProducts] = useState<ProductWithFromPriceDto[]>([]);
   const [showForm, setShowForm] = useState(false);
@@ -30,6 +55,14 @@ export function Catalog() {
   const handleCategoryChange = async (productId: string, category: ProductCategoryId) => {
     setProducts((prev) => prev.map((p) => (p.id === productId ? { ...p, category } : p)));
     await api.updateProductCategory(productId, category);
+  };
+
+  const handleTranslationBlur = async (productId: string, field: 'nameRu' | 'nameEn', value: string) => {
+    const trimmed = value.trim() || null;
+    const current = products.find((p) => p.id === productId);
+    if (!current || current[field] === trimmed) return;
+    setProducts((prev) => prev.map((p) => (p.id === productId ? { ...p, [field]: trimmed } : p)));
+    await api.updateProductTranslation(productId, { [field]: trimmed });
   };
 
   return (
@@ -80,6 +113,8 @@ export function Catalog() {
           <thead>
             <tr>
               <th>Mahsulot</th>
+              <th>Ruscha nomi</th>
+              <th>Inglizcha nomi</th>
               <th>O'lchov</th>
               <th>Eng arzon narx</th>
               <th>Do'konlar soni</th>
@@ -91,6 +126,20 @@ export function Catalog() {
             {products.map((p) => (
               <tr key={p.id}>
                 <td>{p.name}</td>
+                <td>
+                  <TranslationInput
+                    value={p.nameRu}
+                    placeholder="Tarjima kutilmoqda…"
+                    onSave={(value) => handleTranslationBlur(p.id, 'nameRu', value)}
+                  />
+                </td>
+                <td>
+                  <TranslationInput
+                    value={p.nameEn}
+                    placeholder="Tarjima kutilmoqda…"
+                    onSave={(value) => handleTranslationBlur(p.id, 'nameEn', value)}
+                  />
+                </td>
                 <td>{p.unit}</td>
                 <td>{p.fromPrice ? `${p.fromPrice.toLocaleString('uz-UZ')} so'm` : '—'}</td>
                 <td>{p.storeCount}</td>

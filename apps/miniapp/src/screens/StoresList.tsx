@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, Clock, List, Map as MapIcon, MapPin, Navigation, Search as SearchIcon } from 'lucide-react';
-import { getRegionCenter, type ProductPriceDto, type StoreDto } from '@arzonbor/shared';
+import { getRegionCenter, localizedProductName, type ProductPriceDto, type StoreDto } from '@arzonbor/shared';
 import { api } from '../api.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { formatSum } from '../i18n/format.js';
@@ -33,7 +33,7 @@ export function StoresList({ cityId, onBack }: StoresListProps) {
   const [view, setView] = useState<'list' | 'map'>('list');
   const [sortMode, setSortMode] = useState<'nearest' | 'cheapest'>('nearest');
   const [openNowOnly, setOpenNowOnly] = useState(false);
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { coords } = useLocation();
   const { items: cartItems, selectStore } = useCart();
   const [pricesByProduct, setPricesByProduct] = useState<Record<string, ProductPriceDto[]>>({});
@@ -242,11 +242,12 @@ export function StoresList({ cityId, onBack }: StoresListProps) {
                         <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 12, paddingTop: 12, borderTop: '1px dashed var(--color-border-alt)' }}>
                           {option.items.map((item) => {
                             const product = productsById.get(item.productId);
+                            const displayName = product ? localizedProductName(product, language) : item.productName;
                             return (
                               <div key={item.productId} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                                <ProductImage src={product?.imageUrl ?? null} alt={item.productName} size={40} radius={9} />
+                                <ProductImage src={product?.imageUrl ?? null} alt={displayName} size={40} radius={9} />
                                 <div style={{ flex: 1, minWidth: 0 }}>
-                                  <div style={{ fontSize: 12.5, fontWeight: 800, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.productName}</div>
+                                  <div style={{ fontSize: 12.5, fontWeight: 800, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{displayName}</div>
                                   <div style={{ fontSize: 11, color: 'var(--color-muted)', fontWeight: 700, marginTop: 2 }}>
                                     {item.quantity} x {formatSum(item.amount)}
                                   </div>

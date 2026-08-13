@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowUp, SlidersHorizontal, Search as SearchIcon, TriangleAlert } from 'lucide-react';
-import type { ProductWithFromPriceDto, StoreDto } from '@arzonbor/shared';
+import { localizedProductName, type ProductWithFromPriceDto, type StoreDto } from '@arzonbor/shared';
 import { api } from '../api.js';
 import { useCart } from '../state/CartContext.js';
 import { useCartFly } from '../state/CartFlyContext.js';
@@ -22,7 +22,7 @@ export function Search() {
   const [similarProductsFor, setSimilarProductsFor] = useState<ProductWithFromPriceDto | null>(null);
   const { addToCart } = useCart();
   const { flyToCart } = useCartFly();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const typedPlaceholder = useTypewriter(t.search.examples, query.length === 0 && !focused);
 
@@ -165,9 +165,9 @@ export function Search() {
           {visibleResults.map((p) => (
             <div key={p.id} className="card" style={{ padding: 14 }}>
               <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
-                <ProductImage src={p.imageUrl} alt={p.name} isApproximate={p.isApproximate} size={56} radius={12} />
+                <ProductImage src={p.imageUrl} alt={localizedProductName(p, language)} isApproximate={p.isApproximate} size={56} radius={12} />
                 <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: 14, fontWeight: 800 }}>{p.name}</div>
+                  <div style={{ fontSize: 14, fontWeight: 800 }}>{localizedProductName(p, language)}</div>
                   <div style={{ fontSize: 12, color: 'var(--color-muted)', marginTop: 2 }}>
                     {t.search.storesCount(p.storeCount)}
                   </div>

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Check, Globe } from 'lucide-react';
 import { UzbekistanFlag, RussiaFlag, UkFlag } from '../components/Flags.js';
 import { ProgressDots } from '../components/ProgressDots.js';
-import type { Language } from '../i18n/translations.js';
+import { translations, type Language } from '../i18n/translations.js';
 
 const OPTIONS: { id: Language; label: string; Flag: typeof UzbekistanFlag }[] = [
   { id: 'uz', label: "O'zbekcha", Flag: UzbekistanFlag },
@@ -60,7 +60,7 @@ export function LanguageSelect({ onContinue }: { onContinue: (lang: Language) =>
       <ProgressDots total={4} activeIndex={0} />
       <div style={{ padding: '0 20px 26px' }}>
         <button className="btn btn-primary" onClick={() => onContinue(selected)}>
-          Davom etish
+          {translations[selected].onboarding.language.continue}
         </button>
       </div>
     </div>

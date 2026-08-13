@@ -11,7 +11,7 @@ import {
   Store,
   Scale,
 } from 'lucide-react';
-import type { ProductWithFromPriceDto } from '@arzonbor/shared';
+import { localizedProductName, type ProductWithFromPriceDto } from '@arzonbor/shared';
 import { api } from '../api.js';
 import { useCart } from '../state/CartContext.js';
 import { useCartFly } from '../state/CartFlyContext.js';
@@ -34,7 +34,7 @@ export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch, onGoToP
   const [productsLoading, setProductsLoading] = useState(true);
   const { addToCart } = useCart();
   const { flyToCart } = useCartFly();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   useEffect(() => {
     api.getProducts()
@@ -98,8 +98,8 @@ export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch, onGoToP
           {!productsLoading && products.map((p) => (
             <div key={p.id} style={{ width: 168, flex: 'none', display: 'flex', flexDirection: 'column', background: 'var(--color-surface)', borderRadius: 20, padding: 14 }}>
               <div style={{ flex: 1 }}>
-                <ProductImage src={p.imageUrl} alt={p.name} isApproximate={p.isApproximate} width={140} height={168} radius={14} />
-                <div style={{ fontSize: 14, fontWeight: 800, marginTop: 12, lineHeight: 1.3, minHeight: 36 }}>{p.name}</div>
+                <ProductImage src={p.imageUrl} alt={localizedProductName(p, language)} isApproximate={p.isApproximate} width={140} height={168} radius={14} />
+                <div style={{ fontSize: 14, fontWeight: 800, marginTop: 12, lineHeight: 1.3, minHeight: 36 }}>{localizedProductName(p, language)}</div>
                 <div style={{ fontSize: 15, fontWeight: 900, marginTop: 8 }}>
                   {p.fromPrice ? t.common.fromPrice(formatSum(p.fromPrice)) : t.common.noPrice}
                 </div>

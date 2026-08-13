@@ -32,10 +32,21 @@ export interface StoreDto {
 export interface ProductDto {
   id: string;
   name: string;
+  // Auto-translated from `name`; null until translation succeeds (or the
+  // product predates the translation feature) — see localizedProductName().
+  nameRu: string | null;
+  nameEn: string | null;
   unit: string;
   imageUrl: string | null;
   isApproximate: boolean;
   category: ProductCategoryId;
+}
+
+/** Product name in the given app language, falling back to the Uzbek source name if not yet translated. */
+export function localizedProductName(product: Pick<ProductDto, 'name' | 'nameRu' | 'nameEn'>, language: 'uz' | 'ru' | 'en'): string {
+  if (language === 'ru') return product.nameRu ?? product.name;
+  if (language === 'en') return product.nameEn ?? product.name;
+  return product.name;
 }
 
 export interface ProductPriceDto {
