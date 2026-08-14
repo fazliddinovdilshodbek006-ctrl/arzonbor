@@ -17,6 +17,7 @@ export async function translateProductName(name: string): Promise<{ ru: string; 
     const { object } = await generateObject({
       model: 'openai/gpt-5-mini',
       schema: translationSchema,
+      maxRetries: 1,
       prompt: `Translate this Uzbek grocery/goods product name into Russian and English. Keep it short and natural — how a shopper would actually search for or recognize this item, not a literal word-for-word translation. If the name is already a brand name or a loanword commonly used as-is, keep it as-is.\n\nProduct name (Uzbek): "${name}"`,
     });
     return object;

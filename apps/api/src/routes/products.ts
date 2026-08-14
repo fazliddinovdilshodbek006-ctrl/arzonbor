@@ -109,31 +109,31 @@ export async function registerProductRoutes(app: FastifyInstance) {
   // One-click catch-up for products created before auto-translation existed
   // (or where the AI Gateway was down/unbilled at creation time). Safe to
   // call repeatedly — only touches products still missing a translation.
+  //
+  // Sequential with a spacing delay, not concurrent: the free AI Gateway
+  // tier rate-limits aggressively, and firing several requests at once (each
+  // internally retrying) blew through it almost immediately in production.
   app.post('/products/backfill-translations', async (req, reply) => {
     if (!(await requireAdmin(req, reply))) return;
     const untranslated = await prisma.product.findMany({
       where: { OR: [{ nameRu: null }, { nameEn: null }] },
     });
 
-    const CONCURRENCY = 5;
+    const DELAY_MS = 2500;
     let translated = 0;
     let failed = 0;
-    for (let i = 0; i < untranslated.length; i += CONCURRENCY) {
-      const batch = untranslated.slice(i, i + CONCURRENCY);
-      await Promise.all(
-        batch.map(async (product) => {
-          const translation = await translateProductName(product.name);
-          if (!translation) {
-            failed += 1;
-            return;
-          }
-          await prisma.product.update({
-            where: { id: product.id },
-            data: { nameRu: translation.ru, nameEn: translation.en },
-          });
-          translated += 1;
-        }),
-      );
+    for (const product of untranslated) {
+      const translation = await translateProductName(product.name);
+      if (!translation) {
+        failed += 1;
+      } else {
+        await prisma.product.update({
+          where: { id: product.id },
+          data: { nameRu: translation.ru, nameEn: translation.en },
+        });
+        translated += 1;
+      }
+      await new Promise((resolve) => setTimeout(resolve, DELAY_MS));
     }
 
     return { total: untranslated.length, translated, failed };
