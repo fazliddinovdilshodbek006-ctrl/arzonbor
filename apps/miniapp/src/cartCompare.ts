@@ -102,45 +102,51 @@ export function groupSplitByStore(breakdown: SplitBreakdownItem[]): StoreGroup[]
   return [...byStore.values()];
 }
 
-export interface StoreOption {
+export interface StoreComparisonRow {
   storeId: string;
   storeName: string;
-  items: SplitBreakdownItem[];
+  /** Price per product at this store, or null when this store doesn't carry it. */
+  priceByProductId: Record<string, number | null>;
+  /** Sum of the items this store actually carries (not the full cart if coverage is partial). */
   total: number;
+  availableCount: number;
 }
 
 /**
- * Every store that carries the whole cart, each with what the whole cart
- * would cost there — for a "pick one store and buy it all there" picker
- * (as opposed to computeCartComparison's optimal per-item split).
+ * One row per store that carries at least one cart item (unlike
+ * computeStoreOptions, which drops any store that doesn't cover the whole
+ * basket) — powers the "Do'kon tanlash" comparison table, where partial
+ * coverage is shown as an availability count (e.g. "2/3") rather than
+ * hiding the store outright.
  */
-export function computeStoreOptions(
+export function computeStoreComparisonTable(
   items: CartLine[],
   pricesByProduct: Record<string, ProductPriceDto[]>,
-): StoreOption[] {
+): StoreComparisonRow[] {
   const withPrices = items.filter((i) => (pricesByProduct[i.product.id] ?? []).length > 0);
   if (withPrices.length === 0) return [];
 
   const allStoreIds = new Set<string>();
   withPrices.forEach((i) => pricesByProduct[i.product.id].forEach((p) => allStoreIds.add(p.storeId)));
 
-  const options: StoreOption[] = [];
+  const rows: StoreComparisonRow[] = [];
   for (const storeId of allStoreIds) {
-    const lineItems: SplitBreakdownItem[] = [];
+    const priceByProductId: Record<string, number | null> = {};
     let total = 0;
-    let coversAll = true;
+    let availableCount = 0;
     let storeName = '';
     for (const i of withPrices) {
       const match = pricesByProduct[i.product.id].find((p) => p.storeId === storeId);
-      if (!match) {
-        coversAll = false;
-        break;
+      if (match) {
+        storeName = match.storeName;
+        priceByProductId[i.product.id] = match.amount;
+        total += match.amount * i.quantity;
+        availableCount += 1;
+      } else {
+        priceByProductId[i.product.id] = null;
       }
-      storeName = match.storeName;
-      total += match.amount * i.quantity;
-      lineItems.push({ productId: i.product.id, productName: i.product.name, storeId, storeName: match.storeName, amount: match.amount, quantity: i.quantity });
     }
-    if (coversAll) options.push({ storeId, storeName, items: lineItems, total });
+    rows.push({ storeId, storeName, priceByProductId, total, availableCount });
   }
-  return options;
+  return rows;
 }

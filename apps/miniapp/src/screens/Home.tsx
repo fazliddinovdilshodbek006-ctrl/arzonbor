@@ -74,11 +74,11 @@ export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch, onGoToP
           slides={[...t.home.bannersPrimary, ...t.home.bannersSecondary].map((b, i) => ({
             ...b,
             gradient: [
-              'linear-gradient(135deg, #149E6B, #0F7C55)',
-              'linear-gradient(135deg, #F0A73D, #D6862A)',
-              'linear-gradient(135deg, #22C58B, #149E6B)',
+              'linear-gradient(135deg, #2F6B4F, #245740)',
+              'linear-gradient(135deg, #F5B93C, #D6952A)',
+              'linear-gradient(135deg, #4E9B76, #2F6B4F)',
               'linear-gradient(135deg, #E8933A, #C9701F)',
-              'linear-gradient(135deg, #0F7C55, #0B5E41)',
+              'linear-gradient(135deg, #245740, #16332A)',
               'linear-gradient(135deg, #2B2D30, #17181A)',
             ][i % 6],
             Icon: [SearchIcon, ShoppingBasket, ShieldCheck, Scale, MapPin, Sparkles][i % 6],
@@ -100,7 +100,7 @@ export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch, onGoToP
               <div style={{ flex: 1 }}>
                 <ProductImage src={p.imageUrl} alt={localizedProductName(p, language)} isApproximate={p.isApproximate} width={140} height={168} radius={14} />
                 <div style={{ fontSize: 14, fontWeight: 800, marginTop: 12, lineHeight: 1.3, minHeight: 36 }}>{localizedProductName(p, language)}</div>
-                <div style={{ fontSize: 15, fontWeight: 900, marginTop: 8 }}>
+                <div style={{ fontSize: 15, fontWeight: 900, marginTop: 8, color: p.fromPrice ? 'var(--color-primary)' : 'var(--color-muted)' }}>
                   {p.fromPrice ? t.common.fromPrice(formatSum(p.fromPrice)) : t.common.noPrice}
                 </div>
               </div>

@@ -1,6 +1,21 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowUp, SlidersHorizontal, Search as SearchIcon, TriangleAlert } from 'lucide-react';
-import { localizedProductName, type ProductWithFromPriceDto, type StoreDto } from '@arzonbor/shared';
+import {
+  ArrowUp,
+  Beef,
+  Candy,
+  Carrot,
+  ChevronLeft,
+  Croissant,
+  CupSoda,
+  Milk,
+  SlidersHorizontal,
+  Search as SearchIcon,
+  SprayCan,
+  TriangleAlert,
+  Wheat,
+  type LucideIcon,
+} from 'lucide-react';
+import { PRODUCT_CATEGORIES, productCategoryLabel, type ProductCategoryId, localizedProductName, type ProductWithFromPriceDto, type StoreDto } from '@arzonbor/shared';
 import { api } from '../api.js';
 import { useCart } from '../state/CartContext.js';
 import { useCartFly } from '../state/CartFlyContext.js';
@@ -11,10 +26,22 @@ import { FilterSheet, EMPTY_FILTERS, countActiveFilters, type SearchFilters } fr
 import { SimilarProductsSheet } from '../components/SimilarProductsSheet.js';
 import { useTypewriter } from '../hooks/useTypewriter.js';
 
+const CATEGORY_ICONS: Record<ProductCategoryId, LucideIcon> = {
+  MEVA_SABZAVOT: Carrot,
+  SUT_TUXUM: Milk,
+  NON: Croissant,
+  YORMA_DON: Wheat,
+  ICHIMLIK: CupSoda,
+  MAISHIY_KIMYO: SprayCan,
+  GOSHT_KOLBASA: Beef,
+  SHIRINLIK_GAZAK: Candy,
+};
+
 export function Search() {
   const [query, setQuery] = useState('');
   const [focused, setFocused] = useState(false);
   const [results, setResults] = useState<ProductWithFromPriceDto[]>([]);
+  const [allProducts, setAllProducts] = useState<ProductWithFromPriceDto[]>([]);
   const [stores, setStores] = useState<StoreDto[]>([]);
   const [storePricesByProduct, setStorePricesByProduct] = useState<Record<string, string[]>>({});
   const [filters, setFilters] = useState<SearchFilters>(EMPTY_FILTERS);
@@ -28,6 +55,7 @@ export function Search() {
 
   useEffect(() => {
     api.getStores().then(setStores).catch(() => setStores([]));
+    api.getProducts().then(setAllProducts).catch(() => setAllProducts([]));
   }, []);
 
   useEffect(() => {
@@ -42,14 +70,20 @@ export function Search() {
     return () => clearTimeout(timer);
   }, [query]);
 
-  // Store filter needs per-store price data, which search results don't
+  const isSearching = query.trim().length >= 3;
+  // Browsing a category tile (no typed query) reuses the products already
+  // fetched for the grid's counts instead of hitting the search endpoint.
+  const baseList = isSearching ? results : filters.categoryIds.length > 0 ? allProducts : [];
+  const showResults = isSearching || filters.categoryIds.length > 0;
+
+  // Store filter needs per-store price data, which product lists don't
   // carry (only the aggregate fromPrice) — fetch it lazily, only for the
   // products currently shown, only once a store filter is actually active.
   useEffect(() => {
-    if (filters.storeIds.length === 0 || results.length === 0) return;
+    if (filters.storeIds.length === 0 || baseList.length === 0) return;
     let cancelled = false;
     Promise.all(
-      results.map((p) =>
+      baseList.map((p) =>
         api
           .getProductPrices(p.id)
           .then((prices) => [p.id, prices.map((price) => price.storeId)] as const)
@@ -61,12 +95,25 @@ export function Search() {
     return () => {
       cancelled = true;
     };
-  }, [filters.storeIds, results]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filters.storeIds, baseList]);
 
   const activeFilterCount = countActiveFilters(filters);
 
+  const categoryCounts = useMemo(() => {
+    const counts = new Map<ProductCategoryId, number>();
+    for (const p of allProducts) counts.set(p.category, (counts.get(p.category) ?? 0) + 1);
+    return counts;
+  }, [allProducts]);
+
+  const selectedCategory = filters.categoryIds.length === 1 ? filters.categoryIds[0] : null;
+
+  const toggleCategoryTile = (id: ProductCategoryId) => {
+    setFilters((prev) => ({ ...prev, categoryIds: prev.categoryIds[0] === id ? [] : [id] }));
+  };
+
   const visibleResults = useMemo(() => {
-    let list = results.filter((p) => {
+    let list = baseList.filter((p) => {
       if (filters.minPrice != null && (p.fromPrice == null || p.fromPrice < filters.minPrice)) return false;
       if (filters.maxPrice != null && (p.fromPrice == null || p.fromPrice > filters.maxPrice)) return false;
       if (filters.storeIds.length > 0) {
@@ -78,7 +125,7 @@ export function Search() {
     });
     list = [...list].sort((a, b) => (a.fromPrice ?? Infinity) - (b.fromPrice ?? Infinity));
     return list;
-  }, [results, filters, storePricesByProduct]);
+  }, [baseList, filters, storePricesByProduct]);
 
   return (
     <div className="screen" style={{ background: 'var(--color-page-bg)' }}>
@@ -90,6 +137,7 @@ export function Search() {
             onChange={(e) => setQuery(e.target.value)}
             onFocus={() => setFocused(true)}
             onBlur={() => setFocused(false)}
+            aria-label={t.search.placeholder}
             style={{ border: 'none', outline: 'none', background: 'none', fontSize: 15, flex: 1, color: 'var(--color-ink)' }}
           />
           {query.length === 0 && (
@@ -104,32 +152,47 @@ export function Search() {
         </div>
       </div>
 
-      {query.trim().length < 3 ? (
-        <div style={{ flex: 1, padding: '20px 24px 0', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          <ArrowUp size={34} color="var(--color-primary)" strokeWidth={2.6} className="arrow-hint" style={{ alignSelf: 'flex-start', marginLeft: 10, marginBottom: 8 }} />
-          <div className="icon-tile" style={{ width: 96, height: 96, borderRadius: '50%' }}>
-            <SearchIcon size={38} />
-          </div>
-          <h2 style={{ fontSize: 22, fontWeight: 900, margin: '18px 0 10px' }}>{t.search.title}</h2>
-          <p style={{ fontSize: 14, color: 'var(--color-muted)', lineHeight: 1.5 }}>
+      {!showResults ? (
+        <div style={{ flex: 1, padding: '18px 20px 20px', display: 'flex', flexDirection: 'column' }}>
+          <ArrowUp size={30} color="var(--color-primary)" strokeWidth={2.6} className="arrow-hint" style={{ marginLeft: 6, marginBottom: 10 }} />
+          <h2 style={{ fontSize: 20, fontWeight: 900, margin: '0 0 4px' }}>{t.search.title}</h2>
+          <p style={{ fontSize: 13.5, color: 'var(--color-muted)', lineHeight: 1.5, margin: '0 0 20px' }}>
             {t.search.body}
           </p>
-          <div style={{ fontWeight: 800, fontSize: 14, color: 'var(--color-muted-dark)', marginTop: 16 }}>{t.search.examplesLabel}</div>
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'center', marginTop: 12 }}>
-            {t.search.examples.map((ex) => (
-              <button
-                key={ex}
-                onClick={() => setQuery(ex)}
-                className="pill"
-                style={{ background: 'var(--color-surface)', border: '1.5px solid var(--color-border-strong)', padding: '11px 16px', fontWeight: 800, fontSize: 13, color: 'var(--color-ink)', display: 'flex', alignItems: 'center', gap: 6 }}
-              >
-                <SearchIcon size={13} color="var(--color-primary)" /> {ex}
-              </button>
-            ))}
+          <div style={{ fontSize: 16, fontWeight: 900, marginBottom: 12 }}>{t.search.categoriesTitle}</div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+            {PRODUCT_CATEGORIES.map((c) => {
+              const Icon = CATEGORY_ICONS[c.id];
+              const count = categoryCounts.get(c.id) ?? 0;
+              return (
+                <button
+                  key={c.id}
+                  onClick={() => toggleCategoryTile(c.id)}
+                  className="card"
+                  style={{ display: 'flex', alignItems: 'center', gap: 10, padding: 12, textAlign: 'left', border: '1.5px solid var(--color-border)' }}
+                >
+                  <div className="icon-tile" style={{ width: 40, height: 40, borderRadius: 12, flex: 'none' }}>
+                    <Icon size={19} />
+                  </div>
+                  <div style={{ minWidth: 0 }}>
+                    <div style={{ fontSize: 12.5, fontWeight: 800, lineHeight: 1.25 }}>{productCategoryLabel(c.id, language)}</div>
+                    <div style={{ fontSize: 11, color: 'var(--color-muted)', marginTop: 2 }}>{t.search.categoryCount(count)}</div>
+                  </div>
+                </button>
+              );
+            })}
           </div>
         </div>
       ) : (
         <div style={{ flex: 1, padding: '12px 20px 20px', display: 'flex', flexDirection: 'column', gap: 10 }}>
+          {!isSearching && selectedCategory && (
+            <button
+              onClick={() => toggleCategoryTile(selectedCategory)}
+              style={{ display: 'flex', alignItems: 'center', gap: 6, background: 'none', border: 'none', padding: 0, alignSelf: 'flex-start', color: 'var(--color-muted-dark)', fontWeight: 800, fontSize: 13 }}
+            >
+              <ChevronLeft size={16} /> {productCategoryLabel(selectedCategory, language)}
+            </button>
+          )}
           <div style={{ display: 'flex', gap: 8 }}>
             <div
               className="pill"
@@ -171,7 +234,7 @@ export function Search() {
                   <div style={{ fontSize: 12, color: 'var(--color-muted)', marginTop: 2 }}>
                     {t.search.storesCount(p.storeCount)}
                   </div>
-                  <div style={{ fontSize: 14, fontWeight: 900, marginTop: 4 }}>
+                  <div style={{ fontSize: 14, fontWeight: 900, marginTop: 4, color: p.fromPrice ? 'var(--color-primary)' : 'var(--color-muted)' }}>
                     {p.fromPrice ? t.common.fromPrice(formatSum(p.fromPrice)) : t.common.noPrice}
                   </div>
                 </div>
