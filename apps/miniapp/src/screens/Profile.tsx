@@ -4,6 +4,7 @@ import { useAuth } from '../state/AuthContext.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { LANGUAGE_LABELS } from '../i18n/translations.js';
 import { LegalDocument, type LegalDocKind } from './LegalDocument.js';
+import { PhotoCredits } from './PhotoCredits.js';
 import { LanguagePicker } from '../components/LanguagePicker.js';
 import { useTheme } from '../state/ThemeContext.js';
 import { useScrollReset } from '../hooks/useScrollReset.js';
@@ -13,9 +14,14 @@ export function Profile({ onConnectPhone }: { onConnectPhone: () => void }) {
   const { language, t } = useLanguage();
   const { theme, toggleTheme } = useTheme();
   const [openDoc, setOpenDoc] = useState<LegalDocKind | null>(null);
+  const [creditsOpen, setCreditsOpen] = useState(false);
   const [languagePickerOpen, setLanguagePickerOpen] = useState(false);
 
-  useScrollReset([openDoc]);
+  useScrollReset([openDoc, creditsOpen]);
+
+  if (creditsOpen) {
+    return <PhotoCredits onBack={() => setCreditsOpen(false)} />;
+  }
 
   if (openDoc) {
     return <LegalDocument kind={openDoc} onBack={() => setOpenDoc(null)} />;
@@ -102,6 +108,13 @@ export function Profile({ onConnectPhone }: { onConnectPhone: () => void }) {
             </button>
           )}
         </div>
+        {/* Required credit for the openly licensed product photos — kept small and out of the way. */}
+        <button
+          onClick={() => setCreditsOpen(true)}
+          style={{ display: 'block', margin: '22px auto 0', background: 'none', border: 'none', padding: 4, fontSize: 11.5, color: 'var(--color-muted)', textDecoration: 'underline' }}
+        >
+          {t.profile.photoCreditsLink}
+        </button>
       </div>
       {languagePickerOpen && <LanguagePicker onClose={() => setLanguagePickerOpen(false)} />}
     </div>
