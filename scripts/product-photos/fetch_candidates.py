@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'candidates')
 API = 'https://commons.wikimedia.org/w/api.php'
 UA = 'ArzonBorImageBot/1.0 (https://github.com/fazliddinovdilshodbek006-ctrl/arzonbor)'
-PER_ITEM = 6
+PER_ITEM = 8
 OK_LICENSE = re.compile(r'^(public domain|pd|cc0|cc by(-sa)? [0-9.]+)', re.I)
 
 

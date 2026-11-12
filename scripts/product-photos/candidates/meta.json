@@ -703,50 +703,6 @@
    "artist": "Petro Stelte"
   }
  ],
- "grapes-green": [
-  {
-   "title": "File:Jacob Foppens van Es - Still life of a bunch of white grapes on a ledge.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Jacob_Foppens_van_Es_-_Still_life_of_a_bunch_of_white_grapes_on_a_ledge.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Jacob_Foppens_van_Es_-_Still_life_of_a_bunch_of_white_grapes_on_a_ledge.jpg/960px-Jacob_Foppens_van_Es_-_Still_life_of_a_bunch_of_white_grapes_on_a_ledge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "Public domain",
-   "artist": "Jacob van Es"
-  },
-  {
-   "title": "File:Bunch of Grapes, Southwark.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Bunch_of_Grapes,_Southwark.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Bunch_of_Grapes%2C_Southwark.jpg/960px-Bunch_of_Grapes%2C_Southwark.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "Ethan Doyle White"
-  },
-  {
-   "title": "File:Still life of peaches, plums and a bunch of white grapes …, G. van Deynum.jpeg",
-   "page": "https://commons.wikimedia.org/wiki/File:Still_life_of_peaches,_plums_and_a_bunch_of_white_grapes_%E2%80%A6,_G._van_Deynum.jpeg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Still_life_of_peaches%2C_plums_and_a_bunch_of_white_grapes_%E2%80%A6%2C_G._van_Deynum.jpeg/960px-Still_life_of_peaches%2C_plums_and_a_bunch_of_white_grapes_%E2%80%A6%2C_G._van_Deynum.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "Public domain",
-   "artist": "G. van Deynum"
-  },
-  {
-   "title": "File:Trompe l’œil still life with a bunch of white and black grapes (by Vicomtesse Iphigénie Decaux, née Milet de Mureau).jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Trompe_l%E2%80%99%C5%93il_still_life_with_a_bunch_of_white_and_black_grapes_(by_Vicomtesse_Iphig%C3%A9nie_Decaux,_n%C3%A9e_Milet_de_Mureau).jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Trompe_l%E2%80%99%C5%93il_still_life_with_a_bunch_of_white_and_black_grapes_%28by_Vicomtesse_Iphig%C3%A9nie_Decaux%2C_n%C3%A9e_Milet_de_Mureau%29.jpg/960px-Trompe_l%E2%80%99%C5%93il_still_life_with_a_bunch_of_white_and_black_grapes_%28by_Vicomtesse_Iphig%C3%A9nie_Decaux%2C_n%C3%A9e_Milet_de_Mureau%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "Public domain",
-   "artist": "Iphigénie Decaux-Milet-Moreau"
-  },
-  {
-   "title": "File:Bunch of grapes amidst vine leaves, Ponte de Sor (approx. GPS location) julesvernex2-2.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Bunch_of_grapes_amidst_vine_leaves,_Ponte_de_Sor_(approx._GPS_location)_julesvernex2-2.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Bunch_of_grapes_amidst_vine_leaves%2C_Ponte_de_Sor_%28approx._GPS_location%29_julesvernex2-2.jpg/960px-Bunch_of_grapes_amidst_vine_leaves%2C_Ponte_de_Sor_%28approx._GPS_location%29_julesvernex2-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "Jules Verne Times Two"
-  },
-  {
-   "title": "File:Two Putti, One Holding Aloft a Bunch of Grapes MET 170679.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Two_Putti,_One_Holding_Aloft_a_Bunch_of_Grapes_MET_170679.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Two_Putti%2C_One_Holding_Aloft_a_Bunch_of_Grapes_MET_170679.jpg/960px-Two_Putti%2C_One_Holding_Aloft_a_Bunch_of_Grapes_MET_170679.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC0",
-   "artist": "Claude Michel"
-  }
- ],
  "grapes-red": [
   {
    "title": "File:Red grapes 2.jpg",
@@ -921,15 +877,6 @@
    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Citrullus_lanatus_var._citroides_%28Citre%29_02_-_leaf.jpg/960px-Citrullus_lanatus_var._citroides_%28Citre%29_02_-_leaf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "license": "CC BY-SA 4.0",
    "artist": "Eiku"
-  }
- ],
- "melon": [
-  {
-   "title": "File:Wintered Giant Puffball.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Wintered_Giant_Puffball.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Wintered_Giant_Puffball.jpg/960px-Wintered_Giant_Puffball.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY 2.0",
-   "artist": "Doug Bowman from DeKalb IL, USA"
   }
  ],
  "dragon-fruit": [
@@ -1152,138 +1099,6 @@
    "artist": "PumpkinSky"
   }
  ],
- "carrot": [
-  {
-   "title": "File:Carrots of many colors.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Carrots_of_many_colors.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Carrots_of_many_colors.jpg/960px-Carrots_of_many_colors.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "Public domain",
-   "artist": "Stephen Ausmus"
-  },
-  {
-   "title": "File:Preparing and slicing carrots.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Preparing_and_slicing_carrots.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Preparing_and_slicing_carrots.jpg/960px-Preparing_and_slicing_carrots.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC0",
-   "artist": "W.carter"
-  },
-  {
-   "title": "File:Carrot on plate.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Carrot_on_plate.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Carrot_on_plate.jpg/960px-Carrot_on_plate.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 2.0",
-   "artist": "Ramesh NG"
-  },
-  {
-   "title": "File:Carrot-carving.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Carrot-carving.JPG",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Carrot-carving.JPG/960px-Carrot-carving.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 3.0",
-   "artist": "Aruna at Malayalam Wikipedia"
-  },
-  {
-   "title": "File:Organic Carrot.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Organic_Carrot.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Organic_Carrot.jpg/960px-Organic_Carrot.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "Akshaya govindasamy"
-  },
-  {
-   "title": "File:Root vegetables, 2011.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Root_vegetables,_2011.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Root_vegetables%2C_2011.jpg/960px-Root_vegetables%2C_2011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY 2.0",
-   "artist": "Kayla Kandzorra"
-  }
- ],
- "carrot-yellow": [
-  {
-   "title": "File:Yellow Carrots (3914473107).jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Yellow_Carrots_(3914473107).jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Yellow_Carrots_%283914473107%29.jpg/960px-Yellow_Carrots_%283914473107%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 2.0",
-   "artist": "Peretz Partensky from San Francisco, USA"
-  },
-  {
-   "title": "File:Yellow bananas, tomatoes, carrots and other staff.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Yellow_bananas,_tomatoes,_carrots_and_other_staff.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Yellow_bananas%2C_tomatoes%2C_carrots_and_other_staff.jpg/960px-Yellow_bananas%2C_tomatoes%2C_carrots_and_other_staff.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "ESTHER NAKITENDE"
-  },
-  {
-   "title": "File:Yellow carrot from Poznan.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Yellow_carrot_from_Poznan.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Yellow_carrot_from_Poznan.jpg/960px-Yellow_carrot_from_Poznan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "MOs810"
-  },
-  {
-   "title": "File:Aster yellows symptoms carrot.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Aster_yellows_symptoms_carrot.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Aster_yellows_symptoms_carrot.jpg/960px-Aster_yellows_symptoms_carrot.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY 3.0 us",
-   "artist": "Whitney Cranshaw, Colorado State University, Bugwood.org"
-  },
-  {
-   "title": "File:Organic Carrot.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Organic_Carrot.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Organic_Carrot.jpg/960px-Organic_Carrot.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "Akshaya govindasamy"
-  },
-  {
-   "title": "File:\"Night sight can mean life of dealth. Eat carrots and leafly greens or yellow vegetables, rich in vitamins\" - NARA - 515071.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:%22Night_sight_can_mean_life_of_dealth._Eat_carrots_and_leafly_greens_or_yellow_vegetables,_rich_in_vitamins%22_-_NARA_-_515071.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/%22Night_sight_can_mean_life_of_dealth._Eat_carrots_and_leafly_greens_or_yellow_vegetables%2C_rich_in_vitamins%22_-_NARA_-_515071.jpg/960px-%22Night_sight_can_mean_life_of_dealth._Eat_carrots_and_leafly_greens_or_yellow_vegetables%2C_rich_in_vitamins%22_-_NARA_-_515071.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "Public domain",
-   "artist": "Unknown authorUnknown author or not provided"
-  }
- ],
- "tomato": [
-  {
-   "title": "File:Tomato plant 2026 G2.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Tomato_plant_2026_G2.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Tomato_plant_2026_G2.jpg/960px-Tomato_plant_2026_G2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY 4.0",
-   "artist": "George Chernilevsky"
-  },
-  {
-   "title": "File:Organic home-grown tomatoes - unripe to ripe.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Organic_home-grown_tomatoes_-_unripe_to_ripe.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Organic_home-grown_tomatoes_-_unripe_to_ripe.jpg/960px-Organic_home-grown_tomatoes_-_unripe_to_ripe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "Michal Klajban"
-  },
-  {
-   "title": "File:Red Tomato with red background.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Red_Tomato_with_red_background.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Red_Tomato_with_red_background.jpg/960px-Red_Tomato_with_red_background.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "Deepakfly"
-  },
-  {
-   "title": "File:Red tomato (6951842889).jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Red_tomato_(6951842889).jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Red_tomato_%286951842889%29.jpg/960px-Red_tomato_%286951842889%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 2.0",
-   "artist": "Ton Rulkens from Mozambique"
-  },
-  {
-   "title": "File:Red tomato fruit.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Red_tomato_fruit.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Red_tomato_fruit.jpg/960px-Red_tomato_fruit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY 4.0",
-   "artist": "P1898"
-  },
-  {
-   "title": "File:Round Red Tomato.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Round_Red_Tomato.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Round_Red_Tomato.jpg/960px-Round_Red_Tomato.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "தீப்தி செந்தில்"
-  }
- ],
  "tomato-pink": [
   {
    "title": "File:Pale pink tomatoes in Rome, Italy.jpg",
@@ -1328,226 +1143,6 @@
    "artist": "HaJunkiyada"
   }
  ],
- "cucumber": [
-  {
-   "title": "File:Ryerson Market cucumbers on sale.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Ryerson_Market_cucumbers_on_sale.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Ryerson_Market_cucumbers_on_sale.jpg/960px-Ryerson_Market_cucumbers_on_sale.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 3.0",
-   "artist": "Jason Zhang"
-  },
-  {
-   "title": "File:Greek yoghurt cucumbers garlic.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Greek_yoghurt_cucumbers_garlic.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Greek_yoghurt_cucumbers_garlic.jpg/960px-Greek_yoghurt_cucumbers_garlic.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 3.0",
-   "artist": "Nikodem Nijaki"
-  },
-  {
-   "title": "File:ChildLabour-India.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:ChildLabour-India.JPG",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/ChildLabour-India.JPG/960px-ChildLabour-India.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC0",
-   "artist": "Manuspanicker"
-  },
-  {
-   "title": "File:Cucumber in jaffna.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Cucumber_in_jaffna.JPG",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Cucumber_in_jaffna.JPG/960px-Cucumber_in_jaffna.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 3.0",
-   "artist": "Maathavan"
-  },
-  {
-   "title": "File:2012 08 05 038 Gurkenranke.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:2012_08_05_038_Gurkenranke.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/2012_08_05_038_Gurkenranke.jpg/960px-2012_08_05_038_Gurkenranke.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "Friedrich Haag"
-  },
-  {
-   "title": "File:Cucumis sativus 0001.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Cucumis_sativus_0001.JPG",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Cucumis_sativus_0001.JPG/960px-Cucumis_sativus_0001.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 3.0",
-   "artist": "H. Zell"
-  }
- ],
- "eggplant": [
-  {
-   "title": "File:Solanum melongena 24 08 2012 (1).JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Solanum_melongena_24_08_2012_(1).JPG",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Solanum_melongena_24_08_2012_%281%29.JPG/960px-Solanum_melongena_24_08_2012_%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 3.0",
-   "artist": "Joydeep"
-  },
-  {
-   "title": "File:Aubergine-Varianten.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Aubergine-Varianten.JPG",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Aubergine-Varianten.JPG/960px-Aubergine-Varianten.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 3.0",
-   "artist": "Grey Geezer"
-  },
-  {
-   "title": "File:An aubergine-eggplant-brinjal plant with a hanging fruit..jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:An_aubergine-eggplant-brinjal_plant_with_a_hanging_fruit..jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/An_aubergine-eggplant-brinjal_plant_with_a_hanging_fruit..jpg/960px-An_aubergine-eggplant-brinjal_plant_with_a_hanging_fruit..jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "Azreey"
-  },
-  {
-   "title": "File:Egg plant.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Egg_plant.JPG",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Egg_plant.JPG/960px-Egg_plant.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC0",
-   "artist": "Miansari66"
-  },
-  {
-   "title": "File:Eggplant aubergine brinjal.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Eggplant_aubergine_brinjal.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Eggplant_aubergine_brinjal.jpg/960px-Eggplant_aubergine_brinjal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "A3 Baard"
-  },
-  {
-   "title": "File:Pennoni with aubergine and chorizo.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Pennoni_with_aubergine_and_chorizo.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Pennoni_with_aubergine_and_chorizo.jpg/960px-Pennoni_with_aubergine_and_chorizo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY 2.0",
-   "artist": "dailyfood"
-  }
- ],
- "ginger": [
-  {
-   "title": "File:Fresh ginger rhizome 01.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Fresh_ginger_rhizome_01.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Fresh_ginger_rhizome_01.jpg/960px-Fresh_ginger_rhizome_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "Friday musa"
-  },
-  {
-   "title": "File:Dried ginger rhizome.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Dried_ginger_rhizome.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Dried_ginger_rhizome.jpg/960px-Dried_ginger_rhizome.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "Friday musa"
-  },
-  {
-   "title": "File:Ginger rhizomes.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Ginger_rhizomes.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Ginger_rhizomes.jpg/960px-Ginger_rhizomes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC0",
-   "artist": "Judethedeus"
-  },
-  {
-   "title": "File:Dried Ginger Rhizomes.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Dried_Ginger_Rhizomes.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Dried_Ginger_Rhizomes.jpg/960px-Dried_Ginger_Rhizomes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC0",
-   "artist": "Judethedeus"
-  },
-  {
-   "title": "File:Fresh ginger rhizome 02.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Fresh_ginger_rhizome_02.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Fresh_ginger_rhizome_02.jpg/960px-Fresh_ginger_rhizome_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "Friday musa"
-  },
-  {
-   "title": "File:Bumbu dan Rempah - rempah.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Bumbu_dan_Rempah_-_rempah.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Bumbu_dan_Rempah_-_rempah.jpg/960px-Bumbu_dan_Rempah_-_rempah.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "Galeri ega"
-  }
- ],
- "cabbage": [
-  {
-   "title": "File:Starr 080103-1276 Brassica oleracea var. capitata.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Starr_080103-1276_Brassica_oleracea_var._capitata.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Starr_080103-1276_Brassica_oleracea_var._capitata.jpg/960px-Starr_080103-1276_Brassica_oleracea_var._capitata.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY 3.0",
-   "artist": "Forest &amp; Kim Starr"
-  },
-  {
-   "title": "File:Solanum lycopersicum and Brassica oleracea convar. capitata var. alba - 1001.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Solanum_lycopersicum_and_Brassica_oleracea_convar._capitata_var._alba_-_1001.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Solanum_lycopersicum_and_Brassica_oleracea_convar._capitata_var._alba_-_1001.jpg/960px-Solanum_lycopersicum_and_Brassica_oleracea_convar._capitata_var._alba_-_1001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "DenesFeri"
-  },
-  {
-   "title": "File:Brassicales - Brassica oleracea convar. capitata var. alba 1 - 2011.05.12.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Brassicales_-_Brassica_oleracea_convar._capitata_var._alba_1_-_2011.05.12.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Brassicales_-_Brassica_oleracea_convar._capitata_var._alba_1_-_2011.05.12.jpg/960px-Brassicales_-_Brassica_oleracea_convar._capitata_var._alba_1_-_2011.05.12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "DenesFeri"
-  },
-  {
-   "title": "File:Solanum lycopersicum and Brassica oleracea convar. capitata var. alba - 1002.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Solanum_lycopersicum_and_Brassica_oleracea_convar._capitata_var._alba_-_1002.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Solanum_lycopersicum_and_Brassica_oleracea_convar._capitata_var._alba_-_1002.jpg/960px-Solanum_lycopersicum_and_Brassica_oleracea_convar._capitata_var._alba_-_1002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "DenesFeri"
-  },
-  {
-   "title": "File:Brassicales - Brassica oleracea convar. capitata var. alba 6.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Brassicales_-_Brassica_oleracea_convar._capitata_var._alba_6.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Brassicales_-_Brassica_oleracea_convar._capitata_var._alba_6.jpg/960px-Brassicales_-_Brassica_oleracea_convar._capitata_var._alba_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "DenesFeri"
-  },
-  {
-   "title": "File:Brassica oleracea var. capitata (4170722993).jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Brassica_oleracea_var._capitata_(4170722993).jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Brassica_oleracea_var._capitata_%284170722993%29.jpg/960px-Brassica_oleracea_var._capitata_%284170722993%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 2.0",
-   "artist": "Dinesh Valke from Thane, India"
-  }
- ],
- "cabbage-red": [
-  {
-   "title": "File:Abstrakte Fotografie 001 2012 10 16.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Abstrakte_Fotografie_001_2012_10_16.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Abstrakte_Fotografie_001_2012_10_16.jpg/960px-Abstrakte_Fotografie_001_2012_10_16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "Friedrich Haag"
-  },
-  {
-   "title": "File:Modra kapusta po poznansku.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Modra_kapusta_po_poznansku.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Modra_kapusta_po_poznansku.jpg/960px-Modra_kapusta_po_poznansku.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "MOs810"
-  },
-  {
-   "title": "File:Red cabbage cucumber and green cabbage.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Red_cabbage_cucumber_and_green_cabbage.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Red_cabbage_cucumber_and_green_cabbage.jpg/960px-Red_cabbage_cucumber_and_green_cabbage.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "Halima Waziri"
-  },
-  {
-   "title": "File:Seitan steak with red cabbage and potatoes.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Seitan_steak_with_red_cabbage_and_potatoes.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Seitan_steak_with_red_cabbage_and_potatoes.jpg/960px-Seitan_steak_with_red_cabbage_and_potatoes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY 4.0",
-   "artist": "Michael Brandtner"
-  },
-  {
-   "title": "File:Red cabbage PL.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Red_cabbage_PL.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Red_cabbage_PL.jpg/960px-Red_cabbage_PL.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 3.0",
-   "artist": "MOs810"
-  },
-  {
-   "title": "File:Tussen Finningen en Mörslingen, veld met rode kolen foto9 2016-08-03 15.25.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Tussen_Finningen_en_M%C3%B6rslingen,_veld_met_rode_kolen_foto9_2016-08-03_15.25.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Tussen_Finningen_en_M%C3%B6rslingen%2C_veld_met_rode_kolen_foto9_2016-08-03_15.25.jpg/960px-Tussen_Finningen_en_M%C3%B6rslingen%2C_veld_met_rode_kolen_foto9_2016-08-03_15.25.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "Michielverbeek"
-  }
- ],
  "cauliflower": [
   {
    "title": "File:Brassica oleracea var. botrytis (Coliflor).jpg",
@@ -1590,50 +1185,6 @@
    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Brassica_oleracea_var_in_pabna%2C_3.jpg/960px-Brassica_oleracea_var_in_pabna%2C_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "license": "CC BY-SA 4.0",
    "artist": "DelwarHossain"
-  }
- ],
- "broccoli": [
-  {
-   "title": "File:Romanesco broccoli 2025 G2.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Romanesco_broccoli_2025_G2.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Romanesco_broccoli_2025_G2.jpg/960px-Romanesco_broccoli_2025_G2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY 4.0",
-   "artist": "George Chernilevsky"
-  },
-  {
-   "title": "File:Romanesco broccoli (Brassica oleracea).jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Romanesco_broccoli_(Brassica_oleracea).jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Romanesco_broccoli_%28Brassica_oleracea%29.jpg/960px-Romanesco_broccoli_%28Brassica_oleracea%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "Ivar Leidus"
-  },
-  {
-   "title": "File:Romanesco broccoli texture.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Romanesco_broccoli_texture.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Romanesco_broccoli_texture.jpg/960px-Romanesco_broccoli_texture.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "Ivar Leidus"
-  },
-  {
-   "title": "File:Brassica-oleracea-italica-flower.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Brassica-oleracea-italica-flower.JPG",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Brassica-oleracea-italica-flower.JPG/960px-Brassica-oleracea-italica-flower.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 3.0",
-   "artist": "Sten Porse"
-  },
-  {
-   "title": "File:Brassica oleracea italica, Sault Ste Marie 1.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Brassica_oleracea_italica,_Sault_Ste_Marie_1.JPG",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Brassica_oleracea_italica%2C_Sault_Ste_Marie_1.JPG/960px-Brassica_oleracea_italica%2C_Sault_Ste_Marie_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 3.0",
-   "artist": "Fungus Guy"
-  },
-  {
-   "title": "File:Brassica oleracea italica, Sault Ste Marie 2.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Brassica_oleracea_italica,_Sault_Ste_Marie_2.JPG",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Brassica_oleracea_italica%2C_Sault_Ste_Marie_2.JPG/960px-Brassica_oleracea_italica%2C_Sault_Ste_Marie_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 3.0",
-   "artist": "Fungus Guy"
   }
  ],
  "pepper-red": [
@@ -1722,50 +1273,6 @@
    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Yellow%2C_Red%2C_Green_Sweet_Peppers.jpg/960px-Yellow%2C_Red%2C_Green_Sweet_Peppers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "license": "CC BY-SA 4.0",
    "artist": "Dinkun Chen"
-  }
- ],
- "chili": [
-  {
-   "title": "File:Red Hot Chili Peppers - Rock in Rio Madrid 2012 - 14.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Red_Hot_Chili_Peppers_-_Rock_in_Rio_Madrid_2012_-_14.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Red_Hot_Chili_Peppers_-_Rock_in_Rio_Madrid_2012_-_14.jpg/960px-Red_Hot_Chili_Peppers_-_Rock_in_Rio_Madrid_2012_-_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 3.0",
-   "artist": "Carlos Delgado"
-  },
-  {
-   "title": "File:Red Hot Chili Peppers - Rock in Rio Madrid 2012 - 16.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Red_Hot_Chili_Peppers_-_Rock_in_Rio_Madrid_2012_-_16.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Red_Hot_Chili_Peppers_-_Rock_in_Rio_Madrid_2012_-_16.jpg/960px-Red_Hot_Chili_Peppers_-_Rock_in_Rio_Madrid_2012_-_16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 3.0",
-   "artist": "Carlos Delgado"
-  },
-  {
-   "title": "File:Red Hot Chili Peppers - Rock in Rio Madrid 2012 - 06.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Red_Hot_Chili_Peppers_-_Rock_in_Rio_Madrid_2012_-_06.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Red_Hot_Chili_Peppers_-_Rock_in_Rio_Madrid_2012_-_06.jpg/960px-Red_Hot_Chili_Peppers_-_Rock_in_Rio_Madrid_2012_-_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 3.0",
-   "artist": "Carlos Delgado"
-  },
-  {
-   "title": "File:Red Hot Chili Peppers Bologna 2016.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Red_Hot_Chili_Peppers_Bologna_2016.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Red_Hot_Chili_Peppers_Bologna_2016.jpg/960px-Red_Hot_Chili_Peppers_Bologna_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "Roberto Gianardi"
-  },
-  {
-   "title": "File:Red Hot Chili Peppers, 1984.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Red_Hot_Chili_Peppers,_1984.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Red_Hot_Chili_Peppers%2C_1984.jpg/960px-Red_Hot_Chili_Peppers%2C_1984.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY 4.0",
-   "artist": "Gary Friedman, Los Angeles Times"
-  },
-  {
-   "title": "File:Red Hot Chili Peppers at Ohana2019-230 (49679075116).jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Red_Hot_Chili_Peppers_at_Ohana2019-230_(49679075116).jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Red_Hot_Chili_Peppers_at_Ohana2019-230_%2849679075116%29.jpg/960px-Red_Hot_Chili_Peppers_at_Ohana2019-230_%2849679075116%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY 2.0",
-   "artist": "Raph_PH"
   }
  ],
  "garlic": [
@@ -2018,50 +1525,6 @@
    "artist": "Schlaghecken Josef"
   }
  ],
- "basil": [
-  {
-   "title": "File:Purple basil at Mount Stuart - geograph.org.uk - 3580026.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Purple_basil_at_Mount_Stuart_-_geograph.org.uk_-_3580026.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Purple_basil_at_Mount_Stuart_-_geograph.org.uk_-_3580026.jpg/960px-Purple_basil_at_Mount_Stuart_-_geograph.org.uk_-_3580026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 2.0",
-   "artist": "Barbara Carr"
-  },
-  {
-   "title": "File:Purple Basil (Ocimum basilicum).jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Purple_Basil_(Ocimum_basilicum).jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Purple_Basil_%28Ocimum_basilicum%29.jpg/960px-Purple_Basil_%28Ocimum_basilicum%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 3.0",
-   "artist": "Mokkie"
-  },
-  {
-   "title": "File:Purple Basil.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Purple_Basil.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Purple_Basil.jpg/960px-Purple_Basil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 3.0",
-   "artist": "Megalibrarygirl"
-  },
-  {
-   "title": "File:-2019-07-20 Purple basil, (Ocimum basilicum), Trimingham.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:-2019-07-20_Purple_basil,_(Ocimum_basilicum),_Trimingham.JPG",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/-2019-07-20_Purple_basil%2C_%28Ocimum_basilicum%29%2C_Trimingham.JPG/960px--2019-07-20_Purple_basil%2C_%28Ocimum_basilicum%29%2C_Trimingham.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "Kolforn (Kolforn)\nI'd appreciate if you could mail me (Kolforn@gmail.com) if you want to use this picture out of the Wikimedia project scope.\n\n\n\n This file is licensed under the Creative Commons Attribution-Share Alike 4.0 International license.\nYou are free:\nto share – to copy, distribute and transmit the work\nto remix – to adapt the work\nUnder the following conditions:\nattribution – You must give appropriate credit, provide a link to the license, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.\nshare alike – If you remix, transform, or build upon the material, you must distribute your contributions under the same or compatible license as the original.https://creativecommons.org/licenses/by-sa/4.0CC BY-SA 4.0 Creative Commons Attribution-Share Alike 4.0 truetrue"
-  },
-  {
-   "title": "File:-2020-07-10 Purple basil (Ocimum basilicum) seedlings, Trimingham.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:-2020-07-10_Purple_basil_(Ocimum_basilicum)_seedlings,_Trimingham.JPG",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/-2020-07-10_Purple_basil_%28Ocimum_basilicum%29_seedlings%2C_Trimingham.JPG/960px--2020-07-10_Purple_basil_%28Ocimum_basilicum%29_seedlings%2C_Trimingham.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "Kolforn (Kolforn)\nI'd appreciate if you could mail me (Kolforn@gmail.com) if you want to use this picture out of the Wikimedia project scope.\n\n\n\n This file is licensed under the Creative Commons Attribution-Share Alike 4.0 International license.\nYou are free:\nto share – to copy, distribute and transmit the work\nto remix – to adapt the work\nUnder the following conditions:\nattribution – You must give appropriate credit, provide a link to the license, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.\nshare alike – If you remix, transform, or build upon the material, you must distribute your contributions under the same or compatible license as the original.https://creativecommons.org/licenses/by-sa/4.0CC BY-SA 4.0 Creative Commons Attribution-Share Alike 4.0 truetrue"
-  },
-  {
-   "title": "File:-2019-08-02 Purple Basil (Ocimum basilicum) Trimingham, Norfolk (3).JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:-2019-08-02_Purple_Basil_(Ocimum_basilicum)_Trimingham,_Norfolk_(3).JPG",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/-2019-08-02_Purple_Basil_%28Ocimum_basilicum%29_Trimingham%2C_Norfolk_%283%29.JPG/960px--2019-08-02_Purple_Basil_%28Ocimum_basilicum%29_Trimingham%2C_Norfolk_%283%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "Kolforn (Kolforn)\nI'd appreciate if you could mail me (Kolforn@gmail.com) if you want to use this picture out of the Wikimedia project scope.\n\n\n\n This file is licensed under the Creative Commons Attribution-Share Alike 4.0 International license.\nYou are free:\nto share – to copy, distribute and transmit the work\nto remix – to adapt the work\nUnder the following conditions:\nattribution – You must give appropriate credit, provide a link to the license, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.\nshare alike – If you remix, transform, or build upon the material, you must distribute your contributions under the same or compatible license as the original.https://creativecommons.org/licenses/by-sa/4.0CC BY-SA 4.0 Creative Commons Attribution-Share Alike 4.0 truetrue"
-  }
- ],
  "celery": [
   {
    "title": "File:Horstrissea dolinicola, Mount Ida, Crete, Greece.jpg",
@@ -2106,50 +1569,6 @@
    "artist": ""
   }
  ],
- "dill": [
-  {
-   "title": "File:Dill herbs.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Dill_herbs.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Dill_herbs.jpg/960px-Dill_herbs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY 4.0",
-   "artist": "SA, The Green Ark Bostanie"
-  },
-  {
-   "title": "File:Dill Plant.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Dill_Plant.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Dill_Plant.jpg/960px-Dill_Plant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "Filipinotayo"
-  },
-  {
-   "title": "File:Dill plant in a pot 19.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Dill_plant_in_a_pot_19.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Dill_plant_in_a_pot_19.jpg/960px-Dill_plant_in_a_pot_19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "Netha Hussain"
-  },
-  {
-   "title": "File:Dill floret dried.png",
-   "page": "https://commons.wikimedia.org/wiki/File:Dill_floret_dried.png",
-   "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/71/Dill_floret_dried.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "license": "CC BY-SA 4.0",
-   "artist": "Aseedtolife"
-  },
-  {
-   "title": "File:Kostroma Market 11 Herbs and Dill (4125392684).jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Kostroma_Market_11_Herbs_and_Dill_(4125392684).jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Kostroma_Market_11_Herbs_and_Dill_%284125392684%29.jpg/960px-Kostroma_Market_11_Herbs_and_Dill_%284125392684%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 2.0",
-   "artist": "michael clarke stuff"
-  },
-  {
-   "title": "File:Dill Weed Cluster - Butterfield, MN.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Dill_Weed_Cluster_-_Butterfield,_MN.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Dill_Weed_Cluster_-_Butterfield%2C_MN.jpg/960px-Dill_Weed_Cluster_-_Butterfield%2C_MN.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "ToxicFlame427"
-  }
- ],
  "lettuce": [
   {
    "title": "File:Lactuca sativa 'Lollo Bionda'.jpg",
@@ -2192,50 +1611,6 @@
    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Big_Mac_hamburger.jpg/960px-Big_Mac_hamburger.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "license": "CC0",
    "artist": "Evan-Amos"
-  }
- ],
- "iceberg": [
-  {
-   "title": "File:Iceberg lettuce (IJssla krop).jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Iceberg_lettuce_(IJssla_krop).jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Iceberg_lettuce_%28IJssla_krop%29.jpg/960px-Iceberg_lettuce_%28IJssla_krop%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 3.0",
-   "artist": "Rasbak 13:13, 20 May 2007 (UTC)"
-  },
-  {
-   "title": "File:Iceberg lettuce in Poplar Farmhouse.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Iceberg_lettuce_in_Poplar_Farmhouse.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Iceberg_lettuce_in_Poplar_Farmhouse.jpg/960px-Iceberg_lettuce_in_Poplar_Farmhouse.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "Zolfeqar Fatihzadeh"
-  },
-  {
-   "title": "File:Iceberg lettuce in Poplar Farmhouse (14827).jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Iceberg_lettuce_in_Poplar_Farmhouse_(14827).jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Iceberg_lettuce_in_Poplar_Farmhouse_%2814827%29.jpg/960px-Iceberg_lettuce_in_Poplar_Farmhouse_%2814827%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "Zolfeqar Fatihzadeh"
-  },
-  {
-   "title": "File:Iceberg lettuce in Poplar Farmhouse (87696).jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Iceberg_lettuce_in_Poplar_Farmhouse_(87696).jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Iceberg_lettuce_in_Poplar_Farmhouse_%2887696%29.jpg/960px-Iceberg_lettuce_in_Poplar_Farmhouse_%2887696%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "Zolfeqar Fatihzadeh"
-  },
-  {
-   "title": "File:Lettuce iceberg variety.jpeg",
-   "page": "https://commons.wikimedia.org/wiki/File:Lettuce_iceberg_variety.jpeg",
-   "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/40/Lettuce_iceberg_variety.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "license": "Public domain",
-   "artist": ""
-  },
-  {
-   "title": "File:Liz Truss VS Daily Star Lettuce.png",
-   "page": "https://commons.wikimedia.org/wiki/File:Liz_Truss_VS_Daily_Star_Lettuce.png",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Liz_Truss_VS_Daily_Star_Lettuce.png/960px-Liz_Truss_VS_Daily_Star_Lettuce.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "Di (they-them)"
   }
  ],
  "raisins": [
@@ -2458,59 +1833,6 @@
    "artist": "Soniimpex"
   }
  ],
- "flour": [
-  {
-   "title": "File:Mediterranean muffins (IMG 20260930 164022).jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Mediterranean_muffins_(IMG_20260930_164022).jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Mediterranean_muffins_%28IMG_20260930_164022%29.jpg/960px-Mediterranean_muffins_%28IMG_20260930_164022%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "Monoxyde"
-  },
-  {
-   "title": "File:Pack train at White Pass, British Columbia, between 1893 and 1903 (AL+CA 7357).jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Pack_train_at_White_Pass,_British_Columbia,_between_1893_and_1903_(AL%2BCA_7357).jpg",
-   "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/49/Pack_train_at_White_Pass%2C_British_Columbia%2C_between_1893_and_1903_%28AL%2BCA_7357%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "license": "Public domain",
-   "artist": "Unknown authorUnknown author"
-  },
-  {
-   "title": "File:Lake at White Pass, British Columbia, between 1893 and 1903 (AL+CA 7356).jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Lake_at_White_Pass,_British_Columbia,_between_1893_and_1903_(AL%2BCA_7356).jpg",
-   "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Lake_at_White_Pass%2C_British_Columbia%2C_between_1893_and_1903_%28AL%2BCA_7356%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "license": "Public domain",
-   "artist": "Unknown authorUnknown author"
-  }
- ],
- "sugar": [
-  {
-   "title": "File:Producing Your Sugar- the Growing and Processing of Sugar Beet, Britain, 1942 D10880.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Producing_Your_Sugar-_the_Growing_and_Processing_of_Sugar_Beet,_Britain,_1942_D10880.jpg",
-   "thumb": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Producing_Your_Sugar-_the_Growing_and_Processing_of_Sugar_Beet%2C_Britain%2C_1942_D10880.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "license": "Public domain",
-   "artist": "Richard Stone"
-  },
-  {
-   "title": "File:Producing Your Sugar- the Growing and Processing of Sugar Beet, Britain, 1942 D10874.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Producing_Your_Sugar-_the_Growing_and_Processing_of_Sugar_Beet,_Britain,_1942_D10874.jpg",
-   "thumb": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Producing_Your_Sugar-_the_Growing_and_Processing_of_Sugar_Beet%2C_Britain%2C_1942_D10874.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "license": "Public domain",
-   "artist": "Richard Stone"
-  },
-  {
-   "title": "File:Arms of ye Confederacie 1862 (satirical).jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Arms_of_ye_Confederacie_1862_(satirical).jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Arms_of_ye_Confederacie_1862_%28satirical%29.jpg/960px-Arms_of_ye_Confederacie_1862_%28satirical%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "Public domain",
-   "artist": "H.H. Tilley"
-  },
-  {
-   "title": "File:Chicken Gravy \"Jhol\".jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Chicken_Gravy_%22Jhol%22.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Chicken_Gravy_%22Jhol%22.jpg/960px-Chicken_Gravy_%22Jhol%22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "Shukanto Das"
-  }
- ],
  "chickpeas": [
   {
    "title": "File:Dried chickpeas for sale - market in Israel.jpg",
@@ -2643,50 +1965,6 @@
    "artist": "Dinesh Valke"
   }
  ],
- "buckwheat": [
-  {
-   "title": "File:Buckwheat and products from it 01.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Buckwheat_and_products_from_it_01.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Buckwheat_and_products_from_it_01.jpg/960px-Buckwheat_and_products_from_it_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "Andrey Korzun"
-  },
-  {
-   "title": "File:Japanese Buckwheat Flower.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Japanese_Buckwheat_Flower.JPG",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Japanese_Buckwheat_Flower.JPG/960px-Japanese_Buckwheat_Flower.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 3.0",
-   "artist": "STRONGlk7"
-  },
-  {
-   "title": "File:Boiled buckwheat groats.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Boiled_buckwheat_groats.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Boiled_buckwheat_groats.jpg/960px-Boiled_buckwheat_groats.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "V.Boldychev"
-  },
-  {
-   "title": "File:UzRice buckwheat groats packaging.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:UzRice_buckwheat_groats_packaging.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/UzRice_buckwheat_groats_packaging.jpg/960px-UzRice_buckwheat_groats_packaging.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "Uzunnun"
-  },
-  {
-   "title": "File:Yunnan buckwheat rice.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Yunnan_buckwheat_rice.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Yunnan_buckwheat_rice.jpg/960px-Yunnan_buckwheat_rice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC0",
-   "artist": "Fumikas Sagisavas"
-  },
-  {
-   "title": "File:Moscow, 'social' (reduced-price) buckwheat, Nov 2025 01.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Moscow,_%27social%27_(reduced-price)_buckwheat,_Nov_2025_01.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Moscow%2C_%27social%27_%28reduced-price%29_buckwheat%2C_Nov_2025_01.jpg/960px-Moscow%2C_%27social%27_%28reduced-price%29_buckwheat%2C_Nov_2025_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "Public domain",
-   "artist": "Retired electrician"
-  }
- ],
  "beef": [
   {
    "title": "File:DoughnDolce Beef Sandwich.jpg",
@@ -2731,29 +2009,6 @@
    "artist": "Samsule2"
   }
  ],
- "beef-ribs": [
-  {
-   "title": "File:Fresh Raw Meat Hanging.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Fresh_Raw_Meat_Hanging.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Fresh_Raw_Meat_Hanging.jpg/960px-Fresh_Raw_Meat_Hanging.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "PAULIX04"
-  },
-  {
-   "title": "File:A 20 oz Grass-fed, Nebraska-raised Bone-in Rib Steak (6650434889).jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:A_20_oz_Grass-fed,_Nebraska-raised_Bone-in_Rib_Steak_(6650434889).jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/A_20_oz_Grass-fed%2C_Nebraska-raised_Bone-in_Rib_Steak_%286650434889%29.jpg/960px-A_20_oz_Grass-fed%2C_Nebraska-raised_Bone-in_Rib_Steak_%286650434889%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 2.0",
-   "artist": "John Thompson from Iqaluit"
-  },
-  {
-   "title": "File:Plancha de grillades du Baron à Gussignies.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Plancha_de_grillades_du_Baron_%C3%A0_Gussignies.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Plancha_de_grillades_du_Baron_%C3%A0_Gussignies.jpg/960px-Plancha_de_grillades_du_Baron_%C3%A0_Gussignies.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "Pierre André Leclercq"
-  }
- ],
  "minced-meat": [
   {
    "title": "File:Impossible Foods plant based \"Ground Beef\".jpg",
@@ -2796,38 +2051,6 @@
    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Nuea_yang_nam_tok.jpg/960px-Nuea_yang_nam_tok.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "license": "CC BY-SA 3.0",
    "artist": "Takeaway"
-  }
- ],
- "lamb": [
-  {
-   "title": "File:A luncheon at Gibside-Lamb chops and rump steaks. (BM 1868,0808.6185).jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:A_luncheon_at_Gibside-Lamb_chops_and_rump_steaks._(BM_1868,0808.6185).jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/A_luncheon_at_Gibside-Lamb_chops_and_rump_steaks._%28BM_1868%2C0808.6185%29.jpg/960px-A_luncheon_at_Gibside-Lamb_chops_and_rump_steaks._%28BM_1868%2C0808.6185%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "Public domain",
-   "artist": "Print made by: Isaac Cruikshank\n\nPublished by: S W Fores"
-  },
-  {
-   "title": "File:Salim's, Turnpike Lane, London, England preparing and grilling kebabs.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Salim%27s,_Turnpike_Lane,_London,_England_preparing_and_grilling_kebabs.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Salim%27s%2C_Turnpike_Lane%2C_London%2C_England_preparing_and_grilling_kebabs.jpg/960px-Salim%27s%2C_Turnpike_Lane%2C_London%2C_England_preparing_and_grilling_kebabs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "Acabashi"
-  }
- ],
- "chicken-drumstick": [
-  {
-   "title": "File:Raw chicken drumsticks (3312851753).jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Raw_chicken_drumsticks_(3312851753).jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Raw_chicken_drumsticks_%283312851753%29.jpg/960px-Raw_chicken_drumsticks_%283312851753%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY 2.0",
-   "artist": "Geoff Peters from Vancouver, BC, Canada"
-  },
-  {
-   "title": "File:Liat Portal for Foodie Disorder - Chicken with potatoes, onion, garlic, and rosemary before roasting.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Chicken_with_potatoes,_onion,_garlic,_and_rosemary_before_roasting.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Liat_Portal_for_Foodie_Disorder_-_Chicken_with_potatoes%2C_onion%2C_garlic%2C_and_rosemary_before_roasting.jpg/960px-Liat_Portal_for_Foodie_Disorder_-_Chicken_with_potatoes%2C_onion%2C_garlic%2C_and_rosemary_before_roasting.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "HaJunkiyada"
   }
  ],
  "chicken-wings": [
@@ -2960,50 +2183,6 @@
    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Processed_Frozen_Chicken_Feet_%26_frozen_chicken_Paws.jpg/960px-Processed_Frozen_Chicken_Feet_%26_frozen_chicken_Paws.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "license": "CC BY-SA 4.0",
    "artist": "Lukemarie21"
-  }
- ],
- "chicken-whole": [
-  {
-   "title": "File:Whole raw chicken - Japan Dec 22 2019.jpeg",
-   "page": "https://commons.wikimedia.org/wiki/File:Whole_raw_chicken_-_Japan_Dec_22_2019.jpeg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Whole_raw_chicken_-_Japan_Dec_22_2019.jpeg/960px-Whole_raw_chicken_-_Japan_Dec_22_2019.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY 4.0",
-   "artist": "Nesnad"
-  },
-  {
-   "title": "File:Fresh Raw Chicken Parts on Display.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Fresh_Raw_Chicken_Parts_on_Display.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Fresh_Raw_Chicken_Parts_on_Display.jpg/960px-Fresh_Raw_Chicken_Parts_on_Display.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "PAULIX04"
-  },
-  {
-   "title": "File:Fresh Raw Chicken and Feet Displayed.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Fresh_Raw_Chicken_and_Feet_Displayed.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Fresh_Raw_Chicken_and_Feet_Displayed.jpg/960px-Fresh_Raw_Chicken_and_Feet_Displayed.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "PAULIX04"
-  },
-  {
-   "title": "File:Malwani Chicken Thali.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Malwani_Chicken_Thali.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Malwani_Chicken_Thali.jpg/960px-Malwani_Chicken_Thali.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "Shailesh V Nigawale"
-  },
-  {
-   "title": "File:Liat Portal for Foodie Disorder - Chicken with potatoes, onion, garlic, and rosemary before roasting.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Chicken_with_potatoes,_onion,_garlic,_and_rosemary_before_roasting.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Liat_Portal_for_Foodie_Disorder_-_Chicken_with_potatoes%2C_onion%2C_garlic%2C_and_rosemary_before_roasting.jpg/960px-Liat_Portal_for_Foodie_Disorder_-_Chicken_with_potatoes%2C_onion%2C_garlic%2C_and_rosemary_before_roasting.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY-SA 4.0",
-   "artist": "HaJunkiyada"
-  },
-  {
-   "title": "File:Chicken Egg without Eggshell 5859.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Chicken_Egg_without_Eggshell_5859.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Chicken_Egg_without_Eggshell_5859.jpg/960px-Chicken_Egg_without_Eggshell_5859.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "license": "CC BY 3.0",
-   "artist": "Biswarup Ganguly"
   }
  ],
  "eggs": [
