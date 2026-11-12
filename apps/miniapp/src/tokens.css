@@ -36,6 +36,19 @@
   --font-family: 'Nunito', -apple-system, sans-serif;
   /* Fallback until BottomTabBar measures its real height on mount. */
   --tab-bar-height: 78px;
+
+  /* Space covered by the phone's system bars and Telegram's own buttons.
+     telegram-web-app.js sets the --tg-* vars (Bot API 8.0+); they are 0 in
+     the normal expanded mode and only grow when Telegram shows the app
+     fullscreen. env() covers plain browsers (iPhone notch / home bar). */
+  --safe-top: max(
+    env(safe-area-inset-top, 0px),
+    calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px))
+  );
+  --safe-bottom: max(
+    env(safe-area-inset-bottom, 0px),
+    calc(var(--tg-safe-area-inset-bottom, 0px) + var(--tg-content-safe-area-inset-bottom, 0px))
+  );
 }
 
 /* Dark theme token remap — see design handoff README's "Revision 5" section.
@@ -114,6 +127,28 @@ button {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  padding-top: var(--safe-top);
+}
+
+/* Screens without the tab bar (onboarding, login) keep their bottom buttons
+   above the phone's navigation bar. */
+.screen:last-child {
+  padding-bottom: var(--safe-bottom);
+}
+
+/* A header at the top of a screen paints its own background behind the
+   safe area instead, so it stays readable when it sticks while scrolling. */
+.screen > .top-header:first-child,
+.screen > .page-header:first-child {
+  margin-top: calc(-1 * var(--safe-top));
+}
+
+.screen > .top-header:first-child {
+  padding-top: calc(8px + var(--safe-top));
+}
+
+.screen > .page-header:first-child {
+  padding-top: calc(10px + var(--safe-top));
 }
 
 .btn {
@@ -191,7 +226,7 @@ button {
   background: var(--color-surface);
   display: flex;
   justify-content: space-around;
-  padding: 12px 0 max(20px, env(safe-area-inset-bottom));
+  padding: 12px 0 max(20px, calc(var(--safe-bottom) + 8px));
   border-radius: 20px 20px 0 0;
   flex: none;
   position: sticky;
@@ -382,10 +417,10 @@ button {
   left: 0;
   right: 0;
   bottom: 0;
-  top: 6%;
+  top: max(6%, calc(var(--safe-top) + 8px));
   background: var(--color-surface);
   border-radius: 26px 26px 0 0;
-  padding: 16px 20px 24px;
+  padding: 16px 20px calc(24px + var(--safe-bottom));
   z-index: 41;
   display: flex;
   flex-direction: column;
