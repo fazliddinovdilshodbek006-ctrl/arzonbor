@@ -7,6 +7,43 @@ interface RegionOption {
   children: { id: string; name: string }[];
 }
 
+function PhoneCell({ store, onSaved }: { store: AdminStoreDto; onSaved: (store: AdminStoreDto) => void }) {
+  const [editing, setEditing] = useState(false);
+  const [phone, setPhone] = useState(store.phone ?? '');
+  const [saving, setSaving] = useState(false);
+
+  if (!editing) {
+    return (
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        {store.phone ? <span>{store.phone}</span> : <span style={{ color: 'var(--color-muted)' }}>Kiritilmagan</span>}
+        <button className="btn-link" onClick={() => setEditing(true)}>
+          Tahrirlash
+        </button>
+      </div>
+    );
+  }
+
+  const handleSave = async () => {
+    setSaving(true);
+    try {
+      const updated = await api.updateStore(store.id, { phone: phone.trim() === '' ? null : phone.trim() });
+      onSaved(updated);
+      setEditing(false);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+      <input className="input" style={{ width: 150 }} placeholder="+998 90 123 45 67" value={phone} onChange={(e) => setPhone(e.target.value)} />
+      <button className="btn btn-primary" style={{ width: 'auto', height: 32, padding: '0 12px', fontSize: 13 }} disabled={saving} onClick={handleSave}>
+        Saqlash
+      </button>
+    </div>
+  );
+}
+
 function LocationCell({ store, onSaved }: { store: AdminStoreDto; onSaved: (store: AdminStoreDto) => void }) {
   const [editing, setEditing] = useState(false);
   const [lat, setLat] = useState(store.lat?.toString() ?? '');
@@ -70,6 +107,7 @@ export function Stores() {
     regionId: '',
     workingHoursStart: '09:00',
     workingHoursEnd: '21:00',
+    phone: '',
     lat: '',
     lng: '',
   });
@@ -95,7 +133,7 @@ export function Stores() {
       lng: form.lng.trim() === '' ? null : Number(form.lng),
     });
     setShowForm(false);
-    setForm((f) => ({ ...f, name: '', brand: '', address: '', lat: '', lng: '' }));
+    setForm((f) => ({ ...f, name: '', brand: '', address: '', phone: '', lat: '', lng: '' }));
     load();
   };
 
@@ -128,6 +166,7 @@ export function Stores() {
           </select>
           <input className="input" type="time" value={form.workingHoursStart} onChange={(e) => setForm({ ...form, workingHoursStart: e.target.value })} />
           <input className="input" type="time" value={form.workingHoursEnd} onChange={(e) => setForm({ ...form, workingHoursEnd: e.target.value })} />
+          <input className="input" placeholder="Telefon raqami, ixtiyoriy" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} style={{ gridColumn: '1 / -1' }} />
           <input className="input" placeholder="Lokatsiya — kenglik (lat), ixtiyoriy" value={form.lat} onChange={(e) => setForm({ ...form, lat: e.target.value })} />
           <input className="input" placeholder="Lokatsiya — uzunlik (lng), ixtiyoriy" value={form.lng} onChange={(e) => setForm({ ...form, lng: e.target.value })} />
           <div style={{ gridColumn: '1 / -1', fontSize: 12, color: 'var(--color-muted)', marginTop: -4 }}>
@@ -147,6 +186,7 @@ export function Stores() {
               <th>Brend</th>
               <th>Manzil</th>
               <th>Ish vaqti</th>
+              <th>Telefon</th>
               <th>Lokatsiya</th>
               <th>Holati</th>
             </tr>
@@ -158,6 +198,12 @@ export function Stores() {
                 <td>{s.brand}</td>
                 <td>{s.address}</td>
                 <td>{s.workingHoursStart}–{s.workingHoursEnd}</td>
+                <td>
+                  <PhoneCell
+                    store={s}
+                    onSaved={(updated) => setStores((prev) => prev.map((p) => (p.id === updated.id ? { ...p, ...updated } : p)))}
+                  />
+                </td>
                 <td>
                   <LocationCell
                     store={s}

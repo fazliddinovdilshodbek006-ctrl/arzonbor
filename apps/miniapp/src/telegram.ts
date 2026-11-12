@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 /**
  * Minimal typing over the official Telegram WebApp JS SDK
@@ -58,6 +58,7 @@ interface TelegramWebApp {
     disable(): void;
   };
   LocationManager?: TelegramLocationManager;
+  openLink?(url: string): void;
   requestContact?(callback: (shared: boolean, response?: { status?: string; response?: string }) => void): void;
   HapticFeedback?: { impactOccurred(style: string): void };
 }
@@ -108,19 +109,50 @@ export function getTelegramInitData(): string | null {
   return data && data.length > 0 ? data : null;
 }
 
-/** Shows the native Back Button while `active`, wiring it to `onBack`. */
+/**
+ * Telegram's Back Button keeps every click handler that was ever attached,
+ * so a sheet opened on top of a screen would fire both "close sheet" and
+ * "leave screen" at once. Keep our own stack instead: one handler is bound
+ * to Telegram, and it only runs whatever was opened last.
+ */
+const backStack: { current: () => void }[] = [];
+let backDispatcherBound = false;
+
+function runTopBackHandler(): void {
+  backStack[backStack.length - 1]?.current();
+}
+
+/** Shows the native Back Button while `active`; the most recently opened screen or sheet gets the click. */
 export function useTelegramBackButton(onBack: () => void, active: boolean): void {
+  const handlerRef = useRef({ current: onBack });
+  handlerRef.current.current = onBack;
+
   useEffect(() => {
     const webApp = getTelegramWebApp();
     if (!webApp || !active) return;
+    const entry = handlerRef.current;
+    backStack.push(entry);
+    if (!backDispatcherBound) {
+      webApp.BackButton.onClick(runTopBackHandler);
+      backDispatcherBound = true;
+    }
     webApp.BackButton.show();
-    webApp.BackButton.onClick(onBack);
     return () => {
-      webApp.BackButton.offClick(onBack);
-      webApp.BackButton.hide();
+      const i = backStack.lastIndexOf(entry);
+      if (i !== -1) backStack.splice(i, 1);
+      if (backStack.length === 0) webApp.BackButton.hide();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [active, onBack]);
+  }, [active]);
+}
+
+/** Opens an outside link (maps, taxi apps) without closing the Mini App. */
+export function openExternalLink(url: string): void {
+  const webApp = getTelegramWebApp();
+  if (webApp?.openLink) {
+    webApp.openLink(url);
+    return;
+  }
+  window.open(url, '_blank', 'noopener');
 }
 
 interface MainButtonOptions {

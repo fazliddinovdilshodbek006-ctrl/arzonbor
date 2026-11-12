@@ -17,8 +17,7 @@ import {
 } from 'lucide-react';
 import { PRODUCT_CATEGORIES, productCategoryLabel, type ProductCategoryId, localizedProductName, type ProductWithFromPriceDto, type StoreDto } from '@arzonbor/shared';
 import { api } from '../api.js';
-import { useCart } from '../state/CartContext.js';
-import { useCartFly } from '../state/CartFlyContext.js';
+import { QuantityStepper } from '../components/QuantityStepper.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { formatSum } from '../i18n/format.js';
 import { ProductImage } from '../components/ProductImage.js';
@@ -51,8 +50,6 @@ export function Search() {
   const [filters, setFilters] = useState<SearchFilters>(EMPTY_FILTERS);
   const [filterSheetOpen, setFilterSheetOpen] = useState(false);
   const [similarProductsFor, setSimilarProductsFor] = useState<ProductWithFromPriceDto | null>(null);
-  const { addToCart } = useCart();
-  const { flyToCart } = useCartFly();
   const { t, language } = useLanguage();
 
   const typedPlaceholder = useTypewriter(t.search.examples, query.length === 0 && !focused);
@@ -265,16 +262,7 @@ export function Search() {
                     {!p.inStock ? t.common.outOfStock : !p.fromPrice ? t.common.noPrice : p.unit === 'kg' ? t.common.perKg(formatSum(p.fromPrice)) : t.common.fromPrice(formatSum(p.fromPrice))}
                   </div>
                 </div>
-                <button
-                  disabled={!p.inStock}
-                  onClick={(e) => {
-                    addToCart(p);
-                    flyToCart(e.currentTarget, p.imageUrl);
-                  }}
-                  style={{ height: 36, padding: '0 14px', background: p.inStock ? 'var(--color-primary)' : 'var(--color-surface-alt)', color: p.inStock ? 'var(--color-on-primary)' : 'var(--color-muted)', border: 'none', borderRadius: 10, fontWeight: 800, fontSize: 12 }}
-                >
-                  {t.common.addToCart}
-                </button>
+                <QuantityStepper product={p} size="sm" />
               </div>
               <button
                 onClick={() => setSimilarProductsFor(p)}

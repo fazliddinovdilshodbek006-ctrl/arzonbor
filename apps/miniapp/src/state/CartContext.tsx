@@ -90,7 +90,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
     if (user) api.removeFromCart(productId).catch(() => {});
   };
 
-  const setQuantity = (productId: string, quantity: number) => {
+  const setQuantity = (productId: string, rawQuantity: number) => {
+    // Half steps only (0.5 kg, 1.5 kg); also cleans up float noise like 1.4999999.
+    const quantity = Math.round(rawQuantity * 2) / 2;
     if (quantity <= 0) {
       removeFromCart(productId);
       return;
@@ -99,7 +101,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
     if (user) api.addToCart(productId, quantity).catch(() => {});
   };
 
-  const count = items.reduce((sum, i) => sum + i.quantity, 0);
+  // Number of different products, not the sum of quantities — "2,5 kg" of
+  // potatoes is one line in the cart, not two and a half.
+  const count = items.length;
 
   return (
     <CartContext.Provider value={{ items, addToCart, removeFromCart, setQuantity, count, selectedStore, selectStore: setSelectedStore }}>

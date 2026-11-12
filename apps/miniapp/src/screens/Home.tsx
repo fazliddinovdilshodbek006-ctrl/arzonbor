@@ -13,8 +13,7 @@ import {
 } from 'lucide-react';
 import { localizedProductName, type ProductWithFromPriceDto } from '@arzonbor/shared';
 import { api } from '../api.js';
-import { useCart } from '../state/CartContext.js';
-import { useCartFly } from '../state/CartFlyContext.js';
+import { QuantityStepper } from '../components/QuantityStepper.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { formatSum } from '../i18n/format.js';
 import { ProductImage } from '../components/ProductImage.js';
@@ -32,8 +31,6 @@ interface HomeProps {
 export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch, onGoToProfile, onOpenStoresList }: HomeProps) {
   const [products, setProducts] = useState<ProductWithFromPriceDto[]>([]);
   const [productsLoading, setProductsLoading] = useState(true);
-  const { addToCart } = useCart();
-  const { flyToCart } = useCartFly();
   const { t, language } = useLanguage();
 
   useEffect(() => {
@@ -104,16 +101,9 @@ export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch, onGoToP
                   {!p.inStock ? t.common.outOfStock : !p.fromPrice ? t.common.noPrice : p.unit === 'kg' ? t.common.perKg(formatSum(p.fromPrice)) : t.common.fromPrice(formatSum(p.fromPrice))}
                 </div>
               </div>
-              <button
-                disabled={!p.inStock}
-                onClick={(e) => {
-                  addToCart(p);
-                  flyToCart(e.currentTarget, p.imageUrl);
-                }}
-                style={{ width: '100%', height: 40, marginTop: 12, background: p.inStock ? 'var(--color-primary)' : 'var(--color-surface-alt)', color: p.inStock ? 'var(--color-on-primary)' : 'var(--color-muted)', border: 'none', borderRadius: 12, fontWeight: 800, fontSize: 13 }}
-              >
-                {t.common.addToCart}
-              </button>
+              <div style={{ marginTop: 12 }}>
+                <QuantityStepper product={p} block />
+              </div>
             </div>
           ))}
         </div>

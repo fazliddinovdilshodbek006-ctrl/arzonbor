@@ -420,10 +420,290 @@ button {
   top: max(6%, calc(var(--safe-top) + 8px));
   background: var(--color-surface);
   border-radius: 26px 26px 0 0;
-  padding: 16px 20px calc(24px + var(--safe-bottom));
+  padding: 10px 20px calc(20px + var(--safe-bottom));
   z-index: 41;
   display: flex;
   flex-direction: column;
   max-width: 480px;
   margin: 0 auto;
+  animation: sheet-up 0.22s ease-out;
+}
+
+/* Short sheets (pickers, menus) hug their content instead of filling the screen. */
+.sheet.sheet-auto {
+  top: auto;
+  max-height: calc(100% - max(6%, calc(var(--safe-top) + 8px)));
+}
+
+@keyframes sheet-up {
+  from { transform: translateY(24px); opacity: 0.6; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.sheet-handle {
+  width: 44px;
+  height: 5px;
+  background: var(--color-drag-handle);
+  border-radius: 3px;
+  margin: 0 auto 12px;
+  flex: none;
+}
+
+.sheet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex: none;
+}
+
+.sheet-title {
+  font-size: 20px;
+  font-weight: 900;
+  margin: 0;
+  min-width: 0;
+}
+
+.sheet-close {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  background: var(--color-border-alt);
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-ink);
+}
+
+.sheet-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Content scrolls instead of being squeezed (a map or card would shrink otherwise). */
+.sheet-body > * {
+  flex-shrink: 0;
+}
+
+.sheet-auto .sheet-body {
+  flex: none;
+}
+
+.sheet-footer {
+  flex: none;
+  padding-top: 16px;
+  display: flex;
+  gap: 10px;
+}
+
+/* ---- Add-to-cart button and quantity stepper (same size everywhere) ---- */
+.add-btn {
+  border: none;
+  border-radius: 12px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 800;
+  font-size: 13px;
+  flex: none;
+}
+
+.add-btn:disabled {
+  background: var(--color-surface-alt);
+  color: var(--color-muted);
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  background: var(--color-surface-alt);
+  border-radius: 12px;
+  flex: none;
+  overflow: hidden;
+}
+
+.stepper-btn {
+  height: 100%;
+  border: none;
+  background: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-ink);
+  flex: none;
+}
+
+.stepper-btn.danger {
+  color: var(--color-danger);
+}
+
+.stepper-btn.primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-radius: 12px;
+}
+
+.stepper-value {
+  flex: 1;
+  min-width: 34px;
+  height: 100%;
+  border: none;
+  background: none;
+  font-weight: 900;
+  font-size: 14px;
+  color: var(--color-ink);
+  white-space: nowrap;
+  padding: 0 6px;
+}
+
+.chip {
+  height: 42px;
+  border-radius: 12px;
+  border: 1.5px solid var(--color-border);
+  background: var(--color-surface);
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--color-ink);
+}
+
+.chip.active {
+  border: 2px solid var(--color-primary);
+  background: var(--color-primary-tint);
+  color: var(--color-primary);
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 50px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--color-border);
+  background: var(--color-surface-alt);
+}
+
+.text-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: none;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+/* Filter/sort pills: one line that scrolls sideways instead of wrapping. */
+.pill-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 -20px;
+  padding: 0 20px;
+}
+
+.pill-row::-webkit-scrollbar {
+  display: none;
+}
+
+.pill-row > * {
+  flex: none;
+  white-space: nowrap;
+}
+
+.filter-pill {
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  background: var(--color-surface-alt);
+  color: var(--color-muted-dark);
+  font-weight: 800;
+  font-size: 12.5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.filter-pill.active {
+  border-color: var(--color-primary);
+  background: var(--color-primary-tint);
+  color: var(--color-primary);
+}
+
+.info-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border-alt);
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--color-primary-tint);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+/* Leaflet store pins */
+.store-pin {
+  background: none;
+  border: none;
+}
+
+
+.info-label {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--color-muted);
+}
+
+.info-value {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--color-ink);
+  margin-top: 2px;
+  line-height: 1.35;
+}
+
+.status-chip {
+  font-size: 12px;
+  font-weight: 900;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.status-chip.open {
+  background: var(--color-primary-tint);
+  color: var(--color-primary);
+}
+
+.status-chip.closed {
+  background: #FDECEC;
+  color: var(--color-danger);
+}
+
+.soon-badge {
+  font-size: 10px;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--color-amber-tint);
+  color: var(--color-on-amber);
 }
