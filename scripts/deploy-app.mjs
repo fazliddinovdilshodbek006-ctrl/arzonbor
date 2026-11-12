@@ -46,9 +46,12 @@ try {
   // reports READY while the production domain keeps serving a stale,
   // CDN-cached build. Alias explicitly every time so this can't happen silently.
   if (prod) {
-    const match = output.match(/"deployment":\s*{\s*"id":\s*"[^"]+",\s*"url":\s*"([^"]+)"/);
-    if (!match) throw new Error('Could not find deployment URL in `vercel deploy` output to alias.');
-    execFileSync('vercel', ['alias', 'set', match[1], PROJECTS[app].domain, ...tokenArgs], { stdio: 'inherit', env, shell: true });
+    // Newer CLI versions print JSON; others (e.g. in CI) print just the URL.
+    const jsonMatch = output.match(/"deployment":\s*{\s*"id":\s*"[^"]+",\s*"url":\s*"([^"]+)"/);
+    const urls = output.match(/https:\/\/[^\s"]+\.vercel\.app/g);
+    const deploymentUrl = jsonMatch?.[1] ?? urls?.[urls.length - 1];
+    if (!deploymentUrl) throw new Error('Could not find deployment URL in `vercel deploy` output to alias.');
+    execFileSync('vercel', ['alias', 'set', deploymentUrl, PROJECTS[app].domain, ...tokenArgs], { stdio: 'inherit', env, shell: true });
   }
 } finally {
   if (hid) renameSync(disabled, vercelJson);
