@@ -20,11 +20,9 @@ import { StoresList } from './screens/StoresList.js';
 import { Orders } from './screens/Orders.js';
 import { Profile } from './screens/Profile.js';
 import { LoginPhone } from './screens/LoginPhone.js';
-import { OtpEntry } from './screens/OtpEntry.js';
-import { useAuth } from './state/AuthContext.js';
 
 type OnboardingStep = 'language' | 'welcome' | 'terms' | 'location';
-type Screen = { kind: 'onboarding'; step: OnboardingStep } | { kind: 'main' } | { kind: 'login-phone' } | { kind: 'otp'; phone: string };
+type Screen = { kind: 'onboarding'; step: OnboardingStep } | { kind: 'main' } | { kind: 'login-phone' };
 
 const ONBOARDING_KEY = 'arzonbor_onboarding_complete';
 const DEFAULT_CITY = { id: 'toshkent-shahri', name: 'Toshkent' };
@@ -39,7 +37,6 @@ function AppShell() {
   const [cityPickerOpen, setCityPickerOpen] = useState(false);
   const [storesListOpen, setStoresListOpen] = useState(false);
   const [city, setCity] = useState(DEFAULT_CITY);
-  const { sendPhoneOtp, loginWithPhone } = useAuth();
 
   useScrollReset([screen.kind, screen.kind === 'onboarding' ? screen.step : null, tab, storesListOpen]);
 
@@ -92,30 +89,7 @@ function AppShell() {
   }
 
   if (screen.kind === 'login-phone') {
-    return (
-      <LoginPhone
-        onSubmit={async (phone) => {
-          await sendPhoneOtp(phone);
-          setScreen({ kind: 'otp', phone });
-        }}
-        onBack={() => setScreen({ kind: 'main' })}
-      />
-    );
-  }
-
-  if (screen.kind === 'otp') {
-    return (
-      <OtpEntry
-        phone={screen.phone}
-        onVerify={async (otp) => {
-          await loginWithPhone(screen.phone, otp);
-          setTab('orders');
-          setScreen({ kind: 'main' });
-        }}
-        onResend={() => sendPhoneOtp(screen.phone).then(() => undefined)}
-        onBack={() => setScreen({ kind: 'login-phone' })}
-      />
-    );
+    return <LoginPhone onDone={() => setScreen({ kind: 'main' })} onBack={() => setScreen({ kind: 'main' })} />;
   }
 
   if (storesListOpen) {
@@ -136,8 +110,8 @@ function AppShell() {
       )}
       {tab === 'search' && <Search />}
       {tab === 'cart' && <Cart onGoToSearch={() => setTab('search')} onOpenStoresList={() => setStoresListOpen(true)} />}
-      {tab === 'orders' && <Orders onLogin={() => setScreen({ kind: 'login-phone' })} />}
-      {tab === 'profile' && <Profile />}
+      {tab === 'orders' && <Orders onConnectPhone={() => setScreen({ kind: 'login-phone' })} />}
+      {tab === 'profile' && <Profile onConnectPhone={() => setScreen({ kind: 'login-phone' })} />}
 
       <BottomTabBar active={tab} onChange={setTab} />
 

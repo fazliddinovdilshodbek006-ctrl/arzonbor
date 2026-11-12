@@ -52,6 +52,7 @@ interface TelegramWebApp {
     disable(): void;
   };
   LocationManager?: TelegramLocationManager;
+  requestContact?(callback: (shared: boolean, response?: { status?: string; response?: string }) => void): void;
   HapticFeedback?: { impactOccurred(style: string): void };
 }
 
@@ -142,5 +143,29 @@ export function requestTelegramLocation(): Promise<{ latitude: number; longitude
       () => resolve(null),
       { timeout: 10000 },
     );
+  });
+}
+
+export type ContactRequestResult =
+  | { status: 'shared'; signed: string | null }
+  | { status: 'cancelled' }
+  | { status: 'unsupported' };
+
+/**
+ * Opens Telegram's native "Share your phone number" dialog. The number comes
+ * from the user's own Telegram account, so it can't be someone else's.
+ * `signed` is Telegram's signed response, which the server verifies.
+ */
+export function requestTelegramContact(): Promise<ContactRequestResult> {
+  return new Promise((resolve) => {
+    const webApp = getTelegramWebApp();
+    if (!webApp?.requestContact || !webApp.initData) {
+      resolve({ status: 'unsupported' });
+      return;
+    }
+    webApp.requestContact((shared, response) => {
+      if (!shared) resolve({ status: 'cancelled' });
+      else resolve({ status: 'shared', signed: response?.response ?? null });
+    });
   });
 }
