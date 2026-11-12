@@ -8,7 +8,7 @@ Output: apps/miniapp/public/products/<item>.jpg and credits.json (author/licence
 import json
 import os
 
-from PIL import Image, ImageFilter
+from PIL import Image, ImageEnhance, ImageFilter
 from rembg import new_session, remove
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -16,10 +16,26 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 CAND = os.path.join(HERE, 'candidates')
 OUT = os.path.join(ROOT, 'apps', 'miniapp', 'public', 'products')
 SIZE = 800
-FILL = 0.78  # product takes up to 78% of the square
+FILL = 0.84  # product takes up to 84% of the square
+
+
+def polish(img: Image.Image) -> Image.Image:
+    """Shop-window look: livelier colour, a bit more contrast and crispness,
+    clean (slightly feathered) edges."""
+    alpha = img.getchannel('A')
+    alpha = alpha.point(lambda a: 0 if a < 24 else a).filter(ImageFilter.GaussianBlur(0.7))
+    rgb = img.convert('RGB')
+    rgb = ImageEnhance.Brightness(rgb).enhance(1.04)
+    rgb = ImageEnhance.Contrast(rgb).enhance(1.10)
+    rgb = ImageEnhance.Color(rgb).enhance(1.18)
+    rgb = rgb.filter(ImageFilter.UnsharpMask(radius=2, percent=70, threshold=2))
+    out = rgb.convert('RGBA')
+    out.putalpha(alpha)
+    return out
 
 
 def on_white(img: Image.Image) -> Image.Image:
+    img = polish(img)
     bbox = img.getchannel('A').getbbox()
     if bbox:
         img = img.crop(bbox)
@@ -30,9 +46,9 @@ def on_white(img: Image.Image) -> Image.Image:
     y = (SIZE - img.height) // 2 + int(SIZE * 0.02)
     # soft contact shadow under the product
     shadow = Image.new('RGBA', (SIZE, SIZE), (0, 0, 0, 0))
-    sh = Image.new('L', (int(img.width * 0.8), max(8, int(img.height * 0.06))), 90)
+    sh = Image.new('L', (int(img.width * 0.75), max(10, int(img.height * 0.07))), 70)
     shadow.paste((0, 0, 0, 255), (x + int(img.width * 0.1), y + img.height - sh.height // 2), sh)
-    shadow = shadow.filter(ImageFilter.GaussianBlur(18))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(22))
     canvas = Image.alpha_composite(canvas, shadow)
     canvas.alpha_composite(img, (x, y))
     return canvas.convert('RGB')
