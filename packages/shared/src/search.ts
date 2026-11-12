@@ -22,6 +22,7 @@ export function normalizeSearchText(text: string): string {
   s = s
     .replace(/['‘’ʻʼ`´]/g, '') // o' / g' and every apostrophe variant
     .replace(/q/g, 'k') // qatiq / катик
+    .replace(/c(?!h)/g, 'k') // cola / кола (but keep "ch")
     .replace(/x/g, 'h') // xleb / хлеб / hleb
     .replace(/[^a-z0-9]+/g, ' ')
     .replace(/(\d)\s+(?=[a-z])/g, '$1') // "500 g" → "500g", "1 l" → "1l"
@@ -37,6 +38,7 @@ export function searchTokens(query: string): string[] {
 export function buildSearchKey(names: Array<string | null | undefined>): string {
   return names
     .filter((n): n is string => !!n)
-    .map(normalizeSearchText)
+    .map((n) => [...new Set(normalizeSearchText(n).split(' '))].join(' '))
+    .filter(Boolean)
     .join(' | ');
 }

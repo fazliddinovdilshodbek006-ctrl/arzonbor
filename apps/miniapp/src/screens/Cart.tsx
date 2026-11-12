@@ -116,7 +116,9 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
                   {product.inStock === false
                     ? t.common.outOfStock
                     : product.fromPrice
-                      ? `${formatSum(product.fromPrice)} ${t.common.currency}`
+                      ? product.unit === 'kg'
+                        ? t.common.perKg(formatSum(product.fromPrice))
+                        : `${formatSum(product.fromPrice)} ${t.common.currency}`
                       : '—'}
                 </div>
               </div>

@@ -1,6 +1,7 @@
 -- AlterTable
 ALTER TABLE "Product" ADD COLUMN     "isFeatured" BOOLEAN NOT NULL DEFAULT false,
-ADD COLUMN     "searchKey" TEXT NOT NULL DEFAULT '';
+ADD COLUMN     "searchKey" TEXT NOT NULL DEFAULT '',
+ADD COLUMN     "searchExtra" TEXT NOT NULL DEFAULT '';
 
 -- AlterTable
 ALTER TABLE "Price" ADD COLUMN     "inStock" BOOLEAN NOT NULL DEFAULT true,

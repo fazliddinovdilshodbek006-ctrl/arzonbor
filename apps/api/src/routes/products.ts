@@ -27,8 +27,8 @@ function toProductDto(product: Product & { prices: Price[] }) {
   };
 }
 
-const keyFor = (p: { name: string; nameRu: string | null; nameEn: string | null }) =>
-  buildSearchKey([p.name, p.nameRu, p.nameEn]);
+const keyFor = (p: { name: string; nameRu: string | null; nameEn: string | null; searchExtra?: string }) =>
+  buildSearchKey([p.name, p.nameRu, p.nameEn, p.searchExtra]);
 
 /** Fills in search keys for products saved before keys existed (cheap no-op afterwards). */
 async function backfillSearchKeys() {
@@ -70,17 +70,36 @@ export async function registerProductRoutes(app: FastifyInstance) {
     const tokens = searchTokens(req.query.q ?? '');
     if (tokens.length === 0) return [];
     await backfillSearchKeys();
-    const products = await prisma.product.findMany({
-      where: { AND: tokens.map((t) => ({ searchKey: { contains: t } })) },
+    // First products where every typed word starts a word; only if that's not
+    // enough, add products that merely contain the letters somewhere.
+    const wordStarts = await prisma.product.findMany({
+      where: { AND: tokens.map((t) => ({ OR: [{ searchKey: { startsWith: t } }, { searchKey: { contains: ` ${t}` } }] })) },
       include: { prices: true },
-      take: 200,
+      take: 300,
     });
-    const first = tokens[0];
-    const startsWith = (key: string) => key.split(' | ').some((name) => name.startsWith(first) || name.includes(` ${first}`));
+    const anywhere =
+      wordStarts.length >= 60
+        ? []
+        : await prisma.product.findMany({
+            where: {
+              AND: tokens.map((t) => ({ searchKey: { contains: t } })),
+              id: { notIn: wordStarts.map((p) => p.id) },
+            },
+            include: { prices: true },
+            take: 100,
+          });
+    const products = [...wordStarts, ...anywhere];
+    // Best matches first: the typed words start a word in the product's own
+    // name > they start a word in its extra keywords > they appear anywhere.
+    const relevance = (key: string) => {
+      const [own, ...rest] = key.split(' | ');
+      const wordStart = (text: string) => tokens.every((t) => ` ${text}`.includes(` ${t}`));
+      return wordStart(own) ? 2 : wordStart(rest.join(' ')) ? 1 : 0;
+    };
     return products
-      .map((p) => ({ dto: toProductDto(p), starts: startsWith(p.searchKey) }))
-      // in stock first, then names that start with the typed word, then A–Z
-      .sort((a, b) => Number(b.dto.inStock) - Number(a.dto.inStock) || Number(b.starts) - Number(a.starts) || a.dto.name.localeCompare(b.dto.name))
+      .map((p) => ({ dto: toProductDto(p), rel: relevance(p.searchKey) }))
+      // relevance first, then in-stock before out-of-stock, then A–Z
+      .sort((a, b) => b.rel - a.rel || Number(b.dto.inStock) - Number(a.dto.inStock) || a.dto.name.localeCompare(b.dto.name))
       .slice(0, 60)
       .map((x) => x.dto);
   });
@@ -178,7 +197,7 @@ export async function registerProductRoutes(app: FastifyInstance) {
           data: {
             nameRu: translation.ru,
             nameEn: translation.en,
-            searchKey: keyFor({ name: product.name, nameRu: translation.ru, nameEn: translation.en }),
+            searchKey: keyFor({ ...product, nameRu: translation.ru, nameEn: translation.en }),
           },
         });
         translated += 1;

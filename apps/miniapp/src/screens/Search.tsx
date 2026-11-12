@@ -144,10 +144,13 @@ export function Search() {
       if (filters.categoryIds.length > 0 && !filters.categoryIds.includes(p.category)) return false;
       return true;
     });
-    // Out-of-stock items stay visible (labelled), just after everything in stock.
-    list = [...list].sort((a, b) => Number(b.inStock) - Number(a.inStock) || (a.fromPrice ?? Infinity) - (b.fromPrice ?? Infinity));
+    // Typed searches keep the server's best-match order; category browsing is
+    // sorted by price. Out-of-stock items stay visible (labelled), after the rest.
+    if (!isSearching) {
+      list = [...list].sort((a, b) => Number(b.inStock) - Number(a.inStock) || (a.fromPrice ?? Infinity) - (b.fromPrice ?? Infinity));
+    }
     return list;
-  }, [baseList, filters, storePricesByProduct]);
+  }, [baseList, filters, storePricesByProduct, isSearching]);
 
   return (
     <div className="screen" style={{ background: 'var(--color-page-bg)' }}>
@@ -216,12 +219,14 @@ export function Search() {
             </button>
           )}
           <div style={{ display: 'flex', gap: 8 }}>
-            <div
-              className="pill"
-              style={{ background: 'var(--color-primary-tint)', border: '1.5px solid var(--color-primary)', color: 'var(--color-primary)', padding: '9px 14px', fontWeight: 800, fontSize: 12.5 }}
-            >
-              {t.search.sortByPrice}
-            </div>
+            {!isSearching && (
+              <div
+                className="pill"
+                style={{ background: 'var(--color-primary-tint)', border: '1.5px solid var(--color-primary)', color: 'var(--color-primary)', padding: '9px 14px', fontWeight: 800, fontSize: 12.5 }}
+              >
+                {t.search.sortByPrice}
+              </div>
+            )}
             <button
               onClick={() => setFilterSheetOpen(true)}
               className="pill"
@@ -257,7 +262,7 @@ export function Search() {
                     {t.search.storesCount(p.storeCount)}
                   </div>
                   <div style={{ fontSize: 14, fontWeight: 900, marginTop: 4, color: p.inStock && p.fromPrice ? 'var(--color-primary)' : 'var(--color-muted)' }}>
-                    {!p.inStock ? t.common.outOfStock : p.fromPrice ? t.common.fromPrice(formatSum(p.fromPrice)) : t.common.noPrice}
+                    {!p.inStock ? t.common.outOfStock : !p.fromPrice ? t.common.noPrice : p.unit === 'kg' ? t.common.perKg(formatSum(p.fromPrice)) : t.common.fromPrice(formatSum(p.fromPrice))}
                   </div>
                 </div>
                 <button

@@ -78,6 +78,9 @@ model Product {
   // Lowercase Latin form of all names (Cyrillic transliterated, apostrophes
   // removed) so "yog'", "ёғ" and "YOG`" all match — see packages/shared/src/search.ts.
   searchKey     String     @default("")
+  // Extra words that should find this product (product type in uz/ru/en,
+  // Cyrillic spelling, common misspellings). Folded into searchKey.
+  searchExtra   String     @default("")
   prices        Price[]
   cartItems     CartItem[]
   createdAt     DateTime   @default(now())

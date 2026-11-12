@@ -19,7 +19,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
   { id: 'NON', label: { uz: 'Non mahsulotlari', ru: 'Хлебобулочные изделия', en: 'Bakery' } },
   { id: 'YORMA_DON', label: { uz: 'Yormalar va don', ru: 'Крупы и бакалея', en: 'Grains & staples' } },
   { id: 'ICHIMLIK', label: { uz: 'Ichimliklar', ru: 'Напитки', en: 'Beverages' } },
-  { id: 'MAISHIY_KIMYO', label: { uz: 'Maishiy kimyo', ru: 'Бытовая химия', en: 'Household' } },
+  { id: 'MAISHIY_KIMYO', label: { uz: "Ro'zg'or va gigiyena", ru: 'Хозтовары и гигиена', en: 'Household & hygiene' } },
   { id: 'GOSHT_KOLBASA', label: { uz: "Go'sht va kolbasa mahsulotlari", ru: 'Мясо и колбасы', en: 'Meat & deli' } },
   { id: 'SHIRINLIK_GAZAK', label: { uz: 'Shirinlik va gazaklar', ru: 'Сладости и снеки', en: 'Sweets & snacks' } },
 ];
