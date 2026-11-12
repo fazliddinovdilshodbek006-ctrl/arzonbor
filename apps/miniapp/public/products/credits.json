@@ -315,13 +315,6 @@
    "license": "Public domain"
   }
  ],
- "cilantro": [
-  {
-   "source": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Cilantro_from_San_Francisco_Farmers_Market.jpg",
-   "author": "HaJunkiyada",
-   "license": "CC BY-SA 4.0"
-  }
- ],
  "celery": [
   {
    "source": "https://commons.wikimedia.org/wiki/File:C%C3%A9leri.jpg",
@@ -424,13 +417,6 @@
   {
    "source": "https://commons.wikimedia.org/wiki/File:Hackfleisch-1.jpg",
    "author": "No machine-readable author provided. Rainer Zenz assumed (based on copyright claims).",
-   "license": "CC BY-SA 3.0"
-  }
- ],
- "chicken-leg-quarter": [
-  {
-   "source": "https://commons.wikimedia.org/wiki/File:HK_food_iced_chicken_legs_sunshine_June-2014_n_Soy_Sauce_for_Seafood.JPG",
-   "author": "U7daMihru",
    "license": "CC BY-SA 3.0"
   }
  ],
