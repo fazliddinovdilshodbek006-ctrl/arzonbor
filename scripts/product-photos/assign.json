@@ -153,9 +153,6 @@
   "Mayiz arzon",
   "Mayiz yirik"
  ],
- "dried-apricot": [
-  "O'rik qoqi"
- ],
  "dates": [
   "Xurmo mejul1 yirik"
  ],
@@ -227,5 +224,20 @@
  ],
  "chanterelle": [
   "SHantarel kg"
+ ],
+ "cabbage": [
+  "Karam",
+  "Karis karam"
+ ],
+ "cabbage-red": [
+  "Qizil karam"
+ ],
+ "chili": [
+  "Atom",
+  "Qalampir kg"
+ ],
+ "sugar": [
+  "Oy shakar yjf kgli",
+  "Shakar KG"
  ]
 }

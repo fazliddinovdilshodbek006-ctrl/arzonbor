@@ -18,13 +18,16 @@ interface Credit {
 export function PhotoCredits({ onBack }: { onBack: () => void }) {
   const { t } = useLanguage();
   const [credits, setCredits] = useState<[string, Credit][]>([]);
+  // Some photos are composed of two source photos, so an entry can be a list.
 
   useTelegramBackButton(onBack, true);
 
   useEffect(() => {
     fetch('/products/credits.json')
       .then((r) => r.json())
-      .then((data: Record<string, Credit>) => setCredits(Object.entries(data)))
+      .then((data: Record<string, Credit | Credit[]>) =>
+        setCredits(Object.entries(data).flatMap(([key, c]) => (Array.isArray(c) ? c : [c]).map((x) => [key, x] as [string, Credit]))),
+      )
       .catch(() => setCredits([]));
   }, []);
 
@@ -38,8 +41,8 @@ export function PhotoCredits({ onBack }: { onBack: () => void }) {
       </div>
       <div style={{ flex: 1, overflowY: 'auto', padding: '14px 20px 24px' }}>
         <p style={{ fontSize: 13, color: 'var(--color-muted-dark)', lineHeight: 1.5, marginTop: 0 }}>{t.profile.photoCreditsIntro}</p>
-        {credits.map(([key, c]) => (
-          <div key={key} style={{ display: 'flex', gap: 10, alignItems: 'center', padding: '8px 0', borderBottom: '1px solid var(--color-border-alt)' }}>
+        {credits.map(([key, c], i) => (
+          <div key={`${key}-${i}`} style={{ display: 'flex', gap: 10, alignItems: 'center', padding: '8px 0', borderBottom: '1px solid var(--color-border-alt)' }}>
             <img src={`/products/${key}.jpg`} alt="" style={{ width: 40, height: 40, borderRadius: 8, objectFit: 'cover', flex: 'none' }} />
             <div style={{ minWidth: 0, fontSize: 12, lineHeight: 1.4 }}>
               <div style={{ fontWeight: 800, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.author || '—'}</div>
