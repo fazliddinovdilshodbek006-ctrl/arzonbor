@@ -13,6 +13,8 @@ selection.json maps an output name to a list of "pieces":
   x, y    centre of the piece (0..1 of the square); w = max width, h = max height
   crop    [left, top, right, bottom] fractions of the source photo, applied first
   keep_bg do not remove the background
+  squash  vertical scale (e.g. 0.45 makes a top-down flatbread look like it lies flat)
+  v1      take the candidate from the first search round (candidates/meta.json)
 A plain number is shorthand for one centred piece.
 
 Output: apps/miniapp/public/products/<name>.jpg and credits.json.
@@ -28,6 +30,7 @@ from rembg import new_session, remove
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 META = os.path.join(HERE, 'candidates2', 'meta.json')
+META_V1 = os.path.join(HERE, 'candidates', 'meta.json')  # first search round
 OUT = os.path.join(ROOT, 'apps', 'miniapp', 'public', 'products')
 UA = 'ArzonBorImageBot/1.0 (https://github.com/fazliddinovdilshodbek006-ctrl/arzonbor)'
 SIZE = 1000
@@ -61,6 +64,8 @@ def cutout(src, piece, session):
         img = img.transpose(Image.FLIP_LEFT_RIGHT)
     if piece.get('rotate'):
         img = img.rotate(piece['rotate'], expand=True, resample=Image.BICUBIC)
+    if piece.get('squash'):
+        img = img.resize((img.width, max(1, int(img.height * piece['squash']))), Image.LANCZOS)
     bbox = img.getchannel('A').getbbox()
     return polish(img.crop(bbox) if bbox else img)
 
@@ -86,6 +91,7 @@ def place(canvas, img, piece):
 def main():
     selection = json.load(open(os.path.join(HERE, 'selection.json')))
     meta = json.load(open(META))
+    meta_v1 = json.load(open(META_V1))
     session = new_session('isnet-general-use')
     os.makedirs(OUT, exist_ok=True)
     for f in os.listdir(OUT):  # drop photos that are no longer selected
@@ -97,7 +103,7 @@ def main():
         canvas = Image.new('RGBA', (SIZE, SIZE), (255, 255, 255, 255))
         cut = []
         for piece in pieces:
-            c = meta[piece.get('from', key)][piece['n']]
+            c = (meta_v1 if piece.get('v1') else meta)[piece.get('from', key)][piece['n']]
             cut.append((piece, cutout(fetch(c['thumb']), piece, session), c))
         for piece, img, _ in sorted(cut, key=lambda t: not t[0].get('behind')):
             place(canvas, img, piece)
