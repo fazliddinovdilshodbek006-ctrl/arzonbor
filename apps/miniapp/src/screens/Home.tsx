@@ -37,7 +37,7 @@ export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch, onGoToP
   const { t, language } = useLanguage();
 
   useEffect(() => {
-    api.getProducts()
+    api.getFeaturedProducts()
       .then(setProducts)
       .catch(() => setProducts([]))
       .finally(() => setProductsLoading(false));
@@ -100,16 +100,17 @@ export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch, onGoToP
               <div style={{ flex: 1 }}>
                 <ProductImage src={p.imageUrl} alt={localizedProductName(p, language)} isApproximate={p.isApproximate} width={140} height={168} radius={14} />
                 <div style={{ fontSize: 14, fontWeight: 800, marginTop: 12, lineHeight: 1.3, minHeight: 36 }}>{localizedProductName(p, language)}</div>
-                <div style={{ fontSize: 15, fontWeight: 900, marginTop: 8, color: p.fromPrice ? 'var(--color-primary)' : 'var(--color-muted)' }}>
-                  {p.fromPrice ? t.common.fromPrice(formatSum(p.fromPrice)) : t.common.noPrice}
+                <div style={{ fontSize: 15, fontWeight: 900, marginTop: 8, color: p.inStock && p.fromPrice ? 'var(--color-primary)' : 'var(--color-muted)' }}>
+                  {!p.inStock ? t.common.outOfStock : !p.fromPrice ? t.common.noPrice : p.unit === 'kg' ? t.common.perKg(formatSum(p.fromPrice)) : t.common.fromPrice(formatSum(p.fromPrice))}
                 </div>
               </div>
               <button
+                disabled={!p.inStock}
                 onClick={(e) => {
                   addToCart(p);
                   flyToCart(e.currentTarget, p.imageUrl);
                 }}
-                style={{ width: '100%', height: 40, marginTop: 12, background: 'var(--color-primary)', color: 'var(--color-on-primary)', border: 'none', borderRadius: 12, fontWeight: 800, fontSize: 13 }}
+                style={{ width: '100%', height: 40, marginTop: 12, background: p.inStock ? 'var(--color-primary)' : 'var(--color-surface-alt)', color: p.inStock ? 'var(--color-on-primary)' : 'var(--color-muted)', border: 'none', borderRadius: 12, fontWeight: 800, fontSize: 13 }}
               >
                 {t.common.addToCart}
               </button>

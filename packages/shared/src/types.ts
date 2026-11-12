@@ -54,13 +54,19 @@ export interface ProductPriceDto {
   storeName: string;
   amount: number;
   currency: string;
+  /** false when the store has none left; the price is kept for reference. */
+  inStock: boolean;
   updatedAt: string;
 }
 
 export interface ProductWithFromPriceDto extends ProductDto {
+  /** Cheapest in-stock price; null when no store has it in stock. */
   fromPrice: number | null;
   currency: string;
+  /** Number of stores that have it in stock. */
   storeCount: number;
+  inStock: boolean;
+  isFeatured: boolean;
 }
 
 export interface CartItemDto {

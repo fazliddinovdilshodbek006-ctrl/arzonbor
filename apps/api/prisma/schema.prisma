@@ -73,6 +73,14 @@ model Product {
   // batch, as opposed to packaged branded goods with a fixed, exact price.
   isApproximate Boolean    @default(false)
   category      ProductCategory @default(YORMA_DON)
+  // Shown on the Home screen. Later this can be driven by search popularity.
+  isFeatured    Boolean    @default(false)
+  // Lowercase Latin form of all names (Cyrillic transliterated, apostrophes
+  // removed) so "yog'", "ёғ" and "YOG`" all match — see packages/shared/src/search.ts.
+  searchKey     String     @default("")
+  // Extra words that should find this product (product type in uz/ru/en,
+  // Cyrillic spelling, common misspellings). Folded into searchKey.
+  searchExtra   String     @default("")
   prices        Price[]
   cartItems     CartItem[]
   createdAt     DateTime   @default(now())
@@ -86,6 +94,10 @@ model Price {
   store     Store    @relation(fields: [storeId], references: [id])
   amount    Int
   currency  String   @default("UZS")
+  // false when the store has 0 left — the product stays listed as "out of stock".
+  inStock   Boolean  @default(true)
+  // The store's own product code, so later price/stock imports can match rows.
+  externalCode String?
   updatedAt DateTime @updatedAt
 
   @@unique([productId, storeId])

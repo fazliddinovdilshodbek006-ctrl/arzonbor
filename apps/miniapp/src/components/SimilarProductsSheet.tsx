@@ -20,8 +20,8 @@ export function SimilarProductsSheet({ product, onClose }: SimilarProductsSheetP
 
   useEffect(() => {
     api
-      .getProducts()
-      .then((all) => setSimilar(all.filter((p) => p.category === product.category && p.id !== product.id)))
+      .getCategoryProducts(product.category)
+      .then((all) => setSimilar(all.filter((p) => p.id !== product.id && p.inStock).slice(0, 30)))
       .catch(() => setSimilar([]));
   }, [product.category, product.id]);
 

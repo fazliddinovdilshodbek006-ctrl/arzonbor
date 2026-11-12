@@ -44,7 +44,8 @@ export function Search() {
   const [query, setQuery] = useState('');
   const [focused, setFocused] = useState(false);
   const [results, setResults] = useState<ProductWithFromPriceDto[]>([]);
-  const [allProducts, setAllProducts] = useState<ProductWithFromPriceDto[]>([]);
+  const [categoryCountsRaw, setCategoryCountsRaw] = useState<Record<string, number>>({});
+  const [categoryProducts, setCategoryProducts] = useState<ProductWithFromPriceDto[]>([]);
   const [stores, setStores] = useState<StoreDto[]>([]);
   const [storePricesByProduct, setStorePricesByProduct] = useState<Record<string, string[]>>({});
   const [filters, setFilters] = useState<SearchFilters>(EMPTY_FILTERS);
@@ -58,7 +59,7 @@ export function Search() {
 
   useEffect(() => {
     api.getStores().then(setStores).catch(() => setStores([]));
-    api.getProducts().then(setAllProducts).catch(() => setAllProducts([]));
+    api.getCategoryCounts().then(setCategoryCountsRaw).catch(() => setCategoryCountsRaw({}));
   }, []);
 
   useEffect(() => {
@@ -76,7 +77,7 @@ export function Search() {
   const isSearching = query.trim().length >= MIN_QUERY_LENGTH;
   // Browsing a category tile (no typed query) reuses the products already
   // fetched for the grid's counts instead of hitting the search endpoint.
-  const baseList = isSearching ? results : filters.categoryIds.length > 0 ? allProducts : [];
+  const baseList = isSearching ? results : filters.categoryIds.length > 0 ? categoryProducts : [];
   const showResults = isSearching || filters.categoryIds.length > 0;
 
   // Store filter needs per-store price data, which product lists don't
@@ -103,11 +104,28 @@ export function Search() {
 
   const activeFilterCount = countActiveFilters(filters);
 
-  const categoryCounts = useMemo(() => {
-    const counts = new Map<ProductCategoryId, number>();
-    for (const p of allProducts) counts.set(p.category, (counts.get(p.category) ?? 0) + 1);
-    return counts;
-  }, [allProducts]);
+  const categoryCounts = useMemo(
+    () => new Map(Object.entries(categoryCountsRaw) as [ProductCategoryId, number][]),
+    [categoryCountsRaw],
+  );
+
+  // Browsing categories loads just those categories from the server.
+  const categoryIdsKey = filters.categoryIds.join(',');
+  useEffect(() => {
+    if (filters.categoryIds.length === 0) {
+      setCategoryProducts([]);
+      return;
+    }
+    let cancelled = false;
+    Promise.all(filters.categoryIds.map((c) => api.getCategoryProducts(c).catch(() => [])))
+      .then((lists) => {
+        if (!cancelled) setCategoryProducts(lists.flat());
+      });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [categoryIdsKey]);
 
   const selectedCategory = filters.categoryIds.length === 1 ? filters.categoryIds[0] : null;
 
@@ -126,9 +144,13 @@ export function Search() {
       if (filters.categoryIds.length > 0 && !filters.categoryIds.includes(p.category)) return false;
       return true;
     });
-    list = [...list].sort((a, b) => (a.fromPrice ?? Infinity) - (b.fromPrice ?? Infinity));
+    // Typed searches keep the server's best-match order; category browsing is
+    // sorted by price. Out-of-stock items stay visible (labelled), after the rest.
+    if (!isSearching) {
+      list = [...list].sort((a, b) => Number(b.inStock) - Number(a.inStock) || (a.fromPrice ?? Infinity) - (b.fromPrice ?? Infinity));
+    }
     return list;
-  }, [baseList, filters, storePricesByProduct]);
+  }, [baseList, filters, storePricesByProduct, isSearching]);
 
   return (
     <div className="screen" style={{ background: 'var(--color-page-bg)' }}>
@@ -197,12 +219,14 @@ export function Search() {
             </button>
           )}
           <div style={{ display: 'flex', gap: 8 }}>
-            <div
-              className="pill"
-              style={{ background: 'var(--color-primary-tint)', border: '1.5px solid var(--color-primary)', color: 'var(--color-primary)', padding: '9px 14px', fontWeight: 800, fontSize: 12.5 }}
-            >
-              {t.search.sortByPrice}
-            </div>
+            {!isSearching && (
+              <div
+                className="pill"
+                style={{ background: 'var(--color-primary-tint)', border: '1.5px solid var(--color-primary)', color: 'var(--color-primary)', padding: '9px 14px', fontWeight: 800, fontSize: 12.5 }}
+              >
+                {t.search.sortByPrice}
+              </div>
+            )}
             <button
               onClick={() => setFilterSheetOpen(true)}
               className="pill"
@@ -237,16 +261,17 @@ export function Search() {
                   <div style={{ fontSize: 12, color: 'var(--color-muted)', marginTop: 2 }}>
                     {t.search.storesCount(p.storeCount)}
                   </div>
-                  <div style={{ fontSize: 14, fontWeight: 900, marginTop: 4, color: p.fromPrice ? 'var(--color-primary)' : 'var(--color-muted)' }}>
-                    {p.fromPrice ? t.common.fromPrice(formatSum(p.fromPrice)) : t.common.noPrice}
+                  <div style={{ fontSize: 14, fontWeight: 900, marginTop: 4, color: p.inStock && p.fromPrice ? 'var(--color-primary)' : 'var(--color-muted)' }}>
+                    {!p.inStock ? t.common.outOfStock : !p.fromPrice ? t.common.noPrice : p.unit === 'kg' ? t.common.perKg(formatSum(p.fromPrice)) : t.common.fromPrice(formatSum(p.fromPrice))}
                   </div>
                 </div>
                 <button
+                  disabled={!p.inStock}
                   onClick={(e) => {
                     addToCart(p);
                     flyToCart(e.currentTarget, p.imageUrl);
                   }}
-                  style={{ height: 36, padding: '0 14px', background: 'var(--color-primary)', color: 'var(--color-on-primary)', border: 'none', borderRadius: 10, fontWeight: 800, fontSize: 12 }}
+                  style={{ height: 36, padding: '0 14px', background: p.inStock ? 'var(--color-primary)' : 'var(--color-surface-alt)', color: p.inStock ? 'var(--color-on-primary)' : 'var(--color-muted)', border: 'none', borderRadius: 10, fontWeight: 800, fontSize: 12 }}
                 >
                   {t.common.addToCart}
                 </button>

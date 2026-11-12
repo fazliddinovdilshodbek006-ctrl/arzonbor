@@ -58,7 +58,7 @@ export function StoresList({ cityId, onBack }: StoresListProps) {
       cartItems.map((i) =>
         api
           .getProductPrices(i.product.id)
-          .then((prices) => [i.product.id, prices] as const)
+          .then((prices) => [i.product.id, prices.filter((p) => p.inStock !== false)] as const)
           .catch(() => [i.product.id, []] as const),
       ),
     ).then((entries) => {

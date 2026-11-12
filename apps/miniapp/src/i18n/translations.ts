@@ -10,6 +10,8 @@ const uz = {
   common: {
     addToCart: 'Savatga',
     noPrice: "Narx yo'q",
+    outOfStock: "Rastada yo'q",
+    perKg: (sum: string) => `${sum} so'm / kg`,
     fromPrice: (sum: string) => `${sum} so'm dan`,
     currency: "so'm",
     guest: 'Mehmon',
@@ -204,6 +206,8 @@ const ru: Copy = {
   common: {
     addToCart: 'В корзину',
     noPrice: 'Нет цены',
+    outOfStock: 'Нет в наличии',
+    perKg: (sum) => `${sum} сум / кг`,
     fromPrice: (sum) => `от ${sum} сум`,
     currency: 'сум',
     guest: 'Гость',
@@ -396,6 +400,8 @@ const en: Copy = {
   common: {
     addToCart: 'Add to cart',
     noPrice: 'No price',
+    outOfStock: 'Out of stock',
+    perKg: (sum) => `${sum} UZS / kg`,
     fromPrice: (sum) => `from ${sum} UZS`,
     currency: 'UZS',
     guest: 'Guest',

@@ -34,7 +34,7 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
       items.map((i) =>
         api
           .getProductPrices(i.product.id)
-          .then((prices) => [i.product.id, prices] as const)
+          .then((prices) => [i.product.id, prices.filter((p) => p.inStock !== false)] as const)
           .catch(() => [i.product.id, [] as ProductPriceDto[]] as const),
       ),
     ).then((entries) => {
@@ -112,8 +112,14 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
               <ProductImage src={product.imageUrl} alt={localizedProductName(product, language)} isApproximate={product.isApproximate} size={52} radius={12} />
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontSize: 14, fontWeight: 800, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{localizedProductName(product, language)}</div>
-                <div style={{ fontSize: 12, fontWeight: 800, color: product.fromPrice ? 'var(--color-primary)' : 'var(--color-muted)', marginTop: 2 }}>
-                  {product.fromPrice ? `${formatSum(product.fromPrice)} ${t.common.currency}` : '—'}
+                <div style={{ fontSize: 12, fontWeight: 800, color: product.inStock !== false && product.fromPrice ? 'var(--color-primary)' : 'var(--color-muted)', marginTop: 2 }}>
+                  {product.inStock === false
+                    ? t.common.outOfStock
+                    : product.fromPrice
+                      ? product.unit === 'kg'
+                        ? t.common.perKg(formatSum(product.fromPrice))
+                        : `${formatSum(product.fromPrice)} ${t.common.currency}`
+                      : '—'}
                 </div>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, flex: 'none' }}>

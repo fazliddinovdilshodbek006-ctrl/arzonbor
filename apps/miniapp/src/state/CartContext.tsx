@@ -54,6 +54,21 @@ export function CartProvider({ children }: { children: ReactNode }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [items]);
 
+  // Products in a saved cart can be stale (price/stock changed) or deleted
+  // altogether, so refresh them from the server once per app open.
+  useEffect(() => {
+    const ids = items.map((i) => i.product.id);
+    if (ids.length === 0) return;
+    api
+      .getProductsByIds(ids)
+      .then((fresh) => {
+        const byId = new Map(fresh.map((p) => [p.id, p]));
+        setItems((prev) => prev.filter((i) => byId.has(i.product.id)).map((i) => ({ ...i, product: byId.get(i.product.id)! })));
+      })
+      .catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   useEffect(() => {
     if (selectedStore) localStorage.setItem(SELECTED_STORE_KEY, JSON.stringify(selectedStore));
     else localStorage.removeItem(SELECTED_STORE_KEY);
