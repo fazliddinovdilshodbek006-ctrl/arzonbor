@@ -1,17 +1,15 @@
 import type { FastifyInstance } from 'fastify';
-import type { Product } from '@prisma/client';
+import type { Price, Product } from '@prisma/client';
 import type { ProductCategoryId } from '@arzonbor/shared';
-import { guessProductCategory } from '@arzonbor/shared';
+import { buildSearchKey, guessProductCategory, searchTokens } from '@arzonbor/shared';
 import { prisma } from '../db.js';
 import { requireAdmin } from '../auth/middleware.js';
 import { databasePriceSource } from '../pricing/priceSource.js';
 import { translateProductName } from '../ai/translateProductName.js';
 
-async function withFromPrice(product: Product) {
-  const prices = await prisma.price.findMany({
-    where: { productId: product.id },
-    orderBy: { amount: 'asc' },
-  });
+/** Shapes a product (with its prices loaded) for the apps. Only in-stock prices count. */
+function toProductDto(product: Product & { prices: Price[] }) {
+  const inStock = product.prices.filter((p) => p.inStock).sort((a, b) => a.amount - b.amount);
   return {
     id: product.id,
     name: product.name,
@@ -21,36 +19,70 @@ async function withFromPrice(product: Product) {
     imageUrl: product.imageUrl,
     isApproximate: product.isApproximate,
     category: product.category,
-    fromPrice: prices[0]?.amount ?? null,
-    currency: prices[0]?.currency ?? 'UZS',
-    storeCount: prices.length,
+    isFeatured: product.isFeatured,
+    fromPrice: inStock[0]?.amount ?? null,
+    currency: inStock[0]?.currency ?? 'UZS',
+    storeCount: inStock.length,
+    inStock: inStock.length > 0,
   };
 }
 
+const keyFor = (p: { name: string; nameRu: string | null; nameEn: string | null }) =>
+  buildSearchKey([p.name, p.nameRu, p.nameEn]);
+
+/** Fills in search keys for products saved before keys existed (cheap no-op afterwards). */
+async function backfillSearchKeys() {
+  const missing = await prisma.product.findMany({ where: { searchKey: '' }, take: 500 });
+  for (const p of missing) {
+    await prisma.product.update({ where: { id: p.id }, data: { searchKey: keyFor(p) } });
+  }
+}
+
 export async function registerProductRoutes(app: FastifyInstance) {
-  app.get('/products', async () => {
-    const products = await prisma.product.findMany({ orderBy: { createdAt: 'desc' } });
-    return Promise.all(products.map(withFromPrice));
+  // ?featured=1 → Home screen picks; ?category=X → one category;
+  // ?ids=a,b → refresh specific products (cart). No params → everything (admin).
+  app.get<{ Querystring: { featured?: string; category?: ProductCategoryId; ids?: string; limit?: string } }>(
+    '/products',
+    async (req) => {
+      const { featured, category, ids, limit } = req.query;
+      const products = await prisma.product.findMany({
+        where: {
+          ...(featured ? { isFeatured: true } : {}),
+          ...(category ? { category } : {}),
+          ...(ids ? { id: { in: ids.split(',').filter(Boolean).slice(0, 200) } } : {}),
+        },
+        include: { prices: true },
+        orderBy: featured || category ? { name: 'asc' } : { createdAt: 'desc' },
+        ...(limit ? { take: Math.min(Number(limit) || 50, 500) } : {}),
+      });
+      const list = products.map(toProductDto);
+      // In-stock first, so browsing a category doesn't open on empty shelves.
+      return featured || category ? list.sort((a, b) => Number(b.inStock) - Number(a.inStock)) : list;
+    },
+  );
+
+  app.get('/products/category-counts', async () => {
+    const rows = await prisma.product.groupBy({ by: ['category'], _count: { _all: true } });
+    return Object.fromEntries(rows.map((r) => [r.category, r._count._all]));
   });
 
   app.get<{ Querystring: { q?: string } }>('/products/search', async (req) => {
-    const q = (req.query.q ?? '').trim();
-    if (!q) return [];
-    // Uzbek Latin apostrophes are typed many ways (yog'/yog‘/yogʻ/yog`), so
-    // try every variant, and also match the Russian/English names.
-    const variants = [...new Set([q, ...["'", '‘', 'ʻ', '’', '`'].map((a) => q.replace(/['‘ʻ’`]/g, a))])];
+    const tokens = searchTokens(req.query.q ?? '');
+    if (tokens.length === 0) return [];
+    await backfillSearchKeys();
     const products = await prisma.product.findMany({
-      where: {
-        OR: variants.flatMap((v) => [
-          { name: { contains: v, mode: 'insensitive' as const } },
-          { nameRu: { contains: v, mode: 'insensitive' as const } },
-          { nameEn: { contains: v, mode: 'insensitive' as const } },
-        ]),
-      },
-      orderBy: { name: 'asc' },
-      take: 20,
+      where: { AND: tokens.map((t) => ({ searchKey: { contains: t } })) },
+      include: { prices: true },
+      take: 200,
     });
-    return Promise.all(products.map(withFromPrice));
+    const first = tokens[0];
+    const startsWith = (key: string) => key.split(' | ').some((name) => name.startsWith(first) || name.includes(` ${first}`));
+    return products
+      .map((p) => ({ dto: toProductDto(p), starts: startsWith(p.searchKey) }))
+      // in stock first, then names that start with the typed word, then A–Z
+      .sort((a, b) => Number(b.dto.inStock) - Number(a.dto.inStock) || Number(b.starts) - Number(a.starts) || a.dto.name.localeCompare(b.dto.name))
+      .slice(0, 60)
+      .map((x) => x.dto);
   });
 
   app.get<{ Params: { id: string } }>('/products/:id/prices', async (req) => {
@@ -68,6 +100,7 @@ export async function registerProductRoutes(app: FastifyInstance) {
         storeName: storeNameById.get(row.storeId) ?? 'Noma’lum do’kon',
         amount: row.amount,
         currency: row.currency,
+        inStock: row.inStock,
         updatedAt: row.updatedAt.toISOString(),
       }))
       .sort((a, b) => a.amount - b.amount);
@@ -88,6 +121,7 @@ export async function registerProductRoutes(app: FastifyInstance) {
           category: category ?? guessProductCategory(name),
           nameRu: translation?.ru ?? null,
           nameEn: translation?.en ?? null,
+          searchKey: keyFor({ name, nameRu: translation?.ru ?? null, nameEn: translation?.en ?? null }),
         },
       });
       reply.code(201);
@@ -111,6 +145,9 @@ export async function registerProductRoutes(app: FastifyInstance) {
           ...(nameEn !== undefined ? { nameEn } : {}),
         },
       });
+      if (nameRu !== undefined || nameEn !== undefined) {
+        return prisma.product.update({ where: { id: product.id }, data: { searchKey: keyFor(product) } });
+      }
       return product;
     },
   );
@@ -138,7 +175,11 @@ export async function registerProductRoutes(app: FastifyInstance) {
       } else {
         await prisma.product.update({
           where: { id: product.id },
-          data: { nameRu: translation.ru, nameEn: translation.en },
+          data: {
+            nameRu: translation.ru,
+            nameEn: translation.en,
+            searchKey: keyFor({ name: product.name, nameRu: translation.ru, nameEn: translation.en }),
+          },
         });
         translated += 1;
       }

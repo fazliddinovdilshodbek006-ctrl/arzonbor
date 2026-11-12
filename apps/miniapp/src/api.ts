@@ -43,7 +43,13 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 export const api = {
   getRegions: () => request<RegionNode[]>('/regions'),
   getStores: () => request<StoreDto[]>('/stores'),
-  getProducts: () => request<ProductWithFromPriceDto[]>('/products'),
+  getFeaturedProducts: () => request<ProductWithFromPriceDto[]>('/products?featured=1'),
+  getCategoryProducts: (category: string) =>
+    request<ProductWithFromPriceDto[]>(`/products?category=${encodeURIComponent(category)}`),
+  getCategoryCounts: () => request<Record<string, number>>('/products/category-counts'),
+  /** Fresh data for specific products (e.g. what's in the cart). Deleted ones are simply missing. */
+  getProductsByIds: (ids: string[]) =>
+    request<ProductWithFromPriceDto[]>(`/products?ids=${ids.map(encodeURIComponent).join(',')}`),
   searchProducts: (q: string) => request<ProductWithFromPriceDto[]>(`/products/search?q=${encodeURIComponent(q)}`),
   getProductPrices: (productId: string) => request<ProductPriceDto[]>(`/products/${productId}/prices`),
   getCart: () => request<CartItemDto[]>('/cart'),

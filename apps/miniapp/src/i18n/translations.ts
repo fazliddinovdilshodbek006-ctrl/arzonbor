@@ -10,6 +10,7 @@ const uz = {
   common: {
     addToCart: 'Savatga',
     noPrice: "Narx yo'q",
+    outOfStock: "Rastada yo'q",
     fromPrice: (sum: string) => `${sum} so'm dan`,
     currency: "so'm",
     guest: 'Mehmon',
@@ -204,6 +205,7 @@ const ru: Copy = {
   common: {
     addToCart: 'В корзину',
     noPrice: 'Нет цены',
+    outOfStock: 'Нет в наличии',
     fromPrice: (sum) => `от ${sum} сум`,
     currency: 'сум',
     guest: 'Гость',
@@ -396,6 +398,7 @@ const en: Copy = {
   common: {
     addToCart: 'Add to cart',
     noPrice: 'No price',
+    outOfStock: 'Out of stock',
     fromPrice: (sum) => `from ${sum} UZS`,
     currency: 'UZS',
     guest: 'Guest',
