@@ -4,11 +4,12 @@ import { distanceKm } from './state/LocationContext.js';
 import type { CartLine } from './cartCompare.js';
 
 /**
- * Travel assumptions. These are rough placeholders — adjust them to real
- * Namangan prices. Straight-line distance is multiplied by ROAD_FACTOR
- * because roads are never straight.
+ * Ranking weight only — never shown to the user. Each km of round trip
+ * counts as this many so'm when deciding which plan to recommend first, so a
+ * far store must be noticeably cheaper to win. Straight-line distance is
+ * multiplied by ROAD_FACTOR because roads are never straight.
  */
-export const TRAVEL_COST_PER_KM = 2000; // so'm per km (taxi-like estimate)
+const TRAVEL_WEIGHT_PER_KM = 2000;
 const ROAD_FACTOR = 1.3;
 /** When we don't know distances, each extra store must save at least this much to be worth the trip. */
 const EXTRA_STORE_PENALTY = 5000;
@@ -151,7 +152,7 @@ export function computeShoppingPlan(
         home && points.every((p) => p?.lat != null && p?.lng != null)
           ? routeKm(home, points.map((p) => ({ lat: p!.lat!, lng: p!.lng! })))
           : null;
-      const travelCost = travelKm != null ? Math.round((travelKm * TRAVEL_COST_PER_KM) / 100) * 100 : 0;
+      const travelCost = travelKm != null ? Math.round((travelKm * TRAVEL_WEIGHT_PER_KM) / 100) * 100 : 0;
       const score = productsTotal + (travelKm != null ? travelCost : (stopList.length - 1) * EXTRA_STORE_PENALTY);
       plans.push({ stops: stopList, productsTotal, travelKm, travelCost, total: productsTotal + travelCost, missingProductIds: missing, score });
     }

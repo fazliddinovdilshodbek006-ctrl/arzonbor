@@ -46,22 +46,33 @@ export function ShoppingPlanCard({
     const s = stores.find((x) => x.id === storeId);
     return coords && s?.lat != null && s?.lng != null ? distanceKm(coords, { lat: s.lat, lng: s.lng }) : null;
   };
-  const alt = (p: ShoppingPlan, title: string, extraNote?: string) => {
+  // Totals shown to the user are product prices only. Travel distance is
+  // used behind the scenes so far-away stores don't get recommended first.
+  const farthestKm = (p: ShoppingPlan) =>
+    Math.max(0, ...p.stops.map((s) => storeDistance(s.storeId) ?? 0));
+  const alt = (p: ShoppingPlan, title: string) => {
+    const diff = p.productsTotal - r.productsTotal;
     const note =
       p.missingProductIds.length > r.missingProductIds.length
         ? t.cart.missingLabel(p.missingProductIds.map((id) => nameById[id] ?? '—').join(', '))
-        : extraNote;
+        : diff < 0 && plan.travelKnown
+          ? t.cart.altCheaperButFar(fmtKm(farthestKm(p)))
+          : undefined;
     return (
-    <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, padding: '10px 0', borderTop: '1px solid var(--color-border-alt)' }}>
-      <div style={{ minWidth: 0 }}>
-        <div style={{ fontSize: 13, fontWeight: 800 }}>{title}</div>
-        {note && <div style={{ fontSize: 11.5, color: 'var(--color-muted)', marginTop: 2 }}>{note}</div>}
+      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, padding: '10px 0', borderTop: '1px solid var(--color-border-alt)' }}>
+        <div style={{ minWidth: 0 }}>
+          <div style={{ fontSize: 13, fontWeight: 800 }}>{title}</div>
+          {note && <div style={{ fontSize: 11.5, color: 'var(--color-muted)', marginTop: 2 }}>{note}</div>}
+        </div>
+        <div style={{ textAlign: 'right', flex: 'none' }}>
+          <div style={{ fontSize: 13, fontWeight: 800 }}>{formatSum(p.productsTotal)} {cur}</div>
+          {diff !== 0 && (
+            <div style={{ fontSize: 11.5, fontWeight: 800, color: diff > 0 ? 'var(--color-danger)' : 'var(--color-primary)' }}>
+              {diff > 0 ? t.cart.altMore(formatSum(diff)) : t.cart.altLess(formatSum(-diff))}
+            </div>
+          )}
+        </div>
       </div>
-      <div style={{ textAlign: 'right', flex: 'none' }}>
-        <div style={{ fontSize: 13, fontWeight: 800 }}>{formatSum(p.total)} {cur}</div>
-        <div style={{ fontSize: 11.5, fontWeight: 800, color: 'var(--color-danger)' }}>{t.cart.altDiff(formatSum(Math.max(0, p.total - r.total)))}</div>
-      </div>
-    </div>
     );
   };
 
@@ -100,10 +111,8 @@ export function ShoppingPlanCard({
         })}
       </div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 12 }}>
-        <Row label={t.cart.productsLabel} value={`${formatSum(r.productsTotal)} ${cur}`} />
-        {r.travelKm != null && <Row label={t.cart.travelLabel(fmtKm(r.travelKm))} value={`~${formatSum(r.travelCost)} ${cur}`} />}
-        <Row label={t.cart.totalLabel} value={`${formatSum(r.total)} ${cur}`} strong />
+      <div style={{ marginTop: 12 }}>
+        <Row label={t.cart.totalLabel} value={`${formatSum(r.productsTotal)} ${cur}`} strong />
       </div>
 
       {r.missingProductIds.length > 0 && (
@@ -126,8 +135,7 @@ export function ShoppingPlanCard({
       {(plan.singleStore || plan.cheapestProducts) && (
         <div style={{ marginTop: 10 }}>
           {plan.singleStore && alt(plan.singleStore, t.cart.altSingle(plan.singleStore.stops[0].storeName))}
-          {plan.cheapestProducts &&
-            alt(plan.cheapestProducts, t.cart.altCheapest(plan.cheapestProducts.stops.length), plan.travelKnown ? t.cart.altCheaperProductsNote : undefined)}
+          {plan.cheapestProducts && alt(plan.cheapestProducts, t.cart.altCheapest(plan.cheapestProducts.stops.length))}
         </div>
       )}
     </div>

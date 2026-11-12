@@ -170,7 +170,7 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
         )}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
           <span style={{ fontSize: 18, fontWeight: 900 }}>{t.cart.subtotalLabel}</span>
-          <span style={{ fontSize: 18, fontWeight: 900 }}>{plan ? `${formatSum(plan.recommended.total)} ${t.common.currency}` : '—'}</span>
+          <span style={{ fontSize: 18, fontWeight: 900 }}>{plan ? `${formatSum(plan.recommended.productsTotal)} ${t.common.currency}` : '—'}</span>
         </div>
         <div style={{ fontSize: 12, color: 'var(--color-muted)', marginTop: 2 }}>{t.cart.itemsCount(count)} · {t.cart.finalValueNote}</div>
         <button
