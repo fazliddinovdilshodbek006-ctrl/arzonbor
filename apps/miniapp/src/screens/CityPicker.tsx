@@ -5,6 +5,9 @@ import { api } from '../api.js';
 import { useTelegramBackButton } from '../telegram.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 
+/** Regions ArzonBor currently covers. Add more here as stores are connected. */
+const ACTIVE_REGION_IDS = ['namangan-viloyati'];
+
 interface CityPickerProps {
   onClose: () => void;
   onSelect: (region: { id: string; name: string }) => void;
@@ -16,13 +19,15 @@ function RegionRow({
   depth,
   selectedRegionId,
   onSelect,
+  initiallyExpanded = false,
 }: {
+  initiallyExpanded?: boolean;
   node: RegionNode;
   depth: number;
   selectedRegionId: string;
   onSelect: (region: { id: string; name: string }) => void;
 }) {
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(initiallyExpanded);
   const hasChildren = node.children.length > 0;
   const isSelected = node.id === selectedRegionId;
 
@@ -79,7 +84,7 @@ export function CityPicker({ onClose, onSelect, selectedRegionId }: CityPickerPr
   const { t } = useLanguage();
 
   useEffect(() => {
-    api.getRegions().then(setRegions).catch(() => setRegions([]));
+    api.getRegions().then((all) => setRegions(all.filter((r) => ACTIVE_REGION_IDS.includes(r.id)))).catch(() => setRegions([]));
   }, []);
 
   useTelegramBackButton(onClose, true);
@@ -116,7 +121,7 @@ export function CityPicker({ onClose, onSelect, selectedRegionId }: CityPickerPr
 
         <div style={{ paddingLeft: 14, display: 'flex', flexDirection: 'column', overflowY: 'auto', flex: 1 }}>
           {regions.map((region) => (
-            <RegionRow key={region.id} node={region} depth={0} selectedRegionId={selectedRegionId} onSelect={onSelect} />
+            <RegionRow key={region.id} node={region} depth={0} selectedRegionId={selectedRegionId} onSelect={onSelect} initiallyExpanded={regions.length === 1} />
           ))}
         </div>
       </div>

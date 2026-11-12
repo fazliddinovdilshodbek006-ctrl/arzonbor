@@ -25,7 +25,20 @@ type OnboardingStep = 'language' | 'welcome' | 'terms' | 'location';
 type Screen = { kind: 'onboarding'; step: OnboardingStep } | { kind: 'main' } | { kind: 'login-phone' };
 
 const ONBOARDING_KEY = 'arzonbor_onboarding_complete';
-const DEFAULT_CITY = { id: 'toshkent-shahri', name: 'Toshkent' };
+// For now ArzonBor only works in Namangan, so that's the default and the
+// only region offered in the city picker (see ACTIVE_REGION_IDS there).
+const DEFAULT_CITY = { id: 'namangan-viloyati--namangan-shahri', name: 'Namangan shahri' };
+const CITY_KEY = 'arzonbor_city';
+
+function readStoredCity(): { id: string; name: string } {
+  try {
+    const raw = localStorage.getItem(CITY_KEY);
+    const city = raw ? (JSON.parse(raw) as { id: string; name: string }) : null;
+    return city && city.id.startsWith('namangan-viloyati') ? city : DEFAULT_CITY;
+  } catch {
+    return DEFAULT_CITY;
+  }
+}
 
 function AppShell() {
   const [screen, setScreen] = useState<Screen>(() =>
@@ -36,7 +49,7 @@ function AppShell() {
   const [tab, setTab] = useState<MainTab>('home');
   const [cityPickerOpen, setCityPickerOpen] = useState(false);
   const [storesListOpen, setStoresListOpen] = useState(false);
-  const [city, setCity] = useState(DEFAULT_CITY);
+  const [city, setCity] = useState(readStoredCity);
 
   useScrollReset([screen.kind, screen.kind === 'onboarding' ? screen.step : null, tab, storesListOpen]);
 
@@ -121,6 +134,11 @@ function AppShell() {
           onClose={() => setCityPickerOpen(false)}
           onSelect={(region) => {
             setCity(region);
+            try {
+              localStorage.setItem(CITY_KEY, JSON.stringify(region));
+            } catch {
+              // storage unavailable — the choice just won't survive a reload
+            }
             setCityPickerOpen(false);
           }}
         />

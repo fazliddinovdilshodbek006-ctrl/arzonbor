@@ -33,7 +33,7 @@ const uz = {
     welcome: {
       skip: "O'tkazib yuborish",
       title: "ArzonBor'ga xush kelibsiz!",
-      body: "O'zbekistondagi eng yirik oziq-ovqat narxi qidirish xizmati. Yaqinrog'ini va arzonrog'ini izlash uchun 2 500 dan ortiq do'kondagi narxlarni solishtiramiz.",
+      body: "Oziq-ovqat narxlarini do'konlar bo'yicha bir joyda solishtiring va yaqinrog'ini, arzonrog'ini toping.",
       next: 'Keyingisi',
     },
     terms: {
@@ -65,14 +65,14 @@ const uz = {
     searchLabelPrefix: 'Qidirish usuli:',
     searchLabelValue: 'nomi',
     popular: 'Ommabop',
-    storesCardTitle: "ArzonBor loyihasida 2 500 dan ortiq do'kon",
+    storesCardTitle: "ArzonBor'dagi do'konlar",
     viewOnMap: "Xaritada ko'rish",
     distanceLabel: (km: string) => `${km} km`,
     workingHoursLabel: (start: string, end: string) => `${start}–${end}`,
     bannersPrimary: [
-      { title: "ArzonBor — 2 500 ta do'kon, bitta qidiruv", subtitle: "Yaqinrog'ini va arzonrog'ini topamiz" },
+      { title: "ArzonBor — bitta qidiruv, hamma narxlar", subtitle: "Yaqinrog'ini va arzonrog'ini topamiz" },
       { title: 'Savatingizni tuzing', subtitle: "Har bir mahsulot uchun eng arzon do'konni ko'ring" },
-      { title: "Yashirin narxlar yo'q", subtitle: 'Faqat haqiqiy narxlar, real vaqtda' },
+      { title: "Yashirin narxlar yo'q", subtitle: "Do'konlardagi narxlar bir joyda" },
     ],
     bannersSecondary: [
       { title: "Do'konlarni solishtiring", subtitle: "Bitta yoki bir nechta do'kondan — o'zingiz tanlang" },
@@ -213,7 +213,7 @@ const ru: Copy = {
     welcome: {
       skip: 'Пропустить',
       title: 'Добро пожаловать в ArzonBor!',
-      body: 'Крупнейший сервис сравнения цен на продукты в Узбекистане. Мы сравниваем цены более чем в 2 500 магазинах, чтобы вы нашли ближе и дешевле.',
+      body: 'Сравнивайте цены на продукты в разных магазинах в одном месте и находите ближе и дешевле.',
       next: 'Далее',
     },
     terms: {
@@ -245,14 +245,14 @@ const ru: Copy = {
     searchLabelPrefix: 'Способ поиска:',
     searchLabelValue: 'по названию',
     popular: 'Популярное',
-    storesCardTitle: 'В ArzonBor более 2 500 магазинов',
+    storesCardTitle: 'Магазины в ArzonBor',
     viewOnMap: 'Показать на карте',
     distanceLabel: (km: string) => `${km} км`,
     workingHoursLabel: (start: string, end: string) => `${start}–${end}`,
     bannersPrimary: [
-      { title: 'ArzonBor — 2 500 магазинов, один поиск', subtitle: 'Находим ближе и дешевле' },
+      { title: 'ArzonBor — один поиск, все цены', subtitle: 'Находим ближе и дешевле' },
       { title: 'Соберите свою корзину', subtitle: 'Смотрите самый дешёвый магазин для каждого товара' },
-      { title: 'Никаких скрытых наценок', subtitle: 'Только реальные цены в реальном времени' },
+      { title: 'Никаких скрытых наценок', subtitle: 'Цены разных магазинов в одном месте' },
     ],
     bannersSecondary: [
       { title: 'Сравнивайте магазины', subtitle: 'Один магазин или несколько — выбирайте сами' },
@@ -391,7 +391,7 @@ const en: Copy = {
     welcome: {
       skip: 'Skip',
       title: 'Welcome to ArzonBor!',
-      body: "Uzbekistan's largest grocery price-comparison service. We compare prices across 2,500+ stores so you find what's closer and cheaper.",
+      body: "Compare grocery prices across stores in one place and find what's closer and cheaper.",
       next: 'Next',
     },
     terms: {
@@ -423,14 +423,14 @@ const en: Copy = {
     searchLabelPrefix: 'Search by:',
     searchLabelValue: 'name',
     popular: 'Popular',
-    storesCardTitle: 'ArzonBor covers 2,500+ stores',
+    storesCardTitle: 'Stores on ArzonBor',
     viewOnMap: 'View on map',
     distanceLabel: (km: string) => `${km} km`,
     workingHoursLabel: (start: string, end: string) => `${start}–${end}`,
     bannersPrimary: [
-      { title: "ArzonBor — 2,500+ stores, one search", subtitle: "Find what's closer and cheaper" },
+      { title: 'ArzonBor — one search, every price', subtitle: "Find what's closer and cheaper" },
       { title: 'Build your cart', subtitle: 'See the cheapest store for every item' },
-      { title: 'No hidden markups', subtitle: 'Real prices, updated in real time' },
+      { title: 'No hidden markups', subtitle: 'Prices from different stores in one place' },
     ],
     bannersSecondary: [
       { title: 'Compare stores', subtitle: 'One store or several — you choose' },
