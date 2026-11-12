@@ -32,6 +32,12 @@ interface TelegramLocationManager {
 interface TelegramWebApp {
   ready(): void;
   expand(): void;
+  version?: string;
+  /** Bot API 8.0+: true when the Mini App covers the whole screen. */
+  isFullscreen?: boolean;
+  exitFullscreen?(): void;
+  isVersionAtLeast?(version: string): boolean;
+  onEvent?(event: string, cb: () => void): void;
   initData: string;
   initDataUnsafe: { user?: TelegramWebAppUser };
   themeParams: TelegramThemeParams;
@@ -71,6 +77,26 @@ export function initTelegram(): void {
   if (!webApp) return;
   webApp.ready();
   webApp.expand();
+  leaveFullscreen(webApp);
+}
+
+/**
+ * The "Ochish" button next to the bot in the chat list opens the Main Mini
+ * App, which Telegram may launch in fullscreen mode. In fullscreen Telegram
+ * draws its own Close/menu buttons on top of the page and the phone's system
+ * bars cover the edges, so our header and tab bar end up hidden underneath.
+ * Switching back to the normal (expanded) mode gives the same layout as
+ * opening the app from the bot's menu button. Older clients without
+ * fullscreen support simply skip this.
+ */
+function leaveFullscreen(webApp: TelegramWebApp): void {
+  if (!webApp.exitFullscreen) return;
+  if (webApp.isVersionAtLeast && !webApp.isVersionAtLeast('8.0')) return;
+  if (webApp.isFullscreen) webApp.exitFullscreen();
+  // Some clients report fullscreen a moment after ready(); catch that too.
+  webApp.onEvent?.('fullscreenChanged', () => {
+    if (webApp.isFullscreen) webApp.exitFullscreen?.();
+  });
 }
 
 export function getTelegramUser(): TelegramWebAppUser | null {
