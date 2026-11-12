@@ -43,6 +43,9 @@ def main():
     meta = json.load(open(os.path.join(CAND, 'meta.json')))
     session = new_session('isnet-general-use')
     os.makedirs(OUT, exist_ok=True)
+    for f in os.listdir(OUT):  # drop photos that are no longer selected
+        if f.endswith('.jpg') and f[:-4] not in selection:
+            os.remove(os.path.join(OUT, f))
     credits = {}
     for key, choice in selection.items():
         n = choice if isinstance(choice, int) else choice['n']
