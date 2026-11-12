@@ -24,9 +24,10 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Download candidates
-        if: hashFiles('scripts/product-photos/selection.json') == ''
-        run: python scripts/product-photos/fetch_candidates.py
+      - name: Find candidates (skips items already searched)
+        run: |
+          pip install pillow
+          python scripts/product-photos/fetch_candidates.py
 
       - name: Prepare chosen photos
         if: hashFiles('scripts/product-photos/selection.json') != ''
