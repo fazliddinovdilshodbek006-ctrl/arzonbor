@@ -1,0 +1,44 @@
+# Helper for finding and preparing product photos (needs internet, so it runs
+# here rather than locally). Triggered by pushing changes under
+# scripts/product-photos/ to a tools/product-photos* branch; results are
+# committed back to the same branch.
+#   - no selection.json yet → download candidate photos for review
+#   - selection.json present → cut out the chosen photos and put them on white
+name: Product photos
+
+on:
+  push:
+    branches: ['tools/product-photos*']
+    paths: ['scripts/product-photos/items.json', 'scripts/product-photos/selection.json', 'scripts/product-photos/*.py']
+
+permissions:
+  contents: write
+
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Download candidates
+        if: hashFiles('scripts/product-photos/selection.json') == ''
+        run: python scripts/product-photos/fetch_candidates.py
+
+      - name: Prepare chosen photos
+        if: hashFiles('scripts/product-photos/selection.json') != ''
+        run: |
+          pip install "rembg[cpu]==2.0.59" pillow
+          python scripts/product-photos/prepare.py
+
+      - name: Commit results
+        run: |
+          git config user.name "arzonbor-bot"
+          git config user.email "arzonbor-bot@users.noreply.github.com"
+          git add -A scripts/product-photos
+          if [ -d apps/miniapp/public ]; then git add -A apps/miniapp/public; fi
+          git commit -m "chore(photos): automated photo step" || echo "nothing to commit"
+          git push

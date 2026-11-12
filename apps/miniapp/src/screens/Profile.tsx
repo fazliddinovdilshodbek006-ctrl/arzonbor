@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { ChevronRight, CircleUserRound, Phone, FileText, Globe, LogOut, Moon, ShieldCheck, Sun } from 'lucide-react';
+import { ChevronRight, CircleUserRound, Image as ImageIcon, Phone, FileText, Globe, LogOut, Moon, ShieldCheck, Sun } from 'lucide-react';
 import { useAuth } from '../state/AuthContext.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { LANGUAGE_LABELS } from '../i18n/translations.js';
 import { LegalDocument, type LegalDocKind } from './LegalDocument.js';
+import { PhotoCredits } from './PhotoCredits.js';
 import { LanguagePicker } from '../components/LanguagePicker.js';
 import { useTheme } from '../state/ThemeContext.js';
 import { useScrollReset } from '../hooks/useScrollReset.js';
@@ -13,9 +14,14 @@ export function Profile({ onConnectPhone }: { onConnectPhone: () => void }) {
   const { language, t } = useLanguage();
   const { theme, toggleTheme } = useTheme();
   const [openDoc, setOpenDoc] = useState<LegalDocKind | null>(null);
+  const [creditsOpen, setCreditsOpen] = useState(false);
   const [languagePickerOpen, setLanguagePickerOpen] = useState(false);
 
-  useScrollReset([openDoc]);
+  useScrollReset([openDoc, creditsOpen]);
+
+  if (creditsOpen) {
+    return <PhotoCredits onBack={() => setCreditsOpen(false)} />;
+  }
 
   if (openDoc) {
     return <LegalDocument kind={openDoc} onBack={() => setOpenDoc(null)} />;
@@ -89,6 +95,15 @@ export function Profile({ onConnectPhone }: { onConnectPhone: () => void }) {
           >
             <ShieldCheck size={18} color="var(--color-primary)" />
             <span style={{ fontWeight: 700, fontSize: 14 }}>{t.profile.privacyLink}</span>
+          </button>
+
+          <button
+            onClick={() => setCreditsOpen(true)}
+            className="card"
+            style={{ display: 'flex', alignItems: 'center', gap: 12, padding: 16, border: 'none', textAlign: 'left' }}
+          >
+            <ImageIcon size={18} color="var(--color-primary)" />
+            <span style={{ fontWeight: 700, fontSize: 14 }}>{t.profile.photoCredits}</span>
           </button>
 
           {user && (
