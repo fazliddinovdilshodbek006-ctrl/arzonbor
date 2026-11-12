@@ -4,15 +4,16 @@ import { api } from '../api.js';
 import { useLocation } from '../state/LocationContext.js';
 import { computeShoppingPlan } from '../shoppingPlan.js';
 import { ShoppingPlanCard } from '../components/ShoppingPlanCard.js';
-import { Check, ChevronRight, Minus, Plus, ShoppingBag, Store, Trash2 } from 'lucide-react';
+import { Check, ChevronRight, ShoppingBag, Store } from 'lucide-react';
 import { useCart } from '../state/CartContext.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { formatSum } from '../i18n/format.js';
 import { ProductImage } from '../components/ProductImage.js';
+import { QuantityStepper } from '../components/QuantityStepper.js';
 import { localizedProductName } from '@arzonbor/shared';
 
 export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => void; onOpenStoresList: () => void }) {
-  const { items, removeFromCart, setQuantity, count, selectedStore } = useCart();
+  const { items, count, selectedStore } = useCart();
   const { t, language } = useLanguage();
   const [deselected, setDeselected] = useState<Record<string, boolean>>({});
   const { coords, refresh: refreshLocation } = useLocation();
@@ -62,7 +63,7 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
   if (items.length === 0) {
     return (
       <div className="screen" style={{ background: 'var(--color-page-bg)' }}>
-        <div className="page-header" style={{ textAlign: 'center' }}>
+        <div className="page-header">
           <h2 style={{ fontSize: 22, fontWeight: 900, margin: 0 }}>{t.cart.title}</h2>
         </div>
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0 32px', textAlign: 'center' }}>
@@ -84,11 +85,11 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
 
   return (
     <div className="screen" style={{ background: 'var(--color-page-bg)' }}>
-      <div className="page-header" style={{ textAlign: 'center' }}>
+      <div className="page-header">
         <h2 style={{ fontSize: 22, fontWeight: 900, margin: 0 }}>{t.cart.title}</h2>
       </div>
       <div style={{ flex: 1, padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: 10 }}>
-        {items.map(({ product, quantity }) => {
+        {items.map(({ product }) => {
           const selected = isSelected(product.id);
           return (
             <div key={product.id} className="card" style={{ display: 'flex', alignItems: 'center', gap: 10, padding: 14, opacity: selected ? 1 : 0.55 }}>
@@ -112,7 +113,7 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
               <ProductImage src={product.imageUrl} alt={localizedProductName(product, language)} isApproximate={product.isApproximate} size={52} radius={12} />
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontSize: 14, fontWeight: 800, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{localizedProductName(product, language)}</div>
-                <div style={{ fontSize: 12, fontWeight: 800, color: product.inStock !== false && product.fromPrice ? 'var(--color-primary)' : 'var(--color-muted)', marginTop: 2 }}>
+                <div style={{ fontSize: 12, fontWeight: 800, color: product.inStock !== false && product.fromPrice ? 'var(--color-primary)' : 'var(--color-muted)', marginTop: 2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {product.inStock === false
                     ? t.common.outOfStock
                     : product.fromPrice
@@ -122,28 +123,7 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
                       : '—'}
                 </div>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6, flex: 'none' }}>
-                <div style={{ display: 'flex', alignItems: 'center', background: 'var(--color-surface-alt)', borderRadius: 999 }}>
-                  <button
-                    onClick={() => setQuantity(product.id, quantity - 1)}
-                    aria-label="minus"
-                    style={{ width: 28, height: 28, border: 'none', background: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-ink)' }}
-                  >
-                    <Minus size={13} strokeWidth={2.6} />
-                  </button>
-                  <span style={{ minWidth: 18, textAlign: 'center', fontSize: 13, fontWeight: 800 }}>{quantity}</span>
-                  <button
-                    onClick={() => setQuantity(product.id, quantity + 1)}
-                    aria-label="plus"
-                    style={{ width: 28, height: 28, border: 'none', background: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-primary)' }}
-                  >
-                    <Plus size={13} strokeWidth={2.6} />
-                  </button>
-                </div>
-                <button onClick={() => removeFromCart(product.id)} aria-label="remove" style={{ background: 'none', border: 'none', color: 'var(--color-muted)', padding: 4 }}>
-                  <Trash2 size={16} />
-                </button>
-              </div>
+              <QuantityStepper product={product} size="sm" />
             </div>
           );
         })}

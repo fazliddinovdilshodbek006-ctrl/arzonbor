@@ -1,76 +1,118 @@
 import { useEffect, useRef } from 'react';
-import { load } from '@2gis/mapgl';
-import type { HtmlMarker, Map as MapGLMap } from '@2gis/mapgl/types';
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
 import type { StoreDto } from '@arzonbor/shared';
-
-const API_KEY = import.meta.env.VITE_2GIS_MAP_API_KEY as string | undefined;
 
 interface StoreMapProps {
   stores: StoreDto[];
-  /** [lng, lat] to center on — the selected city/region, not a hardcoded default. */
+  /** [lng, lat] to center on when there are no stores/user to fit — the selected city/region. */
   center: [number, number];
-  /** Map container height in px. Must be a measured pixel value (not a
-   * percentage/flex-fill) — the map library's own internal layout relies on
-   * `height: 100%` chains, which only resolve reliably against a container
-   * with a genuinely definite (not flex-computed) height. */
+  /** Map container height in px (measured by the parent). */
   height: number;
   radius?: number;
+  /** The user's position, shown as a blue dot. */
+  userCoords?: { lat: number; lng: number } | null;
+  /** Store ids to highlight (e.g. the cheapest one for the current cart). */
+  highlightStoreId?: string | null;
+  onSelectStore?: (store: StoreDto) => void;
+  /** Small inline map: tighter edges so both pins stay in view. */
+  compact?: boolean;
 }
 
-function pinHtml(name: string): string {
-  const safeName = name.replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  return `
-    <div style="display:flex;flex-direction:column;align-items:center;transform:translateY(-100%);">
-      <div style="background:#149E6B;color:#fff;font:800 11px/1.2 'Nunito',-apple-system,sans-serif;padding:6px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.25);border:2px solid #fff;">
-        ${safeName}
-      </div>
-      <div style="width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:7px solid #149E6B;margin-top:-1px;"></div>
-    </div>
-  `;
+function escapeHtml(text: string): string {
+  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-export function StoreMap({ stores, center, height, radius = 18 }: StoreMapProps) {
+function pinIcon(name: string, highlighted: boolean): L.DivIcon {
+  const bg = highlighted ? '#F5B93C' : '#2F6B4F';
+  const fg = highlighted ? '#4A3200' : '#fff';
+  return L.divIcon({
+    className: 'store-pin',
+    iconSize: [0, 0],
+    html: `
+      <div style="position:absolute;left:0;top:0;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;cursor:pointer;">
+        <div style="background:${bg};color:${fg};font:800 12px/1.2 'Nunito',-apple-system,sans-serif;padding:7px 11px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.25);border:2px solid #fff;">
+          ${escapeHtml(name)}
+        </div>
+        <div style="width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:7px solid ${bg};margin-top:-1px;"></div>
+      </div>`,
+  });
+}
+
+/**
+ * Store map on OpenStreetMap tiles via Leaflet — free and needs no API key
+ * (the earlier 2GIS MapGL map stopped working once its key was rejected).
+ * Tapping a pin calls `onSelectStore`.
+ */
+export function StoreMap({ stores, center, height, radius = 18, userCoords, highlightStoreId, onSelectStore, compact = false }: StoreMapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const mapRef = useRef<MapGLMap | null>(null);
-  const markersRef = useRef<HtmlMarker[]>([]);
+  const mapRef = useRef<L.Map | null>(null);
+  const layerRef = useRef<L.LayerGroup | null>(null);
+  const onSelectRef = useRef(onSelectStore);
+  onSelectRef.current = onSelectStore;
 
+  // Create the map once.
   useEffect(() => {
-    if (!API_KEY || !containerRef.current) return;
-    let cancelled = false;
-
-    load().then((mapglAPI) => {
-      if (cancelled || !containerRef.current) return;
-
-      const map = new mapglAPI.Map(containerRef.current, {
-        center,
-        zoom: 12,
-        key: API_KEY,
-      });
-      mapRef.current = map;
-
-      markersRef.current = stores
-        .filter((s) => s.lat != null && s.lng != null)
-        .map(
-          (s) =>
-            new mapglAPI.HtmlMarker(map, {
-              coordinates: [s.lng as number, s.lat as number],
-              html: pinHtml(s.name),
-              anchor: [0, 0],
-            }),
-        );
-    });
-
+    if (!containerRef.current) return;
+    const map = L.map(containerRef.current, { zoomControl: true, attributionControl: true }).setView([center[1], center[0]], 13);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap',
+    }).addTo(map);
+    map.attributionControl.setPrefix(false);
+    layerRef.current = L.layerGroup().addTo(map);
+    mapRef.current = map;
     return () => {
-      cancelled = true;
-      markersRef.current.forEach((m) => m.destroy());
-      markersRef.current = [];
-      mapRef.current?.destroy();
+      map.remove();
       mapRef.current = null;
+      layerRef.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [stores, center[0], center[1]]);
+  }, []);
 
-  if (!API_KEY) return null;
+  // Keep tiles filling the box when the measured height changes.
+  useEffect(() => {
+    mapRef.current?.invalidateSize();
+  }, [height]);
 
-  return <div ref={containerRef} style={{ width: '100%', height, borderRadius: radius, overflow: 'hidden' }} />;
+  // Pins + framing.
+  useEffect(() => {
+    const map = mapRef.current;
+    const layer = layerRef.current;
+    if (!map || !layer) return;
+    // Inside a sheet that is still animating in, Leaflet may have read a stale size.
+    map.invalidateSize();
+    layer.clearLayers();
+
+    const points: L.LatLngExpression[] = [];
+    for (const s of stores) {
+      if (s.lat == null || s.lng == null) continue;
+      const marker = L.marker([s.lat, s.lng], { icon: pinIcon(s.name, s.id === highlightStoreId), keyboard: false });
+      marker.on('click', () => onSelectRef.current?.(s));
+      marker.addTo(layer);
+      points.push([s.lat, s.lng]);
+    }
+    if (userCoords) {
+      L.circleMarker([userCoords.lat, userCoords.lng], {
+        radius: 8,
+        color: '#fff',
+        weight: 3,
+        fillColor: '#2D7FF9',
+        fillOpacity: 1,
+      }).addTo(layer);
+      points.push([userCoords.lat, userCoords.lng]);
+    }
+
+    // Pins sit above their point, so leave more room at the top than at the bottom.
+    if (points.length >= 2) {
+      map.fitBounds(L.latLngBounds(points), compact
+        ? { paddingTopLeft: [28, 48], paddingBottomRight: [28, 18], maxZoom: 16 }
+        : { paddingTopLeft: [56, 80], paddingBottomRight: [56, 40], maxZoom: 16 });
+    }
+    else if (points.length === 1) map.setView(points[0], 15);
+    else map.setView([center[1], center[0]], 13);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stores, userCoords?.lat, userCoords?.lng, highlightStoreId, center[0], center[1]]);
+
+  return <div ref={containerRef} style={{ width: '100%', height, borderRadius: radius, overflow: 'hidden', zIndex: 0, position: 'relative' }} />;
 }
