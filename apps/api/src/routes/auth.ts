@@ -4,6 +4,7 @@ import { prisma } from '../db.js';
 import { env } from '../env.js';
 import { normalizePhone, verifyTelegramContact, verifyTelegramInitData } from '../auth/telegram.js';
 import { requireUser } from '../auth/middleware.js';
+import { limitByIp } from '../auth/guard.js';
 import { signToken } from '../auth/jwt.js';
 import { sendMessage } from '../telegram/bot.js';
 
@@ -35,6 +36,7 @@ function toAuthUser(user: {
 
 export async function registerAuthRoutes(app: FastifyInstance) {
   app.post<{ Body: { initData: string } }>('/auth/telegram', async (req, reply) => {
+    if (!(await limitByIp(req, reply, 'auth', 60, 15))) return;
     if (!env.telegramBotToken) {
       reply.code(501);
       return { error: 'TELEGRAM_BOT_TOKEN not configured on the server' };
@@ -206,6 +208,12 @@ export async function registerAuthRoutes(app: FastifyInstance) {
   });
 
   app.post<{ Body: { email: string; password: string } }>('/auth/admin', async (req, reply) => {
+    // Slow down password guessing: 10 attempts per IP per 15 minutes.
+    if (!(await limitByIp(req, reply, 'admin-login', 10, 15))) return;
+    if (!env.secretsAreSafe) {
+      reply.code(503);
+      return { error: 'Admin login is disabled until JWT_SECRET and ADMIN_PASSWORD are set on the server' };
+    }
     const { email, password } = req.body;
     if (email !== env.adminEmail || password !== env.adminPassword) {
       reply.code(401);

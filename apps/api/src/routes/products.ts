@@ -4,6 +4,7 @@ import type { ProductCategoryId } from '@arzonbor/shared';
 import { buildSearchKey, guessProductCategory, searchTokens } from '@arzonbor/shared';
 import { prisma } from '../db.js';
 import { requireAdmin } from '../auth/middleware.js';
+import { guardData } from '../auth/guard.js';
 import { databasePriceSource } from '../pricing/priceSource.js';
 import { translateProductName } from '../ai/translateProductName.js';
 
@@ -39,25 +40,42 @@ async function backfillSearchKeys() {
 }
 
 export async function registerProductRoutes(app: FastifyInstance) {
-  // ?featured=1 → Home screen picks; ?category=X → one category;
-  // ?ids=a,b → refresh specific products (cart). No params → everything (admin).
-  app.get<{ Querystring: { featured?: string; category?: ProductCategoryId; ids?: string; limit?: string } }>(
+  // Data endpoints are only for signed-in users and are rate limited (see
+  // auth/guard.ts). There is deliberately no "everything" listing for users:
+  //   ?featured=1        → Home screen picks
+  //   ?category=X&page=N → one category, PAGE_SIZE at a time
+  //   ?ids=a,b           → refresh specific products (cart), at most MAX_IDS
+  // Admins (back-office) may list the whole catalogue with no parameters.
+  const PAGE_SIZE = 40;
+  const MAX_IDS = 50;
+  app.get<{ Querystring: { featured?: string; category?: ProductCategoryId; ids?: string; page?: string } }>(
     '/products',
-    async (req) => {
-      const { featured, category, ids, limit } = req.query;
+    async (req, reply) => {
+      const access = await guardData(req, reply);
+      if (!access) return;
+      const { featured, category, ids, page } = req.query;
+
+      if (!featured && !category && !ids) {
+        if (!access.admin) return reply.code(400).send({ error: 'featured, category or ids is required' });
+        const all = await prisma.product.findMany({ include: { prices: true }, orderBy: { createdAt: 'desc' } });
+        return all.map(toProductDto);
+      }
+
       const products = await prisma.product.findMany({
         where: {
           ...(featured ? { isFeatured: true } : {}),
           ...(category ? { category } : {}),
-          ...(ids ? { id: { in: ids.split(',').filter(Boolean).slice(0, 200) } } : {}),
+          ...(ids ? { id: { in: ids.split(',').filter(Boolean).slice(0, MAX_IDS) } } : {}),
         },
         include: { prices: true },
-        orderBy: featured || category ? { name: 'asc' } : { createdAt: 'desc' },
-        ...(limit ? { take: Math.min(Number(limit) || 50, 500) } : {}),
+        orderBy: { name: 'asc' },
+        ...(featured ? { take: PAGE_SIZE } : {}),
       });
-      const list = products.map(toProductDto);
       // In-stock first, so browsing a category doesn't open on empty shelves.
-      return featured || category ? list.sort((a, b) => Number(b.inStock) - Number(a.inStock)) : list;
+      const list = products.map(toProductDto).sort((a, b) => Number(b.inStock) - Number(a.inStock));
+      if (!category) return list;
+      const p = Math.max(0, Number(page) || 0);
+      return list.slice(p * PAGE_SIZE, (p + 1) * PAGE_SIZE);
     },
   );
 
@@ -66,7 +84,8 @@ export async function registerProductRoutes(app: FastifyInstance) {
     return Object.fromEntries(rows.map((r) => [r.category, r._count._all]));
   });
 
-  app.get<{ Querystring: { q?: string } }>('/products/search', async (req) => {
+  app.get<{ Querystring: { q?: string } }>('/products/search', async (req, reply) => {
+    if (!(await guardData(req, reply))) return;
     const tokens = searchTokens(req.query.q ?? '');
     if (tokens.length === 0) return [];
     await backfillSearchKeys();
@@ -104,7 +123,8 @@ export async function registerProductRoutes(app: FastifyInstance) {
       .map((x) => x.dto);
   });
 
-  app.get<{ Params: { id: string } }>('/products/:id/prices', async (req) => {
+  app.get<{ Params: { id: string } }>('/products/:id/prices', async (req, reply) => {
+    if (!(await guardData(req, reply))) return;
     const storePrices = await databasePriceSource.getPrices(req.params.id);
     if (storePrices.length === 0) return [];
     const stores = await prisma.store.findMany({

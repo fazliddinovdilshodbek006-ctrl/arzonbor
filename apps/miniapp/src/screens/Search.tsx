@@ -109,21 +109,28 @@ export function Search() {
     [categoryCountsRaw],
   );
 
-  // Browsing categories loads just those categories from the server.
+  // Browsing categories loads them from the server a page (40) at a time.
   const categoryIdsKey = filters.categoryIds.join(',');
+  const [categoryPage, setCategoryPage] = useState(0);
+  const [categoryHasMore, setCategoryHasMore] = useState(false);
+  const [categoryLoading, setCategoryLoading] = useState(false);
+  const loadCategoryPage = (page: number, replace: boolean) => {
+    setCategoryLoading(true);
+    return Promise.all(filters.categoryIds.map((c) => api.getCategoryProducts(c, page).catch(() => [])))
+      .then((lists) => {
+        setCategoryProducts((prev) => (replace ? lists.flat() : [...prev, ...lists.flat()]));
+        setCategoryHasMore(lists.some((l) => l.length >= 40));
+        setCategoryPage(page);
+      })
+      .finally(() => setCategoryLoading(false));
+  };
   useEffect(() => {
     if (filters.categoryIds.length === 0) {
       setCategoryProducts([]);
+      setCategoryHasMore(false);
       return;
     }
-    let cancelled = false;
-    Promise.all(filters.categoryIds.map((c) => api.getCategoryProducts(c).catch(() => [])))
-      .then((lists) => {
-        if (!cancelled) setCategoryProducts(lists.flat());
-      });
-    return () => {
-      cancelled = true;
-    };
+    loadCategoryPage(0, true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [categoryIdsKey]);
 
@@ -290,6 +297,15 @@ export function Search() {
               )}
             </div>
           ))}
+          {!isSearching && categoryHasMore && (
+            <button
+              onClick={() => loadCategoryPage(categoryPage + 1, false)}
+              disabled={categoryLoading}
+              style={{ height: 44, background: 'var(--color-surface)', color: 'var(--color-primary)', border: '1.5px solid var(--color-primary)', borderRadius: 12, fontWeight: 800, fontSize: 13 }}
+            >
+              {t.search.showMore}
+            </button>
+          )}
         </div>
       )}
 

@@ -7,6 +7,7 @@ import { LocationProvider, useLocation } from './state/LocationContext.js';
 import { ThemeProvider } from './state/ThemeContext.js';
 import { initTelegram } from './telegram.js';
 import { useScrollReset } from './hooks/useScrollReset.js';
+import { ACCESS_EVENT } from './api.js';
 import { BottomTabBar, type MainTab } from './components/BottomTabBar.js';
 import { LanguageSelect } from './screens/LanguageSelect.js';
 import { Welcome } from './screens/Welcome.js';
@@ -50,6 +51,18 @@ function AppShell() {
   const [cityPickerOpen, setCityPickerOpen] = useState(false);
   const [storesListOpen, setStoresListOpen] = useState(false);
   const [city, setCity] = useState(readStoredCity);
+
+  const { t } = useLanguage();
+  const [accessNotice, setAccessNotice] = useState<string | null>(null);
+  useEffect(() => {
+    const onAccess = (e: Event) => {
+      const kind = (e as CustomEvent<string>).detail;
+      setAccessNotice(kind === 'blocked' ? t.common.accessBlocked : t.common.rateLimited);
+      setTimeout(() => setAccessNotice(null), 5000);
+    };
+    window.addEventListener(ACCESS_EVENT, onAccess);
+    return () => window.removeEventListener(ACCESS_EVENT, onAccess);
+  }, [t]);
 
   useScrollReset([screen.kind, screen.kind === 'onboarding' ? screen.step : null, tab, storesListOpen]);
 
@@ -127,6 +140,15 @@ function AppShell() {
       {tab === 'profile' && <Profile onConnectPhone={() => setScreen({ kind: 'login-phone' })} />}
 
       <BottomTabBar active={tab} onChange={setTab} />
+
+      {accessNotice && (
+        <div
+          role="status"
+          style={{ position: 'fixed', left: 16, right: 16, bottom: 96, zIndex: 50, background: 'var(--color-ink)', color: 'var(--color-surface)', borderRadius: 14, padding: '12px 14px', fontSize: 13, fontWeight: 700, lineHeight: 1.4 }}
+        >
+          {accessNotice}
+        </div>
+      )}
 
       {cityPickerOpen && (
         <CityPicker

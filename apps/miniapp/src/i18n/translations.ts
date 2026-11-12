@@ -10,6 +10,8 @@ const uz = {
   common: {
     addToCart: 'Savatga',
     noPrice: "Narx yo'q",
+    rateLimited: "Juda ko'p so'rov yuborildi. Bir daqiqadan keyin qayta urinib ko'ring.",
+    accessBlocked: "Hisobingiz vaqtincha cheklangan. Muammo bo'lsa, @Arzon_bor_bot orqali yozing.",
     outOfStock: "Rastada yo'q",
     perKg: (sum: string) => `${sum} so'm / kg`,
     fromPrice: (sum: string) => `${sum} so'm dan`,
@@ -100,6 +102,7 @@ const uz = {
     productColumn: 'Mahsulot',
   },
   search: {
+    showMore: 'Yana ko\'rsatish',
     placeholder: 'Mahsulot nomi',
     title: 'Arzonroq va yaqinroq toping',
     body: "Yuqoridagi satrga mahsulot nomini yozishni boshlang — biz ikkinchi harfdan boshlab variantlarni taklif qilamiz va yaqin atrofdagi do'konlardagi narxlarni solishtiramiz.",
@@ -209,6 +212,8 @@ const ru: Copy = {
   common: {
     addToCart: 'В корзину',
     noPrice: 'Нет цены',
+    rateLimited: 'Слишком много запросов. Попробуйте через минуту.',
+    accessBlocked: 'Доступ временно ограничен. Если это ошибка, напишите в @Arzon_bor_bot.',
     outOfStock: 'Нет в наличии',
     perKg: (sum) => `${sum} сум / кг`,
     fromPrice: (sum) => `от ${sum} сум`,
@@ -299,6 +304,7 @@ const ru: Copy = {
     productColumn: 'Товар',
   },
   search: {
+    showMore: 'Показать ещё',
     placeholder: 'Название товара',
     title: 'Находите дешевле и ближе',
     body: 'Начните вводить название товара выше — мы предложим варианты уже со второй буквы и сравним цены в ближайших магазинах.',
@@ -406,6 +412,8 @@ const en: Copy = {
   common: {
     addToCart: 'Add to cart',
     noPrice: 'No price',
+    rateLimited: 'Too many requests. Please try again in a minute.',
+    accessBlocked: 'Your access is temporarily limited. If this is a mistake, message @Arzon_bor_bot.',
     outOfStock: 'Out of stock',
     perKg: (sum) => `${sum} UZS / kg`,
     fromPrice: (sum) => `from ${sum} UZS`,
@@ -496,6 +504,7 @@ const en: Copy = {
     productColumn: 'Product',
   },
   search: {
+    showMore: 'Show more',
     placeholder: 'Product name',
     title: 'Find it cheaper and closer',
     body: 'Start typing a product name above — we suggest matches from the second letter and compare prices at nearby stores.',

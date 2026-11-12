@@ -164,7 +164,7 @@ export const TERMS_OF_USE: Record<Language, LegalDoc> = {
       },
       {
         heading: "5. Foydalanuvchi majburiyatlari",
-        body: "Xizmatdan faqat shaxsiy, notijorat maqsadlarda foydalaning; ma'lumotlarni avtomatik yig'ish (parsing/scraping), xizmatga zarar yetkazish yoki boshqa foydalanuvchilar huquqini buzishga urinmang.",
+        body: "Xizmatdan faqat shaxsiy, notijorat maqsadlarda foydalaning; ma'lumotlarni avtomatik yig'ish (parsing/scraping), xizmatga zarar yetkazish yoki boshqa foydalanuvchilar huquqini buzishga urinmang. ArzonBor'dagi narxlar bazasini to'liq yoki qisman nusxalash, tarqatish yoki sotish faqat ArzonBor'ning yozma roziligi bilan mumkin. Ortiqcha so'rovlar avtomatik cheklanadi.",
       },
       {
         heading: "6. ArzonBor'ning huquq va majburiyatlari",
@@ -209,7 +209,7 @@ export const TERMS_OF_USE: Record<Language, LegalDoc> = {
       },
       {
         heading: '5. Обязанности пользователя',
-        body: 'Используйте сервис только в личных, некоммерческих целях; не пытайтесь автоматически собирать данные (парсинг/скрапинг), причинять вред сервису или нарушать права других пользователей.',
+        body: 'Используйте сервис только в личных, некоммерческих целях; не пытайтесь автоматически собирать данные (парсинг/скрапинг), причинять вред сервису или нарушать права других пользователей. Копирование, распространение или продажа базы цен ArzonBor полностью или частично допускается только с письменного согласия ArzonBor. Чрезмерное число запросов автоматически ограничивается.',
       },
       {
         heading: '6. Права и обязанности ArzonBor',
@@ -254,7 +254,7 @@ export const TERMS_OF_USE: Record<Language, LegalDoc> = {
       },
       {
         heading: '5. User obligations',
-        body: 'Use the service only for personal, non-commercial purposes; do not attempt to automatically collect data (parsing/scraping), harm the service, or violate the rights of other users.',
+        body: 'Use the service only for personal, non-commercial purposes; do not attempt to automatically collect data (parsing/scraping), harm the service, or violate the rights of other users. Copying, distributing or selling the ArzonBor price database in whole or in part requires written consent from ArzonBor. Excessive requests are limited automatically.',
       },
       {
         heading: "6. ArzonBor's rights and obligations",

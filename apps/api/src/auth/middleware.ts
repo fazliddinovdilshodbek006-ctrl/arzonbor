@@ -1,5 +1,6 @@
 import type { FastifyReply, FastifyRequest } from 'fastify';
 import { verifyToken } from './jwt.js';
+import { env } from '../env.js';
 
 function extractToken(req: FastifyRequest): string | null {
   const header = req.headers.authorization;
@@ -31,7 +32,7 @@ export async function requireAdmin(req: FastifyRequest, reply: FastifyReply): Pr
   }
   try {
     const payload = verifyToken(token);
-    if (payload.kind !== 'admin') throw new Error('wrong token kind');
+    if (payload.kind !== 'admin' || !env.secretsAreSafe) throw new Error('wrong token kind');
     return true;
   } catch {
     reply.code(401).send({ error: 'Unauthorized' });

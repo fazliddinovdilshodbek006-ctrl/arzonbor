@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
-import { api, clearToken, getToken, setToken } from '../api.js';
+import { api, clearToken, getToken, markAuthReady, setToken } from '../api.js';
 import { getTelegramInitData, requestTelegramContact } from '../telegram.js';
 
 interface AuthUser {
@@ -39,6 +39,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           setToken(res.token);
           setUser(res.user);
           setLoading(false);
+          markAuthReady();
           return;
         } catch {
           // Fall through to the existing-token / logged-out path below —
@@ -54,6 +55,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
       }
       setLoading(false);
+      markAuthReady();
     })();
   }, []);
 
