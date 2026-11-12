@@ -22,6 +22,8 @@ export interface StoreDto {
   regionName: string;
   workingHoursStart: string;
   workingHoursEnd: string;
+  /** Shown on the store card with a call button; null until the admin fills it in. */
+  phone: string | null;
   status: StoreStatus;
   lat: number | null;
   lng: number | null;

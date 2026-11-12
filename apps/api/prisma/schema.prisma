@@ -47,6 +47,7 @@ model Store {
   region             Region          @relation(fields: [regionId], references: [id])
   workingHoursStart  String
   workingHoursEnd    String
+  phone              String?
   status             StoreStatus     @default(PENDING)
   lat                Float?
   lng                Float?
@@ -122,7 +123,8 @@ model CartItem {
   user      User     @relation(fields: [userId], references: [id])
   productId String
   product   Product  @relation(fields: [productId], references: [id])
-  quantity  Int      @default(1)
+  // Float so weighed goods can be 0.5 kg, 1.5 kg, ...; packaged goods stay whole numbers.
+  quantity  Float    @default(1)
   createdAt DateTime @default(now())
 
   @@unique([userId, productId])
