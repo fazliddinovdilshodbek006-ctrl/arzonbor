@@ -2,7 +2,7 @@
 INSERT INTO "Region" ("id","name","parentId") VALUES ('namangan-viloyati','Namangan viloyati',NULL) ON CONFLICT ("id") DO NOTHING;
 INSERT INTO "Region" ("id","name","parentId") VALUES ('namangan-viloyati--namangan-shahri','Namangan shahri','namangan-viloyati') ON CONFLICT ("id") DO NOTHING;
 INSERT INTO "Store" ("id","name","brand","address","regionId","workingHoursStart","workingHoursEnd","status","lat","lng","priceSource")
-VALUES ('zelen','Zelen','Zelen','Namangan','namangan-viloyati--namangan-shahri','08:00','23:00','ACTIVE',NULL,NULL,'MANUAL');
+VALUES ('zelen','Zelen','Zelen','Namangan shahri','namangan-viloyati--namangan-shahri','07:00','23:00','ACTIVE',40.991444,71.613111,'MANUAL');
 
 INSERT INTO "Product" ("id","name","unit","isApproximate","category","isFeatured","searchKey","searchExtra") VALUES
 ('zl_22535','Actimel imunnovitamin 95 g','dona',false,'SUT_TUXUM'::"ProductCategory",false,'aktimel imunnovitamin 95g | aktimel imunnovitamin 95g yogurt g yoghurt iogurt 95gr','актимель имунновитамин 95 г yogurt йогурт actimel imunnovitamin g yoghurt iogurt 95gr'),
