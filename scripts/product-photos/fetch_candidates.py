@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'candidates')
 API = 'https://commons.wikimedia.org/w/api.php'
 UA = 'ArzonBorImageBot/1.0 (https://github.com/fazliddinovdilshodbek006-ctrl/arzonbor)'
-PER_ITEM = 8
+PER_ITEM = 12
 OK_LICENSE = re.compile(r'^(public domain|pd|cc0|cc by(-sa)? [0-9.]+)', re.I)
 
 
@@ -41,8 +41,8 @@ def strip_html(s):
 def search(query):
     params = {
         'action': 'query', 'format': 'json', 'generator': 'search', 'gsrsearch': f'{query} filetype:bitmap',
-        'gsrnamespace': 6, 'gsrlimit': 25, 'prop': 'imageinfo',
-        'iiprop': 'url|size|mime|extmetadata', 'iiurlwidth': 800,
+        'gsrnamespace': 6, 'gsrlimit': 40, 'prop': 'imageinfo',
+        'iiprop': 'url|size|mime|extmetadata', 'iiurlwidth': 1400,
     }
     data = get(API + '?' + urllib.parse.urlencode(params))
     pages = sorted(data.get('query', {}).get('pages', {}).values(), key=lambda p: p.get('index', 0))
