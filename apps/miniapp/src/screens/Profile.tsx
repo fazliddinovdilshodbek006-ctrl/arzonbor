@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronRight, CircleUserRound, Image as ImageIcon, Phone, FileText, Globe, LogOut, Moon, ShieldCheck, Sun } from 'lucide-react';
+import { ChevronRight, CircleUserRound, Phone, FileText, Globe, LogOut, Moon, ShieldCheck, Sun } from 'lucide-react';
 import { useAuth } from '../state/AuthContext.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { LANGUAGE_LABELS } from '../i18n/translations.js';
@@ -97,15 +97,6 @@ export function Profile({ onConnectPhone }: { onConnectPhone: () => void }) {
             <span style={{ fontWeight: 700, fontSize: 14 }}>{t.profile.privacyLink}</span>
           </button>
 
-          <button
-            onClick={() => setCreditsOpen(true)}
-            className="card"
-            style={{ display: 'flex', alignItems: 'center', gap: 12, padding: 16, border: 'none', textAlign: 'left' }}
-          >
-            <ImageIcon size={18} color="var(--color-primary)" />
-            <span style={{ fontWeight: 700, fontSize: 14 }}>{t.profile.photoCredits}</span>
-          </button>
-
           {user && (
             <button
               onClick={logout}
@@ -117,6 +108,13 @@ export function Profile({ onConnectPhone }: { onConnectPhone: () => void }) {
             </button>
           )}
         </div>
+        {/* Required credit for the openly licensed product photos — kept small and out of the way. */}
+        <button
+          onClick={() => setCreditsOpen(true)}
+          style={{ display: 'block', margin: '22px auto 0', background: 'none', border: 'none', padding: 4, fontSize: 11.5, color: 'var(--color-muted)', textDecoration: 'underline' }}
+        >
+          {t.profile.photoCreditsLink}
+        </button>
       </div>
       {languagePickerOpen && <LanguagePicker onClose={() => setLanguagePickerOpen(false)} />}
     </div>
