@@ -35,7 +35,9 @@ if (hid) renameSync(vercelJson, disabled);
 const env = { ...process.env, VERCEL_ORG_ID: ORG_ID, VERCEL_PROJECT_ID: PROJECTS[app].id };
 
 try {
-  const args = ['deploy', ...(prod ? ['--prod'] : []), '--yes'];
+  // In GitHub Actions there is no logged-in Vercel CLI, so pass the token.
+  const tokenArgs = process.env.VERCEL_TOKEN ? ['--token', process.env.VERCEL_TOKEN] : [];
+  const args = ['deploy', ...(prod ? ['--prod'] : []), '--yes', ...tokenArgs];
   const output = execFileSync('vercel', args, { encoding: 'utf8', env, shell: true });
   process.stdout.write(output);
 
@@ -46,7 +48,7 @@ try {
   if (prod) {
     const match = output.match(/"deployment":\s*{\s*"id":\s*"[^"]+",\s*"url":\s*"([^"]+)"/);
     if (!match) throw new Error('Could not find deployment URL in `vercel deploy` output to alias.');
-    execFileSync('vercel', ['alias', 'set', match[1], PROJECTS[app].domain], { stdio: 'inherit', env, shell: true });
+    execFileSync('vercel', ['alias', 'set', match[1], PROJECTS[app].domain, ...tokenArgs], { stdio: 'inherit', env, shell: true });
   }
 } finally {
   if (hid) renameSync(disabled, vercelJson);
