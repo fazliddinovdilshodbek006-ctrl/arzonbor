@@ -4,9 +4,19 @@
    "source": "https://commons.wikimedia.org/wiki/File:Honeycrisp-Apple.jpg",
    "author": "Evan-Amos",
    "license": "CC0"
+  },
+  {
+   "source": "https://commons.wikimedia.org/wiki/File:Honeycrisp-Apple.jpg",
+   "author": "Evan-Amos",
+   "license": "CC0"
   }
  ],
  "apple-yellow": [
+  {
+   "source": "https://commons.wikimedia.org/wiki/File:Golden_Delicious_apples.jpg",
+   "author": "Ivar Leidus",
+   "license": "CC BY-SA 4.0"
+  },
   {
    "source": "https://commons.wikimedia.org/wiki/File:Golden_Delicious_apples.jpg",
    "author": "Ivar Leidus",
@@ -18,9 +28,19 @@
    "source": "https://commons.wikimedia.org/wiki/File:Conference_pear_2017_A1.jpg",
    "author": "Fructibus",
    "license": "CC0"
+  },
+  {
+   "source": "https://commons.wikimedia.org/wiki/File:Conference_pear_2017_A1.jpg",
+   "author": "Fructibus",
+   "license": "CC0"
   }
  ],
  "quince": [
+  {
+   "source": "https://commons.wikimedia.org/wiki/File:Quince_(10889s).jpg",
+   "author": "Rhododendrites",
+   "license": "CC BY-SA 4.0"
+  },
   {
    "source": "https://commons.wikimedia.org/wiki/File:Quince_(10889s).jpg",
    "author": "Rhododendrites",
@@ -29,23 +49,38 @@
  ],
  "orange": [
   {
-   "source": "https://commons.wikimedia.org/wiki/File:Orange-Fruit-Pieces.jpg",
-   "author": "Evan-Amos",
+   "source": "https://commons.wikimedia.org/wiki/File:Orange_sliced_on_white_background.jpg",
+   "author": "Paolo Neo",
+   "license": "Public domain"
+  },
+  {
+   "source": "https://commons.wikimedia.org/wiki/File:Orange_Fruit_Close-up.jpg",
+   "author": "freestock.ca",
    "license": "CC BY-SA 3.0"
   }
  ],
  "mandarin": [
   {
-   "source": "https://commons.wikimedia.org/wiki/File:Mandarin_Oranges_(Citrus_Reticulata).jpg",
-   "author": "Joe Ravi",
-   "license": "CC BY-SA 3.0"
+   "source": "https://commons.wikimedia.org/wiki/File:Citrus_reticulata_fruit_on_white_background.jpg",
+   "author": "Filo gèn'",
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "source": "https://commons.wikimedia.org/wiki/File:Citrus_reticulata_fruit_on_white_background.jpg",
+   "author": "Filo gèn'",
+   "license": "CC BY-SA 4.0"
   }
  ],
  "lemon": [
   {
-   "source": "https://commons.wikimedia.org/wiki/File:Lemon.jpg",
-   "author": "André Karwath aka Aka",
-   "license": "CC BY-SA 2.5"
+   "source": "https://commons.wikimedia.org/wiki/File:Lemon-Whole-Split.jpg",
+   "author": "Evan-Amos",
+   "license": "Public domain"
+  },
+  {
+   "source": "https://commons.wikimedia.org/wiki/File:Lemon_with_white_background.jpg",
+   "author": "Bordercolliez",
+   "license": "CC0"
   }
  ],
  "lime": [
@@ -60,9 +95,19 @@
    "source": "https://commons.wikimedia.org/wiki/File:Pomegranate_on_white.jpg",
    "author": "Rhododendrites",
    "license": "CC BY-SA 4.0"
+  },
+  {
+   "source": "https://commons.wikimedia.org/wiki/File:Pomegranate_on_white.jpg",
+   "author": "Rhododendrites",
+   "license": "CC BY-SA 4.0"
   }
  ],
  "peach": [
+  {
+   "source": "https://commons.wikimedia.org/wiki/File:White-Peaches-Bunch.jpg",
+   "author": "Evan-Amos",
+   "license": "CC0"
+  },
   {
    "source": "https://commons.wikimedia.org/wiki/File:White-Peaches-Bunch.jpg",
    "author": "Evan-Amos",
@@ -78,9 +123,14 @@
  ],
  "kiwi": [
   {
-   "source": "https://commons.wikimedia.org/wiki/File:Kiwi_aka.jpg",
-   "author": "André Karwath aka Aka",
+   "source": "https://commons.wikimedia.org/wiki/File:Kiwi_(Actinidia_chinensis)_2_Luc_Viatour.jpg",
+   "author": "Luc Viatour",
    "license": "CC BY-SA 2.5"
+  },
+  {
+   "source": "https://commons.wikimedia.org/wiki/File:Whole_kiwifruit_on_white_background.jpg",
+   "author": "Boris Stumpf",
+   "license": "CC0"
   }
  ],
  "kiwi-gold": [
@@ -139,9 +189,9 @@
  ],
  "raspberry": [
   {
-   "source": "https://commons.wikimedia.org/wiki/File:Framboesas_Raspberries_(14950550062).jpg",
-   "author": "José Carlos Casimiro from Maia, Portugal",
-   "license": "CC BY-SA 2.0"
+   "source": "https://commons.wikimedia.org/wiki/File:Raspberries_(40971).jpg",
+   "author": "Rhododendrites",
+   "license": "CC BY-SA 4.0"
   }
  ],
  "watermelon": [
@@ -179,9 +229,14 @@
  ],
  "potato": [
   {
-   "source": "https://commons.wikimedia.org/wiki/File:Potatoes_2.jpg",
-   "author": "Tiia Monto",
-   "license": "CC BY-SA 3.0"
+   "source": "https://commons.wikimedia.org/wiki/File:HK_SYP_%E8%A5%BF%E7%92%B0_Sai_Ying_Pun_market_potato_white_background_June_2020_SS2.jpg",
+   "author": "Shadirm Tamnz",
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "source": "https://commons.wikimedia.org/wiki/File:HK_SYP_%E8%A5%BF%E7%92%B0_Sai_Ying_Pun_market_potato_white_background_June_2020_SS2.jpg",
+   "author": "Shadirm Tamnz",
+   "license": "CC BY-SA 4.0"
   }
  ],
  "onion": [
@@ -208,9 +263,24 @@
    "source": "https://commons.wikimedia.org/wiki/File:Vegetable-Carrot-Bundle-wStalks.jpg",
    "author": "Evan-Amos",
    "license": "Public domain"
+  },
+  {
+   "source": "https://commons.wikimedia.org/wiki/File:Big_Carrot-2356.jpg",
+   "author": "Raimond Spekking",
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "source": "https://commons.wikimedia.org/wiki/File:Big_Carrot-2356.jpg",
+   "author": "Raimond Spekking",
+   "license": "CC BY-SA 4.0"
   }
  ],
  "tomato": [
+  {
+   "source": "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg",
+   "author": "Softeis",
+   "license": "CC BY-SA 3.0"
+  },
   {
    "source": "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg",
    "author": "Softeis",
@@ -225,6 +295,11 @@
   }
  ],
  "eggplant": [
+  {
+   "source": "https://commons.wikimedia.org/wiki/File:Aubergine.jpg",
+   "author": "Horst Frank",
+   "license": "CC BY-SA 3.0"
+  },
   {
    "source": "https://commons.wikimedia.org/wiki/File:Aubergine.jpg",
    "author": "Horst Frank",
@@ -274,6 +349,11 @@
   }
  ],
  "pepper-yellow": [
+  {
+   "source": "https://commons.wikimedia.org/wiki/File:Yellow_bell_pepper_2017_A1.jpg",
+   "author": "Fructibus",
+   "license": "CC0"
+  },
   {
    "source": "https://commons.wikimedia.org/wiki/File:Yellow_bell_pepper_2017_A1.jpg",
    "author": "Fructibus",
