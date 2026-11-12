@@ -22,7 +22,9 @@ export function ShoppingPlanCard({
   stores,
   coords,
   nameById,
+  onEnableLocation,
 }: {
+  onEnableLocation: () => void;
   plan: PlanResult | null;
   loading: boolean;
   stores: StoreDto[];
@@ -109,7 +111,17 @@ export function ShoppingPlanCard({
           {t.cart.missingLabel(r.missingProductIds.map((id) => nameById[id] ?? '—').join(', '))}
         </div>
       )}
-      {!plan.travelKnown && <div style={{ fontSize: 11.5, color: 'var(--color-muted)', marginTop: 8 }}>{t.cart.travelHint}</div>}
+      {!plan.travelKnown && (
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginTop: 8 }}>
+          <span style={{ fontSize: 11.5, color: 'var(--color-muted)' }}>{t.cart.travelHint}</span>
+          <button
+            onClick={onEnableLocation}
+            style={{ flex: 'none', background: 'var(--color-primary-tint)', color: 'var(--color-primary)', border: 'none', borderRadius: 999, padding: '6px 10px', fontSize: 11.5, fontWeight: 800 }}
+          >
+            {t.cart.enableLocation}
+          </button>
+        </div>
+      )}
 
       {(plan.singleStore || plan.cheapestProducts) && (
         <div style={{ marginTop: 10 }}>

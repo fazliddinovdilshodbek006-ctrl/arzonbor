@@ -15,7 +15,7 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
   const { items, removeFromCart, setQuantity, count, selectedStore } = useCart();
   const { t, language } = useLanguage();
   const [deselected, setDeselected] = useState<Record<string, boolean>>({});
-  const { coords } = useLocation();
+  const { coords, refresh: refreshLocation } = useLocation();
   const [stores, setStores] = useState<StoreDto[]>([]);
   const [pricesByProduct, setPricesByProduct] = useState<Record<string, ProductPriceDto[]>>({});
   const [loadingPrices, setLoadingPrices] = useState(false);
@@ -143,7 +143,7 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
         })}
 
         {selectedLines.length > 0 && (
-          <ShoppingPlanCard plan={plan} loading={loadingPrices} stores={stores} coords={coords} nameById={nameById} />
+          <ShoppingPlanCard plan={plan} loading={loadingPrices} stores={stores} coords={coords} nameById={nameById} onEnableLocation={() => void refreshLocation()} />
         )}
       </div>
 

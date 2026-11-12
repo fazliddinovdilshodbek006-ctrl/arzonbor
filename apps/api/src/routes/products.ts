@@ -36,8 +36,17 @@ export async function registerProductRoutes(app: FastifyInstance) {
   app.get<{ Querystring: { q?: string } }>('/products/search', async (req) => {
     const q = (req.query.q ?? '').trim();
     if (!q) return [];
+    // Uzbek Latin apostrophes are typed many ways (yog'/yog‘/yogʻ/yog`), so
+    // try every variant, and also match the Russian/English names.
+    const variants = [...new Set([q, ...["'", '‘', 'ʻ', '’', '`'].map((a) => q.replace(/['‘ʻ’`]/g, a))])];
     const products = await prisma.product.findMany({
-      where: { name: { contains: q, mode: 'insensitive' } },
+      where: {
+        OR: variants.flatMap((v) => [
+          { name: { contains: v, mode: 'insensitive' as const } },
+          { nameRu: { contains: v, mode: 'insensitive' as const } },
+          { nameEn: { contains: v, mode: 'insensitive' as const } },
+        ]),
+      },
       orderBy: { name: 'asc' },
       take: 20,
     });
