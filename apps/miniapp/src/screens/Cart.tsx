@@ -1,4 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import type { ProductPriceDto, StoreDto } from '@arzonbor/shared';
+import { api } from '../api.js';
+import { useLocation } from '../state/LocationContext.js';
+import { computeShoppingPlan } from '../shoppingPlan.js';
+import { ShoppingPlanCard } from '../components/ShoppingPlanCard.js';
 import { Check, ChevronRight, Minus, Plus, ShoppingBag, Store, Trash2 } from 'lucide-react';
 import { useCart } from '../state/CartContext.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
@@ -10,6 +15,46 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
   const { items, removeFromCart, setQuantity, count, selectedStore } = useCart();
   const { t, language } = useLanguage();
   const [deselected, setDeselected] = useState<Record<string, boolean>>({});
+  const { coords, refresh: refreshLocation } = useLocation();
+  const [stores, setStores] = useState<StoreDto[]>([]);
+  const [pricesByProduct, setPricesByProduct] = useState<Record<string, ProductPriceDto[]>>({});
+  const [loadingPrices, setLoadingPrices] = useState(false);
+  const productIdsKey = items.map((i) => i.product.id).sort().join(',');
+
+  useEffect(() => {
+    api.getStores().then(setStores).catch(() => setStores([]));
+  }, []);
+
+  // Real per-store prices for everything in the cart (quantity changes don't need a refetch).
+  useEffect(() => {
+    if (items.length === 0) return;
+    let cancelled = false;
+    setLoadingPrices(true);
+    Promise.all(
+      items.map((i) =>
+        api
+          .getProductPrices(i.product.id)
+          .then((prices) => [i.product.id, prices] as const)
+          .catch(() => [i.product.id, [] as ProductPriceDto[]] as const),
+      ),
+    ).then((entries) => {
+      if (cancelled) return;
+      setPricesByProduct(Object.fromEntries(entries));
+      setLoadingPrices(false);
+    });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [productIdsKey]);
+
+  const selectedLines = items.filter((i) => !deselected[i.product.id]);
+  const nameById = Object.fromEntries(items.map((i) => [i.product.id, localizedProductName(i.product, language)]));
+  const plan = useMemo(
+    () => computeShoppingPlan(selectedLines, pricesByProduct, stores, coords, (l) => localizedProductName(l.product, language)),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [items, deselected, pricesByProduct, stores, coords, language],
+  );
 
   const isSelected = (productId: string) => !deselected[productId];
   const toggleSelected = (productId: string) => setDeselected((prev) => ({ ...prev, [productId]: !prev[productId] }));
@@ -97,6 +142,9 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
           );
         })}
 
+        {selectedLines.length > 0 && (
+          <ShoppingPlanCard plan={plan} loading={loadingPrices} stores={stores} coords={coords} nameById={nameById} onEnableLocation={() => void refreshLocation()} />
+        )}
       </div>
 
       <div className="sticky-footer" style={{ background: 'var(--color-surface)', borderRadius: '24px 24px 0 0', padding: 20, flex: 'none' }}>
@@ -122,9 +170,9 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
         )}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
           <span style={{ fontSize: 18, fontWeight: 900 }}>{t.cart.subtotalLabel}</span>
-          <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--color-muted)' }}>{t.cart.itemsCount(count)}</span>
+          <span style={{ fontSize: 18, fontWeight: 900 }}>{plan ? `${formatSum(plan.recommended.productsTotal)} ${t.common.currency}` : '—'}</span>
         </div>
-        <div style={{ fontSize: 12, color: 'var(--color-muted)', marginTop: 2 }}>{t.cart.finalValueNote}</div>
+        <div style={{ fontSize: 12, color: 'var(--color-muted)', marginTop: 2 }}>{t.cart.itemsCount(count)} · {t.cart.finalValueNote}</div>
         <button
           onClick={onOpenStoresList}
           style={{ width: '100%', height: 56, marginTop: 14, background: 'var(--color-primary)', color: 'var(--color-on-primary)', border: 'none', borderRadius: 18, fontWeight: 800, fontSize: 15 }}

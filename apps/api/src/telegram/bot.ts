@@ -1,4 +1,6 @@
 import { env } from '../env.js';
+import { prisma } from '../db.js';
+import { normalizePhone } from '../auth/telegram.js';
 
 const apiBase = () => `https://api.telegram.org/bot${env.telegramBotToken}`;
 
@@ -43,14 +45,55 @@ async function handleStart(chatId: number): Promise<void> {
 
 export interface TelegramUpdate {
   update_id: number;
-  message?: { chat: { id: number }; text?: string };
+  message?: {
+    chat: { id: number };
+    from?: { id: number; first_name: string; last_name?: string; language_code?: string };
+    text?: string;
+    contact?: { phone_number: string; user_id?: number };
+  };
+}
+
+/**
+ * When the user taps "Share phone number" in the Mini App, Telegram also
+ * posts that contact into the bot chat. We only accept it when the contact
+ * is the sender's own account (contact.user_id === from.id) — a forwarded
+ * contact card of someone else is ignored.
+ */
+async function handleContact(message: NonNullable<TelegramUpdate['message']>): Promise<void> {
+  const { from, contact } = message;
+  if (!from || !contact) return;
+  if (contact.user_id !== from.id) {
+    await sendMessage(message.chat.id, "Faqat o'zingizning raqamingizni ulashishingiz mumkin.");
+    return;
+  }
+  const phone = normalizePhone(contact.phone_number);
+  await prisma.user.upsert({
+    where: { telegramId: String(from.id) },
+    create: {
+      telegramId: String(from.id),
+      firstName: from.first_name,
+      lastName: from.last_name ?? null,
+      languageCode: from.language_code ?? null,
+      phone,
+    },
+    update: { phone },
+  });
+  await callTelegram('sendMessage', {
+    chat_id: message.chat.id,
+    text: `Raqamingiz tasdiqlandi: ${phone}`,
+    reply_markup: { remove_keyboard: true },
+  });
 }
 
 export async function handleUpdate(update: TelegramUpdate): Promise<void> {
-  const text = update.message?.text;
-  const chatId = update.message?.chat.id;
-  if (chatId && text?.startsWith('/start')) {
-    await handleStart(chatId);
+  const message = update.message;
+  if (!message) return;
+  if (message.contact) {
+    await handleContact(message);
+    return;
+  }
+  if (message.text?.startsWith('/start')) {
+    await handleStart(message.chat.id);
   }
 }
 

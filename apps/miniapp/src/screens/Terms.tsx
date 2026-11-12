@@ -98,7 +98,7 @@ export function Terms({ onNext, onBack }: { onNext: () => void; onBack: () => vo
         </p>
       </div>
 
-      <ProgressDots total={3} activeIndex={1} />
+      <ProgressDots total={4} activeIndex={2} />
       <div style={{ padding: '0 20px 26px' }}>
         <button className="btn btn-primary" disabled={!canContinue} onClick={onNext}>
           {t.onboarding.terms.next}

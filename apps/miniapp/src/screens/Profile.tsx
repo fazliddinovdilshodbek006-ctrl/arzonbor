@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronRight, CircleUserRound, FileText, Globe, LogOut, Moon, ShieldCheck, Sun } from 'lucide-react';
+import { ChevronRight, CircleUserRound, Phone, FileText, Globe, LogOut, Moon, ShieldCheck, Sun } from 'lucide-react';
 import { useAuth } from '../state/AuthContext.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { LANGUAGE_LABELS } from '../i18n/translations.js';
@@ -8,7 +8,7 @@ import { LanguagePicker } from '../components/LanguagePicker.js';
 import { useTheme } from '../state/ThemeContext.js';
 import { useScrollReset } from '../hooks/useScrollReset.js';
 
-export function Profile() {
+export function Profile({ onConnectPhone }: { onConnectPhone: () => void }) {
   const { user, logout } = useAuth();
   const { language, t } = useLanguage();
   const { theme, toggleTheme } = useTheme();
@@ -49,6 +49,17 @@ export function Profile() {
         </div>
 
         <div style={{ marginTop: 14, display: 'flex', flexDirection: 'column', gap: 10 }}>
+          {!user?.phone && (
+            <button
+              onClick={onConnectPhone}
+              className="card"
+              style={{ display: 'flex', alignItems: 'center', gap: 12, padding: 16, border: 'none', textAlign: 'left', width: '100%' }}
+            >
+              <Phone size={18} color="var(--color-primary)" />
+              <span style={{ fontWeight: 700, fontSize: 14 }}>{t.orders.connectPhone}</span>
+              <ChevronRight size={16} color="var(--color-muted)" style={{ marginLeft: 'auto' }} />
+            </button>
+          )}
           <button
             onClick={() => setLanguagePickerOpen(true)}
             className="card"

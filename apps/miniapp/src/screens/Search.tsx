@@ -37,6 +37,9 @@ const CATEGORY_ICONS: Record<ProductCategoryId, LucideIcon> = {
   SHIRINLIK_GAZAK: Candy,
 };
 
+// Short names like "Un" or "Go'sht" must be findable, so search from 2 letters.
+const MIN_QUERY_LENGTH = 2;
+
 export function Search() {
   const [query, setQuery] = useState('');
   const [focused, setFocused] = useState(false);
@@ -60,7 +63,7 @@ export function Search() {
 
   useEffect(() => {
     const q = query.trim();
-    if (q.length < 3) {
+    if (q.length < MIN_QUERY_LENGTH) {
       setResults([]);
       return;
     }
@@ -70,7 +73,7 @@ export function Search() {
     return () => clearTimeout(timer);
   }, [query]);
 
-  const isSearching = query.trim().length >= 3;
+  const isSearching = query.trim().length >= MIN_QUERY_LENGTH;
   // Browsing a category tile (no typed query) reuses the products already
   // fetched for the grid's counts instead of hitting the search endpoint.
   const baseList = isSearching ? results : filters.categoryIds.length > 0 ? allProducts : [];

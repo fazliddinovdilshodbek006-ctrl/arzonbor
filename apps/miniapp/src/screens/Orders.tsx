@@ -1,8 +1,12 @@
-import { ClipboardList, CircleUserRound } from 'lucide-react';
+import { CheckCircle2, ClipboardList } from 'lucide-react';
 import { useAuth } from '../state/AuthContext.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 
-export function Orders({ onLogin }: { onLogin: () => void }) {
+/**
+ * Ordering / reservations aren't live until stores are connected, so this
+ * tab says so plainly instead of showing a login wall that leads nowhere.
+ */
+export function Orders({ onConnectPhone }: { onConnectPhone: () => void }) {
   const { user } = useAuth();
   const { t } = useLanguage();
 
@@ -12,35 +16,29 @@ export function Orders({ onLogin }: { onLogin: () => void }) {
         <h2 style={{ fontSize: 22, fontWeight: 900, margin: 0 }}>{t.orders.title}</h2>
       </div>
 
-      {!user ? (
-        <div style={{ flex: 1, padding: '24px 20px 0' }}>
-          <div className="card" style={{ padding: '28px 24px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <div className="icon-tile" style={{ width: 76, height: 76, borderRadius: '50%' }}>
-              <CircleUserRound size={30} />
-            </div>
-            <h3 style={{ fontSize: 20, fontWeight: 900, margin: '16px 0 8px' }}>{t.orders.notLoggedInTitle}</h3>
-            <p style={{ fontSize: 13, color: 'var(--color-muted)', lineHeight: 1.5 }}>
-              {t.orders.notLoggedInBody}
-            </p>
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0 28px', textAlign: 'center' }}>
+        <div className="icon-tile" style={{ width: 96, height: 96, borderRadius: '50%' }}>
+          <ClipboardList size={38} />
+        </div>
+        <h2 style={{ fontSize: 21, fontWeight: 900, margin: '18px 0 10px' }}>{t.orders.comingSoonTitle}</h2>
+        <p style={{ fontSize: 14, color: 'var(--color-muted)', lineHeight: 1.5 }}>{t.orders.comingSoonBody}</p>
+
+        {user?.phone ? (
+          <div style={{ marginTop: 18, display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, fontWeight: 800, color: 'var(--color-primary)' }}>
+            <CheckCircle2 size={16} /> {t.orders.phoneConnected(user.phone)}
+          </div>
+        ) : (
+          <div className="card" style={{ marginTop: 20, padding: 16, width: '100%' }}>
+            <p style={{ fontSize: 13, color: 'var(--color-muted-dark)', lineHeight: 1.5, margin: 0 }}>{t.orders.phoneHint}</p>
             <button
-              onClick={onLogin}
-              style={{ width: '100%', height: 52, marginTop: 16, background: 'var(--color-primary)', color: 'var(--color-on-primary)', border: 'none', borderRadius: 16, fontWeight: 800, fontSize: 15 }}
+              onClick={onConnectPhone}
+              style={{ width: '100%', height: 48, marginTop: 12, background: 'var(--color-primary)', color: 'var(--color-on-primary)', border: 'none', borderRadius: 14, fontWeight: 800, fontSize: 14 }}
             >
-              {t.orders.loginButton}
+              {t.orders.connectPhone}
             </button>
           </div>
-        </div>
-      ) : (
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0 32px', textAlign: 'center' }}>
-          <div className="icon-tile" style={{ width: 96, height: 96, borderRadius: '50%' }}>
-            <ClipboardList size={38} />
-          </div>
-          <h2 style={{ fontSize: 22, fontWeight: 900, margin: '18px 0 10px' }}>{t.orders.emptyTitle}</h2>
-          <p style={{ fontSize: 14, color: 'var(--color-muted)', lineHeight: 1.5 }}>
-            {t.orders.emptyBody}
-          </p>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }

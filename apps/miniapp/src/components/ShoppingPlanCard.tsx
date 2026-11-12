@@ -1,0 +1,143 @@
+import { MapPin, Store } from 'lucide-react';
+import type { StoreDto } from '@arzonbor/shared';
+import type { PlanResult, ShoppingPlan } from '../shoppingPlan.js';
+import { useLanguage } from '../i18n/LanguageContext.js';
+import { formatSum } from '../i18n/format.js';
+import { distanceKm, type Coords } from '../state/LocationContext.js';
+
+const fmtKm = (km: number) => (km < 10 ? km.toFixed(1) : Math.round(km).toString());
+
+function Row({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
+  return (
+    <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, fontSize: strong ? 15 : 13, fontWeight: strong ? 900 : 700, color: strong ? 'var(--color-ink)' : 'var(--color-muted-dark)' }}>
+      <span>{label}</span>
+      <span style={{ flex: 'none' }}>{value}</span>
+    </div>
+  );
+}
+
+export function ShoppingPlanCard({
+  plan,
+  loading,
+  stores,
+  coords,
+  nameById,
+  onEnableLocation,
+}: {
+  onEnableLocation: () => void;
+  plan: PlanResult | null;
+  loading: boolean;
+  stores: StoreDto[];
+  coords: Coords | null;
+  nameById: Record<string, string>;
+}) {
+  const { t } = useLanguage();
+  const cur = t.common.currency;
+
+  if (loading) {
+    return <div className="card" style={{ padding: 16, fontSize: 13, color: 'var(--color-muted)', textAlign: 'center' }}>{t.cart.comparing}</div>;
+  }
+  if (!plan) {
+    return <div className="card" style={{ padding: 16, fontSize: 13, color: 'var(--color-muted)', textAlign: 'center' }}>{t.cart.noPrices}</div>;
+  }
+
+  const { recommended: r } = plan;
+  const storeDistance = (storeId: string) => {
+    const s = stores.find((x) => x.id === storeId);
+    return coords && s?.lat != null && s?.lng != null ? distanceKm(coords, { lat: s.lat, lng: s.lng }) : null;
+  };
+  // Totals shown to the user are product prices only. Travel distance is
+  // used behind the scenes so far-away stores don't get recommended first.
+  const farthestKm = (p: ShoppingPlan) =>
+    Math.max(0, ...p.stops.map((s) => storeDistance(s.storeId) ?? 0));
+  const alt = (p: ShoppingPlan, title: string) => {
+    const diff = p.productsTotal - r.productsTotal;
+    const note =
+      p.missingProductIds.length > r.missingProductIds.length
+        ? t.cart.missingLabel(p.missingProductIds.map((id) => nameById[id] ?? '—').join(', '))
+        : diff < 0 && plan.travelKnown
+          ? t.cart.altCheaperButFar(fmtKm(farthestKm(p)))
+          : undefined;
+    return (
+      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, padding: '10px 0', borderTop: '1px solid var(--color-border-alt)' }}>
+        <div style={{ minWidth: 0 }}>
+          <div style={{ fontSize: 13, fontWeight: 800 }}>{title}</div>
+          {note && <div style={{ fontSize: 11.5, color: 'var(--color-muted)', marginTop: 2 }}>{note}</div>}
+        </div>
+        <div style={{ textAlign: 'right', flex: 'none' }}>
+          <div style={{ fontSize: 13, fontWeight: 800 }}>{formatSum(p.productsTotal)} {cur}</div>
+          {diff !== 0 && (
+            <div style={{ fontSize: 11.5, fontWeight: 800, color: diff > 0 ? 'var(--color-danger)' : 'var(--color-primary)' }}>
+              {diff > 0 ? t.cart.altMore(formatSum(diff)) : t.cart.altLess(formatSum(-diff))}
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <div className="card" style={{ padding: 16 }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+        <div style={{ fontSize: 12, fontWeight: 800, color: 'var(--color-muted-dark)' }}>{t.cart.planTitle}</div>
+        <span style={{ background: 'var(--color-amber)', color: 'var(--color-on-amber)', borderRadius: 999, padding: '2px 8px', fontSize: 10.5, fontWeight: 900 }}>
+          {t.cart.recommended}
+        </span>
+      </div>
+      <div style={{ fontSize: 16, fontWeight: 900, marginTop: 4 }}>
+        {r.stops.length === 1 ? t.cart.planSingle : t.cart.planSplit(r.stops.length)}
+      </div>
+
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 12 }}>
+        {r.stops.map((stop) => {
+          const km = storeDistance(stop.storeId);
+          return (
+            <div key={stop.storeId} style={{ background: 'var(--color-surface-alt)', borderRadius: 12, padding: '10px 12px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                <Store size={14} color="var(--color-primary)" />
+                <span style={{ fontSize: 13.5, fontWeight: 900, flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{stop.storeName}</span>
+                {km != null && (
+                  <span style={{ fontSize: 11.5, fontWeight: 800, color: 'var(--color-muted)', display: 'flex', alignItems: 'center', gap: 2 }}>
+                    <MapPin size={11} /> {t.cart.distanceAway(fmtKm(km))}
+                  </span>
+                )}
+              </div>
+              <div style={{ fontSize: 12, color: 'var(--color-muted-dark)', marginTop: 4, lineHeight: 1.45 }}>
+                {stop.items.map((i) => (i.quantity > 1 ? `${i.name} ×${i.quantity}` : i.name)).join(', ')}
+              </div>
+              <div style={{ fontSize: 12.5, fontWeight: 900, marginTop: 4 }}>{formatSum(stop.subtotal)} {cur}</div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div style={{ marginTop: 12 }}>
+        <Row label={t.cart.totalLabel} value={`${formatSum(r.productsTotal)} ${cur}`} strong />
+      </div>
+
+      {r.missingProductIds.length > 0 && (
+        <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--color-danger)', marginTop: 8 }}>
+          {t.cart.missingLabel(r.missingProductIds.map((id) => nameById[id] ?? '—').join(', '))}
+        </div>
+      )}
+      {!plan.travelKnown && (
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginTop: 8 }}>
+          <span style={{ fontSize: 11.5, color: 'var(--color-muted)' }}>{t.cart.travelHint}</span>
+          <button
+            onClick={onEnableLocation}
+            style={{ flex: 'none', background: 'var(--color-primary-tint)', color: 'var(--color-primary)', border: 'none', borderRadius: 999, padding: '6px 10px', fontSize: 11.5, fontWeight: 800 }}
+          >
+            {t.cart.enableLocation}
+          </button>
+        </div>
+      )}
+
+      {(plan.singleStore || plan.cheapestProducts) && (
+        <div style={{ marginTop: 10 }}>
+          {plan.singleStore && alt(plan.singleStore, t.cart.altSingle(plan.singleStore.stops[0].storeName))}
+          {plan.cheapestProducts && alt(plan.cheapestProducts, t.cart.altCheapest(plan.cheapestProducts.stops.length))}
+        </div>
+      )}
+    </div>
+  );
+}

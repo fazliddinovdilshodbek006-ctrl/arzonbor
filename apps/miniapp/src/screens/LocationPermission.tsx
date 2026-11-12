@@ -74,7 +74,7 @@ export function LocationPermission({ onStart, onBack }: { onStart: () => void; o
         )}
       </div>
 
-      <ProgressDots total={3} activeIndex={2} />
+      <ProgressDots total={4} activeIndex={3} />
       <div style={{ padding: '0 20px 26px' }}>
         <button className="btn btn-primary" onClick={onStart}>
           {t.onboarding.location.start}

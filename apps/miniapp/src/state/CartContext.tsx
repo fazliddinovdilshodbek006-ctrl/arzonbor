@@ -81,7 +81,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       return;
     }
     setItems((prev) => prev.map((i) => (i.product.id === productId ? { ...i, quantity } : i)));
-    if (user) api.addToCart(productId).catch(() => {});
+    if (user) api.addToCart(productId, quantity).catch(() => {});
   };
 
   const count = items.reduce((sum, i) => sum + i.quantity, 0);
