@@ -47,7 +47,8 @@ export function buildSearchKey(names: Array<string | null | undefined>): string 
  * How well a product's search key matches the typed words.
  *  3 — every word is a whole word in the name ("un" → "un 1-nav")
  *  2 — every word is a whole word or the word plus a short ending
- *      ("sut" → "sutli", "olma" → "olmali"; up to 3 extra letters)
+ *      ("sut" → "sutli", "olma" → "olmali"; up to 3 extra letters, and
+ *      only for words of 3+ letters — "un" must not match "uni")
  *  1 — every word only starts a longer word ("un" → "unitaz");
  *      that's what someone still typing ("shok" → "shokolad") needs
  *  null — some word doesn't start any word at all
@@ -65,7 +66,9 @@ export function scoreSearchMatch(searchKey: string, tokens: string[]): { tier: 1
     for (const w of words) {
       if (w === token) return 3;
       // Numbers stick to units ("1 sort" → "1sort", "5 kg" → "5kg"), so a number counts as whole.
-      if (w.startsWith(token)) best = Math.max(best, w.length - token.length <= 3 || /^\d+$/.test(token) ? 2 : 1);
+      // Two-letter words ("un") only count as whole: "uni", "univ" are other words.
+      const shortEnding = token.length >= 3 && w.length - token.length <= 3;
+      if (w.startsWith(token)) best = Math.max(best, shortEnding || /^\d+$/.test(token) ? 2 : 1);
     }
     return best;
   };
