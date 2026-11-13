@@ -1,7 +1,7 @@
 import type { FastifyInstance } from 'fastify';
 import type { Price, Product } from '@prisma/client';
 import type { ProductCategoryId } from '@arzonbor/shared';
-import { buildSearchKey, guessProductCategory, searchTokens } from '@arzonbor/shared';
+import { buildSearchKey, guessProductCategory, scoreSearchMatch, searchTokens, shouldHidePrefixOnlyMatches } from '@arzonbor/shared';
 import { prisma } from '../db.js';
 import { requireAdmin } from '../auth/middleware.js';
 import { databasePriceSource } from '../pricing/priceSource.js';
@@ -70,36 +70,45 @@ export async function registerProductRoutes(app: FastifyInstance) {
     const tokens = searchTokens(req.query.q ?? '');
     if (tokens.length === 0) return [];
     await backfillSearchKeys();
-    // First products where every typed word starts a word; only if that's not
-    // enough, add products that merely contain the letters somewhere.
-    const wordStarts = await prisma.product.findMany({
+    // Candidates: products where every typed word starts some word.
+    const candidates = await prisma.product.findMany({
       where: { AND: tokens.map((t) => ({ OR: [{ searchKey: { startsWith: t } }, { searchKey: { contains: ` ${t}` } }] })) },
       include: { prices: true },
-      take: 300,
+      take: 1500,
     });
-    const anywhere =
-      wordStarts.length >= 60
-        ? []
-        : await prisma.product.findMany({
-            where: {
-              AND: tokens.map((t) => ({ searchKey: { contains: t } })),
-              id: { notIn: wordStarts.map((p) => p.id) },
-            },
-            include: { prices: true },
-            take: 100,
-          });
-    const products = [...wordStarts, ...anywhere];
-    // Best matches first: the typed words start a word in the product's own
-    // name > they start a word in its extra keywords > they appear anywhere.
-    const relevance = (key: string) => {
-      const [own, ...rest] = key.split(' | ');
-      const wordStart = (text: string) => tokens.every((t) => ` ${text}`.includes(` ${t}`));
-      return wordStart(own) ? 2 : wordStart(rest.join(' ')) ? 1 : 0;
-    };
-    return products
-      .map((p) => ({ dto: toProductDto(p), rel: relevance(p.searchKey) }))
-      // relevance first, then in-stock before out-of-stock, then A–Z
-      .sort((a, b) => b.rel - a.rel || Number(b.dto.inStock) - Number(a.dto.inStock) || a.dto.name.localeCompare(b.dto.name))
+    let scored = candidates
+      .map((p) => ({ p, score: scoreSearchMatch(p.searchKey, tokens) }))
+      .filter((x): x is { p: (typeof candidates)[number]; score: NonNullable<ReturnType<typeof scoreSearchMatch>> } => x.score !== null);
+
+    // For short words, if the typed word exists as a real word ("un" → flour),
+    // show only those — not every word that merely starts with it ("unitaz").
+    // Longer words ("shok") are likely still being typed, so prefixes stay
+    // (ranked below whole-word matches).
+    if (shouldHidePrefixOnlyMatches(tokens) && scored.some((x) => x.score.tier >= 2)) {
+      scored = scored.filter((x) => x.score.tier >= 2);
+    }
+
+    // Letters in the middle of a word ("un" inside "kukun") only as a last
+    // resort, and never for short words where that's almost always noise.
+    if (scored.length === 0 && tokens.every((t) => t.length >= 4)) {
+      const anywhere = await prisma.product.findMany({
+        where: { AND: tokens.map((t) => ({ searchKey: { contains: t } })) },
+        include: { prices: true },
+        take: 60,
+      });
+      scored = anywhere.map((p) => ({ p, score: { tier: 1 as const, inName: false } }));
+    }
+
+    return scored
+      .map(({ p, score }) => ({ dto: toProductDto(p), score }))
+      // closer match first, then found in the Uzbek name, then in stock, then A–Z
+      .sort(
+        (a, b) =>
+          b.score.tier - a.score.tier ||
+          Number(b.score.inName) - Number(a.score.inName) ||
+          Number(b.dto.inStock) - Number(a.dto.inStock) ||
+          a.dto.name.localeCompare(b.dto.name),
+      )
       .slice(0, 60)
       .map((x) => x.dto);
   });
