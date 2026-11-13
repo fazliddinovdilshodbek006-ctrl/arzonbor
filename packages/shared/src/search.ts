@@ -42,3 +42,52 @@ export function buildSearchKey(names: Array<string | null | undefined>): string 
     .filter(Boolean)
     .join(' | ');
 }
+
+/**
+ * How well a product's search key matches the typed words.
+ *  3 — every word is a whole word in the name ("un" → "un 1-nav")
+ *  2 — every word is a whole word or the word plus a short ending
+ *      ("sut" → "sutli", "olma" → "olmali"; up to 3 extra letters)
+ *  1 — every word only starts a longer word ("un" → "unitaz");
+ *      that's what someone still typing ("shok" → "shokolad") needs
+ *  null — some word doesn't start any word at all
+ * `inName` is true when all words were found in the product's own Uzbek name
+ * (the first part of the key), not only in translations/extra keywords.
+ */
+export function scoreSearchMatch(searchKey: string, tokens: string[]): { tier: 1 | 2 | 3; inName: boolean } | null {
+  if (tokens.length === 0) return null;
+  const [own = '', ...rest] = searchKey.split(' | ');
+  const ownWords = own.split(' ').filter(Boolean);
+  const otherWords = rest.join(' ').split(' ').filter(Boolean);
+
+  const levelIn = (token: string, words: string[]): number => {
+    let best = 0;
+    for (const w of words) {
+      if (w === token) return 3;
+      // Numbers stick to units ("1 sort" → "1sort", "5 kg" → "5kg"), so a number counts as whole.
+      if (w.startsWith(token)) best = Math.max(best, w.length - token.length <= 3 || /^\d+$/.test(token) ? 2 : 1);
+    }
+    return best;
+  };
+
+  let tier = 3;
+  let inName = true;
+  for (const t of tokens) {
+    const own = levelIn(t, ownWords);
+    const level = Math.max(own, levelIn(t, otherWords));
+    if (level === 0) return null;
+    if (own < level) inName = false;
+    tier = Math.min(tier, level);
+  }
+  return { tier: tier as 1 | 2 | 3, inName };
+}
+
+/**
+ * Short words ("un", "sut", "non", "tuz") start lots of unrelated words
+ * ("unitaz", "universal"), so for them only whole-word matches are kept when
+ * there are any. Longer words ("shok", "kart") are usually still being typed,
+ * so words that merely start with them stay in the results.
+ */
+export function shouldHidePrefixOnlyMatches(tokens: string[]): boolean {
+  return tokens.some((t) => t.length <= 3 && !/^\d+$/.test(t));
+}

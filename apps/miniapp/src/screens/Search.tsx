@@ -65,10 +65,19 @@ export function Search() {
       setResults([]);
       return;
     }
+    // `cancelled` drops answers to older queries that arrive late, so typing
+    // "u" → "un" can't end up showing the results for "u".
+    let cancelled = false;
     const timer = setTimeout(() => {
-      api.searchProducts(q).then(setResults).catch(() => setResults([]));
+      api
+        .searchProducts(q)
+        .then((r) => !cancelled && setResults(r))
+        .catch(() => !cancelled && setResults([]));
     }, 200);
-    return () => clearTimeout(timer);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
   }, [query]);
 
   const isSearching = query.trim().length >= MIN_QUERY_LENGTH;
