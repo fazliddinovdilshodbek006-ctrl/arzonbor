@@ -52,3 +52,8 @@ Sahifa 7 MB+, butunlay qayta yuklash boshqa chatning ishini o'chirib yuboradi. S
 - Katta partiyalar endi `chata.js` orqali qo'shiladi (chatb.js kabi). index.html da `<script src="chata.js">` chatb.js dan keyin, review-ui dan oldin turadi.
 - Ogohlantirish Chat B uchun: chatb.js takror tekshiruvida `document.querySelectorAll('.id-tag')` "Topilmagan" ro'yxatidagi kodlarni ham ushlaydi — shu ro'yxatda turgan mahsulot kartasi chiqmay qoladi. `article .id-tag` qilib tuzatish kerak (Chat A chatb.js ga tegmadi).
 - MUHIM: artifact bir versiyada ko'pi bilan 512 ta fayl saqlaydi; hozir ~507 ta. Yangi rasmlarni alohida img/*.webp qilib yuklamang — JS fayl ichiga data: URI qilib joylang (chata2.js shunday qilingan).
+
+## 2-mingtalik (Chat A, 2026-11-15 23:55)
+- 1-mingtalik botga tayyor: PR #13 (feat/zelen-approved-photos), 1055 rasm.
+- Chat A endi SHIRINLIK_GAZAK (994 ta rasmsiz) + MEVA_SABZAVOT (24) ni oladi — Chat B navbatining oxiri, Chat B hali yetib kelmagan.
+  Chat B: SUT_TUXUM, GOSHT, NON, YORMA_DON da davom eting; SHIRINLIK_GAZAK ga tegmang.
