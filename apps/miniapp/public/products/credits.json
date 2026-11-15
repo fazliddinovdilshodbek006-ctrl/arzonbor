@@ -14,26 +14,6 @@
   "author": "Rhododendrites",
   "license": "CC BY-SA 4.0"
  },
- "quince": {
-  "source": "https://commons.wikimedia.org/wiki/File:Quince_(10889s).jpg",
-  "author": "Rhododendrites",
-  "license": "CC BY-SA 4.0"
- },
- "orange": {
-  "source": "https://commons.wikimedia.org/wiki/File:Orange_Fruit_Close-up.jpg",
-  "author": "freestock.ca",
-  "license": "CC BY-SA 3.0"
- },
- "mandarin": {
-  "source": "https://commons.wikimedia.org/wiki/File:Tangerine_2009-03-11.jpg",
-  "author": "Kaldari",
-  "license": "Public domain"
- },
- "lemon": {
-  "source": "https://commons.wikimedia.org/wiki/File:Lemon.jpg",
-  "author": "André Karwath aka Aka",
-  "license": "CC BY-SA 2.5"
- },
  "lime": {
   "source": "https://commons.wikimedia.org/wiki/File:Lime-Whole-Split.jpg",
   "author": "Evan-Amos",
@@ -44,54 +24,9 @@
   "author": "Ivar Leidus",
   "license": "CC BY-SA 4.0"
  },
- "peach": {
-  "source": "https://commons.wikimedia.org/wiki/File:Peach_fruit_3.jpg",
-  "author": "Prianxi",
-  "license": "CC BY-SA 4.0"
- },
- "white-nectarine": {
-  "source": "https://commons.wikimedia.org/wiki/File:Nectarine_on_white.jpg",
-  "author": "Rhododendrites",
-  "license": "CC BY-SA 4.0"
- },
- "kiwi": {
-  "source": "https://commons.wikimedia.org/wiki/File:Kiwi_(Actinidia_chinensis)_1_Luc_Viatour.jpg",
-  "author": "Luc Viatour",
-  "license": "CC BY-SA 2.5"
- },
- "kiwi-gold": {
-  "source": "https://commons.wikimedia.org/wiki/File:Kiwifruit_-_Golden_(Soreli).jpg",
-  "author": "Ivar Leidus",
-  "license": "CC BY-SA 4.0"
- },
  "avocado": {
   "source": "https://commons.wikimedia.org/wiki/File:Avocado_Hass_-_single_and_halved.jpg",
   "author": "Ivar Leidus",
-  "license": "CC BY-SA 4.0"
- },
- "pineapple": {
-  "source": "https://commons.wikimedia.org/wiki/File:Pineapple_fruit_2.jpg",
-  "author": "Wilfredor",
-  "license": "CC0"
- },
- "banana": {
-  "source": "https://commons.wikimedia.org/wiki/File:Bananas_on_black_background_02.jpg",
-  "author": "Krzysztof Golik",
-  "license": "CC BY-SA 4.0"
- },
- "grapes-green": {
-  "source": "https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_3368_White_Grapes.jpg",
-  "author": "Carl Davies, CSIRO",
-  "license": "CC BY 3.0"
- },
- "grapes-red": {
-  "source": "https://commons.wikimedia.org/wiki/File:Red_grapes_2.jpg",
-  "author": "ProjectManhattan",
-  "license": "CC BY-SA 3.0"
- },
- "strawberry": {
-  "source": "https://commons.wikimedia.org/wiki/File:STRAWBERRY_SPROUTING_green_sprout_vivipary_achenes_sepals_(calyx)_oblong_fruit_close-up_Jordb%C3%A6r_gr%C3%B8nt_skudd_hams_begerblad_(bought_in_Norway_December_2020)_IMG_2488.jpg",
-  "author": "Wolfmann",
   "license": "CC BY-SA 4.0"
  },
  "raspberry": {
@@ -99,99 +34,14 @@
   "author": "Petr Kratochvil",
   "license": "CC0"
  },
- "watermelon": {
-  "source": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%A8%D8%B7%D9%8A%D8%AE_%D8%A7%D9%84%D8%A3%D8%AD%D9%85%D8%B1.JPG",
-  "author": "فارس البلغم",
-  "license": "CC BY-SA 3.0"
- },
- "melon": {
-  "source": "https://commons.wikimedia.org/wiki/File:Fruit_of_Cucumis_melo.jpg",
-  "author": "Krzysztof Golik",
-  "license": "CC BY-SA 4.0"
- },
- "dragon-fruit": {
-  "source": "https://commons.wikimedia.org/wiki/File:Pitaya_cross_section_ed2.jpg",
-  "author": "SMasters",
-  "license": "CC BY-SA 3.0"
- },
- "passion-fruit": {
-  "source": "https://commons.wikimedia.org/wiki/File:Passion_fruits_-_whole_and_halved.jpg",
-  "author": "Ivar Leidus",
-  "license": "CC BY-SA 4.0"
- },
- "potato": {
-  "source": "https://commons.wikimedia.org/wiki/File:Agriculture-72254.jpg",
-  "author": "Petr Kratochvil",
-  "license": "CC0"
- },
- "onion": {
-  "source": "https://commons.wikimedia.org/wiki/File:Allium_cepa_(2944502550).jpg",
-  "author": "Alex Lomas",
-  "license": "CC BY 2.0"
- },
- "green-onion": {
-  "source": "https://commons.wikimedia.org/wiki/File:Fresh_scallions_from_Gorzynski_Ornery_Farm,_Union_Square_Greenmarket,_May_17_2025,_Manhattan,_New_York.jpg",
-  "author": "Deans Charbal",
-  "license": "CC BY-SA 4.0"
- },
- "carrot": {
-  "source": "https://commons.wikimedia.org/wiki/File:Vegetable-Carrot-Bundle-wStalks.jpg",
-  "author": "Evan-Amos",
-  "license": "Public domain"
- },
  "tomato": {
   "source": "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg",
   "author": "Softeis",
   "license": "CC BY-SA 3.0"
  },
- "cucumber": {
-  "source": "https://commons.wikimedia.org/wiki/File:Cucumber_from_Denmark.jpg",
-  "author": "WiseMan42",
-  "license": "CC0"
- },
- "eggplant": {
-  "source": "https://commons.wikimedia.org/wiki/File:Aubergine.jpg",
-  "author": "Horst Frank",
-  "license": "CC BY-SA 3.0"
- },
- "ginger": {
-  "source": "https://commons.wikimedia.org/wiki/File:Ginger_2.jpg",
-  "author": "Tiia Monto",
-  "license": "CC BY-SA 4.0"
- },
- "cauliflower": {
-  "source": "https://commons.wikimedia.org/wiki/File:Brassica_oleracea_var._botrytis_(Coliflor).jpg",
-  "author": "Rjcastillo",
-  "license": "CC BY-SA 4.0"
- },
- "broccoli": {
-  "source": "https://commons.wikimedia.org/wiki/File:Good_broccoli_Deal!.jpg",
-  "author": "Renee Comet (Photographer)",
-  "license": "Public domain"
- },
  "pepper-red": {
   "source": "https://commons.wikimedia.org/wiki/File:Red_bell_pepper.jpg",
   "author": "AntanO",
-  "license": "CC BY-SA 4.0"
- },
- "pepper-yellow": {
-  "source": "https://commons.wikimedia.org/wiki/File:A_yellow_bell_pepper.jpg",
-  "author": "Billjones94",
-  "license": "CC BY-SA 4.0"
- },
- "garlic": {
-  "source": "https://commons.wikimedia.org/wiki/File:Opened_garlic_bulb_with_garlic_clove.jpg",
-  "author": "Dubravko Sorić SoraZG on Flickr",
-  "license": "CC BY 2.0"
- },
- "beet": {
-  "source": "https://commons.wikimedia.org/wiki/File:Beets-Bundle.jpg",
-  "author": "Evan-Amos",
-  "license": "CC0"
- },
- "radish": {
-  "source": "https://commons.wikimedia.org/wiki/File:R%C3%A1banos_negros.jpg",
-  "author": "San Juan del Sur",
   "license": "CC BY-SA 4.0"
  },
  "turnip": {
@@ -204,11 +54,6 @@
   "author": "",
   "license": "CC BY-SA 3.0"
  },
- "dill": {
-  "source": "https://commons.wikimedia.org/wiki/File:Fresh_Dill_Leaves.JPG",
-  "author": "Miansari66",
-  "license": "Public domain"
- },
  "lettuce": {
   "source": "https://commons.wikimedia.org/wiki/File:Romaine_lettuce.jpg",
   "author": "Rainer Zenz",
@@ -219,94 +64,9 @@
   "author": "Jacek Halicki",
   "license": "CC BY-SA 4.0"
  },
- "dried-apricot": {
-  "source": "https://commons.wikimedia.org/wiki/File:Ab_food_04.jpg",
-  "author": "Andrey Butko",
-  "license": "CC BY-SA 3.0"
- },
- "dates": {
-  "source": "https://commons.wikimedia.org/wiki/File:Dates_10-8-09-101309_copy.jpg",
-  "author": "Loorie Cooper",
-  "license": "Public domain"
- },
- "walnuts": {
-  "source": "https://commons.wikimedia.org/wiki/File:Walnuts_-_whole_and_open_with_halved_kernel.jpg",
-  "author": "Ivar Leidus",
-  "license": "CC BY-SA 4.0"
- },
- "rice": {
-  "source": "https://commons.wikimedia.org/wiki/File:Uncooked_ST25_rice_on_bamboo_surface.jpg",
-  "author": "VinhNguyen.1257",
-  "license": "CC BY-SA 4.0"
- },
- "flour": {
-  "source": "https://commons.wikimedia.org/wiki/File:All-Purpose_Flour_(4107895947).jpg",
-  "author": "Veganbaking.net from USA",
-  "license": "CC BY-SA 2.0"
- },
- "chickpeas": {
-  "source": "https://commons.wikimedia.org/wiki/File:Soaked_and_dried_chickpeas.jpg",
-  "author": "Tiia Monto",
-  "license": "CC BY-SA 4.0"
- },
- "beans": {
-  "source": "https://commons.wikimedia.org/wiki/File:Chitra_Rajma.jpg",
-  "author": "Sanjay Acharya",
-  "license": "CC BY-SA 4.0"
- },
- "mung": {
-  "source": "https://commons.wikimedia.org/wiki/File:Mung_beans_(Vigna_radiata).jpg",
-  "author": "Ivar Leidus",
-  "license": "CC BY-SA 4.0"
- },
- "beef": {
-  "source": "https://commons.wikimedia.org/wiki/File:Standing-rib-roast.jpg",
-  "author": "Michael C. Berch, aka MCB at en.wikipedia",
-  "license": "CC BY-SA 2.5"
- },
- "beef-ribs": {
-  "source": "https://commons.wikimedia.org/wiki/File:Galbi_2.jpg",
-  "author": "국립국어원",
-  "license": "CC BY-SA 2.0 kr"
- },
- "minced-meat": {
-  "source": "https://commons.wikimedia.org/wiki/File:Hackfleisch-1.jpg",
-  "author": "No machine-readable author provided. Rainer Zenz assumed (based on copyright claims).",
-  "license": "CC BY-SA 3.0"
- },
  "chicken-breast": {
   "source": "https://commons.wikimedia.org/wiki/File:Raw_chicken_slices.jpg",
   "author": "kakyusei",
   "license": "CC0"
- },
- "chicken-whole": {
-  "source": "https://commons.wikimedia.org/wiki/File:Whole_uncooked_chicken_meat_20211127_175955.jpg",
-  "author": "Ibrahim Husain Meraj",
-  "license": "CC BY-SA 4.0"
- },
- "eggs": {
-  "source": "https://commons.wikimedia.org/wiki/File:A_brown_chicken_egg_on_white_background.png",
-  "author": "Leo219",
-  "license": "CC BY-SA 4.0"
- },
- "eggs-carton": {
-  "source": "https://commons.wikimedia.org/wiki/File:6-Pack-Chicken-Eggs.jpg",
-  "author": "Evan-Amos",
-  "license": "Public domain"
- },
- "bread": {
-  "source": "https://commons.wikimedia.org/wiki/File:Uzbek_bread,_obi_non,_lepyoshka.jpg",
-  "author": "Benjamin Goetzinger",
-  "license": "CC BY-SA 4.0"
- },
- "sumalak": {
-  "source": "https://commons.wikimedia.org/wiki/File:Sumalak_1.jpg",
-  "author": "Shams948",
-  "license": "CC BY-SA 4.0"
- },
- "chanterelle": {
-  "source": "https://commons.wikimedia.org/wiki/File:Chanterelle_Mushrooms_in_Shantullich_Wood_-_geograph.org.uk_-_6952952.jpg",
-  "author": "Julian Paren",
-  "license": "CC BY-SA 2.0"
  }
 }
