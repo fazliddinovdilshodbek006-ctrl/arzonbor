@@ -47,3 +47,8 @@ Sahifa 7 MB+, butunlay qayta yuklash boshqa chatning ishini o'chirib yuboradi. S
 - Chat B kartalari HTML da yo'qligi sababli state.json (on_page) ularni ko'rmaydi. Chat B ishlagan id'lar: `chatb_ids.json` (shu papkada).
 - Tasdiqlash tugmalari Chat B kartalarida ham ishlaydi (review-ui chatb.js dan keyin yuklanadi).
 - Chat B holati (15:31): 97 karta qo'shildi. Ish fayllari: Chat B konteyneridagi /home/claude/b (yb.json = Yandex natijalari, pk.json = tanlovlar). Navbat: items_all.json tartibida SUT_TUXUM → GOSHT → NON → YORMA_DON → SHIRINLIK_GAZAK; 460-o'rinda to'xtadi (YORMA_DON o'rtasi).
+
+## chata.js (Chat A, 2026-11-15 kechqurun)
+- Katta partiyalar endi `chata.js` orqali qo'shiladi (chatb.js kabi). index.html da `<script src="chata.js">` chatb.js dan keyin, review-ui dan oldin turadi.
+- Ogohlantirish Chat B uchun: chatb.js takror tekshiruvida `document.querySelectorAll('.id-tag')` "Topilmagan" ro'yxatidagi kodlarni ham ushlaydi — shu ro'yxatda turgan mahsulot kartasi chiqmay qoladi. `article .id-tag` qilib tuzatish kerak (Chat A chatb.js ga tegmadi).
+- MUHIM: artifact bir versiyada ko'pi bilan 512 ta fayl saqlaydi; hozir ~507 ta. Yangi rasmlarni alohida img/*.webp qilib yuklamang — JS fayl ichiga data: URI qilib joylang (chata2.js shunday qilingan).
