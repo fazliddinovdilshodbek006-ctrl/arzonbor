@@ -46,3 +46,4 @@ Sahifa 7 MB+, butunlay qayta yuklash boshqa chatning ishini o'chirib yuboradi. S
 - Chat B har partiyada faqat `chatb.js` va rasmlarni publish_files(mode='patch') bilan yangilaydi — index.html ga tegmaydi, demak Chat A ning edit_version'lari bilan to'qnashmaydi.
 - Chat B kartalari HTML da yo'qligi sababli state.json (on_page) ularni ko'rmaydi. Chat B ishlagan id'lar: `chatb_ids.json` (shu papkada).
 - Tasdiqlash tugmalari Chat B kartalarida ham ishlaydi (review-ui chatb.js dan keyin yuklanadi).
+- Chat B holati (15:31): 97 karta qo'shildi. Ish fayllari: Chat B konteyneridagi /home/claude/b (yb.json = Yandex natijalari, pk.json = tanlovlar). Navbat: items_all.json tartibida SUT_TUXUM → GOSHT → NON → YORMA_DON → SHIRINLIK_GAZAK; 460-o'rinda to'xtadi (YORMA_DON o'rtasi).
