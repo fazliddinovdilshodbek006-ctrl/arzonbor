@@ -34,3 +34,8 @@ Sahifa 7 MB+, butunlay qayta yuklash boshqa chatning ishini o'chirib yuboradi. S
 3. `python3 review_sheet.py am.json rv 0 150` — nomli kontakt varaqlar; har birini ko'z bilan tekshiring.
    Rad etish sabablari: boshqa brend/ta'm/tur, rasmda qo'shimcha narsa (piyola, meva, muz, banner, hajm belgisi), 2+ dona.
 4. Faqat toza va aniq mos kelganlarni qo'shing.
+
+## Rasm qidirish (2026-11-15 15:15) — eng samarali usul
+- `yimg.py` — Yandex rasm qidiruvi (mahalliy brendlar ham chiqadi: bigmart.uz, tegen.uz, wolt, babymarket, glotr...). Korzinka/Uzum avtomatik chiqarib tashlanadi.
+- `ybatch.py items.json out.json imgdir 8` — ommaviy: har mahsulotga 6 ta rasm yuklab, oq fonlisini tanlaydi (8 oqim parallel).
+- Chat A shu bilan ICHIMLIK + MAISHIY_KIMYO (1243 ta) ni qilyapti. Chat B — o'z bo'limlariga shuni ishlating.
