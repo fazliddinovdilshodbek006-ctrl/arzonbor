@@ -9,7 +9,7 @@ from yimg import yimg
 
 def clean_q(n):
     n = re.sub(r'\b(ПЭТ|пэт|бутилка|шиша|алюмин(ий)?|банка|қути|пакет|пл|dona|фл|туба)\b', ' ', n, flags=re.I)
-    return re.sub(r'\s+', ' ', n).strip()
+    return (re.sub(r'\s+', ' ', n).strip() + ' ' + os.environ.get('QSUF', '')).strip()
 
 def dl(u, d):
     f = os.path.join(d, hashlib.md5(u.encode()).hexdigest()[:16] + '.img')
