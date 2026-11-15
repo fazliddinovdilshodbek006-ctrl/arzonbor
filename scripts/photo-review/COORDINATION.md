@@ -8,7 +8,15 @@ Manba katalog: apps/api/prisma/migrations/20261112120100_import_zelen/migration.
 - **Chat B** (boshqa chat): `cat-SHIRINLIK_GAZAK`, `cat-YORMA_DON`, `cat-SUT_TUXUM`, `cat-GOSHT_KOLBASA`, `cat-NON`.
 - Boshqa chatning kategoriyasidagi kartalarga TEGMANG (rasm, izoh, o'chirish — hech narsa).
 
-## Nashr qilish tartibi (ustidan yozib yubormaslik uchun)
+## XAVFSIZ NASHR USULI (2026-11-15 15:07 dan — majburiy)
+Sahifa 7 MB+, butunlay qayta yuklash boshqa chatning ishini o'chirib yuboradi. Shuning uchun:
+1. Rasmlarni alohida fayl qilib qo'shing: publish_files(mode='patch', files=[{as:'img/<zl_id>.webp', path:...}]) — index.html ga tegmaydi.
+2. Kartalarni edit_version bilan kiriting: old_text = `\n      </div>\n    </section>\n    <section class="category" id="cat-<KEYINGI_BO'LIM>">`,
+   new_text = <kartalar (img src="img/<zl_id>.webp")> + old_text. Bo'lim tartibi: SUT_TUXUM, ICHIMLIK, SHIRINLIK_GAZAK, YORMA_DON, MAISHIY_KIMYO, GOSHT_KOLBASA, NON.
+3. base_version = get_artifact dagi joriy versiya; konflikt bo'lsa — yangisini olib qayta yuboring (o'zgartirmasdan).
+4. publish_files/publish_version bilan index.html ni BUTUNLAY almashtirmang.
+
+## Nashr qilish tartibi (eski — faqat yuqoridagi usul imkonsiz bo'lsa)
 1. Nashrdan oldin DOIM eng oxirgi versiyani o'qing (read_file / read_artifact), mahalliy nusxadan emas.
 2. O'sha oxirgi HTML ga faqat o'zingizning yangi kartalaringizni qo'shing (id bo'yicha; sahifada bor bo'lsa — o'tkazib yuboring).
 3. finalize() + inject_review_ui() qiling, base_version = hozirgina o'qilgan versiya, shared_live='public'.
