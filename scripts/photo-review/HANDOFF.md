@@ -4,10 +4,17 @@ Ko'rib chiqish sahifasi (artifakt): https://claude.ai/artifact/R3eBpnpfjKWZJjAfT
 (slug c2b9bb81-c106-464e-92f6-fbc37b72f34c). Hali hech narsa bazaga yozilmagan.
 
 ## Holat
-- Sahifada 131 mahsulot (state.json -> on_page), 19 tasi "Topilmagan" (state.json -> not_found):
+- Sahifada 157 mahsulot (state.json -> on_page), 19 tasi "Topilmagan" (state.json -> not_found):
   mahalliy (Andalus, BEK, Sifad, Sifatli Tovuq, Elvan 30g) yoki nomi juda umumiy.
 - Zelen'da rasmsiz, sotuvdagi brendli mahsulotlar: cand_all.json (476 ta). Birinchi 32 tasi qilindi (map1.json).
-- Keyingi navbat: Nestle NAN, ichimliklar (Coca-Cola, Fanta, Pepsi boshqa hajmlari), Colgate, Fairy, Domestos va h.k.
+- 2-partiya (map2.json, 26 ta): NAN/Nestogen, Coca-Cola/Fanta/Sprite/Pepsi/Mirinda, Colgate, Fairy, Domestos.
+- 2-partiyada qoldirilganlar (aniq hajm/variant topilmadi):
+  - zakaz.ua ichimlik rasmlarida hajm yozuvi ustidan qo'shilgan ("330мл", "500мл") — OLINMAYDI:
+    zl_20768 Cola Zero 0,33; zl_21937, zl_11357 Cola 0,5; zl_20548 Fanta 0,33; zl_20552 Fanta Exotic; zl_22089 Sprite 0,33; zl_11382 Sprite 0,5.
+  - magnit.tj dagi "Coca-Cola Classic 1 л" rasmida aslida 1,25 L: zl_22067, zl_11380 qoldi.
+  - Boshqa hajm yoki variant: NAN 2 400g, NAN 4 400g, NAN HA 1 400g, banka 0,25/0,45, shisha 0,25, Fanta Dyushes/Anor/Twist, Pepsi 2,25/0,26/Zero 0,5, Coffee mate 425g, Nesquik 200ml, Domestos oq sovun.
+  - Nomi juda umumiy: Colgate 1+1, Colgate болалар учун, Colgate sensitive0750, Fairy 500 g, Kola/fantasprayt tara, Fanta duty.
+- Keyingi navbat: cand_all.json dagi qolgan brendlar (Nestle va yuqoridagilardan tashqari).
 
 ## Qoidalar (foydalanuvchi talablari)
 - Faqat mahsulotning o'zi: oq fon, o'rtada, ~83% joy, 400x400. Fonli/to'rtburchak rasm bo'lsa — chekkasidan kesib, chekkani silliqlash (cutout.py, rembg isnet-general-use).
