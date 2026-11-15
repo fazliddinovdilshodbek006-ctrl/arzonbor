@@ -4,7 +4,7 @@ Ko'rib chiqish sahifasi (artifakt): https://claude.ai/artifact/R3eBpnpfjKWZJjAfT
 (slug c2b9bb81-c106-464e-92f6-fbc37b72f34c). Hali hech narsa bazaga yozilmagan.
 
 ## Holat
-- Sahifada 263 mahsulot (state.json -> on_page), 8 tasi "Topilmagan" (state.json -> not_found):
+- Sahifada 325 mahsulot (state.json -> on_page), 8 tasi "Topilmagan" (state.json -> not_found):
   mahalliy (Andalus, BEK, Sifad, Sifatli Tovuq), Milka Yogurt 1.5%, President My cheese, Maggi mol go'shtli bulyon 70 g, Palmolive Men limon shampun 450 ml.
 - Zelen'da rasmsiz, sotuvdagi brendli mahsulotlar: cand_all.json (476 ta). Birinchi 32 tasi qilindi (map1.json).
 - 2-partiya (map2.json, 26 ta): NAN/Nestogen, Coca-Cola/Fanta/Sprite/Pepsi/Mirinda, Colgate, Fairy, Domestos.
@@ -25,6 +25,13 @@ Ko'rib chiqish sahifasi (artifakt): https://claude.ai/artifact/R3eBpnpfjKWZJjAfT
 - 4-partiya: 240 karta nom-rasm bo'yicha qayta ko'rildi, 17 tasi tuzatildi (ikkita quti, reklama bannerlari,
   noto'g'ri variant/og'irlik); +23 yangi (map4.json): Oreo, M&M's, Nutella, Twix, Bounty, Huggies, Garnier, Lay's, Lipton.
 - Hali qolgan muammo: Milka XL Cookies (yonida pechenye), Camay (xira 3 talik), Rollton «lagman» (boshqa lapsha rasmi).
+
+- 5-partiya: foydalanuvchi 246 tasini tasdiqladi (approved_2026-11-15.json). Tasdiqlanmagan 4 ta tuzatildi:
+  Cola 0,5 L (2 L rasmidan «0,5 L»), Sprite 0,5 L (1 L rasmidan), Barilla Lasagne (tiniq rasm). +62 yangi (map5.json).
+- Foydalanuvchi talabi: «bittada tasdiqlansin» — faqat toza, aniq variant, to'g'ri hajm; magnit «magnit» suv belgisi bor
+  rasmlarni (Rollton ba'zilari) OLMASLIK; qadoq yonidagi pechenye/konfet/fon bezaklarini olmaslik yoki kesish.
+- relabel(..., xscale='fit') — siqilgan shriftli yozuvlar uchun (Barilla «500g», Monster «500ml»).
+- Qolgan nomzodlar (~250): ko'pi nomi umumiy yoki mahalliy; aniq rasm topilmaganlar ro'yxati keyingi partiya uchun.
 
 ## Qoidalar (foydalanuvchi talablari)
 - (2026-11-15 yangilandi) Juda qattiq bo'lmaslik: aniq rasm bo'lmasa — eng yaqin rasmni olib, yorliqdagi hajm/og'irlikni

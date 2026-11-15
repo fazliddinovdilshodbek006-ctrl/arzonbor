@@ -15,7 +15,10 @@ def _font(name,size):
     return ImageFont.truetype(FONTS.get(name,name),max(4,int(size)))
 
 def relabel(src,dst,box,text,color=None,mode='light',font='black',cap=None,align='center',
-            fill=0.83,thr=40,grow=2,K=None,dx=0,dy=0,tracking=0):
+            fill=0.83,thr=40,grow=2,K=None,dx=0,dy=0,tracking=0,xscale=None):
+    """xscale: matnni gorizontal siqish (masalan 0.7) yoki 'fit' — box kengligiga sig'dirish."""
+    if xscale is not None:
+        return _relabel_scaled(src,dst,box,text,color,mode,font,cap,align,fill,thr,grow,K,dx,dy,tracking,xscale)
     im=Image.open(src).convert('RGB') if isinstance(src,str) else src.convert('RGB')
     W,H=im.size; K=K or (4 if max(W,H)<=600 else 1)
     big=im.resize((W*K,H*K),Image.LANCZOS) if K>1 else im.copy()
@@ -59,3 +62,34 @@ def fit(im,dst=None,fill=0.83,thr=238,size=400,crop=None):
     c=Image.new('RGB',(size,size),'white'); c.paste(im,((size-im.width)//2,(size-im.height)//2))
     if dst: c.save(dst)
     return c
+
+def _relabel_scaled(src,dst,box,text,color,mode,font,cap,align,fill,thr,grow,K,dx,dy,tracking,xscale):
+    im=Image.open(src).convert('RGB') if isinstance(src,str) else src.convert('RGB')
+    W,H=im.size; K=K or (4 if max(W,H)<=600 else 1)
+    big=im.resize((W*K,H*K),Image.LANCZOS) if K>1 else im.copy()
+    a=np.asarray(big).copy(); x0,y0,x1,y1=[int(v*K) for v in box]
+    patch=a[y0:y1,x0:x1]; g=cv2.cvtColor(patch,cv2.COLOR_RGB2GRAY).astype(int)
+    ring=np.concatenate([g[0],g[-1],g[:,0],g[:,-1]]); bg=np.median(ring)
+    m=np.ones_like(g,bool) if mode=='all' else ((g>bg+thr) if mode=='light' else (g<bg-thr))
+    if color is None:
+        px=patch[m] if mode!='all' else patch.reshape(-1,3); color=tuple(int(v) for v in np.median(px,0))
+    mask=np.zeros(a.shape[:2],np.uint8); mask[y0:y1,x0:x1]=m.astype(np.uint8)*255
+    if mode!='all': mask=cv2.dilate(mask,np.ones((3,3),np.uint8),iterations=grow*K)
+    out=Image.fromarray(cv2.inpaint(a,mask,max(3,3*K),cv2.INPAINT_TELEA)).convert('RGBA')
+    capk=(cap or (box[3]-box[1])*0.9)*K; f=_font(font,capk/0.727)
+    tmp=Image.new('RGBA',(int(capk*len(text)*1.5)+50,int(capk*2.2)),(0,0,0,0)); d=ImageDraw.Draw(tmp)
+    x=10; bbH=d.textbbox((0,0),'H',font=f); top=int(capk*0.4)-bbH[1]
+    for ch in text:
+        d.text((x,top),ch,font=f,fill=tuple(color)+(255,)); x+=d.textlength(ch,font=f)+tracking*K
+    bb=tmp.getbbox(); tmp=tmp.crop((bb[0],0,bb[2],tmp.height))
+    sx=((x1-x0)/tmp.width) if xscale=='fit' else xscale
+    tmp=tmp.resize((max(1,int(tmp.width*sx)),tmp.height),Image.LANCZOS)
+    cy=(y0+y1)/2+dy*K; ty=int(cy-capk/2-int(capk*0.4))
+    if align=='left': tx=x0
+    elif align=='right': tx=x1-tmp.width
+    else: tx=int((x0+x1)/2-tmp.width/2)
+    out.alpha_composite(tmp,(int(tx+dx*K),ty))
+    out=out.convert('RGB'); out=out.resize((W,H),Image.LANCZOS) if K>1 else out
+    if fill: return fit(out,dst,fill)
+    if dst: out.save(dst)
+    return out
