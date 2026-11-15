@@ -19,3 +19,10 @@ Manba katalog: apps/api/prisma/migrations/20261112120100_import_zelen/migration.
 ## Git
 - Ikkala chat ham `feat/photo-review-tools` ga push qiladi. Push oldidan `git pull --rebase` (yoki fetch + rebase).
 - state.json ni har kim sahifadan qayta hosil qiladi (on_page = sahifadagi barcha id), shuning uchun konfliktda sahifadagi holat ustun.
+
+## Tezkor ish tartibi (Chat A ishlatadi)
+1. Zelen'dan o'z kategoriyangizdagi, sahifada yo'q mahsulotlarni oling (migration.sql ni regex bilan o'qish — automatch.py sharhiga qarang).
+2. `python3 automatch.py items.json am.json` — magnit+zakaz dan BREND+HAJM mos nomzodlarni topadi (sekin, fonda ishlating).
+3. `python3 review_sheet.py am.json rv 0 150` — nomli kontakt varaqlar; har birini ko'z bilan tekshiring.
+   Rad etish sabablari: boshqa brend/ta'm/tur, rasmda qo'shimcha narsa (piyola, meva, muz, banner, hajm belgisi), 2+ dona.
+4. Faqat toza va aniq mos kelganlarni qo'shing.
