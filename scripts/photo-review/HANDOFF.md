@@ -60,3 +60,9 @@ Ko'rib chiqish sahifasi (artifakt): https://claude.ai/artifact/R3eBpnpfjKWZJjAfT
    textbox.py: yozuv chegarasini rang bo'yicha topadi. Faqat raqamni almashtirish eng toza (800г -> 400г).
 4. edit.py: `add_to_section(h, 'cat-…', card(id,name,img,note,src))`, `move_from_nf`, `edit`, `finalize`.
 5. publish_files bilan artifaktga, base_version = eng oxirgi versiya.
+
+## Botga yuklash (2026-11-15 23:40)
+- 1045 tasdiqlangan rasm `feat/zelen-approved-photos` branchida (PR #13 -> feat/telegram-bot):
+  `apps/miniapp/public/products/zl_*.webp` + migratsiya `20261115200000_zelen_approved_photos` (id bo'yicha).
+- Chiqarib tashlangan: zl_11324 (Montella limon-yalpiz, noto'g'ri rasm), zl_22924 (Bomazza, boshqa brend rasmi).
+- Keyingi tasdiqlar uchun: yangi migratsiya + yangi rasmlar, mavjudlarini qayta yozmaslik.
