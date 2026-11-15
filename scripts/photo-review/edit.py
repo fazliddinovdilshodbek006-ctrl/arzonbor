@@ -58,3 +58,11 @@ def finalize(h):
     h=re.sub(r'(<div class="stat check"><span class="num">)\d+',rf'\g<1>{ch}',h,count=1)
     h=re.sub(r'(<div class="stat missing"><span class="num">)\d+',rf'\g<1>{left}',h,count=1)
     return h,tot,left
+
+import os as _os
+def inject_review_ui(h):
+    """Tasdiqlash panelini (review_ui.html) sahifa oxiriga qo'yadi; eskisini almashtiradi."""
+    ui=open(_os.path.join(_os.path.dirname(__file__),'review_ui.html')).read()
+    h=re.sub(r'<!-- review-ui:.*?</script>\s*','',h,flags=re.S)
+    i=h.rfind('</body>')
+    return (h[:i]+ui+h[i:]) if i>=0 else h+ui

@@ -4,7 +4,7 @@ Ko'rib chiqish sahifasi (artifakt): https://claude.ai/artifact/R3eBpnpfjKWZJjAfT
 (slug c2b9bb81-c106-464e-92f6-fbc37b72f34c). Hali hech narsa bazaga yozilmagan.
 
 ## Holat
-- Sahifada 240 mahsulot (state.json -> on_page), 8 tasi "Topilmagan" (state.json -> not_found):
+- Sahifada 263 mahsulot (state.json -> on_page), 8 tasi "Topilmagan" (state.json -> not_found):
   mahalliy (Andalus, BEK, Sifad, Sifatli Tovuq), Milka Yogurt 1.5%, President My cheese, Maggi mol go'shtli bulyon 70 g, Palmolive Men limon shampun 450 ml.
 - Zelen'da rasmsiz, sotuvdagi brendli mahsulotlar: cand_all.json (476 ta). Birinchi 32 tasi qilindi (map1.json).
 - 2-partiya (map2.json, 26 ta): NAN/Nestogen, Coca-Cola/Fanta/Sprite/Pepsi/Mirinda, Colgate, Fairy, Domestos.
@@ -15,6 +15,16 @@ Ko'rib chiqish sahifasi (artifakt): https://claude.ai/artifact/R3eBpnpfjKWZJjAfT
   Colgate 1+1, Domestos oq sovun, Nestle olma-qulupnay pyure, Kit-Kat Festive, Nestle bo'tqa «1 karobka», Shagayka,
   Jacobs Barista/Iced latte/Dubai/Milka/yong'oq 3v1/Karamel/Gold 18 g, Nescafe Gold 70/Roastery/RAF/2 g stiklar, Snickers turlari, Kinder turlari, Raffaello 500 g.
 - Keyingi navbat: cand_all.json dagi qolgan brendlar (Nestle va yuqoridagilardan tashqari).
+
+## Tasdiqlash (2026-11-15)
+- Sahifada har kartada «✓ Tasdiqlash» / «↺ Qayta ishlash» (+izoh) tugmalari bor (review_ui.html, edit.inject_review_ui).
+  Belgilar artifakt db sida: kolleksiya `reviews`, hujjat id = zl_id, {s:'ok'|'redo'|'wait', n:izoh, t:vaqt}.
+  O'qish: db_list(slug, 'reviews'). Sahifani qayta yig'ganda inject_review_ui(h) ni chaqirishni unutmang.
+- Foydalanuvchi bo'lib-bo'lib tasdiqlaydi. Tasdiqlangan kartani o'zgartirsangiz — uning reviews hujjatini o'chiring
+  (qayta ko'rib chiqishga qaytadi) va foydalanuvchiga ayting. «redo» izohlarini birinchi navbatda tuzating.
+- 4-partiya: 240 karta nom-rasm bo'yicha qayta ko'rildi, 17 tasi tuzatildi (ikkita quti, reklama bannerlari,
+  noto'g'ri variant/og'irlik); +23 yangi (map4.json): Oreo, M&M's, Nutella, Twix, Bounty, Huggies, Garnier, Lay's, Lipton.
+- Hali qolgan muammo: Milka XL Cookies (yonida pechenye), Camay (xira 3 talik), Rollton «lagman» (boshqa lapsha rasmi).
 
 ## Qoidalar (foydalanuvchi talablari)
 - (2026-11-15 yangilandi) Juda qattiq bo'lmaslik: aniq rasm bo'lmasa — eng yaqin rasmni olib, yorliqdagi hajm/og'irlikni

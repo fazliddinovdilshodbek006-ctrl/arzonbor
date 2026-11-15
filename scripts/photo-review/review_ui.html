@@ -1,0 +1,112 @@
+<!-- review-ui: tasdiqlash paneli (db: reviews/<zl_id> = {s:'ok'|'redo', n:izoh, t:vaqt}) -->
+<style id="review-ui-css">
+  .rv-bar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+    background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin:14px 0 4px;box-shadow:var(--shadow)}
+  .rv-bar .rv-f{border:1px solid var(--border-strong);background:var(--surface-alt);color:var(--ink);border-radius:999px;
+    padding:6px 12px;font:600 13px inherit;cursor:pointer}
+  .rv-bar .rv-f[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:#fff}
+  .rv-bar .rv-msg{margin-left:auto;font-size:12.5px;color:var(--muted-dark)}
+  .rv-row{display:flex;gap:6px;margin-top:10px}
+  .rv-row button{flex:1;border:1px solid var(--border-strong);background:var(--surface-alt);color:var(--ink);
+    border-radius:8px;padding:7px 6px;font:600 12.5px inherit;cursor:pointer;min-height:34px}
+  .rv-row button:disabled{opacity:.5;cursor:default}
+  .rv-row .rv-ok[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:#fff}
+  .rv-row .rv-redo[aria-pressed="true"]{background:var(--check-strong);border-color:var(--check-strong);color:#fff}
+  .rv-note{width:100%;margin-top:6px;border:1px solid var(--border-strong);border-radius:8px;padding:6px 8px;
+    font:13px inherit;background:var(--surface);color:var(--ink);display:none}
+  article.card.rv-is-ok{outline:2px solid var(--primary);outline-offset:-2px}
+  article.card.rv-is-redo{outline:2px solid var(--check-strong);outline-offset:-2px}
+  .rv-hide{display:none!important}
+</style>
+<script id="review-ui-js">
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('article.card'));
+  var state={};          // id -> {s,n}
+  var filter='wait';
+  var db=null, canWrite=true;
+  function idOf(c){var t=c.querySelector('.id-tag');return t?t.textContent.trim():null}
+  function preOk(c){return /status-ok/.test(c.className)}
+  function status(c){var id=idOf(c);var r=state[id];if(r&&r.s)return r.s;return preOk(c)?'ok':'wait'}
+
+  // panel
+  var anchor=document.querySelector('.summary-bar')||document.querySelector('header.top');
+  var bar=document.createElement('div');bar.className='rv-bar';
+  var F=[['wait','Kutilmoqda'],['ok','Tasdiqlangan'],['redo','Qayta ishlash'],['all','Hammasi']];
+  var fbtn={};
+  F.forEach(function(f){var b=document.createElement('button');b.className='rv-f';b.type='button';
+    b.setAttribute('aria-pressed',f[0]===filter?'true':'false');b.dataset.f=f[0];b.dataset.l=f[1];b.textContent=f[1];
+    b.addEventListener('click',function(){filter=f[0];render()});bar.appendChild(b);fbtn[f[0]]=b});
+  var msg=document.createElement('span');msg.className='rv-msg';msg.textContent='Saqlash ulanmoqda…';bar.appendChild(msg);
+  if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(bar,anchor.nextSibling);else document.body.prepend(bar);
+
+  // card controls
+  cards.forEach(function(c){
+    var body=c.querySelector('.card-body')||c;var id=idOf(c);if(!id)return;
+    var row=document.createElement('div');row.className='rv-row';
+    var ok=document.createElement('button');ok.type='button';ok.className='rv-ok';ok.textContent='✓ Tasdiqlash';
+    var re=document.createElement('button');re.type='button';re.className='rv-redo';re.textContent='↺ Qayta ishlash';
+    var note=document.createElement('input');note.className='rv-note';note.placeholder='Nima noto‘g‘ri? (ixtiyoriy)';
+    row.appendChild(ok);row.appendChild(re);body.appendChild(row);body.appendChild(note);
+    c._rv={ok:ok,re:re,note:note};
+    ok.addEventListener('click',function(){save(c,status(c)==='ok'?'wait':'ok')});
+    re.addEventListener('click',function(){save(c,status(c)==='redo'?'wait':'redo')});
+    var tm=null;
+    note.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(function(){saveNote(c)},900)});
+    note.addEventListener('keydown',function(e){if(e.key==='Enter'){clearTimeout(tm);saveNote(c)}});
+  });
+
+  var busy={};
+  function write(id,data){
+    if(!db)return Promise.resolve();
+    var ref=db.doc('reviews/'+id);
+    var p=(busy[id]||Promise.resolve()).then(function(){return data?ref.set(data):ref.delete()});
+    busy[id]=p.catch(function(){});
+    return p.catch(function(e){msg.textContent='Saqlanmadi: '+(e&&e.code||'xato');if(e&&e.code==='invalid_argument'){canWrite=false;render()}});
+  }
+  function save(c,s){
+    var id=idOf(c);if(!db||!canWrite)return;
+    var cur=state[id]||{};
+    if(s==='wait'&&!preOk(c)){delete state[id];render();write(id,null);return}
+    var d={s:s,n:(c._rv.note.value||'').slice(0,500),t:Date.now()};
+    state[id]=d;render();write(id,d);
+    if(s==='redo')setTimeout(function(){c._rv.note.focus()},0);
+  }
+  function saveNote(c){
+    var id=idOf(c);var r=state[id];if(!r||r.s!=='redo')return;
+    var n=(c._rv.note.value||'').slice(0,500);if(n===r.n)return;
+    r=Object.assign({},r,{n:n,t:Date.now()});state[id]=r;write(id,r);
+  }
+  function render(){
+    var cnt={wait:0,ok:0,redo:0,all:cards.length};
+    cards.forEach(function(c){
+      var s=status(c);cnt[s]++;
+      c.classList.toggle('rv-is-ok',s==='ok');c.classList.toggle('rv-is-redo',s==='redo');
+      c.classList.toggle('rv-hide',filter!=='all'&&s!==filter);
+      if(c._rv){c._rv.ok.setAttribute('aria-pressed',s==='ok');c._rv.re.setAttribute('aria-pressed',s==='redo');
+        c._rv.ok.disabled=c._rv.re.disabled=!db||!canWrite;
+        c._rv.note.style.display=s==='redo'?'block':'none';
+        var r=state[idOf(c)];if(r&&document.activeElement!==c._rv.note)c._rv.note.value=r.n||''}
+    });
+    Object.keys(fbtn).forEach(function(k){fbtn[k].setAttribute('aria-pressed',k===filter);fbtn[k].textContent=fbtn[k].dataset.l+' '+cnt[k]});
+    // bo'sh bo'lib qolgan kategoriyalarni yashirish
+    [].forEach.call(document.querySelectorAll('section.category'),function(sec){
+      var vis=sec.querySelectorAll('article.card:not(.rv-hide)').length;sec.classList.toggle('rv-hide',filter!=='all'&&vis===0)});
+    if(db&&canWrite)msg.textContent='Belgilar avtomatik saqlanadi';
+    else if(db&&!canWrite)msg.textContent='Sizda saqlash huquqi yo‘q — faqat ko‘rish';
+  }
+  render();
+
+  if(window.claude&&window.claude.use){
+    var timer=setTimeout(function(){if(!db)msg.textContent='Saqlash hozircha ulanmadi — sahifani keyinroq oching'},10000);
+    window.claude.use('db').then(function(d){
+      if(!d){clearTimeout(timer);msg.textContent='Saqlash bu ko‘rinishda ishlamaydi';render();return}
+      db=d;render();
+      db.collection('reviews').onSnapshot(function(snap){
+        if(!snap.metadata.fromCache)clearTimeout(timer);
+        var ns={};snap.docs.forEach(function(x){var v=x.data();if(v&&(v.s==='ok'||v.s==='redo'||v.s==='wait'))ns[x.id]={s:v.s,n:String(v.n||''),t:v.t}});
+        state=ns;render();
+      },function(e){clearTimeout(timer);msg.textContent='Saqlash uzildi: '+(e&&e.code||'xato')});
+    }).catch(function(){clearTimeout(timer);msg.textContent='Saqlash ishlamaydi';});
+  } else {msg.textContent='Saqlash bu ko‘rinishda ishlamaydi';render()}
+})();
+</script>
