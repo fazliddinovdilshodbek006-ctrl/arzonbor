@@ -39,3 +39,10 @@ Sahifa 7 MB+, butunlay qayta yuklash boshqa chatning ishini o'chirib yuboradi. S
 - `yimg.py` — Yandex rasm qidiruvi (mahalliy brendlar ham chiqadi: bigmart.uz, tegen.uz, wolt, babymarket, glotr...). Korzinka/Uzum avtomatik chiqarib tashlanadi.
 - `ybatch.py items.json out.json imgdir 8` — ommaviy: har mahsulotga 6 ta rasm yuklab, oq fonlisini tanlaydi (8 oqim parallel).
 - Chat A shu bilan ICHIMLIK + MAISHIY_KIMYO (1243 ta) ni qilyapti. Chat B — o'z bo'limlariga shuni ishlating.
+
+## Chat B nashr usuli (2026-11-15 15:25)
+- Chat B kartalari index.html ichida EMAS: `chatb.js` fayli sahifa yuklanganda ularni o'z bo'limlariga (`#cat-<KAT> .grid`) qo'shadi.
+  Rasmlar: `img/<zl_id>.webp`. index.html da faqat bitta qator bor: `<!-- chat-b: ... -->` + `<script src="chatb.js"></script>` (review-ui izohidan oldin). Bu qatorni O'CHIRMANG.
+- Chat B har partiyada faqat `chatb.js` va rasmlarni publish_files(mode='patch') bilan yangilaydi — index.html ga tegmaydi, demak Chat A ning edit_version'lari bilan to'qnashmaydi.
+- Chat B kartalari HTML da yo'qligi sababli state.json (on_page) ularni ko'rmaydi. Chat B ishlagan id'lar: `chatb_ids.json` (shu papkada).
+- Tasdiqlash tugmalari Chat B kartalarida ham ishlaydi (review-ui chatb.js dan keyin yuklanadi).
