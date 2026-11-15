@@ -1,0 +1,21 @@
+# Parallel ish qoidalari (2 ta chat bitta sahifaga yozadi)
+
+Sahifa: https://claude.ai/artifact/R3eBpnpfjKWZJjAfTZBArX (slug c2b9bb81-c106-464e-92f6-fbc37b72f34c, endi `read: public`)
+Manba katalog: apps/api/prisma/migrations/20261112120100_import_zelen/migration.sql (3737 mahsulot).
+
+## Kim nimani qiladi (2026-11-15 14:30 dan)
+- **Chat A** (bu fayl yozilgan chat): `cat-ICHIMLIK`, `cat-MAISHIY_KIMYO` va «Topilmagan» bo'limi.
+- **Chat B** (boshqa chat): `cat-SHIRINLIK_GAZAK`, `cat-YORMA_DON`, `cat-SUT_TUXUM`, `cat-GOSHT_KOLBASA`, `cat-NON`.
+- Boshqa chatning kategoriyasidagi kartalarga TEGMANG (rasm, izoh, o'chirish — hech narsa).
+
+## Nashr qilish tartibi (ustidan yozib yubormaslik uchun)
+1. Nashrdan oldin DOIM eng oxirgi versiyani o'qing (read_file / read_artifact), mahalliy nusxadan emas.
+2. O'sha oxirgi HTML ga faqat o'zingizning yangi kartalaringizni qo'shing (id bo'yicha; sahifada bor bo'lsa — o'tkazib yuboring).
+3. finalize() + inject_review_ui() qiling, base_version = hozirgina o'qilgan versiya, shared_live='public'.
+4. Konflikt (versiya o'zgargan) bo'lsa — qayta o'qing va 2-qadamdan takrorlang.
+5. Tasdiqlar db da (`reviews`) — ularni hech qachon o'chirmang; o'zingizning tasdiqlangan kartangizni o'zgartirsangiz,
+   faqat o'sha bitta hujjatni o'chiring va foydalanuvchiga ayting.
+
+## Git
+- Ikkala chat ham `feat/photo-review-tools` ga push qiladi. Push oldidan `git pull --rebase` (yoki fetch + rebase).
+- state.json ni har kim sahifadan qayta hosil qiladi (on_page = sahifadagi barcha id), shuning uchun konfliktda sahifadagi holat ustun.
