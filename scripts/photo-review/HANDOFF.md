@@ -4,7 +4,7 @@ Ko'rib chiqish sahifasi (artifakt): https://claude.ai/artifact/R3eBpnpfjKWZJjAfT
 (slug c2b9bb81-c106-464e-92f6-fbc37b72f34c). Hali hech narsa bazaga yozilmagan.
 
 ## Holat
-- Sahifada 325 mahsulot (state.json -> on_page), 8 tasi "Topilmagan" (state.json -> not_found):
+- Sahifada 329 mahsulot (state.json -> on_page), 8 tasi "Topilmagan" (state.json -> not_found):
   mahalliy (Andalus, BEK, Sifad, Sifatli Tovuq), Milka Yogurt 1.5%, President My cheese, Maggi mol go'shtli bulyon 70 g, Palmolive Men limon shampun 450 ml.
 - Zelen'da rasmsiz, sotuvdagi brendli mahsulotlar: cand_all.json (476 ta). Birinchi 32 tasi qilindi (map1.json).
 - 2-partiya (map2.json, 26 ta): NAN/Nestogen, Coca-Cola/Fanta/Sprite/Pepsi/Mirinda, Colgate, Fairy, Domestos.
@@ -32,6 +32,11 @@ Ko'rib chiqish sahifasi (artifakt): https://claude.ai/artifact/R3eBpnpfjKWZJjAfT
   rasmlarni (Rollton ba'zilari) OLMASLIK; qadoq yonidagi pechenye/konfet/fon bezaklarini olmaslik yoki kesish.
 - relabel(..., xscale='fit') — siqilgan shriftli yozuvlar uchun (Barilla «500g», Monster «500ml»).
 - Qolgan nomzodlar (~250): ko'pi nomi umumiy yoki mahalliy; aniq rasm topilmaganlar ro'yxati keyingi partiya uchun.
+
+- FOYDALANUVCHI TALABI (12:28): Zelen'da ~4000 mahsulot, hali 10% ham qo'shilmagan. Nomidan brend va ko'rinishi aniq bo'lsa —
+  shu brendning boshqa hajmdagi HAQIQIY rasmini olib, hajm/gramm yozuvini relabel bilan o'zgartirish (noldan chizmaslik).
+  Navbatdagi ichimliklar: Lipton 0,33 banka (4951 «0,25л» → «0,33л»), Rich 0,2 L (1 L qadoqdan), Fanta/Pepsi/Sprite qolgan hajmlari,
+  Fuse Tea, Red Bull shisha. Keyin cand_all dan tashqari Zelen katalogidagi boshqa mahsulotlarni ham qamrab olish kerak.
 
 ## Qoidalar (foydalanuvchi talablari)
 - (2026-11-15 yangilandi) Juda qattiq bo'lmaslik: aniq rasm bo'lmasa — eng yaqin rasmni olib, yorliqdagi hajm/og'irlikni
