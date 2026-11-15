@@ -4,19 +4,22 @@ Ko'rib chiqish sahifasi (artifakt): https://claude.ai/artifact/R3eBpnpfjKWZJjAfT
 (slug c2b9bb81-c106-464e-92f6-fbc37b72f34c). Hali hech narsa bazaga yozilmagan.
 
 ## Holat
-- Sahifada 157 mahsulot (state.json -> on_page), 19 tasi "Topilmagan" (state.json -> not_found):
-  mahalliy (Andalus, BEK, Sifad, Sifatli Tovuq, Elvan 30g) yoki nomi juda umumiy.
+- Sahifada 240 mahsulot (state.json -> on_page), 8 tasi "Topilmagan" (state.json -> not_found):
+  mahalliy (Andalus, BEK, Sifad, Sifatli Tovuq), Milka Yogurt 1.5%, President My cheese, Maggi mol go'shtli bulyon 70 g, Palmolive Men limon shampun 450 ml.
 - Zelen'da rasmsiz, sotuvdagi brendli mahsulotlar: cand_all.json (476 ta). Birinchi 32 tasi qilindi (map1.json).
 - 2-partiya (map2.json, 26 ta): NAN/Nestogen, Coca-Cola/Fanta/Sprite/Pepsi/Mirinda, Colgate, Fairy, Domestos.
-- 2-partiyada qoldirilganlar (aniq hajm/variant topilmadi):
-  - zakaz.ua ichimlik rasmlarida hajm yozuvi ustidan qo'shilgan ("330мл", "500мл") — OLINMAYDI:
-    zl_20768 Cola Zero 0,33; zl_21937, zl_11357 Cola 0,5; zl_20548 Fanta 0,33; zl_20552 Fanta Exotic; zl_22089 Sprite 0,33; zl_11382 Sprite 0,5.
-  - magnit.tj dagi "Coca-Cola Classic 1 л" rasmida aslida 1,25 L: zl_22067, zl_11380 qoldi.
-  - Boshqa hajm yoki variant: NAN 2 400g, NAN 4 400g, NAN HA 1 400g, banka 0,25/0,45, shisha 0,25, Fanta Dyushes/Anor/Twist, Pepsi 2,25/0,26/Zero 0,5, Coffee mate 425g, Nesquik 200ml, Domestos oq sovun.
-  - Nomi juda umumiy: Colgate 1+1, Colgate болалар учун, Colgate sensitive0750, Fairy 500 g, Kola/fantasprayt tara, Fanta duty.
+- 3-partiya (map3.json, 83 ta): 2-partiyada qoldirilganlar yaqin rasm + tahrir bilan qaytarildi; 11 ta "Topilmagan" topildi;
+  Jacobs, Nescafe, Snickers, Kinder, Raffaello.
+- Hali qilinmagan (yaqin rasm ham yo'q): Fanta Dyushes (3 ta), Fanta Anor 0,45, Fanta fruit twist, Fanta white peach,
+  Sprite Mojito banka, Cola alyumin butilka 0,3, Pepsi shisha 0,25, Mirinda «300 g», Kola/fantasprayt tara, Fanta duty,
+  Colgate 1+1, Domestos oq sovun, Nestle olma-qulupnay pyure, Kit-Kat Festive, Nestle bo'tqa «1 karobka», Shagayka,
+  Jacobs Barista/Iced latte/Dubai/Milka/yong'oq 3v1/Karamel/Gold 18 g, Nescafe Gold 70/Roastery/RAF/2 g stiklar, Snickers turlari, Kinder turlari, Raffaello 500 g.
 - Keyingi navbat: cand_all.json dagi qolgan brendlar (Nestle va yuqoridagilardan tashqari).
 
 ## Qoidalar (foydalanuvchi talablari)
+- (2026-11-15 yangilandi) Juda qattiq bo'lmaslik: aniq rasm bo'lmasa — eng yaqin rasmni olib, yorliqdagi hajm/og'irlikni
+  relabel.py bilan to'g'rilash va kichik hajmni kichikroq joylash (fill: 2 L/1,5 L 0.83-0.86, 1 L 0.74, 0,5 L 0.64, 0,25 L 0.58-0.68).
+  Kartaga "Rasm tahrirlangan: ..." deb yozish. Skip qilmaslik, yo'l topish.
 - Faqat mahsulotning o'zi: oq fon, o'rtada, ~83% joy, 400x400. Fonli/to'rtburchak rasm bo'lsa — chekkasidan kesib, chekkani silliqlash (cutout.py, rembg isnet-general-use).
 - Ichilgan, reklama banneri, boshqa hajm/variant rasmini olmaslik; farq bo'lsa kartaga izoh yozish.
 - Korzinka, Uzum va O'zbekiston onlayn do'konlaridan rasm olmaslik.
@@ -31,5 +34,7 @@ Ko'rib chiqish sahifasi (artifakt): https://claude.ai/artifact/R3eBpnpfjKWZJjAfT
 ## Ish tartibi
 1. cand_all.json dan brend bo'yicha nomlarni olish, magnit/zakaz ro'yxatini chiqarib QO'LDA moslash (avtomatik ball ishonchsiz).
 2. Rasmlarni yuklab, kesib (oq fon bo'lsa trim, bo'lmasa cutout), kontakt varaqda ko'zdan kechirish.
-3. edit.py: `add_to_section(h, 'cat-…', card(id,name,img,note,src))`, `move_from_nf`, `edit`, `finalize`.
-4. publish_files bilan artifaktga, base_version = eng oxirgi versiya.
+3. relabel.py: `relabel(src,dst,box,text,mode='light'|'dark',cap=..,fill=..)` — yozuvni o'chirib yangisini yozadi;
+   textbox.py: yozuv chegarasini rang bo'yicha topadi. Faqat raqamni almashtirish eng toza (800г -> 400г).
+4. edit.py: `add_to_section(h, 'cat-…', card(id,name,img,note,src))`, `move_from_nf`, `edit`, `finalize`.
+5. publish_files bilan artifaktga, base_version = eng oxirgi versiya.
