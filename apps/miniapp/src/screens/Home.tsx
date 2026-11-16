@@ -18,6 +18,7 @@ import { api } from '../api.js';
 import { QuantityStepper } from '../components/QuantityStepper.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { PriceLabel } from '../components/PriceLabel.js';
+import { useProductDetails } from '../state/ProductDetailsContext.js';
 import { splitProductName } from '../productName.js';
 import { ProductImage } from '../components/ProductImage.js';
 import { PhotosFootnote } from '../components/PhotosFootnote.js';
@@ -140,13 +141,14 @@ export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch, onOpenC
  */
 function ProductCard({ product }: { product: ProductWithFromPriceDto }) {
   const { language } = useLanguage();
+  const { openProduct } = useProductDetails();
   const fullName = localizedProductName(product, language);
   const { title, size, details } = splitProductName(fullName);
 
   return (
     <div className="product-card">
-      <ProductImage src={product.imageUrl} alt={fullName} isApproximate={product.isApproximate} category={product.category} width={140} height={150} radius={14} />
-      <div style={{ flex: 1 }}>
+      <ProductImage src={product.imageUrl} alt={fullName} isApproximate={product.isApproximate} category={product.category} width={140} height={150} radius={14} onClick={() => openProduct(product)} />
+      <div style={{ flex: 1 }} onClick={() => openProduct(product)}>
         <div className="product-card-title">
           {title}
           {size && <span className="product-size"> {size}</span>}

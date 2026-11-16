@@ -3,6 +3,7 @@ import type { ProductCategoryId } from '@arzonbor/shared';
 import { AuthProvider } from './state/AuthContext.js';
 import { CartProvider } from './state/CartContext.js';
 import { CartFlyProvider } from './state/CartFlyContext.js';
+import { ProductDetailsProvider } from './state/ProductDetailsContext.js';
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext.js';
 import { LocationProvider, useLocation } from './state/LocationContext.js';
 import { ThemeProvider } from './state/ThemeContext.js';
@@ -170,9 +171,11 @@ export function App() {
           <AuthProvider>
             <CartProvider>
               <CartFlyProvider>
-                <div className="app-shell">
-                  <AppShell />
-                </div>
+                <ProductDetailsProvider>
+                  <div className="app-shell">
+                    <AppShell />
+                  </div>
+                </ProductDetailsProvider>
               </CartFlyProvider>
             </CartProvider>
           </AuthProvider>

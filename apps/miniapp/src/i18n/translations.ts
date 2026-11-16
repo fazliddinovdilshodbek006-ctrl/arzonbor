@@ -83,6 +83,10 @@ const uz = {
       { title: 'Tez orada yangiliklar', subtitle: 'ArzonBor doim yangi imkoniyatlar ustida ishlaydi' },
     ],
   },
+  product: {
+    storePrices: "Do'konlardagi narxlar",
+    updated: (date: string) => `yangilangan ${date}`,
+  },
   qty: {
     kg: 'kg',
     litr: 'l',
@@ -334,6 +338,10 @@ const ru: Copy = {
       { title: 'Скоро новые возможности', subtitle: 'ArzonBor постоянно развивается' },
     ],
   },
+  product: {
+    storePrices: 'Цены в магазинах',
+    updated: (date) => `обновлено ${date}`,
+  },
   qty: {
     kg: 'кг',
     litr: 'л',
@@ -582,6 +590,10 @@ const en: Copy = {
       { title: 'Stores near you', subtitle: 'We find the ones closest to your location' },
       { title: 'More features coming soon', subtitle: 'ArzonBor keeps getting better' },
     ],
+  },
+  product: {
+    storePrices: 'Prices in stores',
+    updated: (date) => `updated ${date}`,
   },
   qty: {
     kg: 'kg',
