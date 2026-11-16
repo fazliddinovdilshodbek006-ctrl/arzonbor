@@ -12,7 +12,7 @@ import { useLanguage } from '../i18n/LanguageContext.js';
 import { formatSum } from '../i18n/format.js';
 import { ProductImage } from '../components/ProductImage.js';
 import { QuantityStepper } from '../components/QuantityStepper.js';
-import { localizedProductName } from '@arzonbor/shared';
+import { localizedProductName } from '../displayName.js';
 
 export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => void; onOpenStoresList: () => void }) {
   const { items, count, selectedStore, removeFromCart, clearCart } = useCart();

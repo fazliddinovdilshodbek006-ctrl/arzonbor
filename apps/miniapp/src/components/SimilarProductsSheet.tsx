@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { localizedProductName, type ProductWithFromPriceDto } from '@arzonbor/shared';
+import type { ProductWithFromPriceDto } from '@arzonbor/shared';
+import { localizedProductName } from '../displayName.js';
 import { api } from '../api.js';
 import { QuantityStepper } from './QuantityStepper.js';
 import { useLanguage } from '../i18n/LanguageContext.js';

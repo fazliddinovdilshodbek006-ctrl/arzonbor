@@ -11,7 +11,8 @@ import {
   Store,
   Scale,
 } from 'lucide-react';
-import { PRODUCT_CATEGORIES, localizedProductName, productCategoryLabel, type ProductCategoryId, type ProductWithFromPriceDto } from '@arzonbor/shared';
+import { PRODUCT_CATEGORIES, productCategoryLabel, type ProductCategoryId, type ProductWithFromPriceDto } from '@arzonbor/shared';
+import { localizedProductName } from '../displayName.js';
 import { CATEGORY_ICONS } from '../components/categoryIcons.js';
 import { api } from '../api.js';
 import { QuantityStepper } from '../components/QuantityStepper.js';
