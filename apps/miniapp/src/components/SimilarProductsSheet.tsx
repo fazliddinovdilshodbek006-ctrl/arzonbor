@@ -6,6 +6,7 @@ import { useLanguage } from '../i18n/LanguageContext.js';
 import { formatSum } from '../i18n/format.js';
 import { ProductImage } from './ProductImage.js';
 import { Sheet } from './Sheet.js';
+import { PhotosFootnote } from './PhotosFootnote.js';
 
 interface SimilarProductsSheetProps {
   product: ProductWithFromPriceDto;
@@ -18,10 +19,10 @@ export function SimilarProductsSheet({ product, onClose }: SimilarProductsSheetP
 
   useEffect(() => {
     api
-      .getCategoryProducts(product.category)
-      .then((all) => setSimilar(all.filter((p) => p.id !== product.id && p.inStock).slice(0, 30)))
+      .getAlternatives(product.id)
+      .then((list) => setSimilar(list.filter((p) => p.inStock)))
       .catch(() => setSimilar([]));
-  }, [product.category, product.id]);
+  }, [product.id]);
 
   return (
     <Sheet title={t.search.similarProductsTitle} onClose={onClose}>
@@ -44,6 +45,7 @@ export function SimilarProductsSheet({ product, onClose }: SimilarProductsSheetP
             </div>
           ))
         )}
+        {similar != null && similar.length > 0 && <PhotosFootnote style={{ marginTop: 2 }} />}
       </div>
     </Sheet>
   );

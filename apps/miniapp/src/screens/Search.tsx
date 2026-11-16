@@ -21,6 +21,7 @@ import { QuantityStepper } from '../components/QuantityStepper.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { formatSum } from '../i18n/format.js';
 import { ProductImage } from '../components/ProductImage.js';
+import { PhotosFootnote } from '../components/PhotosFootnote.js';
 import { FilterSheet, EMPTY_FILTERS, countActiveFilters, type SearchFilters } from '../components/FilterSheet.js';
 import { SimilarProductsSheet } from '../components/SimilarProductsSheet.js';
 import { useTypewriter } from '../hooks/useTypewriter.js';
@@ -287,6 +288,7 @@ export function Search() {
               )}
             </div>
           ))}
+          {visibleResults.length > 0 && <PhotosFootnote style={{ marginTop: 2 }} />}
         </div>
       )}
 
