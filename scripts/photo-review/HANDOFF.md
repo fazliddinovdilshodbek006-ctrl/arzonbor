@@ -66,3 +66,6 @@ Ko'rib chiqish sahifasi (artifakt): https://claude.ai/artifact/R3eBpnpfjKWZJjAfT
   `apps/miniapp/public/products/zl_*.webp` + migratsiya `20261115200000_zelen_approved_photos` (id bo'yicha).
 - Chiqarib tashlangan: zl_11324 (Montella limon-yalpiz, noto'g'ri rasm), zl_22924 (Bomazza, boshqa brend rasmi).
 - Keyingi tasdiqlar uchun: yangi migratsiya + yangi rasmlar, mavjudlarini qayta yozmaslik.
+- 2026-11-16: PR #13 birlashtirildi (1045). PR #14: ommabop 10 ta + 471 shirinlik/gazak (feat/photos-featured-sweets).
+  Ommabopda rasmsiz qolgan: zl_22333 Raduga qatiq, zl_21706 Marvi 1 L, zl_19057 Farg'ona un (o'z rasmi topilmadi).
+  SHIRINLIK_GAZAK dan ~480 ta hali rasmsiz (qidiruvda mos rasm chiqmadi). Ish fayllari: /home/claude/work/k2* (ks/ sheetlar).
