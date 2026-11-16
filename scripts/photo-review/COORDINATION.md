@@ -57,3 +57,5 @@ Sahifa 7 MB+, butunlay qayta yuklash boshqa chatning ishini o'chirib yuboradi. S
 - 1-mingtalik botga tayyor: PR #13 (feat/zelen-approved-photos), 1055 rasm.
 - Chat A endi SHIRINLIK_GAZAK (994 ta rasmsiz) + MEVA_SABZAVOT (24) ni oladi — Chat B navbatining oxiri, Chat B hali yetib kelmagan.
   Chat B: SUT_TUXUM, GOSHT, NON, YORMA_DON da davom eting; SHIRINLIK_GAZAK ga tegmang.
+
+- Artifaktda fayl soni 512 ga yetdi: keyingi partiyalar uchun mavjud chata*.js faylini qayta yozish kerak (yangi fayl qo`shib bo`lmaydi).
