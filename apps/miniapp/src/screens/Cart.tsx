@@ -110,7 +110,7 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
               >
                 {selected && <Check size={14} color="var(--color-on-primary)" strokeWidth={3} />}
               </button>
-              <ProductImage src={product.imageUrl} alt={localizedProductName(product, language)} isApproximate={product.isApproximate} size={52} radius={12} />
+              <ProductImage src={product.imageUrl} alt={localizedProductName(product, language)} isApproximate={product.isApproximate} category={product.category} size={52} radius={12} />
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontSize: 14, fontWeight: 800, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{localizedProductName(product, language)}</div>
                 <div style={{ fontSize: 12, fontWeight: 800, color: product.inStock !== false && product.fromPrice ? 'var(--color-primary)' : 'var(--color-muted)', marginTop: 2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
