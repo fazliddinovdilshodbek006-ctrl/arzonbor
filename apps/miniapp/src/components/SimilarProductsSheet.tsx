@@ -34,7 +34,7 @@ export function SimilarProductsSheet({ product, onClose }: SimilarProductsSheetP
         ) : (
           similar.map((p) => (
             <div key={p.id} className="card" style={{ padding: 12, display: 'flex', gap: 12, alignItems: 'center', border: '1.5px solid var(--color-border)' }}>
-              <ProductImage src={p.imageUrl} alt={localizedProductName(p, language)} isApproximate={p.isApproximate} size={52} radius={12} />
+              <ProductImage src={p.imageUrl} alt={localizedProductName(p, language)} isApproximate={p.isApproximate} category={p.category} size={52} radius={12} />
               <div style={{ flex: 1 }}>
                 <div style={{ fontSize: 13, fontWeight: 800 }}>{localizedProductName(p, language)}</div>
                 <div style={{ fontSize: 13, fontWeight: 900, marginTop: 2 }}>

@@ -1,11 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
-import { TriangleAlert } from 'lucide-react';
+import { Package } from 'lucide-react';
+import type { ProductCategoryId } from '@arzonbor/shared';
 import { useLanguage } from '../i18n/LanguageContext.js';
+import { CATEGORY_ICONS } from './categoryIcons.js';
 
 interface ProductImageProps {
   src: string | null;
   alt: string;
   isApproximate?: boolean;
+  /** Picks the placeholder icon when there is no photo. */
+  category?: ProductCategoryId;
   size?: number;
   /** Overrides `size` for width only — lets a card use a taller-than-wide photo. */
   width?: number;
@@ -14,17 +18,17 @@ interface ProductImageProps {
   radius?: number;
 }
 
-const BADGE_LIGHT_BG = '#FFF7EA';
-const BADGE_LIGHT_BORDER = '#F3CD8C';
-const BADGE_LIGHT_TEXT = '#92400E';
 
-export function ProductImage({ src, alt, isApproximate, size = 96, width, height, radius = 12 }: ProductImageProps) {
+export function ProductImage({ src, alt, isApproximate, category, size = 96, width, height, radius = 12 }: ProductImageProps) {
   const { t } = useLanguage();
   const [tipOpen, setTipOpen] = useState(false);
+  const [failed, setFailed] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
   const w = width ?? size;
   const h = height ?? size;
   const compact = w < 90;
+  const badge = compact ? 18 : 24;
+  const PlaceholderIcon = (category && CATEGORY_ICONS[category]) || Package;
 
   useEffect(() => {
     if (!tipOpen) return;
@@ -32,97 +36,61 @@ export function ProductImage({ src, alt, isApproximate, size = 96, width, height
       if (!wrapRef.current?.contains(e.target as Node)) setTipOpen(false);
     };
     document.addEventListener('click', closeOnOutside);
-    const timer = setTimeout(() => setTipOpen(false), 3000);
+    const timer = setTimeout(() => setTipOpen(false), 4500);
     return () => {
       document.removeEventListener('click', closeOnOutside);
       clearTimeout(timer);
     };
   }, [tipOpen]);
 
+  const toggleTip = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setTipOpen((v) => !v);
+  };
+
   return (
     <div ref={wrapRef} style={{ position: 'relative', width: w, height: h, flex: 'none' }}>
-      {src ? (
+      {src && !failed ? (
         <img
           src={src}
           alt={alt}
-          // Packaged goods: tapping the photo explains it's a sample picture.
-          onClick={
-            isApproximate
-              ? undefined
-              : (e) => {
-                  e.stopPropagation();
-                  setTipOpen((v) => !v);
-                }
-          }
+          loading="lazy"
+          onError={() => setFailed(true)}
+          // Tapping the photo explains it (sample picture / price depends on grade).
+          onClick={toggleTip}
           style={{ width: w, height: h, borderRadius: radius, objectFit: 'cover', display: 'block' }}
         />
       ) : (
-        <div style={{ width: w, height: h, borderRadius: radius, background: 'var(--color-border-alt)' }} />
+        <div
+          role="img"
+          aria-label={alt}
+          className="photo-placeholder"
+          style={{ width: w, height: h, borderRadius: radius }}
+        >
+          <PlaceholderIcon size={Math.round(Math.min(w, h) * 0.42)} strokeWidth={1.6} />
+        </div>
       )}
       {isApproximate && (
-        <>
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              setTipOpen((v) => !v);
-            }}
-            style={{
-              position: 'absolute',
-              top: 6,
-              left: 6,
-              display: 'flex',
-              alignItems: 'center',
-              gap: 3,
-              height: compact ? 18 : 20,
-              padding: compact ? 0 : '0 7px 0 5px',
-              width: compact ? 18 : undefined,
-              justifyContent: 'center',
-              borderRadius: compact ? '50%' : 999,
-              background: BADGE_LIGHT_BG,
-              border: `1px solid ${BADGE_LIGHT_BORDER}`,
-              boxShadow: '0 1px 3px rgba(0,0,0,0.15)',
-            }}
-          >
-            <TriangleAlert size={compact ? 10 : 11} color={BADGE_LIGHT_TEXT} strokeWidth={2.6} />
-            {!compact && (
-              <span style={{ fontSize: 10, fontWeight: 800, color: BADGE_LIGHT_TEXT, whiteSpace: 'nowrap' }}>
-                {t.common.approximateBadge}
-              </span>
-            )}
-          </button>
-        </>
+        // The visible dot is small; the button around it is a comfortable 32px tap area.
+        <button
+          onClick={toggleTip}
+          aria-label={t.search.variablePriceNote}
+          className="approx-badge-hit"
+          style={{ width: badge + (compact ? 10 : 16), height: badge + (compact ? 10 : 16) }}
+        >
+          <span className="approx-badge" style={{ width: badge, height: badge, fontSize: compact ? 11 : 14 }}>
+            i
+          </span>
+        </button>
       )}
       {tipOpen && (
         <div
           onClick={(e) => e.stopPropagation()}
-          style={{
-            position: 'absolute',
-            top: compact ? 24 : 28,
-            left: 0,
-            width: 168,
-            background: '#2B2D30',
-            color: '#fff',
-            fontSize: 11,
-            fontWeight: 700,
-            lineHeight: 1.35,
-            borderRadius: 10,
-            padding: '8px 10px',
-            zIndex: 5,
-            boxShadow: '0 4px 14px rgba(0,0,0,0.22)',
-          }}
+          className="photo-tip"
+          // Never wider than a carousel card, or the scroller would cut it off.
+          style={{ top: isApproximate ? badge + (compact ? 9 : 14) : 8, width: Math.max(150, Math.min(190, w)) }}
         >
-          {isApproximate ? t.common.approximateNote : t.common.photoNote}
-          <div
-            style={{
-              position: 'absolute',
-              top: -5,
-              left: 12,
-              width: 10,
-              height: 10,
-              background: '#2B2D30',
-              transform: 'rotate(45deg)',
-            }}
-          />
+          {isApproximate ? t.search.variablePriceNote : t.common.photoNote}
         </div>
       )}
     </div>

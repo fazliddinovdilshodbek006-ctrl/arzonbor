@@ -15,7 +15,8 @@ import { localizedProductName, type ProductWithFromPriceDto } from '@arzonbor/sh
 import { api } from '../api.js';
 import { QuantityStepper } from '../components/QuantityStepper.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
-import { formatSum } from '../i18n/format.js';
+import { PriceLabel } from '../components/PriceLabel.js';
+import { splitProductName } from '../productName.js';
 import { ProductImage } from '../components/ProductImage.js';
 import { PhotosFootnote } from '../components/PhotosFootnote.js';
 import { BannerCarousel } from '../components/BannerCarousel.js';
@@ -90,22 +91,12 @@ export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch, onGoToP
               <div className="skeleton" style={{ width: 140, height: 168, borderRadius: 14 }} />
               <div className="skeleton" style={{ width: '90%', height: 13, borderRadius: 6, marginTop: 12 }} />
               <div className="skeleton" style={{ width: '60%', height: 13, borderRadius: 6, marginTop: 6 }} />
+              <div className="skeleton" style={{ width: '70%', height: 18, borderRadius: 6, marginTop: 14 }} />
               <div className="skeleton" style={{ width: '100%', height: 40, borderRadius: 12, marginTop: 12 }} />
             </div>
           ))}
           {!productsLoading && products.map((p) => (
-            <div key={p.id} style={{ width: 168, flex: 'none', display: 'flex', flexDirection: 'column', background: 'var(--color-surface)', borderRadius: 20, padding: 14 }}>
-              <div style={{ flex: 1 }}>
-                <ProductImage src={p.imageUrl} alt={localizedProductName(p, language)} isApproximate={p.isApproximate} width={140} height={168} radius={14} />
-                <div style={{ fontSize: 14, fontWeight: 800, marginTop: 12, lineHeight: 1.3, minHeight: 36 }}>{localizedProductName(p, language)}</div>
-                <div style={{ fontSize: 15, fontWeight: 900, marginTop: 8, color: p.inStock && p.fromPrice ? 'var(--color-primary)' : 'var(--color-muted)' }}>
-                  {!p.inStock ? t.common.outOfStock : !p.fromPrice ? t.common.noPrice : p.unit === 'kg' ? t.common.perKg(formatSum(p.fromPrice)) : t.common.fromPrice(formatSum(p.fromPrice))}
-                </div>
-              </div>
-              <div style={{ marginTop: 12 }}>
-                <QuantityStepper product={p} block />
-              </div>
-            </div>
+            <ProductCard key={p.id} product={p} />
           ))}
         </div>
         {!productsLoading && products.length > 0 && <PhotosFootnote style={{ marginTop: -6 }} />}
@@ -121,6 +112,35 @@ export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch, onGoToP
           <div style={{ flex: 1, fontSize: 15, fontWeight: 900 }}>{t.home.storesCardTitle}</div>
           <ChevronRight size={16} color="var(--color-muted)" />
         </button>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Carousel card. The name area stretches, so the price and the button line up
+ * across the whole row whether a name takes one line or three.
+ */
+function ProductCard({ product }: { product: ProductWithFromPriceDto }) {
+  const { language } = useLanguage();
+  const fullName = localizedProductName(product, language);
+  const { title, size, details } = splitProductName(fullName);
+
+  return (
+    <div className="product-card">
+      <ProductImage src={product.imageUrl} alt={fullName} isApproximate={product.isApproximate} category={product.category} width={140} height={150} radius={14} />
+      <div style={{ flex: 1 }}>
+        <div className="product-card-title">
+          {title}
+          {size && <span className="product-size"> {size}</span>}
+        </div>
+        {details && <div className="product-card-details">{details}</div>}
+      </div>
+      <div style={{ marginTop: 10 }}>
+        <PriceLabel product={product} size={18} />
+      </div>
+      <div style={{ marginTop: 10 }}>
+        <QuantityStepper product={product} block />
       </div>
     </div>
   );

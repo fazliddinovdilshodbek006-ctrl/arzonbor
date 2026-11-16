@@ -11,7 +11,6 @@ import {
   SlidersHorizontal,
   Search as SearchIcon,
   SprayCan,
-  TriangleAlert,
   Wheat,
   type LucideIcon,
 } from 'lucide-react';
@@ -19,7 +18,7 @@ import { PRODUCT_CATEGORIES, productCategoryLabel, type ProductCategoryId, local
 import { api } from '../api.js';
 import { QuantityStepper } from '../components/QuantityStepper.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
-import { formatSum } from '../i18n/format.js';
+import { PriceLabel } from '../components/PriceLabel.js';
 import { ProductImage } from '../components/ProductImage.js';
 import { PhotosFootnote } from '../components/PhotosFootnote.js';
 import { FilterSheet, EMPTY_FILTERS, countActiveFilters, type SearchFilters } from '../components/FilterSheet.js';
@@ -262,14 +261,14 @@ export function Search() {
           {visibleResults.map((p) => (
             <div key={p.id} className="card" style={{ padding: 14 }}>
               <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
-                <ProductImage src={p.imageUrl} alt={localizedProductName(p, language)} isApproximate={p.isApproximate} size={56} radius={12} />
+                <ProductImage src={p.imageUrl} alt={localizedProductName(p, language)} isApproximate={p.isApproximate} category={p.category} size={56} radius={12} />
                 <div style={{ flex: 1 }}>
                   <div style={{ fontSize: 14, fontWeight: 800 }}>{localizedProductName(p, language)}</div>
                   <div style={{ fontSize: 12, color: 'var(--color-muted)', marginTop: 2 }}>
                     {t.search.storesCount(p.storeCount)}
                   </div>
-                  <div style={{ fontSize: 14, fontWeight: 900, marginTop: 4, color: p.inStock && p.fromPrice ? 'var(--color-primary)' : 'var(--color-muted)' }}>
-                    {!p.inStock ? t.common.outOfStock : !p.fromPrice ? t.common.noPrice : p.unit === 'kg' ? t.common.perKg(formatSum(p.fromPrice)) : t.common.fromPrice(formatSum(p.fromPrice))}
+                  <div style={{ marginTop: 4 }}>
+                    <PriceLabel product={p} size={16} />
                   </div>
                 </div>
                 <QuantityStepper product={p} size="sm" />
@@ -280,12 +279,6 @@ export function Search() {
               >
                 {t.search.similarProducts}
               </button>
-              {p.isApproximate && (
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6, marginTop: 10, paddingTop: 10, borderTop: '1px solid var(--color-border-alt)' }}>
-                  <TriangleAlert size={13} color="var(--color-warning)" style={{ flex: 'none', marginTop: 1 }} />
-                  <span style={{ fontSize: 11.5, color: 'var(--color-warning)', fontWeight: 700, lineHeight: 1.4 }}>{t.search.variablePriceNote}</span>
-                </div>
-              )}
             </div>
           ))}
           {visibleResults.length > 0 && <PhotosFootnote style={{ marginTop: 2 }} />}
