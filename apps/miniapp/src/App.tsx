@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import type { ProductCategoryId } from '@arzonbor/shared';
 import { AuthProvider } from './state/AuthContext.js';
 import { CartProvider } from './state/CartContext.js';
 import { CartFlyProvider } from './state/CartFlyContext.js';
@@ -46,10 +47,11 @@ function AppShell() {
   const { setLanguage } = useLanguage();
   const { refresh: refreshLocation } = useLocation();
   const [tab, setTab] = useState<MainTab>('home');
-  // True only when Search was opened from the home screen's search box.
-  const [searchAutoFocus, setSearchAutoFocus] = useState(false);
+  // How Search was opened from the home screen (search box or a category
+  // shortcut); null when it was opened from the tab bar.
+  const [searchStart, setSearchStart] = useState<{ focus: boolean; category: ProductCategoryId | null } | null>(null);
   const changeTab = (next: MainTab) => {
-    setSearchAutoFocus(false);
+    setSearchStart(null);
     setTab(next);
   };
   const [cityPickerOpen, setCityPickerOpen] = useState(false);
@@ -122,14 +124,20 @@ function AppShell() {
           cityName={city.name}
           onOpenCityPicker={() => setCityPickerOpen(true)}
           onGoToSearch={() => {
-            setSearchAutoFocus(true);
+            setSearchStart({ focus: true, category: null });
+            setTab('search');
+          }}
+          onOpenCategory={(category) => {
+            setSearchStart({ focus: false, category });
             setTab('search');
           }}
           onGoToProfile={() => changeTab('profile')}
           onOpenStoresList={() => setStoresListOpen(true)}
         />
       )}
-      {tab === 'search' && <Search autoFocus={searchAutoFocus} />}
+      {tab === 'search' && (
+        <Search autoFocus={searchStart?.focus} initialCategory={searchStart?.category} onBackToHome={() => changeTab('home')} />
+      )}
       {tab === 'cart' && <Cart onGoToSearch={() => changeTab('search')} onOpenStoresList={() => setStoresListOpen(true)} />}
       {tab === 'profile' && <Profile onConnectPhone={() => setScreen({ kind: 'login-phone' })} />}
 

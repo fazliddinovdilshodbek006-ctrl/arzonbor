@@ -32,7 +32,8 @@ export function QuantityStepper({ product, size = 'md', block = false, separateR
   const quantity = items.find((i) => i.product.id === product.id)?.quantity ?? 0;
   const step = quantityStep(product.unit);
   const weighed = isWeighedUnit(product.unit);
-  const height = size === 'md' ? 40 : 36;
+  // Tall enough for a thumb: 44px on cards, 40px in tight list rows.
+  const height = size === 'md' ? 44 : 40;
   const inStock = product.inStock !== false;
 
   if (quantity === 0) {

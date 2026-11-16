@@ -1,19 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import {
-  Beef,
-  Candy,
-  Carrot,
-  ChevronLeft,
-  Croissant,
-  CupSoda,
-  Milk,
-  SlidersHorizontal,
-  Search as SearchIcon,
-  SprayCan,
-  Wheat,
-  X,
-  type LucideIcon,
-} from 'lucide-react';
+import { ChevronLeft, SlidersHorizontal, Search as SearchIcon, X } from 'lucide-react';
 import { PRODUCT_CATEGORIES, productCategoryLabel, type ProductCategoryId, localizedProductName, type ProductWithFromPriceDto, type StoreDto } from '@arzonbor/shared';
 import { api } from '../api.js';
 import { QuantityStepper } from '../components/QuantityStepper.js';
@@ -25,17 +11,7 @@ import { FilterSheet, EMPTY_FILTERS, countActiveFilters, type SearchFilters } fr
 import { SimilarProductsSheet } from '../components/SimilarProductsSheet.js';
 import { useTypewriter } from '../hooks/useTypewriter.js';
 import { useTelegramBackButton } from '../telegram.js';
-
-const CATEGORY_ICONS: Record<ProductCategoryId, LucideIcon> = {
-  MEVA_SABZAVOT: Carrot,
-  SUT_TUXUM: Milk,
-  NON: Croissant,
-  YORMA_DON: Wheat,
-  ICHIMLIK: CupSoda,
-  MAISHIY_KIMYO: SprayCan,
-  GOSHT_KOLBASA: Beef,
-  SHIRINLIK_GAZAK: Candy,
-};
+import { CATEGORY_ICONS } from '../components/categoryIcons.js';
 
 // Short names like "Un" or "Go'sht" must be findable, so search from 2 letters.
 const MIN_QUERY_LENGTH = 2;
@@ -45,8 +21,18 @@ const MIN_QUERY_LENGTH = 2;
 // category instead of starting over.
 let lastView: { query: string; filters: SearchFilters } = { query: '', filters: EMPTY_FILTERS };
 
-export function Search({ autoFocus = false }: { autoFocus?: boolean }) {
-  const [query, setQuery] = useState(() => (autoFocus ? '' : lastView.query));
+interface SearchProps {
+  /** Opened from the home screen's search box: start empty with the cursor in the field. */
+  autoFocus?: boolean;
+  /** Opened from a category shortcut on the home screen: start inside that category. */
+  initialCategory?: ProductCategoryId | null;
+  /** Where "back" leads once there is nothing left to go back to here (set when opened from home). */
+  onBackToHome?: () => void;
+}
+
+export function Search({ autoFocus = false, initialCategory = null, onBackToHome }: SearchProps) {
+  const fresh = autoFocus || initialCategory != null;
+  const [query, setQuery] = useState(() => (fresh ? '' : lastView.query));
   const [focused, setFocused] = useState(false);
   const [results, setResults] = useState<ProductWithFromPriceDto[]>([]);
   const [searchLoading, setSearchLoading] = useState(false);
@@ -56,7 +42,9 @@ export function Search({ autoFocus = false }: { autoFocus?: boolean }) {
   const [categoryProducts, setCategoryProducts] = useState<ProductWithFromPriceDto[]>([]);
   const [stores, setStores] = useState<StoreDto[]>([]);
   const [storePricesByProduct, setStorePricesByProduct] = useState<Record<string, string[]>>({});
-  const [filters, setFilters] = useState<SearchFilters>(() => (autoFocus ? EMPTY_FILTERS : lastView.filters));
+  const [filters, setFilters] = useState<SearchFilters>(() =>
+    initialCategory ? { ...EMPTY_FILTERS, categoryIds: [initialCategory] } : autoFocus ? EMPTY_FILTERS : lastView.filters,
+  );
   useEffect(() => {
     lastView = { query, filters };
   }, [query, filters]);
@@ -169,6 +157,11 @@ export function Search({ autoFocus = false }: { autoFocus?: boolean }) {
     if (query.length > 0) {
       setQuery('');
       inputRef.current?.blur();
+    } else if (onBackToHome && initialCategory && selectedCategory === initialCategory) {
+      // Came straight into this category from the home screen — go back there.
+      lastView = { query: '', filters: EMPTY_FILTERS };
+      onBackToHome();
+      return;
     } else {
       setFilters(EMPTY_FILTERS);
     }
@@ -321,7 +314,7 @@ export function Search({ autoFocus = false }: { autoFocus?: boolean }) {
                   <div className="skeleton" style={{ width: '40%', height: 11, borderRadius: 6, marginTop: 8 }} />
                   <div className="skeleton" style={{ width: '50%', height: 13, borderRadius: 6, marginTop: 8 }} />
                 </div>
-                <div className="skeleton" style={{ width: 84, height: 36, borderRadius: 12, flex: 'none' }} />
+                <div className="skeleton" style={{ width: 84, height: 40, borderRadius: 12, flex: 'none' }} />
               </div>
             ))}
           {!loading && visibleResults.length === 0 && (
