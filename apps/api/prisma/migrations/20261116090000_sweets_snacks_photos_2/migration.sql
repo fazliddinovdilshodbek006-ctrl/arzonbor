@@ -14,7 +14,6 @@ UPDATE "Product" SET "imageUrl" = 'https://arzonbor-miniapp.vercel.app/products/
 UPDATE "Product" SET "imageUrl" = 'https://arzonbor-miniapp.vercel.app/products/zl_12953.webp' WHERE "id" = 'zl_12953' AND "imageUrl" IS NULL;
 UPDATE "Product" SET "imageUrl" = 'https://arzonbor-miniapp.vercel.app/products/zl_12954.webp' WHERE "id" = 'zl_12954' AND "imageUrl" IS NULL;
 UPDATE "Product" SET "imageUrl" = 'https://arzonbor-miniapp.vercel.app/products/zl_12976.webp' WHERE "id" = 'zl_12976' AND "imageUrl" IS NULL;
-UPDATE "Product" SET "imageUrl" = 'https://arzonbor-miniapp.vercel.app/products/zl_13001.webp' WHERE "id" = 'zl_13001' AND "imageUrl" IS NULL;
 UPDATE "Product" SET "imageUrl" = 'https://arzonbor-miniapp.vercel.app/products/zl_13026.webp' WHERE "id" = 'zl_13026' AND "imageUrl" IS NULL;
 UPDATE "Product" SET "imageUrl" = 'https://arzonbor-miniapp.vercel.app/products/zl_13055.webp' WHERE "id" = 'zl_13055' AND "imageUrl" IS NULL;
 UPDATE "Product" SET "imageUrl" = 'https://arzonbor-miniapp.vercel.app/products/zl_13060.webp' WHERE "id" = 'zl_13060' AND "imageUrl" IS NULL;
@@ -52,7 +51,6 @@ UPDATE "Product" SET "imageUrl" = 'https://arzonbor-miniapp.vercel.app/products/
 UPDATE "Product" SET "imageUrl" = 'https://arzonbor-miniapp.vercel.app/products/zl_16542.webp' WHERE "id" = 'zl_16542' AND "imageUrl" IS NULL;
 UPDATE "Product" SET "imageUrl" = 'https://arzonbor-miniapp.vercel.app/products/zl_16544.webp' WHERE "id" = 'zl_16544' AND "imageUrl" IS NULL;
 UPDATE "Product" SET "imageUrl" = 'https://arzonbor-miniapp.vercel.app/products/zl_16633.webp' WHERE "id" = 'zl_16633' AND "imageUrl" IS NULL;
-UPDATE "Product" SET "imageUrl" = 'https://arzonbor-miniapp.vercel.app/products/zl_16634.webp' WHERE "id" = 'zl_16634' AND "imageUrl" IS NULL;
 UPDATE "Product" SET "imageUrl" = 'https://arzonbor-miniapp.vercel.app/products/zl_17868.webp' WHERE "id" = 'zl_17868' AND "imageUrl" IS NULL;
 UPDATE "Product" SET "imageUrl" = 'https://arzonbor-miniapp.vercel.app/products/zl_17869.webp' WHERE "id" = 'zl_17869' AND "imageUrl" IS NULL;
 UPDATE "Product" SET "imageUrl" = 'https://arzonbor-miniapp.vercel.app/products/zl_18026.webp' WHERE "id" = 'zl_18026' AND "imageUrl" IS NULL;
@@ -103,7 +101,6 @@ UPDATE "Product" SET "imageUrl" = 'https://arzonbor-miniapp.vercel.app/products/
 UPDATE "Product" SET "imageUrl" = 'https://arzonbor-miniapp.vercel.app/products/zl_21421.webp' WHERE "id" = 'zl_21421' AND "imageUrl" IS NULL;
 UPDATE "Product" SET "imageUrl" = 'https://arzonbor-miniapp.vercel.app/products/zl_21422.webp' WHERE "id" = 'zl_21422' AND "imageUrl" IS NULL;
 UPDATE "Product" SET "imageUrl" = 'https://arzonbor-miniapp.vercel.app/products/zl_21470.webp' WHERE "id" = 'zl_21470' AND "imageUrl" IS NULL;
-UPDATE "Product" SET "imageUrl" = 'https://arzonbor-miniapp.vercel.app/products/zl_21488.webp' WHERE "id" = 'zl_21488' AND "imageUrl" IS NULL;
 UPDATE "Product" SET "imageUrl" = 'https://arzonbor-miniapp.vercel.app/products/zl_21493.webp' WHERE "id" = 'zl_21493' AND "imageUrl" IS NULL;
 UPDATE "Product" SET "imageUrl" = 'https://arzonbor-miniapp.vercel.app/products/zl_21500.webp' WHERE "id" = 'zl_21500' AND "imageUrl" IS NULL;
 UPDATE "Product" SET "imageUrl" = 'https://arzonbor-miniapp.vercel.app/products/zl_21523.webp' WHERE "id" = 'zl_21523' AND "imageUrl" IS NULL;
