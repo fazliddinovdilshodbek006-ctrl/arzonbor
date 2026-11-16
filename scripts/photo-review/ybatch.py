@@ -38,11 +38,11 @@ def one(item, d):
     except Exception:
         res = []
     best = []
-    for img, pg, t in res[:6]:
+    for img, pg, t in res[:int(os.environ.get("NDL","6"))]:
         f = dl(img, d); s, meta = score(f)
         if s > 0: best.append(dict(img=img, file=f, s=round(s, 3), meta=meta))
     best.sort(key=lambda x: -x['s'])
-    return z, dict(name=n, cat=c, cands=best[:3])
+    return z, dict(name=n, cat=c, cands=best[:int(os.environ.get("NK","3"))])
 
 if __name__ == '__main__':
     items = json.load(open(sys.argv[1])); outp = sys.argv[2]; d = sys.argv[3]; os.makedirs(d, exist_ok=True)

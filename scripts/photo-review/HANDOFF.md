@@ -69,3 +69,11 @@ Ko'rib chiqish sahifasi (artifakt): https://claude.ai/artifact/R3eBpnpfjKWZJjAfT
 - 2026-11-16: PR #13 birlashtirildi (1045). PR #14: ommabop 10 ta + 471 shirinlik/gazak (feat/photos-featured-sweets).
   Ommabopda rasmsiz qolgan: zl_22333 Raduga qatiq, zl_21706 Marvi 1 L, zl_19057 Farg'ona un (o'z rasmi topilmadi).
   SHIRINLIK_GAZAK dan ~480 ta hali rasmsiz (qidiruvda mos rasm chiqmadi). Ish fayllari: /home/claude/work/k2* (ks/ sheetlar).
+
+## Ichimliklar (2026-11-16 kechqurun)
+- 315 ta rasmsiz ICHIMLIK dan 52 tasiga rasm topildi -> sahifada `chata.js` oxiriga qo'shilgan (versiya 1794844404-cf1c), tasdiq kutilmoqda.
+  Rasmlar va ro'yxat: `ich_2026-11-16/` (cards.json, <zl_id>.webp). Botga PR — tasdiqdan keyin, faqat "ok" bo'lganlar.
+- Qolgan 263 tasi ro'yxatlarda: noma_lum.md (30), topilmadi.md (233). zl_11324 (Montella limon-yalpiz) ham topilmadi.md da.
+- Qayta ishlashdagi 4 ta (zl_11324, zl_13001, zl_16634, zl_21488) fixa2.js R ro'yxati orqali sahifadan olingan; hammasi ro'yxatlarda.
+- Yangi yordamchilar: sheet3.py (3 nomzodli varaq), zoom.py, proc.py (kesish), trim.py (oq fonli rasm uchun rembg siz kesish — tor stik/banka buzilganda).
+  ybatch.py: NDL/NK muhit o'zgaruvchilari (yuklanadigan/saqlanadigan nomzodlar soni).

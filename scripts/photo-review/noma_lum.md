@@ -236,3 +236,35 @@ Har biriga qisqa izoh kerak (nima ekani, brendi/ishlab chiqaruvchisi). Bo'limlar
 - Tufli cho'tka yogoch (zl_22540)
 - Uno 5 kg (zl_21976)
 - Zikzak 3talik (zl_21203)
+
+## Ichimliklar (30)
+- Aromania mevali choy kg (zl_10670) — tarozidagi mevali choymi yoki boshqa narsa — aniq emas
+- Curti (zl_19256) — Curtis choyi bo'lsa kerak, qaysi turi noma'lum
+- Mosh choy (zl_22707) — nima ekani noma'lum
+- Maggi қуруқ сувли товуқ гўшти учун қалампир билан 34 g (zl_20664) — ziravor, ichimlik emas; aynan qaysi Maggi ekani noma'lum
+- Meco Suv (zl_21742) — Meco brendi topilmadi
+- Moxito muz (zl_14919) — muz — nima shaklda sotilishi noma'lum
+- Muz stakan katta (zl_14918) — muzli stakan — qanaqa ekani noma'lum
+- Muz stakan kichik (zl_14917) — muzli stakan — qanaqa ekani noma'lum
+- Pachkali muz (zl_14920) — pachkali muz — brendi noma'lum
+- Raya suv 0.33 (zl_21644) — Raya brendi topilmadi
+- Rootz пэт бутилка 1,5 L (zl_21692) — Rootz — qanday ichimlik, aniq emas
+- Soft 0.5 L (zl_22577) — Soft — suv brendimi, aniq emas
+- Soft suv05 (zl_21765) — Soft — suv brendimi, aniq emas
+- Soft ПЭТ бутилка 1 L (zl_22173) — Soft — suv brendimi, aniq emas
+- T-SU олтин 0,7 L (zl_21155) — T-SU brendi topilmadi
+- Alif pulpy wtuk12 assar (zl_20057) — nomi tushunarsiz
+- Day Days 0.45 L (zl_17981) — narxi 38 ming, nima ekani noma'lum
+- Hoppi (zl_22687) — narxi 500 so'm, nima ekani noma'lum
+- Hopster 0.45 (zl_22699) — Hopster — qaysi ichimlik, aniq emas
+- Kola/fantasprayt tara (zl_22657) — tara (idish) — rasm kerakmi, aniq emas
+- Oreo suv (zl_20898) — Oreo suv — nima ekani noma'lum (44 ming)
+- Smayl choy 0,5 L (zl_21999) — Smile choyining qaysi ta'mi — noma'lum
+- Алиф, тридент, палпи (zl_13006) — nomi tushunarsiz
+- Жев. мармелад "Крут фрут" вишня кола (zl_22454) — marmelad (ichimlik emas), toza rasmi topilmadi
+- Ananas oasis (zl_22688) — narxi 160 ming, nima ekani noma'lum
+- Berozivi 1 L (zl_20914) — qayin sharbati, brendi noma'lum
+- Dena,sok (zl_10918) — Dena sharbatining qaysi ta'mi — noma'lum
+- Djidali серб наъматагидан тайёрланган ширин шиша бутилка 0,5 L (zl_22262) — Djidali brendi topilmadi
+- Gamma do'ro korolevskoe mango 100 ml (zl_19014) — sharbatmi yoki xushbo'y diffuzormi — aniq emas
+- Kampot 3 L (zl_22914) — uy kompoti, brendi noma'lum
