@@ -128,10 +128,6 @@ function AppShell() {
             setSearchStart({ focus: true, category: null });
             setTab('search');
           }}
-          onOpenCategory={(category) => {
-            setSearchStart({ focus: false, category });
-            setTab('search');
-          }}
           onGoToProfile={() => changeTab('profile')}
           onOpenStoresList={() => setStoresListOpen(true)}
         />
