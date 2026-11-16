@@ -9,9 +9,8 @@ import {
   Store,
   Scale,
 } from 'lucide-react';
-import { PRODUCT_CATEGORIES, productCategoryLabel, type ProductCategoryId, type ProductWithFromPriceDto } from '@arzonbor/shared';
+import type { ProductWithFromPriceDto } from '@arzonbor/shared';
 import { localizedProductName } from '../displayName.js';
-import { CATEGORY_ICONS } from '../components/categoryIcons.js';
 import { api } from '../api.js';
 import { QuantityStepper } from '../components/QuantityStepper.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
@@ -27,12 +26,11 @@ interface HomeProps {
   cityName: string;
   onOpenCityPicker: () => void;
   onGoToSearch: () => void;
-  onOpenCategory: (category: ProductCategoryId) => void;
   onGoToProfile: () => void;
   onOpenStoresList: () => void;
 }
 
-export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch, onOpenCategory, onGoToProfile, onOpenStoresList }: HomeProps) {
+export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch, onGoToProfile, onOpenStoresList }: HomeProps) {
   const [products, setProducts] = useState<ProductWithFromPriceDto[]>([]);
   const [productsLoading, setProductsLoading] = useState(true);
   const { t, language } = useLanguage();
@@ -78,21 +76,6 @@ export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch, onOpenC
             { ...t.home.bannersSecondary[0], gradient: 'linear-gradient(135deg, #4E9B76, #2F6B4F)', Icon: Scale, onClick: onOpenStoresList },
           ]}
         />
-
-        {/* Shortcuts: one tap from home straight into a department. */}
-        <div className="pill-row category-strip">
-          {PRODUCT_CATEGORIES.map((c) => {
-            const Icon = CATEGORY_ICONS[c.id];
-            return (
-              <button key={c.id} className="category-chip" onClick={() => onOpenCategory(c.id)}>
-                <span className="icon-tile category-chip-icon">
-                  <Icon size={22} />
-                </span>
-                <span className="category-chip-label">{productCategoryLabel(c.id, language)}</span>
-              </button>
-            );
-          })}
-        </div>
 
         <div style={{ fontSize: 16, fontWeight: 900 }}>{t.home.popular}</div>
         <div style={{ display: 'flex', gap: 12, overflowX: 'auto', paddingBottom: 4 }}>
