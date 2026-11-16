@@ -707,3 +707,11 @@ button {
   background: var(--color-amber-tint);
   color: var(--color-on-amber);
 }
+
+/* The amount in a stepper opens a picker for typing an exact number — the
+   dotted underline hints that it can be tapped. */
+.stepper-value {
+  text-decoration: underline dotted;
+  text-decoration-color: var(--color-muted);
+  text-underline-offset: 4px;
+}

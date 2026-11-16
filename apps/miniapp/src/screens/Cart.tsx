@@ -4,7 +4,9 @@ import { api } from '../api.js';
 import { useLocation } from '../state/LocationContext.js';
 import { computeShoppingPlan } from '../shoppingPlan.js';
 import { ShoppingPlanCard } from '../components/ShoppingPlanCard.js';
-import { Check, ChevronRight, ShoppingBag, Store } from 'lucide-react';
+import { Check, ChevronRight, ShoppingBag, Store, Trash2 } from 'lucide-react';
+import { Sheet } from '../components/Sheet.js';
+import { formatQuantityNumber, isWeighedUnit, unitShortLabel } from '../i18n/format.js';
 import { useCart } from '../state/CartContext.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { formatSum } from '../i18n/format.js';
@@ -13,7 +15,8 @@ import { QuantityStepper } from '../components/QuantityStepper.js';
 import { localizedProductName } from '@arzonbor/shared';
 
 export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => void; onOpenStoresList: () => void }) {
-  const { items, count, selectedStore } = useCart();
+  const { items, count, selectedStore, removeFromCart, clearCart } = useCart();
+  const [confirmClear, setConfirmClear] = useState(false);
   const { t, language } = useLanguage();
   const [deselected, setDeselected] = useState<Record<string, boolean>>({});
   const { coords, refresh: refreshLocation } = useLocation();
@@ -85,34 +88,48 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
 
   return (
     <div className="screen" style={{ background: 'var(--color-page-bg)' }}>
-      <div className="page-header">
+      <div className="page-header" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
         <h2 style={{ fontSize: 22, fontWeight: 900, margin: 0 }}>{t.cart.title}</h2>
+        <button
+          onClick={() => setConfirmClear(true)}
+          style={{ display: 'flex', alignItems: 'center', gap: 6, height: 40, padding: '0 12px', marginRight: -6, background: 'none', border: 'none', color: 'var(--color-danger)', fontWeight: 800, fontSize: 13.5 }}
+        >
+          <Trash2 size={16} /> {t.cart.clear}
+        </button>
       </div>
       <div style={{ flex: 1, padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: 10 }}>
-        {items.map(({ product }) => {
+        {items.map(({ product, quantity }) => {
           const selected = isSelected(product.id);
+          const name = localizedProductName(product, language);
+          const qtyText = `${formatQuantityNumber(quantity, language)} ${isWeighedUnit(product.unit) ? unitShortLabel(product.unit, t) : t.qty.pcs}`;
+          const lineTotal = product.inStock !== false && product.fromPrice ? Math.round(product.fromPrice * quantity) : null;
           return (
-            <div key={product.id} className="card" style={{ display: 'flex', alignItems: 'center', gap: 10, padding: 14, opacity: selected ? 1 : 0.55 }}>
+            <div key={product.id} className="card" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: 10, rowGap: 10, padding: '12px 14px', opacity: selected ? 1 : 0.55 }}>
               <button
                 onClick={() => toggleSelected(product.id)}
-                aria-label="select"
-                style={{
-                  width: 22,
-                  height: 22,
-                  flex: 'none',
-                  borderRadius: 7,
-                  border: selected ? 'none' : '2px solid var(--color-border-strong)',
-                  background: selected ? 'var(--color-primary)' : 'transparent',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
+                aria-label={name}
+                aria-pressed={selected}
+                // The visible box is 22px; the button around it is a 42px tap area.
+                style={{ width: 42, height: 42, margin: -10, padding: 0, flex: 'none', background: 'none', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
               >
+                <span
+                  style={{
+                    width: 22,
+                    height: 22,
+                    borderRadius: 7,
+                    border: selected ? 'none' : '2px solid var(--color-border-strong)',
+                    background: selected ? 'var(--color-primary)' : 'transparent',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
                 {selected && <Check size={14} color="var(--color-on-primary)" strokeWidth={3} />}
+                </span>
               </button>
               <ProductImage src={product.imageUrl} alt={localizedProductName(product, language)} isApproximate={product.isApproximate} size={52} radius={12} />
               <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontSize: 14, fontWeight: 800, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{localizedProductName(product, language)}</div>
+                <div style={{ fontSize: 14, fontWeight: 800, lineHeight: 1.3, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{name}</div>
                 <div style={{ fontSize: 12, fontWeight: 800, color: product.inStock !== false && product.fromPrice ? 'var(--color-primary)' : 'var(--color-muted)', marginTop: 2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {product.inStock === false
                     ? t.common.outOfStock
@@ -123,7 +140,20 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
                       : '—'}
                 </div>
               </div>
-              <QuantityStepper product={product} size="sm" />
+              <button
+                onClick={() => removeFromCart(product.id)}
+                aria-label={`${t.qty.remove}: ${name}`}
+                style={{ flex: 'none', width: 40, height: 40, marginRight: -8, alignSelf: 'flex-start', background: 'none', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-muted)' }}
+              >
+                <Trash2 size={18} />
+              </button>
+              <div style={{ flexBasis: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, paddingLeft: 32 }}>
+                <div style={{ fontSize: 14, fontWeight: 900, whiteSpace: 'nowrap' }}>
+                  {lineTotal != null && quantity !== 1 ? `${formatSum(lineTotal)} ${t.common.currency}` : ''}
+                  {lineTotal != null && quantity !== 1 && <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--color-muted)' }}> · {qtyText}</span>}
+                </div>
+                <QuantityStepper product={product} size="sm" separateRemove />
+              </div>
             </div>
           );
         })}
@@ -166,6 +196,33 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
           {t.cart.browseStores}
         </button>
       </div>
+
+      {confirmClear && (
+        <Sheet
+          title={t.cart.clearConfirmTitle}
+          onClose={() => setConfirmClear(false)}
+          size="auto"
+          footer={
+            <>
+              <button className="btn btn-secondary" style={{ flex: 1 }} onClick={() => setConfirmClear(false)}>
+                {t.cart.clearCancel}
+              </button>
+              <button
+                className="btn"
+                style={{ flex: 1, background: 'var(--color-danger)', color: '#fff' }}
+                onClick={() => {
+                  clearCart();
+                  setConfirmClear(false);
+                }}
+              >
+                {t.cart.clearConfirmYes}
+              </button>
+            </>
+          }
+        >
+          <div style={{ fontSize: 14, color: 'var(--color-muted-dark)', lineHeight: 1.5 }}>{t.cart.clearConfirmBody(count)}</div>
+        </Sheet>
+      )}
     </div>
   );
 }
