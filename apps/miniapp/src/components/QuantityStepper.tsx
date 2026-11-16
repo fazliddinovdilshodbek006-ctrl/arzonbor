@@ -13,6 +13,8 @@ interface QuantityStepperProps {
   size?: 'md' | 'sm';
   /** Full width of the parent (product cards). */
   block?: boolean;
+  /** The row has its own delete button (cart): keep a plain minus here, greyed out at the smallest amount. */
+  separateRemove?: boolean;
 }
 
 /**
@@ -21,7 +23,7 @@ interface QuantityStepperProps {
  * minus above it. Weighed goods move in 0.5 steps; tapping the number opens
  * a picker for typing an exact amount like 3.5 kg.
  */
-export function QuantityStepper({ product, size = 'md', block = false }: QuantityStepperProps) {
+export function QuantityStepper({ product, size = 'md', block = false, separateRemove = false }: QuantityStepperProps) {
   const { items, addToCart, setQuantity, removeFromCart } = useCart();
   const { flyToCart } = useCartFly();
   const { t, language } = useLanguage();
@@ -56,12 +58,13 @@ export function QuantityStepper({ product, size = 'md', block = false }: Quantit
     <>
       <div className="stepper" style={{ height, width: block ? '100%' : undefined }}>
         <button
-          className={`stepper-btn${atMinimum ? ' danger' : ''}`}
-          aria-label={atMinimum ? t.qty.remove : t.qty.decrease}
+          className={`stepper-btn${atMinimum && !separateRemove ? ' danger' : ''}`}
+          aria-label={atMinimum && !separateRemove ? t.qty.remove : t.qty.decrease}
+          disabled={atMinimum && separateRemove}
           onClick={() => (atMinimum ? removeFromCart(product.id) : setQuantity(product.id, quantity - step))}
-          style={{ width: height }}
+          style={{ width: height, opacity: atMinimum && separateRemove ? 0.35 : 1 }}
         >
-          {atMinimum ? <Trash2 size={size === 'md' ? 17 : 15} /> : <Minus size={size === 'md' ? 18 : 16} strokeWidth={2.6} />}
+          {atMinimum && !separateRemove ? <Trash2 size={size === 'md' ? 17 : 15} /> : <Minus size={size === 'md' ? 18 : 16} strokeWidth={2.6} />}
         </button>
         <button className="stepper-value" onClick={() => setPickerOpen(true)} aria-label={t.qty.sheetTitle}>
           {label}

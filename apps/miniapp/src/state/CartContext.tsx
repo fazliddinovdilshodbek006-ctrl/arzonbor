@@ -18,6 +18,7 @@ interface CartContextValue {
   items: LocalCartItem[];
   addToCart: (product: ProductWithFromPriceDto) => void;
   removeFromCart: (productId: string) => void;
+  clearCart: () => void;
   setQuantity: (productId: string, quantity: number) => void;
   count: number;
   selectedStore: SelectedStore | null;
@@ -90,6 +91,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
     if (user) api.removeFromCart(productId).catch(() => {});
   };
 
+  const clearCart = () => {
+    const ids = items.map((i) => i.product.id);
+    setItems([]);
+    if (user) ids.forEach((id) => api.removeFromCart(id).catch(() => {}));
+  };
+
   const setQuantity = (productId: string, rawQuantity: number) => {
     // Half steps only (0.5 kg, 1.5 kg); also cleans up float noise like 1.4999999.
     const quantity = Math.round(rawQuantity * 2) / 2;
@@ -106,7 +113,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const count = items.length;
 
   return (
-    <CartContext.Provider value={{ items, addToCart, removeFromCart, setQuantity, count, selectedStore, selectStore: setSelectedStore }}>
+    <CartContext.Provider value={{ items, addToCart, removeFromCart, clearCart, setQuantity, count, selectedStore, selectStore: setSelectedStore }}>
       {children}
     </CartContext.Provider>
   );

@@ -559,6 +559,10 @@ button {
   color: var(--color-ink);
   white-space: nowrap;
   padding: 0 6px;
+  /* Tapping the amount opens a picker for an exact number — hint that it can be tapped. */
+  text-decoration: underline dotted;
+  text-decoration-color: var(--color-muted);
+  text-underline-offset: 4px;
 }
 
 .chip {
