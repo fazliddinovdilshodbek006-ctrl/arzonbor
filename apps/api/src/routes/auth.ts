@@ -1,4 +1,4 @@
-import { randomInt } from 'node:crypto';
+import { createHash, randomInt, timingSafeEqual } from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
 import { prisma } from '../db.js';
 import { env } from '../env.js';
@@ -12,8 +12,15 @@ const OTP_TTL_MS = 5 * 60 * 1000;
 // The typed-phone + code flow can't prove the number belongs to the person
 // (anyone could type someone else's number). In production the only way to
 // attach a phone is Telegram's own contact sharing (/auth/phone/contact);
-// the old flow stays available for local development only.
-const devPhoneLoginAllowed = process.env.NODE_ENV !== 'production';
+// the old flow is off unless explicitly enabled for local development
+// (ALLOW_DEV_PHONE_LOGIN=true, never in production — see env.ts).
+const devPhoneLoginAllowed = env.devPhoneLoginAllowed;
+
+/** Compares two strings without leaking, through timing, how much of them matched. */
+function sameText(a: string, b: string): boolean {
+  const hash = (s: string) => createHash('sha256').update(s).digest();
+  return timingSafeEqual(hash(a), hash(b));
+}
 
 function toAuthUser(user: {
   id: string;
@@ -206,8 +213,18 @@ export async function registerAuthRoutes(app: FastifyInstance) {
   });
 
   app.post<{ Body: { email: string; password: string } }>('/auth/admin', async (req, reply) => {
-    const { email, password } = req.body;
-    if (email !== env.adminEmail || password !== env.adminPassword) {
+    if (!env.adminSecretsAreSafe) {
+      reply.code(503);
+      return { error: "Admin kirish o'chirilgan: serverda JWT_SECRET va ADMIN_PASSWORD o'rnatilmagan" };
+    }
+    const { email, password } = req.body ?? {};
+    if (typeof email !== 'string' || typeof password !== 'string') {
+      reply.code(400);
+      return { error: 'email and password are required' };
+    }
+    const emailOk = sameText(email.trim().toLowerCase(), env.adminEmail.trim().toLowerCase());
+    const passwordOk = sameText(password, env.adminPassword);
+    if (!emailOk || !passwordOk) {
       reply.code(401);
       return { error: 'Invalid credentials' };
     }
