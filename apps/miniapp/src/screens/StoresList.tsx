@@ -129,7 +129,7 @@ export function StoresList({ cityId, onBack }: StoresListProps) {
     <div className="screen" style={{ background: 'var(--color-page-bg)', height: 'var(--tg-viewport-stable-height, 100vh)', overflow: 'hidden' }}>
       <div className="top-header" style={{ position: 'static' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
-          <button onClick={onBack} style={{ background: 'none', border: 'none', display: 'flex', padding: 0 }}>
+          <button onClick={onBack} aria-label={t.storesList.title} style={{ background: 'none', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', width: 44, height: 44, margin: '-11px -6px -11px -14px', padding: 0, color: 'var(--color-ink)' }}>
             <ChevronLeft size={22} />
           </button>
           <h1 style={{ fontSize: 18, fontWeight: 900, margin: 0 }}>{t.storesList.title}</h1>
