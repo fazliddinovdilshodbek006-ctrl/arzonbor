@@ -6,6 +6,8 @@ export interface BannerSlide {
   subtitle: string;
   gradient: string;
   Icon: LucideIcon;
+  /** Where tapping the banner leads. */
+  onClick?: () => void;
 }
 
 interface BannerCarouselProps {
@@ -56,6 +58,8 @@ export function BannerCarousel({ slides, intervalMs = 4500 }: BannerCarouselProp
         {slides.map((slide, i) => (
           <div
             key={i}
+            role={slide.onClick ? 'button' : undefined}
+            onClick={slide.onClick}
             style={{
               position: 'relative',
               flex: 'none',
