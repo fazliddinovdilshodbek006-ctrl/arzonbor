@@ -60,7 +60,7 @@ export function StoreSheet({ store, coords, cart, isSelected, onChoose, onBackTo
     <Sheet title={store.name} onClose={onClose} footer={footer}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
         <span className={`status-chip ${open ? 'open' : 'closed'}`}>{open ? t.store.openNow : t.store.closedNow}</span>
-        {dist != null && <span style={{ fontSize: 12.5, fontWeight: 800, color: 'var(--color-muted-dark)' }}>{t.store.distanceFromYou(formatKm(dist))}</span>}
+        {dist != null && <span style={{ fontSize: 13, fontWeight: 800, color: 'var(--color-muted-dark)' }}>{t.store.distanceFromYou(formatKm(dist))}</span>}
       </div>
 
       {cart && (
@@ -68,7 +68,7 @@ export function StoreSheet({ store, coords, cart, isSelected, onChoose, onBackTo
           style={{
             marginTop: 14,
             padding: '12px 14px',
-            borderRadius: 14,
+            borderRadius: 16,
             background: isSelected ? 'var(--color-primary-tint)' : 'var(--color-amber-tint-soft)',
             border: `1.5px solid ${isSelected ? 'var(--color-primary)' : 'var(--color-amber-tint)'}`,
             display: 'flex',
@@ -80,7 +80,7 @@ export function StoreSheet({ store, coords, cart, isSelected, onChoose, onBackTo
             {isSelected ? <Check size={17} strokeWidth={3} /> : <ShoppingBag size={17} />}
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontSize: 11.5, fontWeight: 800, color: 'var(--color-muted-dark)' }}>{isSelected ? t.store.selected : t.store.yourCartHere}</div>
+            <div style={{ fontSize: 12, fontWeight: 800, color: 'var(--color-muted-dark)' }}>{isSelected ? t.store.selected : t.store.yourCartHere}</div>
             <div style={{ fontSize: 16, fontWeight: 900 }}>
               {formatSum(cart.total)} {t.common.currency}
               <span style={{ fontSize: 12, fontWeight: 800, color: 'var(--color-muted-dark)', marginLeft: 6 }}>
@@ -107,7 +107,7 @@ export function StoreSheet({ store, coords, cart, isSelected, onChoose, onBackTo
           </div>
         </>
       ) : (
-        <div style={{ fontSize: 13, color: 'var(--color-muted)', background: 'var(--color-surface-alt)', borderRadius: 14, padding: 14 }}>{t.store.noLocation}</div>
+        <div style={{ fontSize: 13, color: 'var(--color-muted)', background: 'var(--color-surface-alt)', borderRadius: 16, padding: 14 }}>{t.store.noLocation}</div>
       )}
 
       <div style={{ marginTop: 10 }}>
@@ -154,7 +154,7 @@ export function StoreSheet({ store, coords, cart, isSelected, onChoose, onBackTo
               {t.store.preorderTitle}
               <span className="soon-badge">{t.store.soonBadge}</span>
             </div>
-            <div className="info-value" style={{ color: 'var(--color-muted)', fontWeight: 700, fontSize: 12.5 }}>{t.store.preorderSoon}</div>
+            <div className="info-value" style={{ color: 'var(--color-muted)', fontWeight: 700, fontSize: 13 }}>{t.store.preorderSoon}</div>
           </div>
         </div>
       </div>

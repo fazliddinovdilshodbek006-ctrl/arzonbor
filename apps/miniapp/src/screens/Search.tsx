@@ -292,7 +292,7 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
                   className="card"
                   style={{ display: 'flex', alignItems: 'center', gap: 9, padding: '8px 10px', minHeight: 56, borderRadius: 16, textAlign: 'left', border: '1.5px solid var(--color-border)' }}
                 >
-                  <div className="icon-tile" style={{ width: 34, height: 34, borderRadius: 10, flex: 'none' }}>
+                  <div className="icon-tile" style={{ width: 34, height: 34, borderRadius: 12, flex: 'none' }}>
                     <Icon size={17} />
                   </div>
                   <div style={{ minWidth: 0 }}>

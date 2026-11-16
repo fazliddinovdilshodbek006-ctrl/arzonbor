@@ -48,7 +48,7 @@
   color: var(--color-on-amber);
   border-radius: 999px;
   padding: 2px 8px;
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 900;
   white-space: nowrap;
 }
@@ -67,7 +67,7 @@
   flex: none;
   height: 44px;
   padding: 0 20px;
-  border-radius: 14px;
+  border-radius: 16px;
   border: 1.5px solid var(--color-primary);
   background: var(--color-primary);
   color: var(--color-on-primary);
@@ -92,7 +92,7 @@
   background: var(--color-surface-alt);
   color: var(--color-muted-dark);
   font-weight: 800;
-  font-size: 12.5px;
+  font-size: 13px;
   display: flex;
   align-items: center;
   justify-content: center;

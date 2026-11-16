@@ -56,7 +56,7 @@ export function QuantitySheet({ product, value, onSave, onClose }: QuantitySheet
       }
     >
       <div style={{ fontSize: 14, fontWeight: 800 }}>{localizedProductName(product, language)}</div>
-      <div style={{ fontSize: 12.5, color: 'var(--color-muted)', marginTop: 4 }}>{weighed ? t.qty.hintWeighed(unit) : t.qty.hintPcs}</div>
+      <div style={{ fontSize: 13, color: 'var(--color-muted)', marginTop: 4 }}>{weighed ? t.qty.hintWeighed(unit) : t.qty.hintPcs}</div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 8, marginTop: 14 }}>
         {presets.map((q) => {

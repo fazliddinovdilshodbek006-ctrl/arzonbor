@@ -154,7 +154,7 @@ export function StoresList({ cityId, onBack }: StoresListProps) {
                   display: 'flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 999, border: 'none',
                   background: view === v ? 'var(--color-primary)' : 'transparent',
                   color: view === v ? 'var(--color-on-primary)' : 'var(--color-muted-dark)',
-                  fontWeight: 800, fontSize: 12.5, whiteSpace: 'nowrap',
+                  fontWeight: 800, fontSize: 13, whiteSpace: 'nowrap',
                 }}
               >
                 {v === 'list' ? <List size={13} /> : <MapIcon size={13} />}
@@ -246,7 +246,7 @@ export function StoresList({ cityId, onBack }: StoresListProps) {
                   </div>
                   <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6, marginTop: 6 }}>
                     <MapPin size={13} color="var(--color-muted)" style={{ flex: 'none', marginTop: 2 }} />
-                    <span style={{ fontSize: 12.5, color: 'var(--color-muted)' }}>{s.address}</span>
+                    <span style={{ fontSize: 13, color: 'var(--color-muted)' }}>{s.address}</span>
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--color-muted-dark)', fontWeight: 700 }}>

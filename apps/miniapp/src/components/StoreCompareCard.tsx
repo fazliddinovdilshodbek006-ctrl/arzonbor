@@ -53,7 +53,7 @@ export function StoreCompareCard({
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <span style={{ fontSize: 15.5, fontWeight: 900, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{store.name}</span>
+            <span style={{ fontSize: 16, fontWeight: 900, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{store.name}</span>
             {isCheapest && <span className="best-badge">{t.storesList.bestPriceBadge}</span>}
           </div>
           <div className="store-compare-meta">
@@ -102,9 +102,9 @@ export function StoreCompareCard({
               <div key={product.id} className="store-compare-line" style={{ opacity: price == null ? 0.6 : 1 }}>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontSize: 13, fontWeight: 700, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{localizedProductName(product, language)}</div>
-                  <div style={{ fontSize: 11.5, color: 'var(--color-muted)', fontWeight: 700, marginTop: 1 }}>{qty}</div>
+                  <div style={{ fontSize: 12, color: 'var(--color-muted)', fontWeight: 700, marginTop: 1 }}>{qty}</div>
                 </div>
-                <div style={{ flex: 'none', fontSize: 13.5, fontWeight: 900, color: price == null ? 'var(--color-muted)' : 'var(--color-ink)' }}>
+                <div style={{ flex: 'none', fontSize: 14, fontWeight: 900, color: price == null ? 'var(--color-muted)' : 'var(--color-ink)' }}>
                   {price != null ? `${formatSum(Math.round(price * quantity))} ${t.common.currency}` : t.storesList.outOfStock}
                 </div>
               </div>

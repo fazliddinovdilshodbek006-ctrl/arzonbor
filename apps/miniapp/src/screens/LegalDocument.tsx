@@ -35,7 +35,7 @@ export function LegalDocument({
         {doc.sections.map((section) => (
           <div key={section.heading} style={{ marginBottom: 16 }}>
             <div style={{ fontSize: 14, fontWeight: 800, marginBottom: 4 }}>{section.heading}</div>
-            <p style={{ fontSize: 13.5, color: 'var(--color-muted-dark)', lineHeight: 1.55, margin: 0 }}>{section.body}</p>
+            <p style={{ fontSize: 14, color: 'var(--color-muted-dark)', lineHeight: 1.55, margin: 0 }}>{section.body}</p>
           </div>
         ))}
 

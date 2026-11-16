@@ -111,7 +111,7 @@ export function Profile({ onConnectPhone }: { onConnectPhone: () => void }) {
         {/* Required credit for the openly licensed product photos — kept small and out of the way. */}
         <button
           onClick={() => setCreditsOpen(true)}
-          style={{ display: 'block', margin: '22px auto 0', background: 'none', border: 'none', padding: 4, fontSize: 11.5, color: 'var(--color-muted)', textDecoration: 'underline' }}
+          style={{ display: 'block', margin: '22px auto 0', background: 'none', border: 'none', padding: 4, fontSize: 12, color: 'var(--color-muted)', textDecoration: 'underline' }}
         >
           {t.profile.photoCreditsLink}
         </button>

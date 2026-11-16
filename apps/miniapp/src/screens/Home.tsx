@@ -9,9 +9,8 @@ import {
   Store,
   Scale,
 } from 'lucide-react';
-import { PRODUCT_CATEGORIES, productCategoryLabel, type ProductCategoryId, type ProductWithFromPriceDto } from '@arzonbor/shared';
+import type { ProductWithFromPriceDto } from '@arzonbor/shared';
 import { localizedProductName } from '../displayName.js';
-import { CATEGORY_ICONS } from '../components/categoryIcons.js';
 import { api } from '../api.js';
 import { QuantityStepper } from '../components/QuantityStepper.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
@@ -27,12 +26,11 @@ interface HomeProps {
   cityName: string;
   onOpenCityPicker: () => void;
   onGoToSearch: () => void;
-  onOpenCategory: (category: ProductCategoryId) => void;
   onGoToProfile: () => void;
   onOpenStoresList: () => void;
 }
 
-export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch, onOpenCategory, onGoToProfile, onOpenStoresList }: HomeProps) {
+export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch, onGoToProfile, onOpenStoresList }: HomeProps) {
   const [products, setProducts] = useState<ProductWithFromPriceDto[]>([]);
   const [productsLoading, setProductsLoading] = useState(true);
   const { t, language } = useLanguage();
@@ -79,26 +77,11 @@ export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch, onOpenC
           ]}
         />
 
-        {/* Shortcuts: one tap from home straight into a department. */}
-        <div className="pill-row category-strip">
-          {PRODUCT_CATEGORIES.map((c) => {
-            const Icon = CATEGORY_ICONS[c.id];
-            return (
-              <button key={c.id} className="category-chip" onClick={() => onOpenCategory(c.id)}>
-                <span className="icon-tile category-chip-icon">
-                  <Icon size={22} />
-                </span>
-                <span className="category-chip-label">{productCategoryLabel(c.id, language)}</span>
-              </button>
-            );
-          })}
-        </div>
-
         <div style={{ fontSize: 16, fontWeight: 900 }}>{t.home.popular}</div>
         <div style={{ display: 'flex', gap: 12, overflowX: 'auto', paddingBottom: 4 }}>
           {productsLoading && Array.from({ length: 5 }).map((_, i) => (
             <div key={i} style={{ width: 168, flex: 'none', background: 'var(--color-surface)', borderRadius: 20, padding: 14 }}>
-              <div className="skeleton" style={{ width: 140, height: 168, borderRadius: 14 }} />
+              <div className="skeleton" style={{ width: 140, height: 168, borderRadius: 16 }} />
               <div className="skeleton" style={{ width: '90%', height: 13, borderRadius: 6, marginTop: 12 }} />
               <div className="skeleton" style={{ width: '60%', height: 13, borderRadius: 6, marginTop: 6 }} />
               <div className="skeleton" style={{ width: '70%', height: 18, borderRadius: 6, marginTop: 14 }} />
@@ -114,7 +97,7 @@ export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch, onOpenC
         <button
           onClick={onOpenStoresList}
           className="card"
-          style={{ display: 'flex', gap: 12, alignItems: 'center', padding: '14px 16px', borderRadius: 18, width: '100%', border: '1.5px solid var(--color-border)', textAlign: 'left' }}
+          style={{ display: 'flex', gap: 12, alignItems: 'center', padding: '14px 16px', borderRadius: 20, width: '100%', border: '1.5px solid var(--color-border)', textAlign: 'left' }}
         >
           <div style={{ width: 44, height: 44, background: 'var(--color-primary-tint)', borderRadius: 12, flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-primary)' }}>
             <Store size={20} />
