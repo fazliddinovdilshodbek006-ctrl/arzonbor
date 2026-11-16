@@ -732,10 +732,9 @@ button {
 
 .approx-badge {
   border-radius: 50%;
-  background: var(--color-amber);
-  color: var(--color-on-amber);
-  border: 1.5px solid #fff;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  /* Quiet on purpose: a dark glass dot that doesn't add colour to the photo. */
+  background: rgba(17, 23, 19, 0.72);
+  color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;

@@ -27,7 +27,7 @@ export function ProductImage({ src, alt, isApproximate, category, size = 96, wid
   const w = width ?? size;
   const h = height ?? size;
   const compact = w < 90;
-  const badge = compact ? 18 : 22;
+  const badge = compact ? 18 : 24;
   const PlaceholderIcon = (category && CATEGORY_ICONS[category]) || Package;
 
   useEffect(() => {
@@ -76,9 +76,9 @@ export function ProductImage({ src, alt, isApproximate, category, size = 96, wid
           onClick={toggleTip}
           aria-label={t.search.variablePriceNote}
           className="approx-badge-hit"
-          style={{ width: badge + 12, height: badge + 12 }}
+          style={{ width: badge + (compact ? 10 : 16), height: badge + (compact ? 10 : 16) }}
         >
-          <span className="approx-badge" style={{ width: badge, height: badge, fontSize: compact ? 11 : 13 }}>
+          <span className="approx-badge" style={{ width: badge, height: badge, fontSize: compact ? 11 : 14 }}>
             i
           </span>
         </button>
@@ -88,7 +88,7 @@ export function ProductImage({ src, alt, isApproximate, category, size = 96, wid
           onClick={(e) => e.stopPropagation()}
           className="photo-tip"
           // Never wider than a carousel card, or the scroller would cut it off.
-          style={{ top: isApproximate ? badge + 10 : 8, width: Math.max(150, Math.min(190, w)) }}
+          style={{ top: isApproximate ? badge + (compact ? 9 : 14) : 8, width: Math.max(150, Math.min(190, w)) }}
         >
           {isApproximate ? t.search.variablePriceNote : t.common.photoNote}
         </div>
