@@ -39,3 +39,19 @@ export async function requireAdmin(req: FastifyRequest, reply: FastifyReply): Pr
     return false;
   }
 }
+
+/** The bearer token's payload if it is valid, otherwise null. Never writes a response. */
+export function tokenPayload(req: FastifyRequest) {
+  const token = extractToken(req);
+  if (!token) return null;
+  try {
+    return verifyToken(token);
+  } catch {
+    return null;
+  }
+}
+
+/** True for a valid admin token (and only while the server's secrets are safe). Never writes a response. */
+export function isAdminRequest(req: FastifyRequest): boolean {
+  return env.adminSecretsAreSafe && tokenPayload(req)?.kind === 'admin';
+}

@@ -27,8 +27,9 @@ export interface StoreDto {
   status: StoreStatus;
   lat: number | null;
   lng: number | null;
-  priceSource: PriceSourceKind;
-  posIp: string | null;
+  /** Only returned to the admin (back-office); the public API leaves these out. */
+  priceSource?: PriceSourceKind;
+  posIp?: string | null;
 }
 
 export interface ProductDto {

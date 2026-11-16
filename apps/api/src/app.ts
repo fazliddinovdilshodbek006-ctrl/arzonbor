@@ -8,11 +8,13 @@ import { registerCartRoutes } from './routes/cart.js';
 import { registerAuthRoutes } from './routes/auth.js';
 import { registerStatsRoutes } from './routes/stats.js';
 import { registerTelegramRoutes } from './routes/telegram.js';
+import { registerRateLimit } from './auth/rateLimit.js';
 
 export async function buildApp() {
   const app = Fastify({ logger: true });
 
   await app.register(cors, { origin: true });
+  await registerRateLimit(app);
 
   app.get('/health', async () => ({ ok: true }));
 

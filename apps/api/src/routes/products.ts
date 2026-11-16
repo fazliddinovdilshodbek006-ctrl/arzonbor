@@ -1,9 +1,9 @@
 import type { FastifyInstance } from 'fastify';
 import type { Price, Product } from '@prisma/client';
-import type { ProductCategoryId } from '@arzonbor/shared';
+import { PRODUCT_CATEGORIES, type ProductCategoryId } from '@arzonbor/shared';
 import { buildSearchKey, guessProductCategory, pickAlternatives, scoreSearchMatch, searchTokens, shouldHidePrefixOnlyMatches } from '@arzonbor/shared';
 import { prisma } from '../db.js';
-import { requireAdmin } from '../auth/middleware.js';
+import { isAdminRequest, requireAdmin } from '../auth/middleware.js';
 import { databasePriceSource } from '../pricing/priceSource.js';
 import { translateProductName } from '../ai/translateProductName.js';
 
@@ -38,13 +38,22 @@ async function backfillSearchKeys() {
   }
 }
 
+const CATEGORY_IDS = new Set<string>(PRODUCT_CATEGORIES.map((c) => c.id));
+
 export async function registerProductRoutes(app: FastifyInstance) {
   // ?featured=1 → Home screen picks; ?category=X → one category;
-  // ?ids=a,b → refresh specific products (cart). No params → everything (admin).
+  // ?ids=a,b → refresh specific products (cart). No params → everything,
+  // which is the whole price database in one response, so admin only.
   app.get<{ Querystring: { featured?: string; category?: ProductCategoryId; ids?: string; limit?: string } }>(
     '/products',
-    async (req) => {
+    async (req, reply) => {
       const { featured, category, ids, limit } = req.query;
+      if (!featured && !category && !ids && !isAdminRequest(req)) {
+        return reply.code(400).send({ error: 'featured, category or ids is required' });
+      }
+      if (category && !CATEGORY_IDS.has(category)) {
+        return reply.code(400).send({ error: 'Unknown category' });
+      }
       const products = await prisma.product.findMany({
         where: {
           ...(featured ? { isFeatured: true } : {}),
