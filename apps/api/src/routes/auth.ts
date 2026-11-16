@@ -5,6 +5,7 @@ import { env } from '../env.js';
 import { normalizePhone, verifyTelegramContact, verifyTelegramInitData } from '../auth/telegram.js';
 import { requireUser } from '../auth/middleware.js';
 import { signToken } from '../auth/jwt.js';
+import { adminLoginRateLimit } from '../auth/rateLimit.js';
 import { sendMessage } from '../telegram/bot.js';
 
 const OTP_TTL_MS = 5 * 60 * 1000;
@@ -212,7 +213,7 @@ export async function registerAuthRoutes(app: FastifyInstance) {
     return toAuthUser(user);
   });
 
-  app.post<{ Body: { email: string; password: string } }>('/auth/admin', async (req, reply) => {
+  app.post<{ Body: { email: string; password: string } }>('/auth/admin', adminLoginRateLimit, async (req, reply) => {
     if (!env.adminSecretsAreSafe) {
       reply.code(503);
       return { error: "Admin kirish o'chirilgan: serverda JWT_SECRET va ADMIN_PASSWORD o'rnatilmagan" };

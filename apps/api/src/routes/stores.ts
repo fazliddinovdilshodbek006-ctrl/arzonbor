@@ -1,9 +1,11 @@
 import type { FastifyInstance } from 'fastify';
 import { prisma } from '../db.js';
-import { requireAdmin } from '../auth/middleware.js';
+import { isAdminRequest, requireAdmin } from '../auth/middleware.js';
 
 export async function registerStoreRoutes(app: FastifyInstance) {
-  app.get('/stores', async () => {
+  app.get('/stores', async (req) => {
+    // The POS address is internal; only the back-office needs it.
+    const admin = isAdminRequest(req);
     const stores = await prisma.store.findMany({
       include: { region: { select: { name: true } } },
       orderBy: { createdAt: 'desc' },
@@ -21,8 +23,7 @@ export async function registerStoreRoutes(app: FastifyInstance) {
       status: s.status,
       lat: s.lat,
       lng: s.lng,
-      priceSource: s.priceSource,
-      posIp: s.posIp,
+      ...(admin ? { priceSource: s.priceSource, posIp: s.posIp } : {}),
     }));
   });
 
