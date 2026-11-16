@@ -1,6 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ArrowUp,
   Beef,
   Candy,
   Carrot,
@@ -13,6 +12,7 @@ import {
   SprayCan,
   TriangleAlert,
   Wheat,
+  X,
   type LucideIcon,
 } from 'lucide-react';
 import { PRODUCT_CATEGORIES, productCategoryLabel, type ProductCategoryId, localizedProductName, type ProductWithFromPriceDto, type StoreDto } from '@arzonbor/shared';
@@ -25,6 +25,7 @@ import { PhotosFootnote } from '../components/PhotosFootnote.js';
 import { FilterSheet, EMPTY_FILTERS, countActiveFilters, type SearchFilters } from '../components/FilterSheet.js';
 import { SimilarProductsSheet } from '../components/SimilarProductsSheet.js';
 import { useTypewriter } from '../hooks/useTypewriter.js';
+import { useTelegramBackButton } from '../telegram.js';
 
 const CATEGORY_ICONS: Record<ProductCategoryId, LucideIcon> = {
   MEVA_SABZAVOT: Carrot,
@@ -40,20 +41,35 @@ const CATEGORY_ICONS: Record<ProductCategoryId, LucideIcon> = {
 // Short names like "Un" or "Go'sht" must be findable, so search from 2 letters.
 const MIN_QUERY_LENGTH = 2;
 
-export function Search() {
-  const [query, setQuery] = useState('');
+// Switching tabs unmounts this screen. Remember where the user was so that
+// "add to cart → look at the cart → back to Search" returns to the same
+// category instead of starting over.
+let lastView: { query: string; filters: SearchFilters } = { query: '', filters: EMPTY_FILTERS };
+
+export function Search({ autoFocus = false }: { autoFocus?: boolean }) {
+  const [query, setQuery] = useState(() => (autoFocus ? '' : lastView.query));
   const [focused, setFocused] = useState(false);
   const [results, setResults] = useState<ProductWithFromPriceDto[]>([]);
+  const [searchLoading, setSearchLoading] = useState(false);
+  const [categoryLoading, setCategoryLoading] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
   const [categoryCountsRaw, setCategoryCountsRaw] = useState<Record<string, number>>({});
   const [categoryProducts, setCategoryProducts] = useState<ProductWithFromPriceDto[]>([]);
   const [stores, setStores] = useState<StoreDto[]>([]);
   const [storePricesByProduct, setStorePricesByProduct] = useState<Record<string, string[]>>({});
-  const [filters, setFilters] = useState<SearchFilters>(EMPTY_FILTERS);
+  const [filters, setFilters] = useState<SearchFilters>(() => (autoFocus ? EMPTY_FILTERS : lastView.filters));
+  useEffect(() => {
+    lastView = { query, filters };
+  }, [query, filters]);
   const [filterSheetOpen, setFilterSheetOpen] = useState(false);
   const [similarProductsFor, setSimilarProductsFor] = useState<ProductWithFromPriceDto | null>(null);
   const { t, language } = useLanguage();
 
-  const typedPlaceholder = useTypewriter(t.search.examples, query.length === 0 && !focused);
+  // Coming from the home screen's search box: put the cursor in the field
+  // straight away so the keyboard opens without a second tap.
+  useEffect(() => {
+    if (autoFocus) inputRef.current?.focus();
+  }, [autoFocus]);
 
   useEffect(() => {
     api.getStores().then(setStores).catch(() => setStores([]));
@@ -64,8 +80,10 @@ export function Search() {
     const q = query.trim();
     if (q.length < MIN_QUERY_LENGTH) {
       setResults([]);
+      setSearchLoading(false);
       return;
     }
+    setSearchLoading(true);
     // `cancelled` drops answers to older queries that arrive late, so typing
     // "u" → "un" can't end up showing the results for "u".
     let cancelled = false;
@@ -73,7 +91,8 @@ export function Search() {
       api
         .searchProducts(q)
         .then((r) => !cancelled && setResults(r))
-        .catch(() => !cancelled && setResults([]));
+        .catch(() => !cancelled && setResults([]))
+        .finally(() => !cancelled && setSearchLoading(false));
     }, 200);
     return () => {
       cancelled = true;
@@ -121,12 +140,16 @@ export function Search() {
   useEffect(() => {
     if (filters.categoryIds.length === 0) {
       setCategoryProducts([]);
+      setCategoryLoading(false);
       return;
     }
     let cancelled = false;
+    setCategoryLoading(true);
     Promise.all(filters.categoryIds.map((c) => api.getCategoryProducts(c).catch(() => [])))
       .then((lists) => {
-        if (!cancelled) setCategoryProducts(lists.flat());
+        if (cancelled) return;
+        setCategoryProducts(lists.flat());
+        setCategoryLoading(false);
       });
     return () => {
       cancelled = true;
@@ -136,9 +159,30 @@ export function Search() {
 
   const selectedCategory = filters.categoryIds.length === 1 ? filters.categoryIds[0] : null;
 
-  const toggleCategoryTile = (id: ProductCategoryId) => {
-    setFilters((prev) => ({ ...prev, categoryIds: prev.categoryIds[0] === id ? [] : [id] }));
+  const openCategory = (id: ProductCategoryId) => {
+    setFilters({ ...EMPTY_FILTERS, categoryIds: [id] });
+    window.scrollTo(0, 0);
   };
+
+  // One step back: a typed search is cleared first (back to the category
+  // it was typed in, if any), then the category/filters, landing on the grid.
+  const goBack = () => {
+    if (query.length > 0) {
+      setQuery('');
+      inputRef.current?.blur();
+    } else {
+      setFilters(EMPTY_FILTERS);
+    }
+    window.scrollTo(0, 0);
+  };
+  // Inside a category or a search Telegram's own header shows "Back"
+  // instead of the close button; on the plain grid it is the close button again.
+  useTelegramBackButton(goBack, showResults);
+
+  // The animated "Guruch… Sut…" examples only make sense on the empty start
+  // screen — inside a category they looked like something the user had typed.
+  const typedPlaceholder = useTypewriter(t.search.examples, !showResults && query.length === 0 && !focused);
+  const loading = isSearching ? searchLoading : categoryLoading;
 
   const visibleResults = useMemo(() => {
     let list = baseList.filter((p) => {
@@ -163,52 +207,104 @@ export function Search() {
     <div className="screen" style={{ background: 'var(--color-page-bg)' }}>
       <div className="top-header">
         <div className="search-field" style={{ position: 'relative' }}>
-          <SearchIcon size={17} color="var(--color-primary)" />
+          <SearchIcon size={17} color="var(--color-primary)" style={{ flex: 'none' }} />
           <input
+            ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onFocus={() => setFocused(true)}
             onBlur={() => setFocused(false)}
+            enterKeyHint="search"
             aria-label={t.search.placeholder}
-            style={{ border: 'none', outline: 'none', background: 'none', fontSize: 15, flex: 1, color: 'var(--color-ink)' }}
+            style={{ border: 'none', outline: 'none', background: 'none', fontSize: 16, flex: 1, minWidth: 0, color: 'var(--color-ink)' }}
           />
           {query.length === 0 && (
             <div
               aria-hidden
-              style={{ position: 'absolute', left: 43, top: 0, bottom: 0, display: 'flex', alignItems: 'center', pointerEvents: 'none', fontSize: 15, color: 'var(--color-muted)' }}
+              style={{ position: 'absolute', left: 43, right: 12, top: 0, bottom: 0, display: 'flex', alignItems: 'center', pointerEvents: 'none', fontSize: 15, color: 'var(--color-muted)', whiteSpace: 'nowrap', overflow: 'hidden' }}
             >
-              {typedPlaceholder}
-              <span className="typewriter-caret" />
+              {selectedCategory ? (
+                <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{t.search.searchInCategory(productCategoryLabel(selectedCategory, language))}</span>
+              ) : showResults || focused ? (
+                t.search.placeholder
+              ) : (
+                <>
+                  {typedPlaceholder}
+                  <span className="typewriter-caret" />
+                </>
+              )}
             </div>
           )}
+          {query.length > 0 && (
+            <button
+              onClick={() => {
+                setQuery('');
+                inputRef.current?.focus();
+              }}
+              aria-label={t.search.clear}
+              style={{ flex: 'none', width: 44, height: 44, marginRight: -12, background: 'none', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-muted)' }}
+            >
+              <X size={18} />
+            </button>
+          )}
         </div>
+
+        {/* Lives in the pinned header so "back" never scrolls out of reach. */}
+        {showResults && (
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 10 }}>
+            <button
+              onClick={goBack}
+              style={{ display: 'flex', alignItems: 'center', gap: 4, minWidth: 0, flex: 1, height: 40, background: 'none', border: 'none', padding: 0, color: 'var(--color-ink)', fontWeight: 800, fontSize: 14, textAlign: 'left' }}
+            >
+              <ChevronLeft size={20} style={{ flex: 'none', marginLeft: -4 }} />
+              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                {selectedCategory ? productCategoryLabel(selectedCategory, language) : t.search.back}
+              </span>
+            </button>
+            <button
+              onClick={() => setFilterSheetOpen(true)}
+              className="pill"
+              style={{
+                flex: 'none',
+                height: 40,
+                background: activeFilterCount > 0 ? 'var(--color-primary-tint)' : 'var(--color-surface-alt)',
+                border: activeFilterCount > 0 ? '1.5px solid var(--color-primary)' : '1.5px solid transparent',
+                color: activeFilterCount > 0 ? 'var(--color-primary)' : 'var(--color-ink)',
+                padding: '0 14px',
+                fontWeight: 800,
+                fontSize: 13,
+                display: 'flex',
+                alignItems: 'center',
+                gap: 6,
+              }}
+            >
+              <SlidersHorizontal size={14} />
+              {activeFilterCount > 0 ? t.search.filtersActiveButton(activeFilterCount) : t.search.filtersButton}
+            </button>
+          </div>
+        )}
       </div>
 
       {!showResults ? (
-        <div style={{ flex: 1, padding: '18px 20px 20px', display: 'flex', flexDirection: 'column' }}>
-          <ArrowUp size={30} color="var(--color-primary)" strokeWidth={2.6} className="arrow-hint" style={{ marginLeft: 6, marginBottom: 10 }} />
-          <h2 style={{ fontSize: 20, fontWeight: 900, margin: '0 0 4px' }}>{t.search.title}</h2>
-          <p style={{ fontSize: 13.5, color: 'var(--color-muted)', lineHeight: 1.5, margin: '0 0 20px' }}>
-            {t.search.body}
-          </p>
-          <div style={{ fontSize: 16, fontWeight: 900, marginBottom: 12 }}>{t.search.categoriesTitle}</div>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+        <div style={{ flex: 1, padding: '16px 20px 20px', display: 'flex', flexDirection: 'column' }}>
+          <div style={{ fontSize: 16, fontWeight: 900, marginBottom: 10 }}>{t.search.categoriesTitle}</div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
             {PRODUCT_CATEGORIES.map((c) => {
               const Icon = CATEGORY_ICONS[c.id];
-              const count = categoryCounts.get(c.id) ?? 0;
+              const count = categoryCounts.get(c.id);
               return (
                 <button
                   key={c.id}
-                  onClick={() => toggleCategoryTile(c.id)}
+                  onClick={() => openCategory(c.id)}
                   className="card"
-                  style={{ display: 'flex', alignItems: 'center', gap: 10, padding: 12, textAlign: 'left', border: '1.5px solid var(--color-border)' }}
+                  style={{ display: 'flex', alignItems: 'center', gap: 9, padding: '8px 10px', minHeight: 56, borderRadius: 16, textAlign: 'left', border: '1.5px solid var(--color-border)' }}
                 >
-                  <div className="icon-tile" style={{ width: 40, height: 40, borderRadius: 12, flex: 'none' }}>
-                    <Icon size={19} />
+                  <div className="icon-tile" style={{ width: 34, height: 34, borderRadius: 10, flex: 'none' }}>
+                    <Icon size={17} />
                   </div>
                   <div style={{ minWidth: 0 }}>
-                    <div style={{ fontSize: 12.5, fontWeight: 800, lineHeight: 1.25 }}>{productCategoryLabel(c.id, language)}</div>
-                    <div style={{ fontSize: 11, color: 'var(--color-muted)', marginTop: 2 }}>{t.search.categoryCount(count)}</div>
+                    <div style={{ fontSize: 13, fontWeight: 800, lineHeight: 1.2, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{productCategoryLabel(c.id, language)}</div>
+                    {count != null && <div style={{ fontSize: 11, color: 'var(--color-muted)', marginTop: 1 }}>{t.search.categoryCount(count)}</div>}
                   </div>
                 </button>
               );
@@ -217,46 +313,30 @@ export function Search() {
         </div>
       ) : (
         <div style={{ flex: 1, padding: '12px 20px 20px', display: 'flex', flexDirection: 'column', gap: 10 }}>
-          {!isSearching && selectedCategory && (
-            <button
-              onClick={() => toggleCategoryTile(selectedCategory)}
-              style={{ display: 'flex', alignItems: 'center', gap: 6, background: 'none', border: 'none', padding: 0, alignSelf: 'flex-start', color: 'var(--color-muted-dark)', fontWeight: 800, fontSize: 13 }}
-            >
-              <ChevronLeft size={16} /> {productCategoryLabel(selectedCategory, language)}
-            </button>
-          )}
-          <div style={{ display: 'flex', gap: 8 }}>
-            {!isSearching && (
-              <div
-                className="pill"
-                style={{ background: 'var(--color-primary-tint)', border: '1.5px solid var(--color-primary)', color: 'var(--color-primary)', padding: '9px 14px', fontWeight: 800, fontSize: 12.5 }}
-              >
-                {t.search.sortByPrice}
+          {loading && visibleResults.length === 0 &&
+            Array.from({ length: 5 }).map((_, i) => (
+              <div key={i} className="card" style={{ padding: 14, display: 'flex', gap: 14, alignItems: 'center' }}>
+                <div className="skeleton" style={{ width: 56, height: 56, borderRadius: 12, flex: 'none' }} />
+                <div style={{ flex: 1 }}>
+                  <div className="skeleton" style={{ width: '70%', height: 13, borderRadius: 6 }} />
+                  <div className="skeleton" style={{ width: '40%', height: 11, borderRadius: 6, marginTop: 8 }} />
+                  <div className="skeleton" style={{ width: '50%', height: 13, borderRadius: 6, marginTop: 8 }} />
+                </div>
+                <div className="skeleton" style={{ width: 84, height: 36, borderRadius: 12, flex: 'none' }} />
               </div>
-            )}
-            <button
-              onClick={() => setFilterSheetOpen(true)}
-              className="pill"
-              style={{
-                background: activeFilterCount > 0 ? 'var(--color-primary-tint)' : 'var(--color-surface)',
-                border: activeFilterCount > 0 ? '1.5px solid var(--color-primary)' : 'none',
-                color: activeFilterCount > 0 ? 'var(--color-primary)' : 'var(--color-ink)',
-                padding: '9px 14px',
-                fontWeight: 800,
-                fontSize: 12.5,
-                display: 'flex',
-                alignItems: 'center',
-                gap: 6,
-              }}
-            >
-              <SlidersHorizontal size={13} />
-              {activeFilterCount > 0 ? t.search.filtersActiveButton(activeFilterCount) : t.search.filtersButton}
-            </button>
-          </div>
-
-          {visibleResults.length === 0 && (
-            <div style={{ textAlign: 'center', color: 'var(--color-muted)', fontSize: 14, marginTop: 24 }}>
-              {t.search.noResults}
+            ))}
+          {!loading && visibleResults.length === 0 && (
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', marginTop: 40, padding: '0 16px' }}>
+              <div style={{ width: 72, height: 72, borderRadius: '50%', background: 'var(--color-neutral-tile)', color: 'var(--color-muted)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <SearchIcon size={28} />
+              </div>
+              <div style={{ fontSize: 16, fontWeight: 900, marginTop: 14 }}>{t.search.noResults}</div>
+              <div style={{ fontSize: 13, color: 'var(--color-muted)', lineHeight: 1.5, marginTop: 6 }}>{t.search.noResultsHint}</div>
+            </div>
+          )}
+          {!isSearching && visibleResults.length > 0 && (
+            <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--color-muted)', padding: '0 2px' }}>
+              {t.search.categoryCount(visibleResults.length)} · {t.search.sortedCheapestFirst}
             </div>
           )}
           {visibleResults.map((p) => (

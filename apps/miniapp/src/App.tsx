@@ -17,7 +17,6 @@ import { CityPicker } from './screens/CityPicker.js';
 import { Search } from './screens/Search.js';
 import { Cart } from './screens/Cart.js';
 import { StoresList } from './screens/StoresList.js';
-import { Orders } from './screens/Orders.js';
 import { Profile } from './screens/Profile.js';
 import { LoginPhone } from './screens/LoginPhone.js';
 
@@ -47,6 +46,12 @@ function AppShell() {
   const { setLanguage } = useLanguage();
   const { refresh: refreshLocation } = useLocation();
   const [tab, setTab] = useState<MainTab>('home');
+  // True only when Search was opened from the home screen's search box.
+  const [searchAutoFocus, setSearchAutoFocus] = useState(false);
+  const changeTab = (next: MainTab) => {
+    setSearchAutoFocus(false);
+    setTab(next);
+  };
   const [cityPickerOpen, setCityPickerOpen] = useState(false);
   const [storesListOpen, setStoresListOpen] = useState(false);
   const [city, setCity] = useState(readStoredCity);
@@ -116,17 +121,19 @@ function AppShell() {
           cityId={city.id}
           cityName={city.name}
           onOpenCityPicker={() => setCityPickerOpen(true)}
-          onGoToSearch={() => setTab('search')}
-          onGoToProfile={() => setTab('profile')}
+          onGoToSearch={() => {
+            setSearchAutoFocus(true);
+            setTab('search');
+          }}
+          onGoToProfile={() => changeTab('profile')}
           onOpenStoresList={() => setStoresListOpen(true)}
         />
       )}
-      {tab === 'search' && <Search />}
-      {tab === 'cart' && <Cart onGoToSearch={() => setTab('search')} onOpenStoresList={() => setStoresListOpen(true)} />}
-      {tab === 'orders' && <Orders onConnectPhone={() => setScreen({ kind: 'login-phone' })} />}
+      {tab === 'search' && <Search autoFocus={searchAutoFocus} />}
+      {tab === 'cart' && <Cart onGoToSearch={() => changeTab('search')} onOpenStoresList={() => setStoresListOpen(true)} />}
       {tab === 'profile' && <Profile onConnectPhone={() => setScreen({ kind: 'login-phone' })} />}
 
-      <BottomTabBar active={tab} onChange={setTab} />
+      <BottomTabBar active={tab} onChange={changeTab} />
 
       {cityPickerOpen && (
         <CityPicker
