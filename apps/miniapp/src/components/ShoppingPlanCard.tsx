@@ -7,15 +7,6 @@ import { distanceKm, type Coords } from '../state/LocationContext.js';
 
 const fmtKm = (km: number) => (km < 10 ? km.toFixed(1) : Math.round(km).toString());
 
-function Row({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
-  return (
-    <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, fontSize: strong ? 15 : 13, fontWeight: strong ? 900 : 700, color: strong ? 'var(--color-ink)' : 'var(--color-muted-dark)' }}>
-      <span>{label}</span>
-      <span style={{ flex: 'none' }}>{value}</span>
-    </div>
-  );
-}
-
 export function ShoppingPlanCard({
   plan,
   loading,
@@ -83,7 +74,15 @@ export function ShoppingPlanCard({
     <div className="card" style={{ padding: 16 }}>
       {onlyOneStore ? (
         // Nothing to recommend or compare yet — just say whose prices these are.
-        <div style={{ fontSize: 15, fontWeight: 900 }}>{t.cart.planOnlyStore(r.stops[0].storeName)}</div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <Store size={16} color="var(--color-primary)" style={{ flex: 'none' }} />
+          <span style={{ fontSize: 14.5, fontWeight: 900, flex: 1, minWidth: 0 }}>{t.cart.planOnlyStore(r.stops[0].storeName)}</span>
+          {storeDistance(r.stops[0].storeId) != null && (
+            <span style={{ flex: 'none', fontSize: 12, fontWeight: 800, color: 'var(--color-muted)', display: 'flex', alignItems: 'center', gap: 2 }}>
+              <MapPin size={12} /> {t.cart.distanceAway(fmtKm(storeDistance(r.stops[0].storeId) as number))}
+            </span>
+          )}
+        </div>
       ) : (
         <>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
@@ -98,8 +97,13 @@ export function ShoppingPlanCard({
         </>
       )}
 
+      {/* The rows above already list every product and the bar below shows the
+          total, so the per-store breakdown only appears when it adds something:
+          the cart is split across several stores. */}
+      {!onlyOneStore && (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 12 }}>
         {r.stops.map((stop) => {
+          const split = r.stops.length > 1;
           const km = storeDistance(stop.storeId);
           return (
             <div key={stop.storeId} style={{ background: 'var(--color-surface-alt)', borderRadius: 12, padding: '10px 12px' }}>
@@ -112,18 +116,19 @@ export function ShoppingPlanCard({
                   </span>
                 )}
               </div>
-              <div style={{ fontSize: 12, color: 'var(--color-muted-dark)', marginTop: 4, lineHeight: 1.45 }}>
-                {stop.items.map((i) => (i.quantity > 1 ? `${i.name} ×${i.quantity}` : i.name)).join(', ')}
-              </div>
-              <div style={{ fontSize: 12.5, fontWeight: 900, marginTop: 4 }}>{formatSum(stop.subtotal)} {cur}</div>
+              {split && (
+                <>
+                  <div style={{ fontSize: 12, color: 'var(--color-muted-dark)', marginTop: 4, lineHeight: 1.45 }}>
+                    {stop.items.map((i) => (i.quantity > 1 ? `${i.name} ×${i.quantity}` : i.name)).join(', ')}
+                  </div>
+                  <div style={{ fontSize: 12.5, fontWeight: 900, marginTop: 4 }}>{formatSum(stop.subtotal)} {cur}</div>
+                </>
+              )}
             </div>
           );
         })}
       </div>
-
-      <div style={{ marginTop: 12 }}>
-        <Row label={t.cart.totalLabel} value={`${formatSum(r.productsTotal)} ${cur}`} strong />
-      </div>
+      )}
 
       {r.missingProductIds.length > 0 && (
         <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--color-danger)', marginTop: 8 }}>
