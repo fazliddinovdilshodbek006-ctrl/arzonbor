@@ -1,10 +1,12 @@
 import { useEffect, useRef } from 'react';
-import { Home, Search, ShoppingCart, ClipboardList, CircleUserRound } from 'lucide-react';
+import { Home, Search, ShoppingCart, CircleUserRound } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { useCart } from '../state/CartContext.js';
 import { useCartFly } from '../state/CartFlyContext.js';
 
-export type MainTab = 'home' | 'search' | 'cart' | 'orders' | 'profile';
+// The Orders tab (screens/Orders.tsx) is left out until ordering actually
+// works — a tab that only says "coming soon" confused people.
+export type MainTab = 'home' | 'search' | 'cart' | 'profile';
 
 interface BottomTabBarProps {
   active: MainTab;
@@ -33,7 +35,6 @@ export function BottomTabBar({ active, onChange }: BottomTabBarProps) {
     { id: 'home', label: t.tabs.home, Icon: Home },
     { id: 'search', label: t.tabs.search, Icon: Search },
     { id: 'cart', label: t.tabs.cart, Icon: ShoppingCart, badge: count },
-    { id: 'orders', label: t.tabs.orders, Icon: ClipboardList },
     { id: 'profile', label: t.tabs.profile, Icon: CircleUserRound },
   ];
 

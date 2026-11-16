@@ -63,8 +63,7 @@ export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch, onGoToP
 
         <button className="search-field" style={{ width: '100%', marginTop: 14, textAlign: 'left' }} onClick={onGoToSearch}>
           <SearchIcon size={17} color="var(--color-primary)" />
-          <span style={{ fontSize: 14, fontWeight: 800, color: 'var(--color-primary)' }}>{t.home.searchLabelPrefix}</span>
-          <span style={{ fontSize: 14, color: 'var(--color-muted)' }}>{t.home.searchLabelValue}</span>
+          <span style={{ fontSize: 15, color: 'var(--color-muted)' }}>{t.home.searchPrompt}</span>
         </button>
       </div>
 
