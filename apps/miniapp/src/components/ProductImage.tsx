@@ -45,6 +45,15 @@ export function ProductImage({ src, alt, isApproximate, size = 96, width, height
         <img
           src={src}
           alt={alt}
+          // Packaged goods: tapping the photo explains it's a sample picture.
+          onClick={
+            isApproximate
+              ? undefined
+              : (e) => {
+                  e.stopPropagation();
+                  setTipOpen((v) => !v);
+                }
+          }
           style={{ width: w, height: h, borderRadius: radius, objectFit: 'cover', display: 'block' }}
         />
       ) : (
@@ -81,40 +90,40 @@ export function ProductImage({ src, alt, isApproximate, size = 96, width, height
               </span>
             )}
           </button>
-          {tipOpen && (
-            <div
-              onClick={(e) => e.stopPropagation()}
-              style={{
-                position: 'absolute',
-                top: compact ? 24 : 28,
-                left: 0,
-                width: 168,
-                background: '#2B2D30',
-                color: '#fff',
-                fontSize: 11,
-                fontWeight: 700,
-                lineHeight: 1.35,
-                borderRadius: 10,
-                padding: '8px 10px',
-                zIndex: 5,
-                boxShadow: '0 4px 14px rgba(0,0,0,0.22)',
-              }}
-            >
-              {t.common.approximateNote}
-              <div
-                style={{
-                  position: 'absolute',
-                  top: -5,
-                  left: 12,
-                  width: 10,
-                  height: 10,
-                  background: '#2B2D30',
-                  transform: 'rotate(45deg)',
-                }}
-              />
-            </div>
-          )}
         </>
+      )}
+      {tipOpen && (
+        <div
+          onClick={(e) => e.stopPropagation()}
+          style={{
+            position: 'absolute',
+            top: compact ? 24 : 28,
+            left: 0,
+            width: 168,
+            background: '#2B2D30',
+            color: '#fff',
+            fontSize: 11,
+            fontWeight: 700,
+            lineHeight: 1.35,
+            borderRadius: 10,
+            padding: '8px 10px',
+            zIndex: 5,
+            boxShadow: '0 4px 14px rgba(0,0,0,0.22)',
+          }}
+        >
+          {isApproximate ? t.common.approximateNote : t.common.photoNote}
+          <div
+            style={{
+              position: 'absolute',
+              top: -5,
+              left: 12,
+              width: 10,
+              height: 10,
+              background: '#2B2D30',
+              transform: 'rotate(45deg)',
+            }}
+          />
+        </div>
       )}
     </div>
   );

@@ -46,6 +46,9 @@ export const api = {
   getFeaturedProducts: () => request<ProductWithFromPriceDto[]>('/products?featured=1'),
   getCategoryProducts: (category: string) =>
     request<ProductWithFromPriceDto[]>(`/products?category=${encodeURIComponent(category)}`),
+  /** Products that could replace this one (not just the same department). */
+  getAlternatives: (productId: string) =>
+    request<ProductWithFromPriceDto[]>(`/products/${encodeURIComponent(productId)}/alternatives`),
   getCategoryCounts: () => request<Record<string, number>>('/products/category-counts'),
   /** Fresh data for specific products (e.g. what's in the cart). Deleted ones are simply missing. */
   getProductsByIds: (ids: string[]) =>

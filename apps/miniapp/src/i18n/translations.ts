@@ -16,7 +16,9 @@ const uz = {
     currency: "so'm",
     guest: 'Mehmon',
     user: 'Foydalanuvchi',
-    approximateNote: "O'lchami/sifati narxiga ta'sir qilishi mumkin",
+    approximateNote: "Tashqi ko'rinishi va sifati narxiga ta'sir qilishi mumkin",
+    photoNote: "Rasm namuna uchun. Do'kondagi qadoq biroz farq qilishi mumkin",
+    photosFootnote: "Rasmlar namuna uchun. Qadoqli mahsulot do'konda biroz boshqacha ko'rinishi, meva-sabzavot va go'shtning esa ko'rinishi va sifati narxiga ta'sir qilishi mumkin",
     approximateBadge: 'Taxminiy',
   },
   tabs: {
@@ -151,7 +153,7 @@ const uz = {
     variablePriceNote: 'Narxi va sifati navi hamda og\'irligiga qarab farqlanishi mumkin',
     similarProducts: "O'xshash mahsulotlar",
     similarProductsTitle: "O'xshash mahsulotlar",
-    noSimilarProducts: "Bu bo'limda boshqa mahsulot yo'q",
+    noSimilarProducts: "Hozircha bu mahsulot o'rnini bosadigan boshqa mahsulot yo'q",
   },
   filters: {
     title: 'Filtrlar',
@@ -252,7 +254,9 @@ const ru: Copy = {
     currency: 'сум',
     guest: 'Гость',
     user: 'Пользователь',
-    approximateNote: 'Размер/качество может повлиять на цену',
+    approximateNote: 'Внешний вид и качество могут повлиять на цену',
+    photoNote: 'Фото для примера. Упаковка в магазине может немного отличаться',
+    photosFootnote: 'Фото для примера. Упаковка в магазине может немного отличаться, а у овощей, фруктов и мяса внешний вид и качество могут влиять на цену',
     approximateBadge: 'Примерно',
   },
   tabs: {
@@ -387,7 +391,7 @@ const ru: Copy = {
     variablePriceNote: 'Цена и качество могут отличаться в зависимости от сорта и веса',
     similarProducts: 'Похожие товары',
     similarProductsTitle: 'Похожие товары',
-    noSimilarProducts: 'В этом разделе больше нет товаров',
+    noSimilarProducts: 'Пока нет товаров, которые могут его заменить',
   },
   filters: {
     title: 'Фильтры',
@@ -486,7 +490,9 @@ const en: Copy = {
     currency: 'UZS',
     guest: 'Guest',
     user: 'User',
-    approximateNote: 'Size/quality may affect the price',
+    approximateNote: 'Look and quality may affect the price',
+    photoNote: 'Photo is a sample. The pack in store may look slightly different',
+    photosFootnote: 'Photos are samples. Packs in store may look slightly different; for fruit, vegetables and meat, look and quality may affect the price',
     approximateBadge: 'Approx.',
   },
   tabs: {
@@ -621,7 +627,7 @@ const en: Copy = {
     variablePriceNote: 'Price and quality may vary by grade and weight',
     similarProducts: 'Similar products',
     similarProductsTitle: 'Similar products',
-    noSimilarProducts: 'No other products in this department',
+    noSimilarProducts: 'Nothing that can replace this product yet',
   },
   filters: {
     title: 'Filters',

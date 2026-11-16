@@ -17,6 +17,7 @@ import { QuantityStepper } from '../components/QuantityStepper.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { formatSum } from '../i18n/format.js';
 import { ProductImage } from '../components/ProductImage.js';
+import { PhotosFootnote } from '../components/PhotosFootnote.js';
 import { BannerCarousel } from '../components/BannerCarousel.js';
 
 interface HomeProps {
@@ -107,6 +108,7 @@ export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch, onGoToP
             </div>
           ))}
         </div>
+        {!productsLoading && products.length > 0 && <PhotosFootnote style={{ marginTop: -6 }} />}
 
         <button
           onClick={onOpenStoresList}

@@ -1,7 +1,7 @@
 import type { FastifyInstance } from 'fastify';
 import type { Price, Product } from '@prisma/client';
 import type { ProductCategoryId } from '@arzonbor/shared';
-import { buildSearchKey, guessProductCategory, scoreSearchMatch, searchTokens, shouldHidePrefixOnlyMatches } from '@arzonbor/shared';
+import { buildSearchKey, guessProductCategory, pickAlternatives, scoreSearchMatch, searchTokens, shouldHidePrefixOnlyMatches } from '@arzonbor/shared';
 import { prisma } from '../db.js';
 import { requireAdmin } from '../auth/middleware.js';
 import { databasePriceSource } from '../pricing/priceSource.js';
@@ -111,6 +111,19 @@ export async function registerProductRoutes(app: FastifyInstance) {
       )
       .slice(0, 60)
       .map((x) => x.dto);
+  });
+
+  // Products that could replace this one (same thing from another place,
+  // or same type from another brand) — never just "same department".
+  app.get<{ Params: { id: string } }>('/products/:id/alternatives', async (req, reply) => {
+    const target = await prisma.product.findUnique({ where: { id: req.params.id } });
+    if (!target) return reply.code(404).send({ error: 'Mahsulot topilmadi' });
+    const pool = await prisma.product.findMany({ where: { category: target.category }, include: { prices: true } });
+    const self = pool.find((p) => p.id === target.id);
+    if (!self) return [];
+    return pickAlternatives(self, pool, 30)
+      .map(toProductDto)
+      .sort((a, b) => Number(b.inStock) - Number(a.inStock));
   });
 
   app.get<{ Params: { id: string } }>('/products/:id/prices', async (req) => {
