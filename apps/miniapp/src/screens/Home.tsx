@@ -5,9 +5,7 @@ import {
   CircleUserRound,
   MapPin,
   Search as SearchIcon,
-  ShieldCheck,
   ShoppingBasket,
-  Sparkles,
   Store,
   Scale,
 } from 'lucide-react';
@@ -72,19 +70,13 @@ export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch, onOpenC
       </div>
 
       <div style={{ flex: 1, padding: '16px 20px 20px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+        {/* Three banners, each a shortcut to what it talks about (six text-only ones were just noise). */}
         <BannerCarousel
-          slides={[...t.home.bannersPrimary, ...t.home.bannersSecondary].map((b, i) => ({
-            ...b,
-            gradient: [
-              'linear-gradient(135deg, #2F6B4F, #245740)',
-              'linear-gradient(135deg, #F5B93C, #D6952A)',
-              'linear-gradient(135deg, #4E9B76, #2F6B4F)',
-              'linear-gradient(135deg, #E8933A, #C9701F)',
-              'linear-gradient(135deg, #245740, #16332A)',
-              'linear-gradient(135deg, #2B2D30, #17181A)',
-            ][i % 6],
-            Icon: [SearchIcon, ShoppingBasket, ShieldCheck, Scale, MapPin, Sparkles][i % 6],
-          }))}
+          slides={[
+            { ...t.home.bannersPrimary[0], gradient: 'linear-gradient(135deg, #2F6B4F, #245740)', Icon: SearchIcon, onClick: onGoToSearch },
+            { ...t.home.bannersPrimary[1], gradient: 'linear-gradient(135deg, #F5B93C, #D6952A)', Icon: ShoppingBasket, onClick: onGoToSearch },
+            { ...t.home.bannersSecondary[0], gradient: 'linear-gradient(135deg, #4E9B76, #2F6B4F)', Icon: Scale, onClick: onOpenStoresList },
+          ]}
         />
 
         {/* Shortcuts: one tap from home straight into a department. */}
