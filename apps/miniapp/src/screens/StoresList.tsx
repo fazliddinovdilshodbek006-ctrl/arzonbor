@@ -1,14 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Clock, List, Map as MapIcon, MapPin, Search as SearchIcon } from 'lucide-react';
-import { getRegionCenter, localizedProductName, type ProductPriceDto, type StoreDto } from '@arzonbor/shared';
+import { getRegionCenter, type ProductPriceDto, type StoreDto } from '@arzonbor/shared';
 import { api } from '../api.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
-import { formatQuantityNumber, formatSum, isWeighedUnit, unitShortLabel } from '../i18n/format.js';
 import { useLocation, distanceKm } from '../state/LocationContext.js';
 import { useCart } from '../state/CartContext.js';
 import { computeStoreComparisonTable } from '../cartCompare.js';
 import { StoreMap } from '../components/StoreMap.js';
-import { ProductImage } from '../components/ProductImage.js';
+import { StoreCompareCard } from '../components/StoreCompareCard.js';
 import { useTelegramBackButton } from '../telegram.js';
 import { StoreSheet } from '../components/StoreSheet.js';
 import { formatKm, isOpenNow } from '../stores.js';
@@ -22,9 +21,9 @@ export function StoresList({ cityId, onBack }: StoresListProps) {
   const [stores, setStores] = useState<StoreDto[]>([]);
   const [query, setQuery] = useState('');
   const [view, setView] = useState<'list' | 'map'>('list');
-  const [sortMode, setSortMode] = useState<'nearest' | 'cheapest'>('nearest');
+
   const [openNowOnly, setOpenNowOnly] = useState(false);
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
   const { coords } = useLocation();
   const { items: cartItems, selectStore, selectedStore } = useCart();
   const [sheetStoreId, setSheetStoreId] = useState<string | null>(null);
@@ -34,6 +33,8 @@ export function StoresList({ cityId, onBack }: StoresListProps) {
   const [mapHeight, setMapHeight] = useState(0);
 
   const hasCartItems = cartItems.length > 0;
+  // Coming here with a cart means "where is it cheapest?" — start with that order.
+  const [sortMode, setSortMode] = useState<'nearest' | 'cheapest'>(hasCartItems ? 'cheapest' : 'nearest');
   const cartItemsKey = cartItems.map((i) => `${i.product.id}:${i.quantity}`).join(',');
 
   useEffect(() => {
@@ -118,6 +119,9 @@ export function StoresList({ cityId, onBack }: StoresListProps) {
     return best?.id ?? null;
   }, [hasCartItems, visibleStores, comparisonRowsById]);
 
+  // "Cheapest" only means something when there is another store to compare with.
+  const canCompare = hasCartItems && comparisonRows.length > 1;
+
   const sheetStore = sheetStoreId ? stores.find((st) => st.id === sheetStoreId) ?? null : null;
   const sheetRow = sheetStore && hasCartItems ? comparisonRowsById.get(sheetStore.id) ?? null : null;
 
@@ -161,7 +165,7 @@ export function StoresList({ cityId, onBack }: StoresListProps) {
           <button onClick={() => setSortMode('nearest')} className={`filter-pill${sortMode === 'nearest' ? ' active' : ''}`}>
             {t.storesList.nearestSort}
           </button>
-          {hasCartItems && (
+          {canCompare && (
             <button onClick={() => setSortMode('cheapest')} className={`filter-pill${sortMode === 'cheapest' ? ' active' : ''}`}>
               {t.storesList.cheapestSort}
             </button>
@@ -181,7 +185,7 @@ export function StoresList({ cityId, onBack }: StoresListProps) {
               height={mapHeight}
               radius={0}
               userCoords={coords}
-              highlightStoreId={cheapestStoreId}
+              highlightStoreId={canCompare ? cheapestStoreId : null}
               onSelectStore={(st) => setSheetStoreId(st.id)}
             />
           )}
@@ -193,138 +197,31 @@ export function StoresList({ cityId, onBack }: StoresListProps) {
               {t.storesList.noResults}
             </div>
           ) : (
-            <div className="card no-scrollbar" style={{ padding: 0, overflow: 'auto' }}>
-              <table style={{ borderCollapse: 'separate', borderSpacing: 0, width: '100%', minWidth: 'max-content' }}>
-                <thead>
-                  <tr>
-                    <th
-                      style={{
-                        position: 'sticky', left: 0, zIndex: 2, background: 'var(--color-surface)',
-                        textAlign: 'left', padding: '12px 14px', minWidth: 128, maxWidth: 128,
-                        borderBottom: '1px solid var(--color-border-alt)', fontSize: 11.5, fontWeight: 800, color: 'var(--color-muted-dark)',
-                      }}
-                    >
-                      {t.storesList.productColumn}
-                    </th>
-                    {visibleStores.map((s) => {
-                      const isCheapest = s.id === cheapestStoreId;
-                      const dist = coords && s.lat != null && s.lng != null ? distanceKm(coords, { lat: s.lat, lng: s.lng }) : null;
-                      return (
-                        <th
-                          key={s.id}
-                          style={{
-                            minWidth: 108, padding: '10px 10px', textAlign: 'center', verticalAlign: 'bottom',
-                            background: isCheapest ? 'var(--color-amber-tint)' : 'var(--color-surface)',
-                            borderBottom: '1px solid var(--color-border-alt)', borderLeft: '1px solid var(--color-border-alt)',
-                          }}
-                        >
-                          {isCheapest && (
-                            <div style={{ background: 'var(--color-amber)', color: 'var(--color-on-amber)', borderRadius: 999, padding: '2px 8px', fontSize: 10, fontWeight: 900, display: 'inline-block', marginBottom: 4 }}>
-                              {t.storesList.bestPriceBadge}
-                            </div>
-                          )}
-                          <div style={{ fontSize: 12.5, fontWeight: 900, color: isCheapest ? 'var(--color-on-amber)' : 'var(--color-ink)' }}>{s.name}</div>
-                          {dist != null && (
-                            <div style={{ fontSize: 10.5, fontWeight: 700, color: isCheapest ? 'var(--color-on-amber)' : 'var(--color-muted)', marginTop: 2 }}>
-                              {t.home.distanceLabel(formatKm(dist))}
-                            </div>
-                          )}
-                        </th>
-                      );
-                    })}
-                  </tr>
-                </thead>
-                <tbody>
-                  {cartItems.map(({ product, quantity }) => {
-                    const displayName = localizedProductName(product, language);
-                    const qtyLabel = isWeighedUnit(product.unit)
-                      ? `${formatQuantityNumber(quantity, language)} ${unitShortLabel(product.unit, t)}`
-                      : `${formatQuantityNumber(quantity, language)} ${t.qty.pcs}`;
-                    return (
-                      <tr key={product.id}>
-                        <td
-                          style={{
-                            position: 'sticky', left: 0, zIndex: 1, background: 'var(--color-surface)',
-                            padding: '10px 14px', borderBottom: '1px solid var(--color-border-alt)',
-                          }}
-                        >
-                          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                            <ProductImage src={product.imageUrl} alt={displayName} size={30} radius={8} />
-                            <div style={{ minWidth: 0 }}>
-                              <div style={{ fontSize: 11.5, fontWeight: 800, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: 78 }}>{displayName}</div>
-                              <div style={{ fontSize: 10.5, fontWeight: 700, color: 'var(--color-muted)', marginTop: 1 }}>{qtyLabel}</div>
-                            </div>
-                          </div>
-                        </td>
-                        {visibleStores.map((s) => {
-                          const isCheapest = s.id === cheapestStoreId;
-                          const price = comparisonRowsById.get(s.id)?.priceByProductId[product.id] ?? null;
-                          return (
-                            <td
-                              key={s.id}
-                              style={{
-                                textAlign: 'center', padding: '10px 10px', borderBottom: '1px solid var(--color-border-alt)', borderLeft: '1px solid var(--color-border-alt)',
-                                background: isCheapest ? 'var(--color-amber-tint-soft)' : undefined,
-                              }}
-                            >
-                              {price != null ? (
-                                <span style={{ fontSize: 12.5, fontWeight: 800, color: isCheapest ? 'var(--color-on-amber)' : 'var(--color-ink)' }}>{formatSum(Math.round(price * quantity))}</span>
-                              ) : (
-                                <span style={{ fontSize: 12, color: 'var(--color-muted)' }}>{t.storesList.outOfStock}</span>
-                              )}
-                            </td>
-                          );
-                        })}
-                      </tr>
-                    );
-                  })}
-                  <tr>
-                    <td
-                      style={{
-                        position: 'sticky', left: 0, zIndex: 1, background: 'var(--color-surface-alt)',
-                        padding: '12px 14px', fontSize: 13, fontWeight: 900,
-                      }}
-                    >
-                      {t.storesList.totalRow}
-                    </td>
-                    {visibleStores.map((s) => {
-                      const isCheapest = s.id === cheapestStoreId;
-                      const row = comparisonRowsById.get(s.id);
-                      if (!row) return <td key={s.id} />;
-                      return (
-                        <td
-                          key={s.id}
-                          style={{
-                            textAlign: 'center', padding: '10px 10px', verticalAlign: 'top', borderLeft: '1px solid var(--color-border-alt)',
-                            background: isCheapest ? 'var(--color-amber-tint)' : 'var(--color-surface-alt)',
-                          }}
-                        >
-                          <div style={{ fontSize: 13, fontWeight: 900, color: isCheapest ? 'var(--color-on-amber)' : 'var(--color-ink)' }}>
-                            {formatSum(row.total)} {t.common.currency}
-                          </div>
-                          <div style={{ fontSize: 10.5, fontWeight: 700, color: isCheapest ? 'var(--color-on-amber)' : 'var(--color-muted-dark)', marginTop: 2 }}>
-                            {t.storesList.availableCount(row.availableCount, cartItems.length)}
-                          </div>
-                          <button
-                            onClick={() => {
-                              selectStore({ storeId: s.id, storeName: s.name, total: row.total });
-                              setSheetStoreId(s.id);
-                            }}
-                            style={{
-                              marginTop: 8, height: 32, padding: '0 12px', width: '100%',
-                              background: isCheapest ? 'var(--color-amber)' : 'var(--color-primary)',
-                              color: isCheapest ? 'var(--color-on-amber)' : 'var(--color-on-primary)',
-                              border: 'none', borderRadius: 10, fontWeight: 800, fontSize: 12,
-                            }}
-                          >
-                            {t.storesList.selectStore}
-                          </button>
-                        </td>
-                      );
-                    })}
-                  </tr>
-                </tbody>
-              </table>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              {visibleStores.map((s) => {
+                const row = comparisonRowsById.get(s.id);
+                if (!row) return null;
+                const best = cheapestStoreId ? comparisonRowsById.get(cheapestStoreId) : undefined;
+                return (
+                  <StoreCompareCard
+                    key={s.id}
+                    store={s}
+                    row={row}
+                    cartItems={cartItems}
+                    distanceKm={coords && s.lat != null && s.lng != null ? distanceKm(coords, { lat: s.lat, lng: s.lng }) : null}
+                    isCheapest={canCompare && s.id === cheapestStoreId}
+                    // Only a fair comparison when both stores have the same number of items.
+                    extraOverCheapest={canCompare && best && best.availableCount === row.availableCount ? row.total - best.total : null}
+                    isSelected={selectedStore?.storeId === s.id}
+                    defaultExpanded={visibleStores.length === 1}
+                    onChoose={() => {
+                      selectStore({ storeId: s.id, storeName: s.name, total: row.total });
+                      setSheetStoreId(s.id);
+                    }}
+                    onOpenDetails={() => setSheetStoreId(s.id)}
+                  />
+                );
+              })}
             </div>
           )}
         </div>

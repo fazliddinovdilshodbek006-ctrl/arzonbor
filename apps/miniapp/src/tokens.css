@@ -707,3 +707,117 @@ button {
   background: var(--color-amber-tint);
   color: var(--color-on-amber);
 }
+
+/* ---- Store comparison cards (Stores screen, when the cart has items) ---- */
+.store-compare {
+  padding: 14px;
+  border: 1.5px solid transparent;
+}
+
+.store-compare.best {
+  border-color: var(--color-amber);
+}
+
+.store-compare.selected {
+  border-color: var(--color-primary);
+}
+
+.store-compare-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: none;
+  text-align: left;
+  color: var(--color-ink);
+}
+
+.store-compare-meta {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 10px;
+  row-gap: 2px;
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-muted);
+}
+
+.store-compare-meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.best-badge {
+  flex: none;
+  background: var(--color-amber);
+  color: var(--color-on-amber);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 10.5px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.store-compare-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border-alt);
+}
+
+.store-choose {
+  flex: none;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 14px;
+  border: 1.5px solid var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 800;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.store-choose.chosen {
+  background: var(--color-primary-tint);
+  color: var(--color-primary);
+}
+
+.store-compare-toggle {
+  width: 100%;
+  height: 40px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 12px;
+  background: var(--color-surface-alt);
+  color: var(--color-muted-dark);
+  font-weight: 800;
+  font-size: 12.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.store-compare-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 2px;
+  border-bottom: 1px solid var(--color-border-alt);
+}
+
+.store-compare-line:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
