@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { localizedProductName, type ProductWithFromPriceDto } from '@arzonbor/shared';
+import type { ProductWithFromPriceDto } from '@arzonbor/shared';
+import { localizedProductName } from '../displayName.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { formatQuantityNumber, formatSum, isWeighedUnit, unitShortLabel } from '../i18n/format.js';
 import { Sheet } from './Sheet.js';

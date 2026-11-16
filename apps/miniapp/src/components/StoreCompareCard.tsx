@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Check, ChevronDown, Clock, MapPin, Store } from 'lucide-react';
-import { localizedProductName, type StoreDto } from '@arzonbor/shared';
+import type { StoreDto } from '@arzonbor/shared';
+import { localizedProductName } from '../displayName.js';
 import type { CartLine, StoreComparisonRow } from '../cartCompare.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { formatQuantityNumber, formatSum, isWeighedUnit, unitShortLabel } from '../i18n/format.js';
