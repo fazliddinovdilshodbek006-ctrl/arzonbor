@@ -5,6 +5,7 @@ import type { CartLine, StoreComparisonRow } from '../cartCompare.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { formatQuantityNumber, formatSum, isWeighedUnit, unitShortLabel } from '../i18n/format.js';
 import { formatKm, isOpenNow } from '../stores.js';
+import './StoreCompareCard.css';
 
 interface StoreCompareCardProps {
   store: StoreDto;
