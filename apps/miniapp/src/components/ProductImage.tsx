@@ -16,10 +16,12 @@ interface ProductImageProps {
   /** Overrides `size` for height only — lets a card use a taller-than-wide photo. */
   height?: number;
   radius?: number;
+  /** Tapping the photo does this (e.g. open the product) instead of showing the sample-photo note. */
+  onClick?: () => void;
 }
 
 
-export function ProductImage({ src, alt, isApproximate, category, size = 96, width, height, radius = 12 }: ProductImageProps) {
+export function ProductImage({ src, alt, isApproximate, category, size = 96, width, height, radius = 12, onClick }: ProductImageProps) {
   const { t } = useLanguage();
   const [tipOpen, setTipOpen] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -57,7 +59,14 @@ export function ProductImage({ src, alt, isApproximate, category, size = 96, wid
           loading="lazy"
           onError={() => setFailed(true)}
           // Tapping the photo explains it (sample picture / price depends on grade).
-          onClick={toggleTip}
+          onClick={
+            onClick
+              ? (e) => {
+                  e.stopPropagation();
+                  onClick();
+                }
+              : toggleTip
+          }
           style={{ width: w, height: h, borderRadius: radius, objectFit: 'cover', display: 'block' }}
         />
       ) : (
@@ -65,6 +74,7 @@ export function ProductImage({ src, alt, isApproximate, category, size = 96, wid
           role="img"
           aria-label={alt}
           className="photo-placeholder"
+          onClick={onClick}
           style={{ width: w, height: h, borderRadius: radius }}
         >
           <PlaceholderIcon size={Math.round(Math.min(w, h) * 0.42)} strokeWidth={1.6} />

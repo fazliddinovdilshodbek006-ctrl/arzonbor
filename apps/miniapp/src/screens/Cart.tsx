@@ -6,6 +6,7 @@ import { computeShoppingPlan } from '../shoppingPlan.js';
 import { ShoppingPlanCard } from '../components/ShoppingPlanCard.js';
 import { Check, ChevronRight, ShoppingBag, Store, Trash2 } from 'lucide-react';
 import { Sheet } from '../components/Sheet.js';
+import { useProductDetails } from '../state/ProductDetailsContext.js';
 import { formatQuantityNumber, isWeighedUnit, unitShortLabel } from '../i18n/format.js';
 import { useCart } from '../state/CartContext.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
@@ -17,6 +18,7 @@ import { localizedProductName } from '../displayName.js';
 export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => void; onOpenStoresList: () => void }) {
   const { items, count, selectedStore, removeFromCart, clearCart } = useCart();
   const [confirmClear, setConfirmClear] = useState(false);
+  const { openProduct } = useProductDetails();
   const { t, language } = useLanguage();
   const [deselected, setDeselected] = useState<Record<string, boolean>>({});
   const { coords, refresh: refreshLocation } = useLocation();
@@ -127,8 +129,8 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
                 {selected && <Check size={14} color="var(--color-on-primary)" strokeWidth={3} />}
                 </span>
               </button>
-              <ProductImage src={product.imageUrl} alt={localizedProductName(product, language)} isApproximate={product.isApproximate} category={product.category} size={52} radius={12} />
-              <div style={{ flex: 1, minWidth: 0 }}>
+              <ProductImage src={product.imageUrl} alt={localizedProductName(product, language)} isApproximate={product.isApproximate} category={product.category} size={52} radius={12} onClick={() => openProduct(product)} />
+              <div style={{ flex: 1, minWidth: 0 }} onClick={() => openProduct(product)}>
                 <div style={{ fontSize: 14, fontWeight: 800, lineHeight: 1.3, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{name}</div>
                 <div style={{ fontSize: 12, fontWeight: 800, color: product.inStock !== false && product.fromPrice ? 'var(--color-primary)' : 'var(--color-muted)', marginTop: 2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {product.inStock === false
