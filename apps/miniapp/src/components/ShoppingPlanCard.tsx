@@ -42,6 +42,9 @@ export function ShoppingPlanCard({
   }
 
   const { recommended: r } = plan;
+  // With a single partner store there is no choice to make, so the
+  // "recommended / buy everything at one store" wording would only mislead.
+  const onlyOneStore = stores.filter((s) => s.status === 'ACTIVE').length <= 1 && r.stops.length === 1;
   const storeDistance = (storeId: string) => {
     const s = stores.find((x) => x.id === storeId);
     return coords && s?.lat != null && s?.lng != null ? distanceKm(coords, { lat: s.lat, lng: s.lng }) : null;
@@ -78,15 +81,22 @@ export function ShoppingPlanCard({
 
   return (
     <div className="card" style={{ padding: 16 }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-        <div style={{ fontSize: 12, fontWeight: 800, color: 'var(--color-muted-dark)' }}>{t.cart.planTitle}</div>
-        <span style={{ background: 'var(--color-amber)', color: 'var(--color-on-amber)', borderRadius: 999, padding: '2px 8px', fontSize: 10.5, fontWeight: 900 }}>
-          {t.cart.recommended}
-        </span>
-      </div>
-      <div style={{ fontSize: 16, fontWeight: 900, marginTop: 4 }}>
-        {r.stops.length === 1 ? t.cart.planSingle : t.cart.planSplit(r.stops.length)}
-      </div>
+      {onlyOneStore ? (
+        // Nothing to recommend or compare yet — just say whose prices these are.
+        <div style={{ fontSize: 15, fontWeight: 900 }}>{t.cart.planOnlyStore(r.stops[0].storeName)}</div>
+      ) : (
+        <>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+            <div style={{ fontSize: 12, fontWeight: 800, color: 'var(--color-muted-dark)' }}>{t.cart.planTitle}</div>
+            <span style={{ background: 'var(--color-amber)', color: 'var(--color-on-amber)', borderRadius: 999, padding: '2px 8px', fontSize: 10.5, fontWeight: 900 }}>
+              {t.cart.recommended}
+            </span>
+          </div>
+          <div style={{ fontSize: 16, fontWeight: 900, marginTop: 4 }}>
+            {r.stops.length === 1 ? t.cart.planSingle : t.cart.planSplit(r.stops.length)}
+          </div>
+        </>
+      )}
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 12 }}>
         {r.stops.map((stop) => {
