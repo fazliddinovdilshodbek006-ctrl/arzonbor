@@ -112,14 +112,14 @@ export function FilterSheet({ stores, value, onApply, onClose }: FilterSheetProp
               onChange={(e) => setMinPrice(e.target.value.replace(/[^0-9]/g, ''))}
               placeholder={t.filters.priceFrom}
               inputMode="numeric"
-              style={{ flex: 1, minWidth: 0, height: 48, borderRadius: 14, border: '1.5px solid var(--color-border)', background: 'var(--color-surface-alt)', padding: '0 14px', fontSize: 14, fontWeight: 700, color: 'var(--color-ink)' }}
+              style={{ flex: 1, minWidth: 0, height: 48, borderRadius: 16, border: '1.5px solid var(--color-border)', background: 'var(--color-surface-alt)', padding: '0 14px', fontSize: 14, fontWeight: 700, color: 'var(--color-ink)' }}
             />
             <input
               value={maxPrice}
               onChange={(e) => setMaxPrice(e.target.value.replace(/[^0-9]/g, ''))}
               placeholder={t.filters.priceTo}
               inputMode="numeric"
-              style={{ flex: 1, minWidth: 0, height: 48, borderRadius: 14, border: '1.5px solid var(--color-border)', background: 'var(--color-surface-alt)', padding: '0 14px', fontSize: 14, fontWeight: 700, color: 'var(--color-ink)' }}
+              style={{ flex: 1, minWidth: 0, height: 48, borderRadius: 16, border: '1.5px solid var(--color-border)', background: 'var(--color-surface-alt)', padding: '0 14px', fontSize: 14, fontWeight: 700, color: 'var(--color-ink)' }}
             />
           </div>
         </div>

@@ -32,7 +32,7 @@ export function Orders({ onConnectPhone }: { onConnectPhone: () => void }) {
             <p style={{ fontSize: 13, color: 'var(--color-muted-dark)', lineHeight: 1.5, margin: 0 }}>{t.orders.phoneHint}</p>
             <button
               onClick={onConnectPhone}
-              style={{ width: '100%', height: 48, marginTop: 12, background: 'var(--color-primary)', color: 'var(--color-on-primary)', border: 'none', borderRadius: 14, fontWeight: 800, fontSize: 14 }}
+              style={{ width: '100%', height: 48, marginTop: 12, background: 'var(--color-primary)', color: 'var(--color-on-primary)', border: 'none', borderRadius: 16, fontWeight: 800, fontSize: 14 }}
             >
               {t.orders.connectPhone}
             </button>

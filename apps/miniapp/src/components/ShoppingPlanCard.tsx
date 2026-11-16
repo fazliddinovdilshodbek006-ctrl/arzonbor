@@ -56,12 +56,12 @@ export function ShoppingPlanCard({
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, padding: '10px 0', borderTop: '1px solid var(--color-border-alt)' }}>
         <div style={{ minWidth: 0 }}>
           <div style={{ fontSize: 13, fontWeight: 800 }}>{title}</div>
-          {note && <div style={{ fontSize: 11.5, color: 'var(--color-muted)', marginTop: 2 }}>{note}</div>}
+          {note && <div style={{ fontSize: 12, color: 'var(--color-muted)', marginTop: 2 }}>{note}</div>}
         </div>
         <div style={{ textAlign: 'right', flex: 'none' }}>
           <div style={{ fontSize: 13, fontWeight: 800 }}>{formatSum(p.productsTotal)} {cur}</div>
           {diff !== 0 && (
-            <div style={{ fontSize: 11.5, fontWeight: 800, color: diff > 0 ? 'var(--color-danger)' : 'var(--color-primary)' }}>
+            <div style={{ fontSize: 12, fontWeight: 800, color: diff > 0 ? 'var(--color-danger)' : 'var(--color-primary)' }}>
               {diff > 0 ? t.cart.altMore(formatSum(diff)) : t.cart.altLess(formatSum(-diff))}
             </div>
           )}
@@ -76,7 +76,7 @@ export function ShoppingPlanCard({
         // Nothing to recommend or compare yet — just say whose prices these are.
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <Store size={16} color="var(--color-primary)" style={{ flex: 'none' }} />
-          <span style={{ fontSize: 14.5, fontWeight: 900, flex: 1, minWidth: 0 }}>{t.cart.planOnlyStore(r.stops[0].storeName)}</span>
+          <span style={{ fontSize: 15, fontWeight: 900, flex: 1, minWidth: 0 }}>{t.cart.planOnlyStore(r.stops[0].storeName)}</span>
           {storeDistance(r.stops[0].storeId) != null && (
             <span style={{ flex: 'none', fontSize: 12, fontWeight: 800, color: 'var(--color-muted)', display: 'flex', alignItems: 'center', gap: 2 }}>
               <MapPin size={12} /> {t.cart.distanceAway(fmtKm(storeDistance(r.stops[0].storeId) as number))}
@@ -87,7 +87,7 @@ export function ShoppingPlanCard({
         <>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
             <div style={{ fontSize: 12, fontWeight: 800, color: 'var(--color-muted-dark)' }}>{t.cart.planTitle}</div>
-            <span style={{ background: 'var(--color-amber)', color: 'var(--color-on-amber)', borderRadius: 999, padding: '2px 8px', fontSize: 10.5, fontWeight: 900 }}>
+            <span style={{ background: 'var(--color-amber)', color: 'var(--color-on-amber)', borderRadius: 999, padding: '2px 8px', fontSize: 11, fontWeight: 900 }}>
               {t.cart.recommended}
             </span>
           </div>
@@ -109,9 +109,9 @@ export function ShoppingPlanCard({
             <div key={stop.storeId} style={{ background: 'var(--color-surface-alt)', borderRadius: 12, padding: '10px 12px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                 <Store size={14} color="var(--color-primary)" />
-                <span style={{ fontSize: 13.5, fontWeight: 900, flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{stop.storeName}</span>
+                <span style={{ fontSize: 14, fontWeight: 900, flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{stop.storeName}</span>
                 {km != null && (
-                  <span style={{ fontSize: 11.5, fontWeight: 800, color: 'var(--color-muted)', display: 'flex', alignItems: 'center', gap: 2 }}>
+                  <span style={{ fontSize: 12, fontWeight: 800, color: 'var(--color-muted)', display: 'flex', alignItems: 'center', gap: 2 }}>
                     <MapPin size={11} /> {t.cart.distanceAway(fmtKm(km))}
                   </span>
                 )}
@@ -121,7 +121,7 @@ export function ShoppingPlanCard({
                   <div style={{ fontSize: 12, color: 'var(--color-muted-dark)', marginTop: 4, lineHeight: 1.45 }}>
                     {stop.items.map((i) => (i.quantity > 1 ? `${i.name} ×${i.quantity}` : i.name)).join(', ')}
                   </div>
-                  <div style={{ fontSize: 12.5, fontWeight: 900, marginTop: 4 }}>{formatSum(stop.subtotal)} {cur}</div>
+                  <div style={{ fontSize: 13, fontWeight: 900, marginTop: 4 }}>{formatSum(stop.subtotal)} {cur}</div>
                 </>
               )}
             </div>
@@ -137,10 +137,10 @@ export function ShoppingPlanCard({
       )}
       {!plan.travelKnown && (
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginTop: 8 }}>
-          <span style={{ fontSize: 11.5, color: 'var(--color-muted)' }}>{t.cart.travelHint}</span>
+          <span style={{ fontSize: 12, color: 'var(--color-muted)' }}>{t.cart.travelHint}</span>
           <button
             onClick={onEnableLocation}
-            style={{ flex: 'none', background: 'var(--color-primary-tint)', color: 'var(--color-primary)', border: 'none', borderRadius: 999, padding: '6px 10px', fontSize: 11.5, fontWeight: 800 }}
+            style={{ flex: 'none', background: 'var(--color-primary-tint)', color: 'var(--color-primary)', border: 'none', borderRadius: 999, padding: '6px 10px', fontSize: 12, fontWeight: 800 }}
           >
             {t.cart.enableLocation}
           </button>

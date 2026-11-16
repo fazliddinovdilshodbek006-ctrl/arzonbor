@@ -94,7 +94,7 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
         <h2 style={{ fontSize: 22, fontWeight: 900, margin: 0 }}>{t.cart.title}</h2>
         <button
           onClick={() => setConfirmClear(true)}
-          style={{ display: 'flex', alignItems: 'center', gap: 6, height: 40, padding: '0 12px', marginRight: -6, background: 'none', border: 'none', color: 'var(--color-danger)', fontWeight: 800, fontSize: 13.5 }}
+          style={{ display: 'flex', alignItems: 'center', gap: 6, height: 40, padding: '0 12px', marginRight: -6, background: 'none', border: 'none', color: 'var(--color-danger)', fontWeight: 800, fontSize: 14 }}
         >
           <Trash2 size={16} /> {t.cart.clear}
         </button>
@@ -170,9 +170,9 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
           <button
             onClick={onOpenStoresList}
             className="card"
-            style={{ display: 'flex', gap: 10, alignItems: 'center', padding: '12px 14px', borderRadius: 14, width: '100%', border: '1.5px solid var(--color-primary)', background: 'var(--color-primary-tint)', textAlign: 'left', marginBottom: 12 }}
+            style={{ display: 'flex', gap: 10, alignItems: 'center', padding: '12px 14px', borderRadius: 16, width: '100%', border: '1.5px solid var(--color-primary)', background: 'var(--color-primary-tint)', textAlign: 'left', marginBottom: 12 }}
           >
-            <div style={{ width: 34, height: 34, background: 'var(--color-surface)', borderRadius: 10, flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-primary)' }}>
+            <div style={{ width: 34, height: 34, background: 'var(--color-surface)', borderRadius: 12, flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-primary)' }}>
               <Store size={16} />
             </div>
             <div style={{ flex: 1, minWidth: 0 }}>
@@ -193,7 +193,7 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
         <div style={{ fontSize: 12, color: 'var(--color-muted)', marginTop: 2 }}>{t.cart.itemsCount(count)} · {t.cart.finalValueNote}</div>
         <button
           onClick={onOpenStoresList}
-          style={{ width: '100%', height: 56, marginTop: 14, background: 'var(--color-primary)', color: 'var(--color-on-primary)', border: 'none', borderRadius: 18, fontWeight: 800, fontSize: 15 }}
+          style={{ width: '100%', height: 56, marginTop: 14, background: 'var(--color-primary)', color: 'var(--color-on-primary)', border: 'none', borderRadius: 16, fontWeight: 800, fontSize: 15 }}
         >
           {t.cart.browseStores}
         </button>

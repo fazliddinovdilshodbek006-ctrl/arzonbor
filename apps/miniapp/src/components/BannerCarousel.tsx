@@ -51,7 +51,7 @@ export function BannerCarousel({ slides, intervalMs = 4500 }: BannerCarouselProp
           display: 'flex',
           overflowX: 'auto',
           scrollSnapType: 'x mandatory',
-          borderRadius: 18,
+          borderRadius: 20,
           scrollbarWidth: 'none',
         }}
       >
@@ -66,7 +66,7 @@ export function BannerCarousel({ slides, intervalMs = 4500 }: BannerCarouselProp
               width: '100%',
               scrollSnapAlign: 'start',
               background: slide.gradient,
-              borderRadius: 18,
+              borderRadius: 20,
               padding: '18px 20px',
               minHeight: 108,
               display: 'flex',
@@ -107,7 +107,7 @@ export function BannerCarousel({ slides, intervalMs = 4500 }: BannerCarouselProp
             </div>
             <div style={{ position: 'relative', maxWidth: '72%' }}>
               <div style={{ fontSize: 16, fontWeight: 900, color: '#fff', lineHeight: 1.25 }}>{slide.title}</div>
-              <div style={{ fontSize: 12.5, fontWeight: 700, color: 'rgba(255,255,255,0.9)', marginTop: 4 }}>{slide.subtitle}</div>
+              <div style={{ fontSize: 13, fontWeight: 700, color: 'rgba(255,255,255,0.9)', marginTop: 4 }}>{slide.subtitle}</div>
             </div>
           </div>
         ))}
