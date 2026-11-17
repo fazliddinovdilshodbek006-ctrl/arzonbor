@@ -5,3 +5,5 @@ export * from './categories.js';
 export * from './search.js';
 export * from './alternatives.js';
 export * from './script.js';
+export * from './glossary.js';
+export * from './translate.js';

@@ -282,7 +282,7 @@ const WORD = /[A-Za-zЀ-ӿÀ-ɏ']+/;
 const TOKEN = /[A-Za-zЀ-ӿÀ-ɏ']+|\d+(?:[.,]\d+)?|[^A-Za-zЀ-ӿÀ-ɏ'\d]+/g;
 
 /** Canonical units: the Latin spelling and its Cyrillic twin. */
-const UNIT_FORMS: Record<string, { lat: string; cyr: string; base: 'g' | 'ml' | 'dona'; factor: number }> = {
+export const UNIT_FORMS: Record<string, { lat: string; cyr: string; base: 'g' | 'ml' | 'dona'; factor: number }> = {
   g: { lat: 'g', cyr: 'г', base: 'g', factor: 1 },
   kg: { lat: 'kg', cyr: 'кг', base: 'g', factor: 1000 },
   ml: { lat: 'ml', cyr: 'мл', base: 'ml', factor: 1 },
@@ -296,6 +296,8 @@ const UNIT_ALIASES: Record<string, keyof typeof UNIT_FORMS> = {
   ml: 'ml', 'мл': 'ml',
   l: 'l', lt: 'l', ltr: 'l', litr: 'l', 'л': 'l', 'литр': 'l',
   dona: 'dona', 'дона': 'dona', sht: 'dona', 'шт': 'dona',
+  // Uzbek "-li" forms after a number: "1 kgli", "10 donali"
+  kgli: 'kg', 'кгли': 'kg', grli: 'g', 'грли': 'g', litrli: 'l', 'литрли': 'l', donali: 'dona', 'донали': 'dona',
 };
 
 /** A word written straight after a number that is a unit ("200гр", "1 L", "10 шт"). */
@@ -329,7 +331,7 @@ export function parseProductSize(name: string): ProductSize | null {
   return found.every((f) => f.value === first.value && f.unit === first.unit) ? first : null;
 }
 
-type Token = { kind: 'word' | 'number' | 'other'; text: string };
+export type Token = { kind: 'word' | 'number' | 'other'; text: string };
 
 function tokenize(text: string): Token[] {
   const out: Token[] = [];
@@ -358,7 +360,7 @@ function splitEdgeApostrophes(tokens: Token[]): Token[] {
   return out;
 }
 
-function prepare(text: string): Token[] {
+export function prepare(text: string): Token[] {
   const normalized = normalizeApostrophes(text.normalize('NFC')).replace(/\s+/g, ' ').trim();
   const tokens = splitEdgeApostrophes(tokenize(normalized)).map((t) =>
     t.kind === 'word' ? { ...t, text: fixLookalikes(t.text) } : t,
@@ -367,7 +369,7 @@ function prepare(text: string): Token[] {
 }
 
 /** Index of the word right after a number (optionally one space between), if it is a unit. */
-function isUnitAfterNumber(tokens: Token[], i: number): keyof typeof UNIT_FORMS | null {
+export function isUnitAfterNumber(tokens: Token[], i: number): keyof typeof UNIT_FORMS | null {
   if (tokens[i].kind !== 'word') return null;
   const prev = tokens[i - 1];
   const prev2 = tokens[i - 2];
@@ -379,7 +381,7 @@ function isUnitAfterNumber(tokens: Token[], i: number): keyof typeof UNIT_FORMS 
 
 // English packaging words that turn up lowercase next to Cyrillic text
 // ("big size eco towels"); in such names they stay in Latin.
-const ENGLISH_WORDS = new Set(
+export const ENGLISH_WORDS = new Set(
   ('big size eco layer layers pro extra classic fresh milk milky light soft ultra max mini plus gold premium natural original ' +
     'family pack sport active kids baby men women care clean power double super hot chicken seafood cheese strawberry cherry ' +
     'lemon orange apple mint cool ice cream chocolate coffee tea black green white red blue sweet spicy towels towel paper ' +
@@ -531,3 +533,13 @@ export const REVIEW_REASON_LABELS: Record<ReviewReason, string> = {
   unknown_letters: "Begona harflar (ş, ü, ң …)",
   roundtrip: "Lotin ↔ kirill o'girishda farq chiqdi",
 };
+
+/** One word in Uzbek Cyrillic (no name context: brands are not kept in Latin). */
+export function wordToCyrillic(word: string, exceptions?: ExceptionList): string {
+  return CYR.test(word) ? word : latinWordToCyrillic(word, getIndex(exceptions));
+}
+
+/** One word in Uzbek Latin. */
+export function wordToLatin(word: string, exceptions?: ExceptionList): string {
+  return CYR.test(word) ? cyrillicWordToLatin(word, getIndex(exceptions)) : normalizeApostrophes(word);
+}
