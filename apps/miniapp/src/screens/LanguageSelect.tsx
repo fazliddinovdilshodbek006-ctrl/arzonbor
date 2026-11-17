@@ -2,16 +2,25 @@ import { useState } from 'react';
 import { Check, Globe } from 'lucide-react';
 import { UzbekistanFlag, RussiaFlag, UkFlag } from '../components/Flags.js';
 import { ProgressDots } from '../components/ProgressDots.js';
-import { translations, type Language } from '../i18n/translations.js';
+import { translations } from '../i18n/translations.js';
+import { LANGUAGE_CHOICE_LABELS, type LanguageChoice } from '../i18n/LanguageContext.js';
+import { uzbekToCyrillic } from '../i18n/cyrillic.js';
 
-const OPTIONS: { id: Language; label: string; Flag: typeof UzbekistanFlag }[] = [
-  { id: 'uz', label: "O'zbekcha", Flag: UzbekistanFlag },
-  { id: 'ru', label: 'Русский', Flag: RussiaFlag },
-  { id: 'en', label: 'English', Flag: UkFlag },
+// Uzbek comes in two scripts; the whole app (texts and product names) follows the choice.
+const OPTIONS: { id: LanguageChoice; label: string; hint?: string; Flag: typeof UzbekistanFlag }[] = [
+  { id: 'uz', label: LANGUAGE_CHOICE_LABELS.uz, hint: 'Lotin', Flag: UzbekistanFlag },
+  { id: 'uz-cyrl', label: LANGUAGE_CHOICE_LABELS['uz-cyrl'], hint: 'Кирилл', Flag: UzbekistanFlag },
+  { id: 'ru', label: LANGUAGE_CHOICE_LABELS.ru, Flag: RussiaFlag },
+  { id: 'en', label: LANGUAGE_CHOICE_LABELS.en, Flag: UkFlag },
 ];
 
-export function LanguageSelect({ onContinue }: { onContinue: (lang: Language) => void }) {
-  const [selected, setSelected] = useState<Language>('uz');
+function continueLabel(choice: LanguageChoice): string {
+  if (choice === 'uz-cyrl') return uzbekToCyrillic(translations.uz.onboarding.language.continue);
+  return translations[choice].onboarding.language.continue;
+}
+
+export function LanguageSelect({ onContinue }: { onContinue: (choice: LanguageChoice) => void }) {
+  const [selected, setSelected] = useState<LanguageChoice>('uz');
 
   return (
     <div className="screen">
@@ -23,7 +32,7 @@ export function LanguageSelect({ onContinue }: { onContinue: (lang: Language) =>
         <div style={{ fontSize: 13, color: 'var(--color-muted)' }}>Tilni tanlang · Choose a language</div>
 
         <div style={{ width: '100%', marginTop: 28, display: 'flex', flexDirection: 'column', gap: 12 }}>
-          {OPTIONS.map(({ id, label, Flag }) => {
+          {OPTIONS.map(({ id, label, hint, Flag }) => {
             const isSelected = selected === id;
             return (
               <button
@@ -35,6 +44,7 @@ export function LanguageSelect({ onContinue }: { onContinue: (lang: Language) =>
                 <span style={{ display: 'flex', alignItems: 'center', gap: 12, fontWeight: 800, fontSize: 16 }}>
                   <Flag />
                   {label}
+                  {hint && <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--color-muted)' }}>{hint}</span>}
                 </span>
                 {isSelected && (
                   <span
@@ -60,7 +70,7 @@ export function LanguageSelect({ onContinue }: { onContinue: (lang: Language) =>
       <ProgressDots total={4} activeIndex={0} />
       <div style={{ padding: '0 20px 26px' }}>
         <button className="btn btn-primary" onClick={() => onContinue(selected)}>
-          {translations[selected].onboarding.language.continue}
+          {continueLabel(selected)}
         </button>
       </div>
     </div>

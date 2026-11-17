@@ -71,7 +71,8 @@ export const BUILTIN_EXCEPTIONS: ReadonlyArray<readonly [string, string]> = [
   ['marganets', 'марганец'], ['perets', 'перец'], ['sitsiliya', 'сицилия'],
   ['formatsiya', 'формация'], ['dezinfeksiya', 'дезинфекция'], ['kolleksiya', 'коллекция'],
   ['funksiya', 'функция'], ['aksiya', 'акция'], ['porsiya', 'порция'], ['stansiya', 'станция'],
-  ['ratsion', 'рацион'], ['spetsiya', 'специя'], ['spetsiy', 'специй'],
+  ['ratsion', 'рацион'], ['spetsiya', 'специя'], ['spetsiy', 'специй'], ['litsenziya', 'лицензия'],
+  ['vitsin', 'вицин'], ['ofitsiant', 'официант'], ['ofitsial', 'официал'],
   // Russian loanwords with ь before е/ю/ё
   ['pechenye', 'печенье'], ['varenye', 'варенье'], ['kompyuter', 'компьютер'],
   ['bulyon', 'бульон'], ['kalyan', 'кальян'], ['medalyon', 'медальон'], ['konyak', 'коньяк'],
@@ -154,6 +155,12 @@ export function isForeignLatinWord(word: string): boolean {
 function latinWordToCyrillicLower(w: string): string {
   let out = '';
   for (let i = 0; i < w.length; i++) {
+    // "-tsiya" / "-tsion" after a vowel is always ц (geolokatsiya → геолокация, ratsion → рацион)
+    if (w[i] === 't' && w[i + 1] === 's' && /^i(?:ya|on|y)/.test(w.slice(i + 2)) && i > 0 && LAT_VOWELS.includes(w[i - 1])) {
+      out += 'ц';
+      i++;
+      continue;
+    }
     const ch = w[i];
     const next = w[i + 1];
     const prev = i > 0 ? w[i - 1] : '';
@@ -194,7 +201,14 @@ function latinWordToCyrillicLower(w: string): string {
   return out;
 }
 
+// Suffixes written after an apostrophe on names: Telegram'dagi, ArzonBor'ga.
+const NAME_SUFFIX = /^(?:ga|ka|qa|da|ta|dan|tan|ning|ni|dagi|tagi|day|dek|cha|lar|larga|lardan|ni|dir|siz|li|lik)$/;
+
 function latinWordToCyrillic(word: string, idx: ExceptionIndex): string {
+  // A capitalised name + apostrophe + suffix: the apostrophe only separates
+  // the suffix (Telegram'dagi → Телеграмдаги), it is not a tutuq belgisi.
+  const sep = normalizeApostrophes(word).match(/^([A-Z][A-Za-z]*[^aeiouAEIOUoOgG'])'([a-z]+)$/);
+  if (sep && NAME_SUFFIX.test(sep[2])) return latinWordToCyrillic(sep[1], idx) + latinWordToCyrillic(sep[2], idx);
   const lower = normalizeApostrophes(word).toLowerCase();
   const exact = idx.latToCyr.get(lower);
   if (exact) return applyCase(word, exact);
@@ -281,7 +295,7 @@ const UNIT_ALIASES: Record<string, keyof typeof UNIT_FORMS> = {
   kg: 'kg', 'кг': 'kg', kilo: 'kg',
   ml: 'ml', 'мл': 'ml',
   l: 'l', lt: 'l', ltr: 'l', litr: 'l', 'л': 'l', 'литр': 'l',
-  dona: 'dona', 'дона': 'dona', sht: 'dona', 'шт': 'dona', ta: 'dona', 'та': 'dona',
+  dona: 'dona', 'дона': 'dona', sht: 'dona', 'шт': 'dona',
 };
 
 /** A word written straight after a number that is a unit ("200гр", "1 L", "10 шт"). */

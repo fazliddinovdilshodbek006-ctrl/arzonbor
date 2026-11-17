@@ -1,6 +1,7 @@
 import { ChevronLeft } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { PRIVACY_POLICY, TERMS_OF_USE } from '../legal/content.js';
+import { deepToCyrillic } from '../i18n/cyrillic.js';
 import { useTelegramBackButton } from '../telegram.js';
 
 export type LegalDocKind = 'terms' | 'privacy';
@@ -14,8 +15,9 @@ export function LegalDocument({
   onBack: () => void;
   onAgree?: () => void;
 }) {
-  const { language, t } = useLanguage();
-  const doc = (kind === 'terms' ? TERMS_OF_USE : PRIVACY_POLICY)[language];
+  const { language, choice, t } = useLanguage();
+  const docs = kind === 'terms' ? TERMS_OF_USE : PRIVACY_POLICY;
+  const doc = choice === 'uz-cyrl' ? deepToCyrillic(docs.uz) : docs[language];
 
   useTelegramBackButton(onBack, true);
 

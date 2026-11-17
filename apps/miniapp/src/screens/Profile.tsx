@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ChevronRight, CircleUserRound, Phone, FileText, Globe, LogOut, Moon, ShieldCheck, Sun } from 'lucide-react';
 import { useAuth } from '../state/AuthContext.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
-import { LANGUAGE_LABELS } from '../i18n/translations.js';
+import { LANGUAGE_CHOICE_LABELS } from '../i18n/LanguageContext.js';
 import { LegalDocument, type LegalDocKind } from './LegalDocument.js';
 import { PhotoCredits } from './PhotoCredits.js';
 import { LanguagePicker } from '../components/LanguagePicker.js';
@@ -11,7 +11,7 @@ import { useScrollReset } from '../hooks/useScrollReset.js';
 
 export function Profile({ onConnectPhone }: { onConnectPhone: () => void }) {
   const { user, logout } = useAuth();
-  const { language, t } = useLanguage();
+  const { choice, t } = useLanguage();
   const { theme, toggleTheme } = useTheme();
   const [openDoc, setOpenDoc] = useState<LegalDocKind | null>(null);
   const [creditsOpen, setCreditsOpen] = useState(false);
@@ -74,7 +74,7 @@ export function Profile({ onConnectPhone }: { onConnectPhone: () => void }) {
             <Globe size={18} color="var(--color-primary)" />
             <span style={{ fontWeight: 700, fontSize: 14 }}>{t.profile.languageLabel}</span>
             <span style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 4, fontSize: 14, color: 'var(--color-muted)' }}>
-              {LANGUAGE_LABELS[language]}
+              {LANGUAGE_CHOICE_LABELS[choice]}
               <ChevronRight size={16} color="var(--color-muted)" />
             </span>
           </button>
