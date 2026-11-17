@@ -329,6 +329,9 @@ export function translateProductName(name: string, dict: CompiledDictionary = ge
       const isCyr = /[\u0400-\u04FF]/.test(source);
       // two-word phrases match in either order: "масло сливочное" = "сливочное масло", "чай зеленый" = "зеленый чай"
       const words = w.idx.map((k) => tokens[k].text);
+      // A capitalised single word inside the name is often a name ("Леди" is not "лед"): exact forms only.
+      const isName = len === 1 && i > 0 && pieces.some((q) => q.kind !== 'raw') && /^[А-ЯЁ][а-яё]/.test(words[0]);
+      if (isName && !dict.ruExact.has(folds[0]) && !dict.uz.has(folds[0])) continue;
       const ruEntry =
         lookupRu(dict, words, folds) ?? (len === 2 ? lookupRu(dict, [...words].reverse(), [...folds].reverse()) : undefined);
       let uzEntry = dict.uz.get(folds.join(' '));
@@ -375,7 +378,7 @@ export function translateProductName(name: string, dict: CompiledDictionary = ge
       // "с добавлением X" → "X qo'shilgan"
       pieces.push({ kind: 'prep', op: 'added', source: t.text + ' ' + nextWord.text });
       i = tokens.indexOf(nextWord);
-    } else if (/[\u0400-\u04FF]/.test(t.text) && RU_PREPS[f] && lower.length <= 6 && !(tokens[i + 1]?.text ?? '').startsWith('/') && !(tokens[i - 1]?.text ?? '').endsWith('/')) {
+    } else if (/[\u0400-\u04FF]/.test(t.text) && RU_PREPS[f] && lower.length <= 6 && !(tokens[i + 1]?.text ?? '').startsWith('/') && !/[/-]$/.test(tokens[i - 1]?.text ?? '')) {
       pieces.push({ kind: 'prep', op: RU_PREPS[f], source: t.text });
     } else if (UZ_POSTS[f] && !/[A-Z]/.test(t.text[0] ?? '')) {
       pieces.push({ kind: 'post', op: UZ_POSTS[f], source: t.text });
@@ -389,6 +392,18 @@ export function translateProductName(name: string, dict: CompiledDictionary = ge
     }
   }
 
+  // Unknown Cyrillic words without Uzbek letters or endings follow the rest of the name:
+  // in a mostly Russian name they are Russian words still missing from the dictionary.
+  const ruTerms = pieces.filter((q) => q.kind === 'term' && q.side === 'ru').length;
+  const uzTerms = pieces.filter((q) => q.kind === 'term' && q.side === 'uz').length;
+  if (ruTerms > uzTerms) {
+    for (const q of pieces) {
+      if (q.kind === 'unknown' && (q.lang === 'neutral' || q.lang === 'uz') && /[\u0400-\u04FF]/.test(q.source) && !UZ_LETTERS.test(q.source) && !UZ_SUFFIX.test(q.source)) {
+        q.lang = 'ru';
+      }
+    }
+  }
+
   const issues: TranslationIssue[] = [];
   const translatedToUz = pieces.some((p) => p.kind === 'term' && p.side === 'ru') || pieces.some((p) => p.kind === 'prep');
 
@@ -397,7 +412,7 @@ export function translateProductName(name: string, dict: CompiledDictionary = ge
   // клубники", "шампунь для волос"); Uzbek puts them before it. So a modifier
   // that follows a noun is inserted in front of that noun's group.
   let uzOk = true;
-  type Out = { lat: string; cyr: string; role: 'noun' | 'mod' | 'word' | 'space' | 'sep' };
+  type Out = { lat: string; cyr: string; role: 'noun' | 'mod' | 'word' | 'space' | 'sep'; ru?: string };
   const out: Out[] = [];
   const ex = dict.exceptions;
   const uzWord = (w: string) => ({ lat: wordToLatin(w, ex), cyr: wordToCyrillic(w, ex) });
@@ -421,8 +436,14 @@ export function translateProductName(name: string, dict: CompiledDictionary = ge
   let prep: { op: Extract<Piece, { kind: 'prep' }>['op']; items: Out[]; space?: boolean } | null = null;
   const closePrep = () => {
     if (!prep) return;
-    const words = prep.items.filter((x) => x.role !== 'space');
-    const join = (k: 'lat' | 'cyr') => words.map((x) => x[k]).join(' ');
+    let words = prep.items.filter((x) => x.role !== 'space');
+    // "с шоколадным вкусом" → "shokoladli ta'mli", not "shokoladli ta'm bilan"
+    if (prep.op === 'with' && words.length > 1 && words[words.length - 1].ru === 'вкус') {
+      words = words.slice(0, -1);
+      prep.op = 'flavor';
+    }
+    const join = (k: 'lat' | 'cyr') =>
+      words.reduce((acc, x, i) => (i === 0 ? x[k] : x[k] === '-' || words[i - 1][k] === '-' ? acc + x[k] : acc + ' ' + x[k]), '');
     const posts = { with: ' bilan', for: ' uchun', flavor: " ta'mli", from: 'dan', in: 'da', without: 'siz', and: ' va', added: " qo'shilgan", against: 'ga qarshi' } as const;
     const post = posts[prep.op];
     const item: Out = words.length
@@ -449,6 +470,10 @@ export function translateProductName(name: string, dict: CompiledDictionary = ge
   };
   for (const p of pieces) {
     if (p.kind === 'raw') {
+      if (p.text === '-' && prep && prep.items.length) {
+        addToPrep({ lat: '-', cyr: '-', role: 'word' });
+        continue;
+      }
       if (/^\s+$/.test(p.text)) {
         if (!prep) out.push({ lat: p.text, cyr: p.text, role: 'space' });
         else if (prep.items.some((x) => x.role !== 'space')) prep.space = true;
@@ -479,7 +504,9 @@ export function translateProductName(name: string, dict: CompiledDictionary = ge
         groupStart = -1;
         continue;
       }
-      const t = uzTerm(p.entry, p.source);
+      const t = { ...uzTerm(p.entry, p.source), ru: p.entry.ru };
+      // a preposition takes one noun group: "для посуды лимон" → "idish uchun limon"
+      if (prep && !isModifier(p.entry) && prep.items.some((x) => x.role === 'noun')) closePrep();
       if (isModifier(p.entry)) {
         if (prep) addToPrep({ ...t, role: 'mod' });
         else if (groupStart >= 0) insertMod({ ...t, role: 'mod' });
