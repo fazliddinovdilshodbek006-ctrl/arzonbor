@@ -147,6 +147,8 @@ const FLAVOR = new Set(['со вкусом', 'с вкусом']);
 function lookupRu(dict: CompiledDictionary, words: string[], folds: string[]): GlossaryEntry | undefined {
   const exact = dict.ruExact.get(folds.join(' '));
   if (exact) return exact;
+  // Latin words: exact forms only — by stem, names like "Salom" would match "салями"
+  if (!words.some((w) => /[\u0400-\u04FF]/.test(w))) return undefined;
   const list = dict.ruByStem.get(folds.map(ruStem).join(' '));
   if (!list || list.length === 0) return undefined;
   if (list.length === 1 || words.length > 1) return list[0];
@@ -204,7 +206,7 @@ const UNIT_WORDS: Record<string, keyof typeof UNIT_FORMS> = { kg: 'kg', ml: 'ml'
 
 const UZ_LETTERS = /[ўқғҳ]/i;
 const RU_SHAPE = /[ыщэъ]|ь|(?:ый|ая|ое|ые|ий|ой|ого|ную|ной|ных|ями|ами|ие|ует|ться)$/i;
-const UZ_SUFFIX = /(?:ли|лик|сиз|лари|ларни|даги|ланган|тирилган|ган|ланмаган|li|lik|siz|lari|larni|dagi|langan|tirilgan|gan|lanmagan)$/i;
+const UZ_SUFFIX = /(?:ли|лик|сиз|лари|ларни|даги|ланган|тирилган|ган|ланмаган|ланиш|иш|li|lik|siz|lari|larni|dagi|langan|tirilgan|gan|lanmagan|lanish|ish)$/i;
 const RU_LATIN_SHAPE = /(?:iy|yy|aya|oye|ogo|nyy|niy|skiy|naya|noye)$/i;
 
 export type TranslationIssue = { word: string; reason: 'missing_ru' | 'missing_uz' | 'ambiguous' | 'no_case_form' };
@@ -529,6 +531,8 @@ export function translateProductName(name: string, dict: CompiledDictionary = ge
       continue;
     }
     if (p.kind === 'post' || p.kind === 'neutral') {
+      // "ж/б", "к/у": an abbreviation ends the preposition's phrase
+      if (p.kind === 'neutral' && p.source.length === 1) closePrep();
       push({ ...uzWord(p.source), role: 'word' });
       continue;
     }
