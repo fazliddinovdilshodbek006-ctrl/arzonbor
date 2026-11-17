@@ -110,7 +110,7 @@ export function compileDictionary(opts: {
   // Uzbek → Russian: the first unambiguous entry for an Uzbek word wins
   // (built-in order puts the main meaning first); owner entries override.
   const owner = new Set((opts.terms ?? []).map((t) => t.ru));
-  for (const e of ru.values()) {
+  for (const e of byRu.values()) {
     if (FLAVOR.has(e.ru)) continue;
     for (const form of [...(e.uz.includes('|') ? [] : [e.uz]), ...(e.uzAlt ?? [])]) {
       const k = uzKey(form);
