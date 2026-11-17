@@ -39,17 +39,30 @@ export interface ProductDto {
   // product predates the translation feature) — see localizedProductName().
   nameRu: string | null;
   nameEn: string | null;
+  // The name in Uzbek Latin / Uzbek Cyrillic (see script.ts); null only for
+  // products the API hasn't processed yet.
+  nameLatin?: string | null;
+  nameCyrillic?: string | null;
   unit: string;
   imageUrl: string | null;
   isApproximate: boolean;
   category: ProductCategoryId;
 }
 
-/** Product name in the given app language, falling back to the Uzbek source name if not yet translated. */
-export function localizedProductName(product: Pick<ProductDto, 'name' | 'nameRu' | 'nameEn'>, language: 'uz' | 'ru' | 'en'): string {
+export type UzbekScript = 'latin' | 'cyrillic';
+
+/**
+ * Product name in the given app language (and, for Uzbek, script), falling
+ * back to the store's name if a form isn't ready yet.
+ */
+export function localizedProductName(
+  product: Pick<ProductDto, 'name' | 'nameRu' | 'nameEn' | 'nameLatin' | 'nameCyrillic'>,
+  language: 'uz' | 'ru' | 'en',
+  script: UzbekScript = 'latin',
+): string {
   if (language === 'ru') return product.nameRu ?? product.name;
   if (language === 'en') return product.nameEn ?? product.name;
-  return product.name;
+  return (script === 'cyrillic' ? product.nameCyrillic : product.nameLatin) ?? product.name;
 }
 
 export interface ProductPriceDto {
