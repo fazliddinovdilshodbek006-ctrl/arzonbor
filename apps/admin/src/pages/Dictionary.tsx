@@ -73,7 +73,7 @@ function TermForm({
         sifat
       </label>
       {!t.isAdj && (
-        <select className="input" style={small} value={t.gender ?? ''} onChange={(e) => setT({ ...t, gender: e.target.value || null })}>
+        <select className="input" style={{ ...small, width: 110 }} value={t.gender ?? ''} onChange={(e) => setT({ ...t, gender: e.target.value || null })}>
           {GENDERS.map(([v, l]) => (
             <option key={v} value={v}>
               {l}
