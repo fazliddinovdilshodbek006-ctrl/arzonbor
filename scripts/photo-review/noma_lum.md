@@ -293,3 +293,30 @@ Har biriga qisqa izoh kerak (nima ekani, brendi/ishlab chiqaruvchisi). Bo'limlar
 - Ukrainskiy 500 g (zl_19623) — nima ekani yoki brendi aniq emas
 - Zastoliya 200 g (zl_21228) — nima ekani yoki brendi aniq emas
 - Украинское 200 g (zl_21227) — nima ekani yoki brendi aniq emas
+
+## Go'sht-kolbasa (25)
+- Burger (zl_10760) — nomidan nimaligi aniq emas
+- Karitsa kg (zl_21468) — nomidan nimaligi aniq emas
+- Qoy lazzat (zl_21318) — nomidan nimaligi aniq emas
+- Ali Rulet Go'shtlari (zl_22015) — nomidan nimaligi aniq emas
+- Aristakirat sherin (zl_22155) — nomidan nimaligi aniq emas
+- Banka til 1 L (zl_21552) — nomidan nimaligi aniq emas
+- Darojnaya 1 (zl_21314) — nomidan nimaligi aniq emas
+- Dlya naqsh salom (zl_21473) — nomidan nimaligi aniq emas
+- Dlya pushti salom (zl_21459) — nomidan nimaligi aniq emas
+- Dlya zavftirik 2 (zl_21313) — nomidan nimaligi aniq emas
+- Doktor salom nakleyka (zl_21477) — nomidan nimaligi aniq emas
+- Lazzat (zl_14371) — nomidan nimaligi aniq emas
+- Lazzat palka (zl_21316) — nomidan nimaligi aniq emas
+- Navruz (zl_21315) — nomidan nimaligi aniq emas
+- Pr var domboq (zl_21369) — nomidan nimaligi aniq emas
+- Qiyma Palichka (zl_21622) — nomidan nimaligi aniq emas
+- R/z alpeyski (zl_21360) — nomidan nimaligi aniq emas
+- Rulet gosh assorti (zl_21330) — nomidan nimaligi aniq emas
+- Sanam\Slami (zl_19051) — nomidan nimaligi aniq emas
+- Setka burhanov (zl_21969) — nomidan nimaligi aniq emas
+- Xn var dlazavtirik (zl_21367) — nomidan nimaligi aniq emas
+- Yangilik shodlik mol (zl_14806) — nomidan nimaligi aniq emas
+- Yangilik tim (zl_21343) — nomidan nimaligi aniq emas
+- Lag'mon abduraxmon 300 g uygur (zl_14897) — nomidan nimaligi aniq emas
+- Salatlar (zl_22607) — nomidan nimaligi aniq emas

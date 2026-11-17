@@ -91,3 +91,6 @@ Ko'rib chiqish sahifasi (artifakt): https://claude.ai/artifact/R3eBpnpfjKWZJjAfT
 
 ## Sut-tuxum (2026-11-17)
 - 224 tadan 97 karta (versiya 1794894708-a9e7). Qolganlari noma_lum.md / topilmadi.md "Sut-tuxum" bo'limida.
+
+## Go'sht-kolbasa (2026-11-17)
+- 121 tadan 38 karta (versiya 1794895550-21ef). Qolganlari ro'yxatlarda.
