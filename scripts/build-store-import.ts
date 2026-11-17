@@ -3,6 +3,13 @@
  * sheet as JSON) into a Prisma migration that inserts the store, its products
  * and prices. Migrations run once on the next API deploy.
  *
+ * NOTE: the output contains the store's names and prices — partners' private
+ * data. Don't commit it; a direct admin-panel upload is planned instead.
+ * Each product's store name is saved untouched in "nameOriginal"; Latin /
+ * Cyrillic names, pack size and the review flag are filled in by the API
+ * (src/names/pipeline.ts) automatically, because new rows start at
+ * namesVersion 0.
+ *
  * Usage:
  *   npx tsx scripts/build-store-import.ts <products.json> <store.json> <out/migration.sql>
  *
@@ -130,7 +137,7 @@ for (const r of byName.values()) {
   // Loose produce/meat sold by weight: price and quality vary by batch.
   const isApproximate = r.unit === 'kg' && (category === 'MEVA_SABZAVOT' || category === 'GOSHT_KOLBASA');
   products.push(
-    `(${q(id)},${q(r.name.trim())},${q(r.unit)},${isApproximate},${q(category ?? 'YORMA_DON')}::"ProductCategory",${isFeatured},${q(buildSearchKey([r.name, extra]))},${q(extra)})`,
+    `(${q(id)},${q(r.name.trim())},${q(r.original?.trim() || r.name.trim())},${q(r.unit)},${isApproximate},${q(category ?? 'YORMA_DON')}::"ProductCategory",${isFeatured},${q(buildSearchKey([r.name, extra]))},${q(extra)})`,
   );
   if (r.price) {
     // Only an exact 0 (or an empty cell) means "none left". Negative stock is
@@ -145,7 +152,7 @@ if (unknown.size) throw new Error(`Unmapped categories: ${[...unknown].join(', '
 
 const chunk = <T,>(list: T[], n: number) => Array.from({ length: Math.ceil(list.length / n) }, (_, i) => list.slice(i * n, i * n + n));
 for (const part of chunk(products, 500)) {
-  lines.push(`INSERT INTO "Product" ("id","name","unit","isApproximate","category","isFeatured","searchKey","searchExtra") VALUES`);
+  lines.push(`INSERT INTO "Product" ("id","name","nameOriginal","unit","isApproximate","category","isFeatured","searchKey","searchExtra") VALUES`);
   lines.push(part.join(',\n') + ';', '');
 }
 for (const part of chunk(prices, 500)) {

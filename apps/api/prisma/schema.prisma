@@ -82,9 +82,41 @@ model Product {
   // Extra words that should find this product (product type in uz/ru/en,
   // Cyrillic spelling, common misspellings). Folded into searchKey.
   searchExtra   String     @default("")
+  // ── Name forms (see packages/shared/src/script.ts) ──
+  // The store's name exactly as it came in. Never changed after it is set.
+  nameOriginal  String?
+  // The name in Uzbek Latin and Uzbek Cyrillic, made from `name`.
+  nameLatin     String?
+  nameCyrillic  String?
+  // uz / ru / mixed / unknown — a rough guess, for the review list.
+  nameLanguage  String?
+  // true once a person corrected the Latin/Cyrillic name: imports and
+  // rebuilds keep their version and only refresh the search key.
+  nameLocked    Boolean    @default(false)
+  // Shown on the admin "Tekshirish" page until a person approves it.
+  needsReview   Boolean    @default(false)
+  // Comma-separated ReviewReason codes ("russian,ts_ambiguous").
+  reviewReasons String     @default("")
+  // Pack size in base units (grams / millilitres / pieces); null when unknown.
+  sizeValue     Float?
+  sizeUnit      String?
+  // NAMES_VERSION the forms were built with; older rows are rebuilt automatically.
+  namesVersion  Int        @default(0)
   prices        Price[]
   cartItems     CartItem[]
   createdAt     DateTime   @default(now())
+
+  @@index([needsReview])
+  @@index([namesVersion])
+}
+
+/// Words the Latin ↔ Cyrillic rules get wrong, added by the owner in the
+/// admin panel (on top of the built-in list in packages/shared/src/script.ts).
+model NameException {
+  id        String   @id @default(cuid())
+  latin     String   @unique
+  cyrillic  String
+  createdAt DateTime @default(now())
 }
 
 model Price {

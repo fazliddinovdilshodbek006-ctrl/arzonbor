@@ -45,7 +45,7 @@ function AppShell() {
   const [screen, setScreen] = useState<Screen>(() =>
     localStorage.getItem(ONBOARDING_KEY) === 'true' ? { kind: 'main' } : { kind: 'onboarding', step: 'language' },
   );
-  const { setLanguage } = useLanguage();
+  const { setChoice } = useLanguage();
   const { refresh: refreshLocation } = useLocation();
   const [tab, setTab] = useState<MainTab>('home');
   // How Search was opened from the home screen (search box or a category
@@ -80,7 +80,7 @@ function AppShell() {
         return (
           <LanguageSelect
             onContinue={(lang) => {
-              setLanguage(lang);
+              setChoice(lang);
               setScreen({ kind: 'onboarding', step: 'welcome' });
             }}
           />

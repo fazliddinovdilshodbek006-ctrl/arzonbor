@@ -33,7 +33,7 @@ npm run prisma:migrate -w apps/api     # prisma migrate dev
 npm run prisma:seed -w apps/api        # seeds regions, a few stores, products, prices
 ```
 
-There is no lint or test tooling configured in this repo (no eslint/vitest/jest configs or scripts). Don't invent commands for these — verify against each `package.json` if that changes.
+Tests: `npm test` (root) runs `packages/shared/test/*.test.ts` with Node's built-in test runner via `tsx --test` — Latin↔Cyrillic name rules and 100+ cross-script search queries. There is no lint tooling and no tests in the apps; don't invent commands for these — verify against each `package.json` if that changes.
 
 Each app needs a `.env` (see `.env.example` in `apps/api`, `apps/miniapp`, `apps/admin`). The api's `.env.example` documents required vars: `DATABASE_URL`, `PORT`, `JWT_SECRET`, `TELEGRAM_BOT_TOKEN`, `ADMIN_EMAIL`/`ADMIN_PASSWORD`.
 
@@ -46,6 +46,7 @@ All three apps depend on `@arzonbor/shared` via the `*` workspace protocol — i
 `packages/shared/src` holds:
 - `types.ts` — every DTO shape exchanged between api and the frontends (`RegionDto`/`RegionNode`, `StoreDto`, `ProductDto`/`ProductWithFromPriceDto`, `CartItemDto`, `AuthResponse`, `DashboardStatsDto`, etc.). When changing an API response shape, update the type here first — both frontends' `api.ts` import from it.
 - `regions.ts` — the full Uzbekistan administrative region/district tree (`UZBEKISTAN_REGIONS`), plus `buildFlatRegions()` (used by `prisma/seed.ts` to seed the `Region` table) and `buildRegionTree()` (used by `GET /regions` to nest flat DB rows into a tree). This is the single source of truth for region/district names — don't duplicate region data elsewhere.
+- `script.ts` — Uzbek Latin ↔ Cyrillic conversion for product names (`buildProductNameForms`: Latin/Cyrillic forms, rough language, pack size, review reasons) plus the built-in exceptions list. `search.ts` folds every name into one loose Latin search key. Both the API name pipeline (`apps/api/src/names/pipeline.ts`) and the miniapp's Cyrillic UI (`apps/miniapp/src/i18n/cyrillic.ts`) use it.
 - `tokens.ts` — shared design tokens (colors, radii, spacing, font). Both `miniapp` and `admin` have their own `tokens.css`, styled to match these values, rather than importing them directly (Vite CSS vs. TS token split — keep both in sync by hand when changing brand colors).
 
 ### API (`apps/api`)
