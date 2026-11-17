@@ -77,3 +77,11 @@ Ko'rib chiqish sahifasi (artifakt): https://claude.ai/artifact/R3eBpnpfjKWZJjAfT
 - Qayta ishlashdagi 4 ta (zl_11324, zl_13001, zl_16634, zl_21488) fixa2.js R ro'yxati orqali sahifadan olingan; hammasi ro'yxatlarda.
 - Yangi yordamchilar: sheet3.py (3 nomzodli varaq), zoom.py, proc.py (kesish), trim.py (oq fonli rasm uchun rembg siz kesish — tor stik/banka buzilganda).
   ybatch.py: NDL/NK muhit o'zgaruvchilari (yuklanadigan/saqlanadigan nomzodlar soni).
+
+## Ichimliklar 2-qidiruv (2026-11-17)
+- Foydalanuvchi: "233 ta topilmasligi mumkin emas" — har mahsulotga 2 xil so'rov (ruscha tarjima + asl nom), 20 tagacha nomzod (q3.py),
+  keyin brend bo'yicha 3-qidiruv (q4.json). +41 karta `chata.js` oxiriga (versiya 1794892949-1e32). Ro'yxatlardan olib tashlandi.
+- Rad etilgan sabablar: Supl.biz suv belgisi (Flavis), hajm tasdiqlanmagan (Borjomi shisha, Tropic 1 L, Viko 0,2 vs 0,25, Gorilla 0,25),
+  boshqa ta'm (Arktea, B Fresh, Chortoq ta'mli suvlar).
+- Botga yetib bormagan tuzatishlar: PR #33 (fix/missed-photo-fixes) — Golen, Uzbgim guruch, +6 rasm, Millter/Mandarin uni kategoriyalari.
+  SABAB: PR merge bo'lgandan keyin o'sha branchga qo'shilgan commitlar. Endi har tuzatishdan keyin `feat/telegram-bot` ga tushganini tekshirish kerak.
