@@ -747,7 +747,7 @@ Asosan mahalliy, tarozida (kg) sotiladigan yoki qadog'i internetda yo'q mahsulot
 - Шампунь Carbon organic 2000 ml (zl_12052)
 - Шампунь Прелесть Био Питание и увлажнение (400 ml) (zl_12077)
 
-## Ichimliklar (192)
+## Ichimliklar (170)
 - 110 choy kg arzon (zl_20115) — tarozida sotiladi, qadog'i yo'q
 - 8810 Oolong Green Tea 125 g (zl_22536) — aynan shu ta'm/hajmdagi toza rasm topilmadi
 - 8810 kg (zl_21307) — tarozida sotiladi, qadog'i yo'q
@@ -807,15 +807,11 @@ Asosan mahalliy, tarozida (kg) sotiladigan yoki qadog'i internetda yo'q mahsulot
 - A'SU VO! кокос ва ананас таъмли пэт бутилка 0,5 L (zl_22407) — aynan shu ta'm/hajmdagi toza rasm topilmadi
 - A'SU Газланмаган қулупнай-киви ПЭТ бутилка 0,5 L (zl_22408) — aynan shu ta'm/hajmdagi toza rasm topilmadi
 - A'SU Газланмаган қулупнай-киви ПЭТ бутилка 1 L (zl_22409) — aynan shu ta'm/hajmdagi toza rasm topilmadi
-- Borjomi шиша бутилка 0,75 L (zl_22229) — aynan shu ta'm/hajmdagi toza rasm topilmadi
 - Chortoq SUV пэт бутилка 0.5 L (zl_21734) — aynan shu ta'm/hajmdagi toza rasm topilmadi
 - Chortoq Suv лимон таъмли газланмаган пэт бутилка 0,5 L (zl_19715) — aynan shu ta'm/hajmdagi toza rasm topilmadi
 - Chortoq Suv нок таъмли газланмаган пэт бутилка 0,5 L (zl_19921) — aynan shu ta'm/hajmdagi toza rasm topilmadi
 - Chortoq Suv ширин ялпиз таъмли пэт бутилка 0,5 L (zl_21899) — aynan shu ta'm/hajmdagi toza rasm topilmadi
-- Chortoq, шифобахш шиша бутилка 0,33 L (zl_10826) — aynan shu ta'm/hajmdagi toza rasm topilmadi
 - Garzan пэт бутилка 0,75 L (zl_21764) — aynan shu ta'm/hajmdagi toza rasm topilmadi
-- Hydrolife gaz 1,5 L (zl_11293) — aynan shu ta'm/hajmdagi toza rasm topilmadi
-- Hydrolife, пэт бутилка 0,5 лgaz (zl_11289) — aynan shu ta'm/hajmdagi toza rasm topilmadi
 - Karlovy Vary шиша бутилка 0,5 L (zl_21647) — aynan shu ta'm/hajmdagi toza rasm topilmadi
 - Kelechek, пэт бутилка 1 L (zl_15306) — aynan shu ta'm/hajmdagi toza rasm topilmadi
 - Marvi пэт бутилка 0,5 L (zl_21707) — aynan shu ta'm/hajmdagi toza rasm topilmadi
@@ -844,18 +840,9 @@ Asosan mahalliy, tarozida (kg) sotiladigan yoki qadog'i internetda yo'q mahsulot
 - Dream Cola 0,25 L (zl_21943) — aynan shu ta'm/hajmdagi toza rasm topilmadi
 - Eleviva анор таъмли пэт бутилка 0,35 L (zl_21679) — aynan shu ta'm/hajmdagi toza rasm topilmadi
 - Eleviva нок таъмли пэт бутилка 0,35 L (zl_21680) — aynan shu ta'm/hajmdagi toza rasm topilmadi
-- Fanta Dyushes пэт бутилка 1 L (zl_22069) — aynan shu ta'm/hajmdagi toza rasm topilmadi
 - Fanta duty (zl_21427) — aynan shu ta'm/hajmdagi toza rasm topilmadi
-- Fanta, Dyushes пэт бутилка 1,5 L (zl_11370) — aynan shu ta'm/hajmdagi toza rasm topilmadi
 - Flavis апельсин таъмли пэт бутилка 0,5 L (zl_21677) — aynan shu ta'm/hajmdagi toza rasm topilmadi
-- Flavis кўк малина алюминий банка 0.45 L (zl_21675) — aynan shu ta'm/hajmdagi toza rasm topilmadi
-- Flavis қора қорағат алюминий банка 0.45 L (zl_21676) — aynan shu ta'm/hajmdagi toza rasm topilmadi
-- Flavis, Мохито таъмли пэт бутилка 0,5 L (zl_11316) — aynan shu ta'm/hajmdagi toza rasm topilmadi
-- Flavis, Мохито таъмли пэт бутилка 1,25 L (zl_11318) — aynan shu ta'm/hajmdagi toza rasm topilmadi
-- Flavis, кўк малина пэт бутилка 1,25 L (zl_11321) — aynan shu ta'm/hajmdagi toza rasm topilmadi
 - Flavis, мохито ва қулупнай алюминий банка 0.45 L (zl_11307) — aynan shu ta'm/hajmdagi toza rasm topilmadi
-- Flavis, нок алюминий банка 0.45 L (zl_11319) — aynan shu ta'm/hajmdagi toza rasm topilmadi
-- Flavis, хаворанг малина пэт бутилка 0,5 L (zl_11311) — aynan shu ta'm/hajmdagi toza rasm topilmadi
 - Limonhis gazli limon 250 ml (zl_14402) — aynan shu ta'm/hajmdagi toza rasm topilmadi
 - Limonhis цитрус таъмли шиша бутилка 0,25 L (zl_22137) — aynan shu ta'm/hajmdagi toza rasm topilmadi
 - Limoo sof moxito мохито таъмли пэт бутилка 0.5 L (zl_21635) — aynan shu ta'm/hajmdagi toza rasm topilmadi
@@ -872,9 +859,7 @@ Asosan mahalliy, tarozida (kg) sotiladigan yoki qadog'i internetda yo'q mahsulot
 - Royal Pomegranate, Анор 1.5 L (zl_17837) — aynan shu ta'm/hajmdagi toza rasm topilmadi
 - Shatoot original 450 ml (zl_21105) — aynan shu ta'm/hajmdagi toza rasm topilmadi
 - Shotoot carbonated soft drink 320 ml (zl_11237) — aynan shu ta'm/hajmdagi toza rasm topilmadi
-- Tropic, Банан ва Қулупнай, ПЭТ бутилка 1,0 L (zl_11342) — aynan shu ta'm/hajmdagi toza rasm topilmadi
 - Xurmofresh хурмо таъмли алюминиевая банка 0,45 L (zl_20706) — aynan shu ta'm/hajmdagi toza rasm topilmadi
-- Yurtim Anor, алюмин банка 0.5 L (zl_17163) — aynan shu ta'm/hajmdagi toza rasm topilmadi
 - Yurtim Chay алюминий банка 0,5 L (zl_19466) — aynan shu ta'm/hajmdagi toza rasm topilmadi
 - Yurtim Mandarino мандарин бутилка 1,0 L (zl_20102) — aynan shu ta'm/hajmdagi toza rasm topilmadi
 - Yurtim нок бутилка 1 L (zl_19467) — aynan shu ta'm/hajmdagi toza rasm topilmadi
@@ -920,14 +905,9 @@ Asosan mahalliy, tarozida (kg) sotiladigan yoki qadog'i internetda yo'q mahsulot
 - Sadi vostok shotut 750 ml (zl_21957) — aynan shu ta'm/hajmdagi toza rasm topilmadi
 - Shipovnik 750 g sadi vostoka (zl_21951) — aynan shu ta'm/hajmdagi toza rasm topilmadi
 - Sundis олча шиша бутилка 0,8 L (zl_21426) — aynan shu ta'm/hajmdagi toza rasm topilmadi
-- Tropic, Манго, ПЭТ бутилка 1,0 L (zl_11341) — aynan shu ta'm/hajmdagi toza rasm topilmadi
 - Tropic, Мультимева, ПЭТ бутилка 0,5 L (zl_11336) — aynan shu ta'm/hajmdagi toza rasm topilmadi
 - Tropic, Мультимева, ПЭТ бутилка 1,0 L (zl_11338) — aynan shu ta'm/hajmdagi toza rasm topilmadi
-- Viko ананас 0,25 L (zl_21869) — aynan shu ta'm/hajmdagi toza rasm topilmadi
-- Viko анор 0,25 L (zl_21871) — aynan shu ta'm/hajmdagi toza rasm topilmadi
-- Viko олмали 0,25 L (zl_21870) — aynan shu ta'm/hajmdagi toza rasm topilmadi
 - Yurtim Dovch Олча таъмли Milliy Sharbat алюминий банка 0.5 L (zl_21797) — aynan shu ta'm/hajmdagi toza rasm topilmadi
-- Yurtim Dovcha Довча таъмли Milliy Sharbat алюминий банка 0.33 L (zl_21799) — aynan shu ta'm/hajmdagi toza rasm topilmadi
 - Yurtim Тарвуз таъмли Milliy Sharbat алюминий банка 0.5 L (zl_21798) — aynan shu ta'm/hajmdagi toza rasm topilmadi
 - Yurtim, Nok Milliy Sharbat алюминий банка 0.33 L (zl_17164) — aynan shu ta'm/hajmdagi toza rasm topilmadi
 - Азбука олча таъмли пак 0,125 L (zl_22886) — aynan shu ta'm/hajmdagi toza rasm topilmadi
@@ -936,7 +916,5 @@ Asosan mahalliy, tarozida (kg) sotiladigan yoki qadog'i internetda yo'q mahsulot
 - Добрый, қора мевали рябина ва олча, олмадан нектар 2 L (zl_11123) — aynan shu ta'm/hajmdagi toza rasm topilmadi
 - Шотут Эрон 1 L (zl_16457) — aynan shu ta'm/hajmdagi toza rasm topilmadi
 - Flash Up Energy, алюминий банка 0,33 L (zl_16413) — aynan shu ta'm/hajmdagi toza rasm topilmadi
-- Gorilla Halal KZ UZ алюминий банка 0,25 L (zl_20777) — aynan shu ta'm/hajmdagi toza rasm topilmadi
 - Gorilla Malt Raspberry алюминий банка 0,25 L (zl_22180) — aynan shu ta'm/hajmdagi toza rasm topilmadi
 - Plus 18+, Kaktus алюминий банка 0,45 L (zl_11331) — aynan shu ta'm/hajmdagi toza rasm topilmadi
-- Plus 18+, Пастеризацияланган, кучли газланган, Темир банка 0,25 L (zl_17792) — aynan shu ta'm/hajmdagi toza rasm topilmadi

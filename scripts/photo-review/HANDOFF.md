@@ -85,3 +85,6 @@ Ko'rib chiqish sahifasi (artifakt): https://claude.ai/artifact/R3eBpnpfjKWZJjAfT
   boshqa ta'm (Arktea, B Fresh, Chortoq ta'mli suvlar).
 - Botga yetib bormagan tuzatishlar: PR #33 (fix/missed-photo-fixes) — Golen, Uzbgim guruch, +6 rasm, Millter/Mandarin uni kategoriyalari.
   SABAB: PR merge bo'lgandan keyin o'sha branchga qo'shilgan commitlar. Endi har tuzatishdan keyin `feat/telegram-bot` ga tushganini tekshirish kerak.
+- 3-qism (2026-11-17 10:30): foydalanuvchi "yaqin rasmlarni moslab qo'y, strict bo'lma" dedi. +23 karta (versiya 1794893396-819f):
+  hajm yozuvi relabel (Dovcha 0,33, Plus 18+ 0,25, Viko 0,25), Flavis Supl.biz suv belgisi inpaint bilan o'chirildi, yon belgilar kesildi,
+  boshqa hajmdagi rasm kichikroq fill bilan. Ichimliklar kategoriyasi shu bilan YOPILDI (foydalanuvchi qarori). Rich mango (zl_11221) — faqat apelsin rasmi bor, qo'yilmadi.
