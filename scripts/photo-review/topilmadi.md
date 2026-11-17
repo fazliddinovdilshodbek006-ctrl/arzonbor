@@ -449,8 +449,6 @@ Asosan mahalliy, tarozida (kg) sotiladigan yoki qadog'i internetda yo'q mahsulot
 - Элитный, ёғлилиги 40% Прованс элитаси, Полимер бутилка 0,25 kg (zl_10404)
 
 ## Qayta ishlashdan (2026-11-16)
-- Mandarin uni (zl_13001) — mandarin unining qadoq rasmi topilmadi
-- Novvot Qaymoq (zl_16634) — qaymoq rangli novvotning toza rasmi topilmadi
 
 ## Maishiy kimyo (293)
 - 2080 pro climild зубная паста (зелёный) (zl_21071)
@@ -1022,3 +1020,36 @@ Asosan mahalliy, tarozida (kg) sotiladigan yoki qadog'i internetda yo'q mahsulot
 - Musa tovuq kotlet, 4 dona (zl_22339) — aynan shu mahsulot rasmi topilmadi
 - Pitsa Xamir (zl_22138) — aynan shu mahsulot rasmi topilmadi
 - Мамины блины (zl_22881) — aynan shu mahsulot rasmi topilmadi
+
+
+## Qayta ishlashdan (2026-11-17)
+- Flavis, хаворанг малина пэт бутилка 0,5 L (zl_11311) — Flavis 0,5 — sifatli rasm yo'q
+- Flavis, кўк малина пэт бутилка 1,25 L (zl_11321) — Flavis 1,25 — sifatli rasm yo'q
+- Montella, Лимон ва Ялпиз, 0,5 L (zl_11324) — Montella limon-yalpiz — aynan shu turi topilmadi
+- Brinza Sadaf (zl_14440) — Sadaf brinzasi topilmadi (faqat Sabah chiqdi)
+- Virezka mol go'shti sagban (zl_14574) — Sagban vyrezkasi topilmadi
+- Milliy Qatiq 10 % (zl_18029) — Milliy qatiq 10% topilmadi
+- Tvorog Milliy (zl_21269) — Milliy tvorog topilmadi
+- Dlya zavftirik 2 (zl_21313) — «Для завтрака» — qaysi ishlab chiqaruvchi ekani aniq emas
+- Qoy lazzat (zl_21318) — Lazzat qo'y kolbasasi topilmadi
+- Vetchina lazzat (zl_21319) — Lazzat vetchinasi topilmadi
+- Lazzat sir (zl_21320) — Lazzat pishlog'i topilmadi
+- Koson sir (zl_21323) — Koson pishlog'i topilmadi
+- Yangilik sherin (zl_21342) — Sherin «Yangilik» — aynan shu tur topilmadi
+- Xn var doktorskaya (zl_21368) — Xn doktorskaya — brendi topilmadi
+- Pr var domboq (zl_21369) — Domboq — brendi topilmadi
+- Dlya pushti salom (zl_21459) — Salom kolbasasi topilmadi
+- Doktor salom (zl_21462) — Salom doktorskaya topilmadi
+- Salom doktor asobiy (zl_21474) — Salom doktor asobiy topilmadi
+- Salom salyami vakum katta (zl_21476) — Salom salyami topilmadi
+- Qazi anor (zl_21620) — Anor qazisi topilmadi
+- Qazi Salom Butun (zl_21621) — Salom qazisi topilmadi
+- Rash Milk Maslo Kg (zl_21521) — Rash Milk sariyog'i: faqat dizayn renderi bor, toza kesib bo'lmadi
+- Classic sir (zl_21522) — Classic pishlog'i topilmadi
+- Sadaf tvorog kg (zl_21722) — Sadaf tvorogi topilmadi
+- Молоко классическое 4%. 1 L (zl_21850) — Brendi noma'lum («Молоко классическое 4%»)
+- Setka burhanov (zl_21969) — Burhanov kolbasasi topilmadi
+- Охотничь колбаски (Ro'zmetov) Dona (zl_22318) — Ro'zmetov ovchilar kolbaskasi topilmadi
+- Milka Yogurt 1.5% (zl_22395) — Milka (mahalliy sut brendi) yogurti topilmadi
+- Tvorog domashniy 9% 0.45 kg (zl_22638) — Domashniy tvorog 9% 0,45 kg — o'z qadog'i topilmadi
+- Domashniy tvorog 350 g (zl_22946) — Brendsiz shaffof idishdagi tvorog rasmi topilmadi

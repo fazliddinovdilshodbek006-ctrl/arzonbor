@@ -103,7 +103,7 @@
       db=d;render();
       db.collection('reviews').onSnapshot(function(snap){
         if(!snap.metadata.fromCache)clearTimeout(timer);
-        var ns={};snap.docs.forEach(function(x){var v=x.data();if(v&&(v.s==='ok'||v.s==='redo'||v.s==='wait'))ns[x.id]={s:v.s,n:String(v.n||''),t:v.t}});
+        var ns={};snap.docs.forEach(function(x){var v=x.data();var F=window.RV_FIXED||{};if(v&&v.s==='redo'&&F[x.id]&&(v.t||0)<F[x.id])v={s:'wait',n:'',t:v.t};if(v&&(v.s==='ok'||v.s==='redo'||v.s==='wait'))ns[x.id]={s:v.s,n:String(v.n||''),t:v.t}});
         state=ns;render();
       },function(e){clearTimeout(timer);msg.textContent='Saqlash uzildi: '+(e&&e.code||'xato')});
     }).catch(function(){clearTimeout(timer);msg.textContent='Saqlash ishlamaydi';});

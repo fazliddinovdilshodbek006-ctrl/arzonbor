@@ -182,7 +182,6 @@ Har biriga qisqa izoh kerak (nima ekani, brendi/ishlab chiqaruvchisi). Bo'limlar
 - Priprava omega (zl_19446)
 
 ## Qayta ishlashdan (2026-11-16)
-- Atom (zl_21488) — katalogda Meva-sabzavot bo'limida; Atom shokoladi bor, lekin bu mahsulot o'shami, aniq emas
 
 ## Maishiy kimyo (51)
 - Adikalon GB (zl_14011)

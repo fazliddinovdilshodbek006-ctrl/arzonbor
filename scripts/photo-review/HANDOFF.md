@@ -98,3 +98,13 @@ Ko'rib chiqish sahifasi (artifakt): https://claude.ai/artifact/R3eBpnpfjKWZJjAfT
 ## Sut-tuxum + Go'sht 2-qidiruv (2026-11-17 11:25)
 - +83 karta (versiya 1794896781-ff4b): brendsiz mahsulotlarga oddiy rasm, Rash Milk smetana rasmi minim.uz (dizayn agentligi) renderlaridan rang bo'yicha kesildi.
 - Foydalanuvchi: U AYTMAGUNCHA PR OCHILMAYDI (PR #33 ham kutmoqda).
+
+## 2026-11-17 kunduzi: PR #34 + qayta ishlash
+- PR #34 (feat/photos-drinks-dairy-meat -> feat/telegram-bot): 272 ta tasdiqlangan rasm. Merge'dan OLDIN: sahifada yangi "ok" bo'lgan
+  tuzatilgan kartalarni (fix_2026-11-17/fixstate.json -> fixed) shu PR'ga qo'shish (rasm + yangi UPDATE qatorlari). "redo"ga qaytganlarini QO'SHMASLIK.
+- Sahifa ommaviy (public) — db_write ishlamaydi. Shuning uchun tuzatilganlarni "Kutilmoqda"ga o'tkazish: fixa2.js boshida
+  window.RV_FIXED = {id: vaqt}; index.html dagi review-ui snapshot kodi redo hujjati vaqti RV_FIXED dan oldin bo'lsa uni 'wait' deb ko'rsatadi.
+- 34 ta tuzatildi (hajm/foiz yozuvi relabel: Lactel 2%, Легкое утро 3,2%, Нежный 5%, Sof In kefir 3,2%, Rash Milk 380g, President chechil 400 g; boshqalari aynan o'z rasmi).
+- 30 tasi sahifadan olindi (fixa2 R ro'yxati) va topilmadi.md "Qayta ishlashdan (2026-11-17)" bo'limiga yozildi.
+- QOIDA (foydalanuvchi): brendli mahsulotga boshqa brend yoki brendsiz umumiy rasm QO'YILMAYDI; brendsiz "domashniy" mahsulotga mumkin.
+  Hajm/foiz farq qilsa — rasmdagi yozuvni tahrirlash shart. Bir umumiy rasmni ko'p mahsulotga ishlatmaslik.
