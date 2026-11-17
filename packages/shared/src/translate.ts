@@ -54,7 +54,12 @@ export function ruStem(folded: string): string {
 }
 
 export interface CompiledDictionary {
+  /** stem key → entry (the first one; see ruByStem for all) */
   ru: Map<string, GlossaryEntry>;
+  /** stem key → every entry with that stem ("варёная" and "варенье" share "varen") */
+  ruByStem: Map<string, GlossaryEntry[]>;
+  /** exact folded phrase → entry */
+  ruExact: Map<string, GlossaryEntry>;
   uz: Map<string, GlossaryEntry>;
   brands: Map<string, BrandEntry>;
   maxRuWords: number;
@@ -87,18 +92,26 @@ export function compileDictionary(opts: {
 } = {}): CompiledDictionary {
   const offRu = new Set((opts.disabledRu ?? []).map(ruKey));
   const offBrand = new Set((opts.disabledBrands ?? []).map(brandKey));
-  const ru = new Map<string, GlossaryEntry>();
-  const uz = new Map<string, GlossaryEntry>();
+  const byRu = new Map<string, GlossaryEntry>();
   for (const e of [...BUILTIN_GLOSSARY, ...(opts.terms ?? [])]) {
-    const k = ruKey(e.ru);
-    if (offRu.has(k)) continue;
-    ru.set(k, e);
+    if (offRu.has(ruKey(e.ru))) continue;
+    byRu.set(e.ru, e); // owner entries replace built-in ones with the same Russian text
   }
+  const ru = new Map<string, GlossaryEntry>();
+  const ruByStem = new Map<string, GlossaryEntry[]>();
+  const ruExact = new Map<string, GlossaryEntry>();
+  for (const e of byRu.values()) {
+    const k = ruKey(e.ru);
+    if (!ru.has(k)) ru.set(k, e);
+    ruByStem.set(k, [...(ruByStem.get(k) ?? []), e]);
+    ruExact.set(uzKey(e.ru), e);
+  }
+  const uz = new Map<string, GlossaryEntry>();
   // Uzbek → Russian: the first unambiguous entry for an Uzbek word wins
   // (built-in order puts the main meaning first); owner entries override.
   const owner = new Set((opts.terms ?? []).map((t) => t.ru));
   for (const e of ru.values()) {
-    if (e.ru === 'со вкусом') continue;
+    if (FLAVOR.has(e.ru)) continue;
     for (const form of [...(e.uz.includes('|') ? [] : [e.uz]), ...(e.uzAlt ?? [])]) {
       const k = uzKey(form);
       if (!uz.has(k) || owner.has(e.ru)) uz.set(k, e);
@@ -115,6 +128,8 @@ export function compileDictionary(opts: {
   const words = (keys: Iterable<string>) => Math.max(1, ...[...keys].map((k) => k.split(' ').length));
   return {
     ru,
+    ruByStem,
+    ruExact,
     uz,
     brands,
     maxRuWords: words(ru.keys()),
@@ -123,6 +138,20 @@ export function compileDictionary(opts: {
     neutral: new Set([...NEUTRAL_WORDS].map(fold)),
     exceptions: opts.exceptions,
   };
+}
+
+const RU_ADJ_ENDING = /(?:ый|ий|ой|ая|яя|ое|ее|ые|ие|ого|его|ому|ему|ую|юю|ым|им|ых|их|ыми|ими)$/i;
+const FLAVOR = new Set(['со вкусом', 'с вкусом']);
+
+/** The dictionary entry for Russian words: exact form first, then by stem (adjective vs noun by the ending). */
+function lookupRu(dict: CompiledDictionary, words: string[], folds: string[]): GlossaryEntry | undefined {
+  const exact = dict.ruExact.get(folds.join(' '));
+  if (exact) return exact;
+  const list = dict.ruByStem.get(folds.map(ruStem).join(' '));
+  if (!list || list.length === 0) return undefined;
+  if (list.length === 1 || words.length > 1) return list[0];
+  const looksAdj = RU_ADJ_ENDING.test(words[0]) || /(?:iy|yy|aya|oye|oe|ie|ye|ogo|uyu|oy)$/i.test(words[0]);
+  return list.find((e) => !!e.adj === looksAdj) ?? list[0];
 }
 
 let defaultDictionary: CompiledDictionary | null = null;
@@ -170,6 +199,9 @@ const UZ_POSTS: Record<string, Extract<Piece, { kind: 'post' }>['op']> = {
   bilan: 'with', uchun: 'for', tamli: 'flavor', va: 'and',
 };
 
+// unit words that also stand alone ("Kartoshka kg" = sold by the kilo)
+const UNIT_WORDS: Record<string, keyof typeof UNIT_FORMS> = { kg: 'kg', ml: 'ml', dona: 'dona', gr: 'g', litr: 'l', sht: 'dona' };
+
 const UZ_LETTERS = /[ўқғҳ]/i;
 const RU_SHAPE = /[ыщэъ]|ь|(?:ый|ая|ое|ые|ий|ой|ого|ную|ной|ных|ями|ами|ие|ует|ться)$/i;
 const UZ_SUFFIX = /(?:ли|лик|сиз|лари|ларни|даги|ланган|тирилган|ган|ланмаган|li|lik|siz|lari|larni|dagi|langan|tirilgan|gan|lanmagan)$/i;
@@ -200,8 +232,8 @@ function classifyUnknown(word: string, nameLanguage: string, hasCyrillicWords: b
     if (RU_SHAPE.test(word)) return 'ru';
     return nameLanguage === 'ru' ? 'ru' : nameLanguage === 'uz' || nameLanguage === 'mixed' ? 'uz' : 'neutral';
   }
+  if (word.length > 4 && RU_LATIN_SHAPE.test(word) && !isForeignLatinWord(word)) return 'ru';
   if (/^[A-Z0-9]/.test(word) || isForeignLatinWord(word) || ENGLISH_WORDS.has(word.toLowerCase())) return 'brand';
-  if (word.length > 4 && RU_LATIN_SHAPE.test(word)) return 'ru';
   return hasCyrillicWords && nameLanguage === 'ru' ? 'brand' : 'uz';
 }
 
@@ -296,7 +328,9 @@ export function translateProductName(name: string, dict: CompiledDictionary = ge
       const source = tokens.slice(i, w.end + 1).map((x) => x.text).join('');
       const isCyr = /[\u0400-\u04FF]/.test(source);
       // two-word phrases match in either order: "масло сливочное" = "сливочное масло", "чай зеленый" = "зеленый чай"
-      const ruEntry = dict.ru.get(folds.map(ruStem).join(' ')) ?? (len === 2 ? dict.ru.get([...folds].reverse().map(ruStem).join(' ')) : undefined);
+      const words = w.idx.map((k) => tokens[k].text);
+      const ruEntry =
+        lookupRu(dict, words, folds) ?? (len === 2 ? lookupRu(dict, [...words].reverse(), [...folds].reverse()) : undefined);
       let uzEntry = dict.uz.get(folds.join(' '));
       // Uzbek possessive / plural endings on the last word: go'shti, sutni, olmalar
       if (!uzEntry && len >= 1) {
@@ -308,14 +342,21 @@ export function translateProductName(name: string, dict: CompiledDictionary = ge
       // the Uzbek reading otherwise.
       let pick: { entry: GlossaryEntry; side: 'ru' | 'uz' } | null = null;
       if (ruEntry && uzEntry) {
-        const ruLike = isCyr && !UZ_LETTERS.test(source) && (language === 'ru' || RU_SHAPE.test(source));
-        pick = ruLike ? { entry: ruEntry, side: 'ru' } : { entry: uzEntry, side: 'uz' };
+        // A Cyrillic word is Russian unless it is spelled exactly like the Uzbek word
+        // ("сутли" is Uzbek; "ванили" is Russian although its loose form matches "vanilli").
+        const uzSpelling = [uzEntry.uz, ...(uzEntry.uzAlt ?? [])].map((x) => wordToCyrillicPhrase(x, dict.exceptions).toLowerCase());
+        const ruLike = isCyr
+          ? !UZ_LETTERS.test(source) && !uzSpelling.includes(source.toLowerCase())
+          : language === 'ru' && RU_LATIN_SHAPE.test(source);
+        // the same loanword in both languages ("йогурт"): Russian in a Russian name
+        const sameWord = ruEntry === uzEntry && isCyr && language !== 'uz';
+        pick = ruLike || sameWord ? { entry: ruEntry, side: 'ru' } : { entry: uzEntry, side: 'uz' };
       } else if (ruEntry) {
         // A Latin word that only matches the Russian side is a Russian word typed in Latin.
         pick = { entry: ruEntry, side: 'ru' };
       } else if (uzEntry) pick = { entry: uzEntry, side: 'uz' };
       if (!pick) continue;
-      if (pick.entry.ru === 'со вкусом' && pick.side === 'ru') {
+      if (FLAVOR.has(pick.entry.ru) && pick.side === 'ru') {
         pieces.push({ kind: 'prep', op: 'flavor', source });
       } else {
         pieces.push({ kind: 'term', ...pick, source });
@@ -334,10 +375,12 @@ export function translateProductName(name: string, dict: CompiledDictionary = ge
       // "с добавлением X" → "X qo'shilgan"
       pieces.push({ kind: 'prep', op: 'added', source: t.text + ' ' + nextWord.text });
       i = tokens.indexOf(nextWord);
-    } else if (/[\u0400-\u04FF]/.test(t.text) && RU_PREPS[f] && lower.length <= 6) {
+    } else if (/[\u0400-\u04FF]/.test(t.text) && RU_PREPS[f] && lower.length <= 6 && !(tokens[i + 1]?.text ?? '').startsWith('/') && !(tokens[i - 1]?.text ?? '').endsWith('/')) {
       pieces.push({ kind: 'prep', op: RU_PREPS[f], source: t.text });
     } else if (UZ_POSTS[f] && !/[A-Z]/.test(t.text[0] ?? '')) {
       pieces.push({ kind: 'post', op: UZ_POSTS[f], source: t.text });
+    } else if (UNIT_WORDS[f]) {
+      pieces.push({ kind: 'unit', unit: UNIT_WORDS[f] });
     } else if (dict.neutral.has(f) || t.text.length === 1) {
       pieces.push({ kind: 'neutral', source: t.text });
     } else {
@@ -375,7 +418,7 @@ export function translateProductName(name: string, dict: CompiledDictionary = ge
     } else out.push(item);
   };
   // a Russian preposition with its object, waiting to become "<object> bilan" etc.
-  let prep: { op: Extract<Piece, { kind: 'prep' }>['op']; items: Out[] } | null = null;
+  let prep: { op: Extract<Piece, { kind: 'prep' }>['op']; items: Out[]; space?: boolean } | null = null;
   const closePrep = () => {
     if (!prep) return;
     const words = prep.items.filter((x) => x.role !== 'space');
@@ -385,13 +428,21 @@ export function translateProductName(name: string, dict: CompiledDictionary = ge
     const item: Out = words.length
       ? { lat: join('lat') + post, cyr: join('cyr') + wordToCyrillicPhrase(post, ex), role: 'mod' }
       : { lat: post.trim(), cyr: wordToCyrillicPhrase(post.trim(), ex), role: 'word' };
+    const hadSpace = !!prep.space;
     prep = null;
     if (item.role === 'mod') insertMod(item);
     else out.push(item);
+    // keep the space that followed the phrase ("tuzsiz 150 g", not "tuzsiz150 g")
+    if (hadSpace) out.push({ lat: ' ', cyr: ' ', role: 'space' });
+  };
+  const addToPrep = (item: Out) => {
+    if (!prep) return;
+    prep.items.push(item);
+    if (item.role !== 'space') prep.space = false;
   };
   const push = (item: Out) => {
     if (prep && (item.role === 'noun' || item.role === 'mod' || item.role === 'word' || item.role === 'space')) {
-      prep.items.push(item);
+      addToPrep(item);
       return;
     }
     out.push(item);
@@ -400,6 +451,7 @@ export function translateProductName(name: string, dict: CompiledDictionary = ge
     if (p.kind === 'raw') {
       if (/^\s+$/.test(p.text)) {
         if (!prep) out.push({ lat: p.text, cyr: p.text, role: 'space' });
+        else if (prep.items.some((x) => x.role !== 'space')) prep.space = true;
         continue;
       }
       closePrep();
@@ -409,7 +461,8 @@ export function translateProductName(name: string, dict: CompiledDictionary = ge
     }
     if (p.kind === 'unit' || p.kind === 'brand') {
       closePrep();
-      if (out.length && out[out.length - 1].role !== 'space' && p.kind === 'brand') out.push({ lat: ' ', cyr: ' ', role: 'space' });
+      const prevRole = out[out.length - 1]?.role;
+      if (p.kind === 'brand' && (prevRole === 'word' || prevRole === 'noun' || prevRole === 'mod')) out.push({ lat: ' ', cyr: ' ', role: 'space' });
       out.push(p.kind === 'unit' ? { lat: UNIT_FORMS[p.unit].lat, cyr: UNIT_FORMS[p.unit].cyr, role: 'sep' } : { lat: p.brand.latin, cyr: p.brand.cyrillic, role: 'word' });
       groupStart = -1;
       continue;
@@ -428,13 +481,13 @@ export function translateProductName(name: string, dict: CompiledDictionary = ge
       }
       const t = uzTerm(p.entry, p.source);
       if (isModifier(p.entry)) {
-        if (prep) prep.items.push({ ...t, role: 'mod' });
+        if (prep) addToPrep({ ...t, role: 'mod' });
         else if (groupStart >= 0) insertMod({ ...t, role: 'mod' });
         else out.push({ ...t, role: 'mod' });
         continue;
       }
       if (prep) {
-        prep.items.push({ ...t, role: 'noun' });
+        addToPrep({ ...t, role: 'noun' });
         continue;
       }
       // the noun group starts at the modifiers written right before it ("молочный шоколад")
@@ -499,8 +552,11 @@ export function translateProductName(name: string, dict: CompiledDictionary = ge
     ruParts.splice(at, 0, ' ' + deferred);
     deferred = null;
   };
+  const partAt: number[] = [];
+  const isSpace = (q: Piece | undefined) => q?.kind === 'raw' && /^\s+$/.test(q.text);
   for (let k = 0; k < pieces.length; k++) {
     const p = pieces[k];
+    partAt[k] = ruParts.length;
     if (p.kind === 'raw') {
       if (!/^\s+$/.test(p.text)) {
         flushDeferred();
@@ -517,7 +573,7 @@ export function translateProductName(name: string, dict: CompiledDictionary = ge
       continue;
     }
     if (p.kind === 'brand') {
-      ruParts.push(p.brand.cyrillic);
+      ruParts.push(toRussianLetters(p.brand.cyrillic));
       phraseStart = -1;
       lastTerm = null;
       continue;
@@ -529,8 +585,16 @@ export function translateProductName(name: string, dict: CompiledDictionary = ge
     }
     if (p.kind === 'term') {
       if (phraseStart < 0) phraseStart = ruParts.length;
-      if (p.side === 'ru') ruParts.push(/[\u0400-\u04FF]/.test(p.source) ? p.source : p.entry.ru);
-      else ruParts.push(p.entry.adj ? agreeAdjective(p.entry.ru, nextNounGender(k)) : p.entry.ru);
+      if (p.side === 'ru' && /[\u0400-\u04FF]/.test(p.source)) {
+        // same word, Uzbek spelling ("бутилка") → the Russian spelling ("бутылка"); otherwise as written
+        const same = fold(p.source) === fold(p.entry.ru) && p.source.toLowerCase() !== p.entry.ru;
+        ruParts.push(same ? (/^[А-ЯЁ]/.test(p.source) ? p.entry.ru.charAt(0).toUpperCase() + p.entry.ru.slice(1) : p.entry.ru) : p.source);
+      }
+      else {
+        // A Russian word typed in Latin in another form ("zlakov") can't be written back reliably.
+        if (p.side === 'ru' && !p.entry.adj && fold(p.source) !== fold(p.entry.ru)) ruOk = false;
+        ruParts.push(p.entry.adj ? agreeAdjective(p.entry.ru, nextNounGender(k)) : p.entry.ru);
+      }
       if (!p.entry.adj && deferred) {
         ruParts.push(' ' + deferred);
         deferred = null;
@@ -544,27 +608,49 @@ export function translateProductName(name: string, dict: CompiledDictionary = ge
         phraseStart = -1;
         continue;
       }
-      // "qulupnay ta'mli" → "со вкусом клубники"; "shakar bilan" → "с сахаром"; "X uchun" → "для X"
-      const form = !lastTerm ? null : p.op === 'with' ? lastTerm.ins : lastTerm.gen;
+      // "qulupnay ta'mli" → "со вкусом клубники"; "shakar bilan" → "с сахаром"; "X uchun" → "для X";
+      // "limon va asal ta'mli" → "со вкусом лимона и меда"
+      const formOf = (e: GlossaryEntry) => (p.op === 'with' ? e.ins : e.gen);
+      const objects: number[] = [];
+      let b = k - 1;
+      while (isSpace(pieces[b])) b--;
+      if (pieces[b]?.kind === 'term' && !(pieces[b] as { entry: GlossaryEntry }).entry.adj) {
+        objects.unshift(b);
+        let c = b - 1;
+        while (isSpace(pieces[c])) c--;
+        if (pieces[c]?.kind === 'post' && (pieces[c] as { op: string }).op === 'and') {
+          let d = c - 1;
+          while (isSpace(pieces[d])) d--;
+          if (pieces[d]?.kind === 'term' && !(pieces[d] as { entry: GlossaryEntry }).entry.adj) {
+            objects.unshift(d);
+            c = d - 1;
+            while (isSpace(pieces[c])) c--;
+          }
+        }
+        b = c;
+      }
+      const forms = objects.map((o) => formOf((pieces[o] as { entry: GlossaryEntry }).entry));
       // "shokoladli jem bilan": the adjective would need the same case — not done automatically
-      let before = k - 1;
-      while (before >= 0 && pieces[before].kind === 'raw' && /^\s+$/.test((pieces[before] as { text: string }).text)) before--;
-      while (before >= 0 && pieces[before].kind === 'term' && !(pieces[before] as { entry: GlossaryEntry }).entry.adj) before--;
-      while (before >= 0 && pieces[before].kind === 'raw' && /^\s+$/.test((pieces[before] as { text: string }).text)) before--;
-      const adjBefore = before >= 0 && pieces[before].kind === 'term' && (pieces[before] as { entry: GlossaryEntry }).entry.adj;
-      if (!lastTerm || !form || phraseStart < 0 || adjBefore) {
+      const adjBefore = pieces[b]?.kind === 'term' && (pieces[b] as { entry: GlossaryEntry }).entry.adj;
+      if (objects.length === 0 || forms.some((f) => !f) || adjBefore) {
         issues.push({ word: p.source, reason: 'no_case_form' });
         ruOk = false;
         ruParts.push(p.source);
         continue;
       }
-      const prep = p.op === 'with' ? (/^[сзшжщ]/i.test(form) && /^[сзшж][^аеёиоуыэюя]/i.test(form) ? 'со' : 'с') : p.op === 'for' ? 'для' : 'со вкусом';
-      // replace the object (from phraseStart, the last term only) with "prep + form"
-      let lastIdx = ruParts.length - 1;
-      while (lastIdx > phraseStart && /^\s*$/.test(ruParts[lastIdx])) lastIdx--;
-      ruParts.splice(lastIdx, ruParts.length - lastIdx);
+      const first = forms[0]!;
+      const prep = p.op === 'with' ? (/^[сзшж][^аеёиоуыэюя]/i.test(first) ? 'со' : 'с') : p.op === 'for' ? 'для' : 'со вкусом';
+      ruParts.splice(partAt[objects[0]]);
       while (ruParts.length && /^\s+$/.test(ruParts[ruParts.length - 1])) ruParts.pop();
-      deferred = `${prep} ${form}`;
+      const phrase = `${prep} ${forms.join(' и ')}`;
+      // the phrase goes after the product noun that follows ("йогурт со вкусом клубники"),
+      // but never onto packaging ("… бутылка со вкусом …")
+      let n = k + 1;
+      while (isSpace(pieces[n])) n++;
+      const nextPiece = pieces[n];
+      const nextIsProduct = nextPiece?.kind === 'term' && !nextPiece.entry.adj && !PACKAGING.has(nextPiece.entry.ru);
+      if (nextIsProduct) deferred = phrase;
+      else ruParts.push(' ' + phrase);
       phraseStart = -1;
       lastTerm = null;
       continue;
@@ -574,12 +660,11 @@ export function translateProductName(name: string, dict: CompiledDictionary = ge
       issues.push({ word: p.source, reason: 'missing_uz' });
       ruOk = false;
     }
-    // Russian names write names and brands in Cyrillic too, unless they are foreign words (c, w …)
-    const cyrillicForm =
-      /[\u0400-\u04FF]/.test(p.source) || isForeignLatinWord(p.source) || ENGLISH_WORDS.has(p.source.toLowerCase())
-        ? p.source
-        : wordToCyrillic(p.source, ex);
-    ruParts.push(cyrillicForm);
+    // a Russian word typed in Latin letters can't be spelled back in Russian reliably ("bayxoviy")
+    if (p.lang === 'ru' && !/[\u0400-\u04FF]/.test(p.source)) ruOk = false;
+    // Names that aren't in the brand list stay as written: guessing their Russian spelling
+    // gives things like "Эарл грей". Adding the brand in the admin panel gives the Cyrillic form.
+    ruParts.push(p.source);
     phraseStart = -1;
     lastTerm = null;
   }
@@ -587,6 +672,14 @@ export function translateProductName(name: string, dict: CompiledDictionary = ge
   const ru = ruOk ? capitalize(clean(ruParts.join(''))) : null;
 
   return { uzLatin, uzCyrillic, ru, translatedToUz, brand, issues, searchWords: [...searchWords] };
+}
+
+const PACKAGING = new Set(['бутылка', 'пэт бутылка', 'банка', 'пакет', 'пачка', 'коробка', 'стакан', 'флакон', 'упаковка', 'рулон', 'тара', 'ведро', 'лоток', 'стеклянная бутылка', 'стеклянная банка', 'жестяная банка', 'алюминиевая банка']);
+
+/** Uzbek Cyrillic letters → Russian ones, for Russian names (Ҳаят → Хаят, Рўзметов → Рузметов). */
+function toRussianLetters(s: string): string {
+  const map: Record<string, string> = { ҳ: 'х', Ҳ: 'Х', қ: 'к', Қ: 'К', ғ: 'г', Ғ: 'Г', ў: 'у', Ў: 'У' };
+  return s.replace(/[ҳҲқҚғҒўЎ]/g, (c) => map[c]);
 }
 
 /** Uzbek Latin phrase → Uzbek Cyrillic, word by word. */
@@ -606,6 +699,14 @@ function wordToCyrillicPhrase(phrase: string, ex?: ExceptionList): string {
  */
 export function suggestBrands(names: string[], dict: CompiledDictionary = getDefaultDictionary(), minCount = 2): Array<{ name: string; count: number; examples: string[] }> {
   const counts = new Map<string, { name: string; count: number; examples: string[] }>();
+  // every single word used anywhere in the dictionary ("зубная" from "зубная паста")
+  const known = new Set<string>();
+  for (const k of [...dict.ru.keys(), ...dict.uz.keys()]) for (const w of k.split(' ')) known.add(w);
+  const isKnown = (w: string) => {
+    const f = fold(w);
+    return known.has(f) || known.has(ruStem(f)) || dict.neutral.has(f) || ENGLISH_WORDS.has(w.toLowerCase()) || f.length < 3;
+  };
+  const brandKeys = [...dict.brands.keys()];
   for (const name of names) {
     const head = name.split(',')[0].trim();
     const firstWord = name.trim().split(/\s+/)[0] ?? '';
@@ -614,8 +715,8 @@ export function suggestBrands(names: string[], dict: CompiledDictionary = getDef
     if (/^[A-ZА-ЯЁЎҚҒҲ]/.test(firstWord) && firstWord.length >= 3 && !/\d/.test(firstWord)) candidates.add(firstWord.replace(/[,.]$/, ''));
     for (const c of candidates) {
       const key = brandKey(c);
-      if (!key || dict.brands.has(key)) continue;
-      if (c.split(/\s+/).every((w) => dict.ru.has(ruStem(fold(w))) || dict.uz.has(fold(w)) || dict.neutral.has(fold(w)))) continue;
+      if (!key || dict.brands.has(key) || brandKeys.some((b) => b.startsWith(key + ' '))) continue;
+      if (c.split(/\s+/).every(isKnown)) continue;
       const e = counts.get(key) ?? { name: c, count: 0, examples: [] };
       e.count++;
       if (e.examples.length < 3) e.examples.push(name);

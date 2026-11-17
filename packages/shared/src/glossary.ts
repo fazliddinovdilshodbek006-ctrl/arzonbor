@@ -72,8 +72,8 @@ const ROWS: Row[] = [
   ['обезжиренный', "yog'siz", a],
   ['жирность', "yog'liligi", { g: 'f', uzAlt: ["yog'lilik"] }],
   ['жирный', "yog'li", a],
-  ['яйцо', 'tuxum', n],
   ['яйца', 'tuxum', p],
+  ['яйцо', 'tuxum', n],
   ['мороженое', 'muzqaymoq', { g: 'n', gen: 'мороженого' }],
   ['пломбир', 'plombir', m],
   ['эскимо', 'eskimo', n],
@@ -631,6 +631,10 @@ const ROWS: Row[] = [
   ['грибной', "qo'ziqorinli", a],
   ['курт', 'qurt', { g: 'm', uzAlt: ['qurut', 'kurt'] }],
   ['хлопок', 'paxta', m],
+  ['вес', "og'irligi", m],
+  ['китайский', 'xitoy', a],
+  ['докторская', 'doktorskaya', f],
+  ['байховый', 'bayxoviy', a],
   ['на развес', 'kgli', { g: 'n', uzAlt: ['vazn bilan'] }],
   ['поштучно', 'donali', n],
   // ── Words that are Uzbek only (for Russian names) ──
@@ -701,6 +705,19 @@ const BRAND_ROWS: B[] = [
   ['Barni', 'Барни'], ['Jubileynoe', 'Юбилейное', ['Yubileynoye', 'Юбилейное']], ['Lipton', 'Липтон'],
   ['Ahmad', 'Аҳмад', ['Ahmad Tea']], ['Greenfield', 'Гринфилд'], ['Tess', 'Тесс'], ['Tudor', 'Тудор'],
   ['Akbar', 'Акбар'], ['Curtis', 'Кертис'], ['Fuse Tea', 'Фьюз Ти', ['Fuse']], ['Nestea', 'Нести'],
+  // seen repeatedly in store files
+  ['Olivia', 'Оливия'], ['Vim', 'Вим'], ['Flavis', 'Флавис'], ['Kent', 'Кент'], ["M&M's", "M&M's", ['M&M']],
+  ['Garden', 'Гарден'], ['Chococream', 'Шококрем'], ['Lalaku', 'Лалаку'], ['BIC', 'БИК'], ['Elseve', 'Эльсев'],
+  ['NAN', 'НАН'], ['Montella', 'Монтелла'], ['Impra', 'Импра'], ['Jardin', 'Жардин'], ['Bamboozy', 'Бамбузи'],
+  ['Yeti', 'Йети'], ['Pruddy', 'Прудди'], ['Malyuk', 'Малюк'], ['Grass', 'Грасс'], ['Ermak', 'Ермак'],
+  ['Chortoq', 'Чортоқ'], ['Rash', 'Раш', ['Rash Milk', 'Rashmilk']], ['Bonali', 'Бонали'], ['Yurtim', 'Юртим'],
+  ['Totli', 'Тотли'], ['Kopum', 'Копум'], ['Sadi', 'Сади'], ['Aprel', 'Апрель'], ['Marinova', 'Маринова'],
+  ['Viko', 'Вико'], ['Arna', 'Арна'], ['Dobroflot', 'Доброфлот'], ['Arko', 'Арко'], ['Flint', 'Флинт'],
+  ['Nuppi', 'Нуппи'], ['Gugu', 'Гугу'], ['Evy', 'Эви'], ['Esma', 'Эсма'], ['Duru', 'Дуру'], ['Skazka', 'Сказка'],
+  ['Limonhis', 'Лимонхис'], ['Ansor', 'Ансор'], ['Prelest', 'Прелесть'], ['Sladok', 'Сладок'], ['Isko', 'Иско'],
+  ['Gazzak', 'Газзак'], ['Sardor', 'Сардор'], ['Aynur', 'Айнур'], ['Baraka', 'Барака'], ['Bavi', 'Бави'],
+  ['Niso', 'Нисо'], ['Krut', 'Крут'], ["Shchedroye leto", 'Щедрое лето', ['Щедрое', 'Шедрое лето']],
+  ['Lurpak', 'Лурпак'], ['Kremlovskiy', 'Кремлёвский', ['Кремлевский']], ['Lazer', 'Лазер'],
 ];
 
 export const BUILTIN_BRANDS: BrandEntry[] = BRAND_ROWS.map(([latin, cyrillic, aliases]) => ({ latin, cyrillic, aliases }));

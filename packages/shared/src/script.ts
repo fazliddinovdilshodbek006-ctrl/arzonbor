@@ -298,6 +298,7 @@ const UNIT_ALIASES: Record<string, keyof typeof UNIT_FORMS> = {
   l: 'l', lt: 'l', ltr: 'l', litr: 'l', 'л': 'l', 'литр': 'l',
   dona: 'dona', 'дона': 'dona', sht: 'dona', 'шт': 'dona',
   // Uzbek "-li" forms after a number: "1 kgli", "10 donali"
+  tali: 'dona', 'тали': 'dona', talik: 'dona', 'талик': 'dona',
   kgli: 'kg', 'кгли': 'kg', grli: 'g', 'грли': 'g', litrli: 'l', 'литрли': 'l', donali: 'dona', 'донали': 'dona',
 };
 

@@ -9,7 +9,8 @@ const cases: Array<[string, { uz?: string | null; cyr?: string | null; ru?: stri
   // the owner's examples: brand stays, product words are translated
   ['Масло сливочное 7 Утра 82,5% 200 г', { uz: "Sariyog' 7 Utra 82,5% 200 g", cyr: 'Сариёғ 7 Утра 82,5% 200 г', brand: '7 Utra' }],
   ['Samara osh tuzi', { uz: 'Samara osh tuzi', cyr: 'Самара ош тузи', ru: 'Самара поваренная соль', brand: 'Samara' }],
-  ['Pishloq Gollandiya 200 g', { ru: 'Сыр Голландия 200 г' }],
+  // a name that isn't in the brand list stays as written in the Russian name
+  ['Pishloq Gollandiya 200 g', { ru: 'Сыр Gollandiya 200 г' }],
   // Russian adjective after the noun → before it in Uzbek
   ['Сыр плавленый President 400 g', { uz: 'Eritilgan pishloq President 400 g', ru: 'Сыр плавленый Президент 400 г', brand: 'President' }],
   ['Сок яблочный 1 л', { uz: 'Olmali sharbat 1 L', ru: 'Сок яблочный 1 л' }],
@@ -27,6 +28,13 @@ const cases: Array<[string, { uz?: string | null; cyr?: string | null; ru?: stri
   ['Guruch Lazer 1 kg', { ru: 'Рис Лазер 1 кг' }],
   ['Рис Лазер 1кг', { uz: 'Guruch Lazer 1 kg' }],
   ['Tuxum 10 ta', { ru: 'Яйца 10 шт' }],
+  // fixes found in the sample
+  ['Сосиска варёная Ro\'zmetov 400 g', { uz: "Qaynatilgan sosiska Ro'zmetov 400 g", ru: 'Сосиска варёная Рузметов 400 г' }],
+  ['Уксус яблочный 6% с/б 250 ml', { uz: 'Olmali sirka 6% s/b 250 ml' }],
+  ['Ermak кора без соли 150 g', { uz: 'Ermak kora tuzsiz 150 g' }],
+  ["Кўк чой лимон ва асал таъмли пэт бутилка 0,5 L", { ru: 'Зеленый чай со вкусом лимона и меда пэт бутылка 0,5 л' }],
+  ['Ovsyaniy Pechenye 5 zlakov', { ru: null }],
+  ['Чай Curtis Earl grey 25 пакетиков', { ru: 'Чай Кертис Earl grey 25 пакетиков' }],
   // nothing is guessed: unknown or ambiguous words stop the translation
   ['Масло 1 л', { uz: null }],
   ['Печенье с непонятным словом', { uz: null }],
