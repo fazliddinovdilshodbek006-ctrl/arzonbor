@@ -8,6 +8,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildProductNameForms } from '../src/script.js';
+import { translateProductName } from '../src/translate.js';
 import {
   buildSearchKey,
   correctToken,
@@ -70,12 +71,20 @@ const CATALOGUE: Item[] = [
   { id: 'qaymoq', name: 'Қаймоқ 20% 400 г', extra: 'сметана' },
   { id: 'mosh', name: 'Mosh 1 kg' },
   { id: 'unitaz', name: 'Unitaz tozalagich Domestos 1 L' },
+  // no search words from the import: found in the other language only through the dictionary
+  { id: 'butter-plain', name: "Sariyog' Lactel 82,5% 400 g" },
+  { id: 'cheese-ru-plain', name: 'Сыр плавленый Hochland 200 г' },
+  { id: 'juice-ru-plain', name: 'Сок яблочный Bliss 1 л' },
+  { id: 'tea-uz-plain', name: "Ko'k choy Ahmad 100 g" },
 ];
 
 /** Same fields and search key as apps/api/src/names/pipeline.ts. */
 const PREPARED = CATALOGUE.map((p) => {
   const forms = buildProductNameForms(p.name);
-  return { ...p, searchKey: buildSearchKey([forms.nameLatin, p.name, forms.nameCyrillic, null, null, p.extra ?? '']) };
+  const tr = translateProductName(p.name);
+  const lat = tr.uzLatin ?? forms.nameLatin;
+  const cyr = tr.uzCyrillic ?? forms.nameCyrillic;
+  return { ...p, searchKey: buildSearchKey([lat, p.name, cyr, tr.ru, null, p.extra ?? '', tr.searchWords.join(' ')]) };
 });
 
 const VOCABULARY = new Map<string, number>();
@@ -196,6 +205,17 @@ const CASES: Array<[string, string[], string[]?]> = [
   ['йогурт', ['yogurt-lat', 'yogurt-ru']],
   ['сметана', ['qaymoq']],
   ['огурцы', ['bodring']],
+  ['масло', ['butter-plain']],
+  ['сливочное масло', ['butter-plain']],
+  ['pishloq', ['cheese-ru-plain']],
+  ['пишлоқ', ['cheese-ru-plain']],
+  ['sharbat', ['juice-ru-plain']],
+  ['olma sharbati', ['juice-ru-plain']],
+  ['зеленый чай', ['tea-uz-plain']],
+  ['чай', ['tea-uz-plain']],
+  ['lactel', ['butter-plain']],
+  ['лактель', ['butter-plain']],
+  ['хохланд', ['cheese-ru-plain']],
   // ── apostrophe variants ──
   ['o‘simlik yog‘i', ['yog-lat', 'yog-cyr']],
   ['oʻsimlik yogʻi', ['yog-lat', 'yog-cyr']],

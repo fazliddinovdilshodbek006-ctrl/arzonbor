@@ -102,12 +102,49 @@ model Product {
   sizeUnit      String?
   // NAMES_VERSION the forms were built with; older rows are rebuilt automatically.
   namesVersion  Int        @default(0)
+  // Brand found by the dictionary (its Latin form), e.g. "Yashkino".
+  brand         String?
+  // true once a person wrote the Russian name (or it existed before the
+  // automatic translation): the pipeline never overwrites it.
+  nameRuLocked  Boolean    @default(false)
+  // Words the dictionary doesn't know yet, "missing_ru:слово|missing_uz:so'z".
+  translationIssues String   @default("")
   prices        Price[]
   cartItems     CartItem[]
   createdAt     DateTime   @default(now())
 
   @@index([needsReview])
   @@index([namesVersion])
+}
+
+/// Russian ↔ Uzbek dictionary entries added or changed by the owner (on top of
+/// the built-in list in packages/shared/src/glossary.ts). status "disabled"
+/// switches a built-in entry off.
+model GlossaryTerm {
+  id        String   @id @default(cuid())
+  ru        String   @unique
+  uz        String
+  gender    String?
+  isAdj     Boolean  @default(false)
+  gen       String?
+  ins       String?
+  uzAlt     String   @default("")
+  status    String   @default("approved")
+  source    String   @default("owner")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+/// Brands added by the owner (on top of the built-in list). status
+/// "rejected" = not a brand, don't suggest it again (and switch off a
+/// built-in one with the same name).
+model Brand {
+  id        String   @id @default(cuid())
+  latin     String   @unique
+  cyrillic  String
+  aliases   String   @default("")
+  status    String   @default("approved")
+  createdAt DateTime @default(now())
 }
 
 /// Words the Latin ↔ Cyrillic rules get wrong, added by the owner in the

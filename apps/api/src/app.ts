@@ -8,6 +8,7 @@ import { registerCartRoutes } from './routes/cart.js';
 import { registerAuthRoutes } from './routes/auth.js';
 import { registerStatsRoutes } from './routes/stats.js';
 import { registerTelegramRoutes } from './routes/telegram.js';
+import { registerDictionaryRoutes } from './routes/dictionary.js';
 import { registerRateLimit } from './auth/rateLimit.js';
 
 export async function buildApp() {
@@ -26,6 +27,7 @@ export async function buildApp() {
   await registerAuthRoutes(app);
   await registerStatsRoutes(app);
   await registerTelegramRoutes(app);
+  await registerDictionaryRoutes(app);
 
   return app;
 }

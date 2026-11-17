@@ -9,11 +9,12 @@ import { api, type NameExceptionDto, type NameReviewItem } from '../api.js';
  */
 
 const PAGE = 50;
-const REASON_ORDER: ReviewReason[] = ['roundtrip', 'ts_ambiguous', 'unknown_letters', 'mixed_language', 'russian'];
+const REASON_ORDER: ReviewReason[] = ['translation_missing', 'ambiguous_term', 'roundtrip', 'ts_ambiguous', 'unknown_letters', 'mixed_language', 'russian'];
 
 function ReviewRow({ item, onDone }: { item: NameReviewItem; onDone: (id: string) => void }) {
   const [latin, setLatin] = useState(item.nameLatin ?? item.name);
   const [cyrillic, setCyrillic] = useState(item.nameCyrillic ?? '');
+  const [ru, setRu] = useState(item.nameRu ?? '');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 
@@ -21,7 +22,8 @@ function ReviewRow({ item, onDone }: { item: NameReviewItem; onDone: (id: string
     setSaving(true);
     setError('');
     try {
-      const patch: { nameLatin?: string; nameCyrillic?: string; approve?: boolean } = { approve: true };
+      const patch: { nameLatin?: string; nameCyrillic?: string; nameRu?: string | null; approve?: boolean } = { approve: true };
+      if (ru.trim() !== (item.nameRu ?? '')) patch.nameRu = ru.trim() || null;
       if (latin !== item.nameLatin) patch.nameLatin = latin;
       if (cyrillic !== item.nameCyrillic) patch.nameCyrillic = cyrillic;
       await api.saveProductNames(item.id, patch);
@@ -43,6 +45,17 @@ function ReviewRow({ item, onDone }: { item: NameReviewItem; onDone: (id: string
             .map((r) => REVIEW_REASON_LABELS[r as ReviewReason] ?? r)
             .join(' · ')}
         </div>
+        {item.translationIssues && (
+          <div style={{ fontSize: 11, color: '#B87A0E', marginTop: 2 }}>
+            Lug'atda yo'q:{' '}
+            {item.translationIssues
+              .split('|')
+              .filter((x) => x.startsWith('missing_ru') || x.startsWith('ambiguous'))
+              .map((x) => x.split(':').slice(1).join(':'))
+              .join(', ')}{' '}
+            — <a href="/dictionary">lug'atga qo'shing</a>, shu so'z bor hamma nom birdan to'g'rilanadi
+          </div>
+        )}
       </td>
       <td>
         <input className="input" style={{ padding: '4px 8px', fontSize: 12, width: 260 }} value={latin} onChange={(e) => setLatin(e.target.value)} />
@@ -52,6 +65,9 @@ function ReviewRow({ item, onDone }: { item: NameReviewItem; onDone: (id: string
       </td>
       <td>
         <input className="input" style={{ padding: '4px 8px', fontSize: 12, width: 260 }} value={cyrillic} onChange={(e) => setCyrillic(e.target.value)} />
+      </td>
+      <td>
+        <input className="input" style={{ padding: '4px 8px', fontSize: 12, width: 220 }} placeholder="ruscha nomi" value={ru} onChange={(e) => setRu(e.target.value)} />
       </td>
       <td>
         <button className="btn btn-primary" style={{ padding: '6px 12px', fontSize: 12 }} onClick={save} disabled={saving || !latin.trim() || !cyrillic.trim()}>
@@ -220,6 +236,7 @@ export function NameReview() {
               <th>Do'kondagi asl nom</th>
               <th>Lotin</th>
               <th>Kirill</th>
+              <th>Ruscha</th>
               <th />
             </tr>
           </thead>

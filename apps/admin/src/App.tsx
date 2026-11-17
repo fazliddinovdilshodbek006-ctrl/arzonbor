@@ -7,6 +7,7 @@ import { Stores } from './pages/Stores.js';
 import { Catalog } from './pages/Catalog.js';
 import { PriceMatrix } from './pages/PriceMatrix.js';
 import { NameReview } from './pages/NameReview.js';
+import { Dictionary } from './pages/Dictionary.js';
 
 function ProtectedLayout({ children }: { children: React.ReactNode }) {
   const { isAuthenticated } = useAdminAuth();
@@ -28,6 +29,7 @@ function AppRoutes() {
       <Route path="/catalog" element={<ProtectedLayout><Catalog /></ProtectedLayout>} />
       <Route path="/prices" element={<ProtectedLayout><PriceMatrix /></ProtectedLayout>} />
       <Route path="/names" element={<ProtectedLayout><NameReview /></ProtectedLayout>} />
+      <Route path="/dictionary" element={<ProtectedLayout><Dictionary /></ProtectedLayout>} />
     </Routes>
   );
 }

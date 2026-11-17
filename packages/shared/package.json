@@ -7,7 +7,7 @@
   "types": "./src/index.ts",
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "tsx --test test/script.test.ts test/search.test.ts"
+    "test": "tsx --test test/script.test.ts test/search.test.ts test/translate.test.ts"
   },
   "devDependencies": {
     "typescript": "^5.5.4",

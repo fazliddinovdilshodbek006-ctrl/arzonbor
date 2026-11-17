@@ -6,7 +6,7 @@ import { prisma } from '../db.js';
 import { isAdminRequest, requireAdmin } from '../auth/middleware.js';
 import { databasePriceSource } from '../pricing/priceSource.js';
 import { translateProductName } from '../ai/translateProductName.js';
-import { computeNameFields, loadExceptions, rebuildAllNames, refreshOutdatedNames, searchKeyFor } from '../names/pipeline.js';
+import { computeNameFields, loadNameContext, rebuildAllNames, refreshOutdatedNames } from '../names/pipeline.js';
 
 /** Shapes a product (with its prices loaded) for the apps. Only in-stock prices count. */
 function toProductDto(product: Product & { prices: Price[] }) {
@@ -47,7 +47,7 @@ async function getVocabulary(): Promise<Map<string, number>> {
   vocabulary = { words, at: Date.now() };
   return words;
 }
-const forgetVocabulary = () => {
+export const forgetVocabulary = () => {
   vocabulary = null;
 };
 
@@ -98,7 +98,8 @@ async function findProducts(tokens: string[]) {
 
 const REVIEW_SELECT = {
   id: true, name: true, nameOriginal: true, nameLatin: true, nameCyrillic: true, nameLanguage: true,
-  reviewReasons: true, imageUrl: true, category: true, nameLocked: true,
+  reviewReasons: true, imageUrl: true, category: true, nameLocked: true, nameRu: true, brand: true,
+  translationIssues: true,
 } as const;
 
 const CATEGORY_IDS = new Set<string>(PRODUCT_CATEGORIES.map((c) => c.id));
@@ -207,9 +208,10 @@ export async function registerProductRoutes(app: FastifyInstance) {
           nameLatin: null,
           nameCyrillic: null,
           nameLocked: false,
+          nameRuLocked: false,
           needsReview: false,
         },
-        await loadExceptions(),
+        await loadNameContext(),
       );
       const product = await prisma.product.create({
         data: {
@@ -218,7 +220,6 @@ export async function registerProductRoutes(app: FastifyInstance) {
           imageUrl,
           isApproximate: isApproximate ?? false,
           category: category ?? guessProductCategory(name),
-          nameRu: translation?.ru ?? null,
           nameEn: translation?.en ?? null,
           ...names,
         },
@@ -256,7 +257,8 @@ export async function registerProductRoutes(app: FastifyInstance) {
       where: { id: req.params.id },
       data: {
         ...(category !== undefined ? { category } : {}),
-        ...(nameRu !== undefined ? { nameRu } : {}),
+        // a Russian name typed by a person is kept; clearing it lets the dictionary fill it again
+        ...(nameRu !== undefined ? { nameRu: nameRu?.trim() || null, nameRuLocked: !!nameRu?.trim() } : {}),
         ...(nameEn !== undefined ? { nameEn } : {}),
         ...(nameLatin !== undefined ? { nameLatin: nameLatin.trim() } : {}),
         ...(nameCyrillic !== undefined ? { nameCyrillic: nameCyrillic.trim() } : {}),
@@ -265,7 +267,15 @@ export async function registerProductRoutes(app: FastifyInstance) {
     });
     if (touchesNames || nameRu !== undefined || nameEn !== undefined) {
       forgetVocabulary();
-      return prisma.product.update({ where: { id: product.id }, data: { searchKey: searchKeyFor(product) } });
+      const fields = computeNameFields(product, await loadNameContext());
+      return prisma.product.update({
+        where: { id: product.id },
+        data: {
+          searchKey: fields.searchKey,
+          ...(product.nameRuLocked ? {} : { nameRu: fields.nameRu }),
+          ...(product.nameLocked ? {} : { needsReview: fields.needsReview, reviewReasons: fields.reviewReasons }),
+        },
+      });
     }
     return product;
   });
@@ -359,7 +369,8 @@ export async function registerProductRoutes(app: FastifyInstance) {
           data: {
             nameRu: translation.ru,
             nameEn: translation.en,
-            searchKey: searchKeyFor({ ...product, nameRu: translation.ru, nameEn: translation.en }),
+            // the name step rebuilds the search key (with dictionary words) on the next search
+            namesVersion: 0,
           },
         });
         translated += 1;
