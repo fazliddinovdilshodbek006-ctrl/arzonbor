@@ -1053,3 +1053,57 @@ Asosan mahalliy, tarozida (kg) sotiladigan yoki qadog'i internetda yo'q mahsulot
 - Milka Yogurt 1.5% (zl_22395) — Milka (mahalliy sut brendi) yogurti topilmadi
 - Tvorog domashniy 9% 0.45 kg (zl_22638) — Domashniy tvorog 9% 0,45 kg — o'z qadog'i topilmadi
 - Domashniy tvorog 350 g (zl_22946) — Brendsiz shaffof idishdagi tvorog rasmi topilmadi
+
+## Non va meva-sabzavot (52)
+- 7 Days (zl_18904) — brendli/do'kon noni — o'z rasmi topilmadi
+- Ajr bakery konteyner (zl_22609) — brendli/do'kon noni — o'z rasmi topilmadi
+- Ali Non (zl_16365) — brendli/do'kon noni — o'z rasmi topilmadi
+- Anzur (zl_21894) — brendli/do'kon noni — o'z rasmi topilmadi
+- Aydin baton (zl_22430) — brendli/do'kon noni — o'z rasmi topilmadi
+- Aydin bulochka (zl_22429) — brendli/do'kon noni — o'z rasmi topilmadi
+- Baker house desert (zl_22549) — brendli/do'kon noni — o'z rasmi topilmadi
+- Baker house italianski 250 g (zl_22552) — brendli/do'kon noni — o'z rasmi topilmadi
+- Baker house kovis (zl_22550) — brendli/do'kon noni — o'z rasmi topilmadi
+- Baker house pirog 350 g (zl_22551) — brendli/do'kon noni — o'z rasmi topilmadi
+- Bez Sahar royal bread (zl_16142) — brendli/do'kon noni — o'z rasmi topilmadi
+- Big sendwich (zl_22500) — brendli/do'kon noni — o'z rasmi topilmadi
+- Biosh qoranon (zl_22382) — brendli/do'kon noni — o'z rasmi topilmadi
+- Bulichka kg (zl_21308) — brendli/do'kon noni — o'z rasmi topilmadi
+- Dr.Korner (zl_20440) — brendli/do'kon noni — o'z rasmi topilmadi
+- Fazo non 1 tasi (zl_16803) — brendli/do'kon noni — o'z rasmi topilmadi
+- Ixlosmand bulichka tvorogli (zl_14427) — brendli/do'kon noni — o'z rasmi topilmadi
+- Ixlosmand sariyog'li (zl_21691) — brendli/do'kon noni — o'z rasmi topilmadi
+- Kepakli bulka anzur (zl_21911) — brendli/do'kon noni — o'z rasmi topilmadi
+- Kepakli non Benazir (zl_21383) — brendli/do'kon noni — o'z rasmi topilmadi
+- Kepakli non patir anzur (zl_16857) — brendli/do'kon noni — o'z rasmi topilmadi
+- Kulchatoy (zl_21233) — brendli/do'kon noni — o'z rasmi topilmadi
+- Massimo Kruassan Chocolate X6 dona (zl_21170) — brendli/do'kon noni — o'z rasmi topilmadi
+- Maximus круассаны (zl_20406) — brendli/do'kon noni — o'z rasmi topilmadi
+- Oliy Nemat Lavash Tonkiy 5 dona (zl_21568) — brendli/do'kon noni — o'z rasmi topilmadi
+- Olmali bulochka (zl_22684) — brendli/do'kon noni — o'z rasmi topilmadi
+- Piyozli non (zl_22517) — brendli/do'kon noni — o'z rasmi topilmadi
+- Prezdentiskiy royal bread (zl_15963) — brendli/do'kon noni — o'z rasmi topilmadi
+- Qora non Hilol (zl_15393) — brendli/do'kon noni — o'z rasmi topilmadi
+- Quddus Ponchik (zl_22027) — brendli/do'kon noni — o'z rasmi topilmadi
+- Rayxon bulochka (zl_22962) — brendli/do'kon noni — o'z rasmi topilmadi
+- Rayxon bulochka kichik (zl_22963) — brendli/do'kon noni — o'z rasmi topilmadi
+- Reyxon (zl_21719) — brendli/do'kon noni — o'z rasmi topilmadi
+- Saryog'li non anzur (zl_21720) — brendli/do'kon noni — o'z rasmi topilmadi
+- Smayl kruassan (zl_21687) — brendli/do'kon noni — o'z rasmi topilmadi
+- Sutli Non (zl_21555) — brendli/do'kon noni — o'z rasmi topilmadi
+- Suv non (zl_21525) — brendli/do'kon noni — o'z rasmi topilmadi
+- Toster Benazir (zl_21384) — brendli/do'kon noni — o'z rasmi topilmadi
+- Toster royal bread (zl_18798) — brendli/do'kon noni — o'z rasmi topilmadi
+- Uy non al (zl_20003) — brendli/do'kon noni — o'z rasmi topilmadi
+- YJF Best булочки со сгущённым молоком 300 g (zl_15103) — brendli/do'kon noni — o'z rasmi topilmadi
+- YJF best (zl_21878) — brendli/do'kon noni — o'z rasmi topilmadi
+- Yjf best toster (zl_22018) — brendli/do'kon noni — o'z rasmi topilmadi
+- Yulduz Kruassan (zl_21910) — brendli/do'kon noni — o'z rasmi topilmadi
+- Баранки с маком Bulochka 20 dona (zl_22587) — brendli/do'kon noni — o'z rasmi topilmadi
+- Булочки с заварным кремом YJF Best 250 g (zl_15104) — brendli/do'kon noni — o'z rasmi topilmadi
+- Круассан пачка кетлер (zl_22597) — brendli/do'kon noni — o'z rasmi topilmadi
+- Хлебный Спас, нонли спас фруктоза 250 g (zl_18434) — brendli/do'kon noni — o'z rasmi topilmadi
+- Шорек нан (zl_21372) — brendli/do'kon noni — o'z rasmi topilmadi
+- 5 Yulduz (zl_21688) — toza rasm topilmadi yoki nimaligi aniq emas
+- Alif арбуз 1 штук (zl_20399) — toza rasm topilmadi yoki nimaligi aniq emas
+- Qandil olma (zl_22156) — toza rasm topilmadi yoki nimaligi aniq emas

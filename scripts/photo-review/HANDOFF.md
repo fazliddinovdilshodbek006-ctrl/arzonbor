@@ -108,3 +108,6 @@ Ko'rib chiqish sahifasi (artifakt): https://claude.ai/artifact/R3eBpnpfjKWZJjAfT
 - 30 tasi sahifadan olindi (fixa2 R ro'yxati) va topilmadi.md "Qayta ishlashdan (2026-11-17)" bo'limiga yozildi.
 - QOIDA (foydalanuvchi): brendli mahsulotga boshqa brend yoki brendsiz umumiy rasm QO'YILMAYDI; brendsiz "domashniy" mahsulotga mumkin.
   Hajm/foiz farq qilsa — rasmdagi yozuvni tahrirlash shart. Bir umumiy rasmni ko'p mahsulotga ishlatmaslik.
+
+## Non + meva-sabzavot (2026-11-17 kechqurun)
+- +38 karta (versiya 1794926672-37da). Brendli nonlar (Anzur, Benazir, YJF, Royal Bread, Aydin, Ixlosmand...) — umumiy rasm qo'yilmadi, ro'yxatda.
