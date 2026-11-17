@@ -94,3 +94,7 @@ Ko'rib chiqish sahifasi (artifakt): https://claude.ai/artifact/R3eBpnpfjKWZJjAfT
 
 ## Go'sht-kolbasa (2026-11-17)
 - 121 tadan 38 karta (versiya 1794895550-21ef). Qolganlari ro'yxatlarda.
+
+## Sut-tuxum + Go'sht 2-qidiruv (2026-11-17 11:25)
+- +83 karta (versiya 1794896781-ff4b): brendsiz mahsulotlarga oddiy rasm, Rash Milk smetana rasmi minim.uz (dizayn agentligi) renderlaridan rang bo'yicha kesildi.
+- Foydalanuvchi: U AYTMAGUNCHA PR OCHILMAYDI (PR #33 ham kutmoqda).
