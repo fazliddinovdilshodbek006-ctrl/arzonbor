@@ -33,6 +33,9 @@ export function normalizeSearchText(text: string): string {
     .replace(/([a-z])\1+/g, '$1') // raffaello / rafaello, kassa / kasa
     .replace(/[^a-z0-9]+/g, ' ')
     .replace(/(\d)\s+(?=[a-z])/g, '$1') // "500 g" → "500g", "1 l" → "1l"
+    .replace(/(\d)(?:gramm|gram|gr)\b/g, '$1g') // 200 gr / 200 гр / 200g are the same
+    .replace(/(\d)(?:litr|ltr|lt)\b/g, '$1l')
+    .replace(/(\d)(?:sht|ta)\b/g, '$1dona')
     .trim();
   return s;
 }

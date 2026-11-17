@@ -75,7 +75,7 @@ export const BUILTIN_EXCEPTIONS: ReadonlyArray<readonly [string, string]> = [
   ['vitsin', 'вицин'], ['ofitsiant', 'официант'], ['ofitsial', 'официал'],
   // Russian loanwords with ь before е/ю/ё
   ['pechenye', 'печенье'], ['varenye', 'варенье'], ['kompyuter', 'компьютер'],
-  ['bulyon', 'бульон'], ['kalyan', 'кальян'], ['medalyon', 'медальон'], ['konyak', 'коньяк'],
+  ['yogurt', 'йогурт'], ['yod', 'йод'], ['bulyon', 'бульон'], ['kalyan', 'кальян'], ['medalyon', 'медальон'], ['konyak', 'коньяк'],
   // ъ before е
   ['obyekt', 'объект'], ['subyekt', 'субъект'], ['podyezd', 'подъезд'], ['syezd', 'съезд'],
   // s + h without the apostrophe
