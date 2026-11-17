@@ -377,6 +377,16 @@ function isUnitAfterNumber(tokens: Token[], i: number): keyof typeof UNIT_FORMS 
   return unitOf(tokens[i].text);
 }
 
+// English packaging words that turn up lowercase next to Cyrillic text
+// ("big size eco towels"); in such names they stay in Latin.
+const ENGLISH_WORDS = new Set(
+  ('big size eco layer layers pro extra classic fresh milk milky light soft ultra max mini plus gold premium natural original ' +
+    'family pack sport active kids baby men women care clean power double super hot chicken seafood cheese strawberry cherry ' +
+    'lemon orange apple mint cool ice cream chocolate coffee tea black green white red blue sweet spicy towels towel paper ' +
+    'roll rolls tissue wet wipes hair shampoo shower gel body face hand and with for the of in on by new day night zero sugar free')
+    .split(' '),
+);
+
 function render(tokens: Token[], target: 'lat' | 'cyr', idx: ExceptionIndex): string {
   // In a name that already has Cyrillic words, capitalised Latin words are
   // almost always brands (Snickers, President, Alpro): keep them as written
@@ -396,7 +406,9 @@ function render(tokens: Token[], target: 'lat' | 'cyr', idx: ExceptionIndex): st
     }
     const isCyr = CYR.test(t.text);
     if (target === 'lat') out += isCyr ? cyrillicWordToLatin(t.text, idx) : t.text;
-    else if (isCyr || isForeignLatinWord(t.text) || (hasCyrillicWords && /^[A-Z]/.test(t.text))) out += t.text;
+    else if (isCyr || isForeignLatinWord(t.text) || (hasCyrillicWords && (/^[A-Z]/.test(t.text) || ENGLISH_WORDS.has(t.text.toLowerCase())))) {
+      out += t.text;
+    }
     else out += latinWordToCyrillic(t.text, idx);
   }
   return out.replace(/\s+/g, ' ').trim();
