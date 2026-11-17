@@ -17,7 +17,8 @@
  * owner adds in the admin panel.
  */
 
-export const NAMES_VERSION = 1;
+// Raise when the rules or the built-in dictionary change: every product is rebuilt automatically.
+export const NAMES_VERSION = 2;
 
 const APOSTROPHES = /[‘’ʻʼ`´′‛]/g;
 
@@ -482,7 +483,11 @@ export type ReviewReason =
   /** Letters outside Uzbek/Russian alphabets (ş, ü, ң …). */
   | 'unknown_letters'
   /** Converting there and back changes the word — the rules disagree with themselves. */
-  | 'roundtrip';
+  | 'roundtrip'
+  /** Russian words the dictionary doesn't know yet — the Uzbek name can't be made. */
+  | 'translation_missing'
+  /** A Russian word with several meanings ("масло": yog' or sariyog'). */
+  | 'ambiguous_term';
 
 export interface ProductNameForms {
   nameLatin: string;
@@ -532,6 +537,8 @@ export const REVIEW_REASON_LABELS: Record<ReviewReason, string> = {
   ts_ambiguous: '"ts" — ц yoki тс?',
   unknown_letters: "Begona harflar (ş, ü, ң …)",
   roundtrip: "Lotin ↔ kirill o'girishda farq chiqdi",
+  translation_missing: "Tarjima uchun lug'atda so'z yetishmaydi",
+  ambiguous_term: "Ko'p ma'noli so'z (masalan \"масло\")",
 };
 
 /** One word in Uzbek Cyrillic (no name context: brands are not kept in Latin). */

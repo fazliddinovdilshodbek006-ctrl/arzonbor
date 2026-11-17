@@ -1,4 +1,4 @@
-import type { DashboardStatsDto, ProductCategoryId, ProductWithFromPriceDto } from '@arzonbor/shared';
+import type { BrandEntry, DashboardStatsDto, GlossaryEntry, ProductCategoryId, ProductWithFromPriceDto } from '@arzonbor/shared';
 
 const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:4000';
 const TOKEN_KEY = 'arzonbor_admin_token';
@@ -60,7 +60,48 @@ export interface NameReviewItem {
   reviewReasons: string;
   imageUrl: string | null;
   category: ProductCategoryId;
+  nameRu: string | null;
+  brand: string | null;
+  translationIssues: string;
 }
+
+export interface GlossaryTermDto {
+  id: string;
+  ru: string;
+  uz: string;
+  gender: string | null;
+  isAdj: boolean;
+  gen: string | null;
+  ins: string | null;
+  uzAlt: string;
+  status: string;
+}
+
+export interface BrandDto {
+  id: string;
+  latin: string;
+  cyrillic: string;
+  aliases: string;
+  status: string;
+}
+
+export interface MissingWordDto {
+  word: string;
+  reason: 'missing_ru' | 'missing_uz' | 'ambiguous' | 'no_case_form';
+  count: number;
+  examples: string[];
+}
+
+export interface AiSuggestionDto {
+  word: string;
+  ru: string;
+  uz: string;
+  isAdjective: boolean;
+  gender: 'm' | 'f' | 'n' | 'p' | null;
+  isBrandOrName: boolean;
+}
+
+export type TermInput = { ru: string; uz: string; gender?: string | null; isAdj?: boolean; gen?: string | null; ins?: string | null; uzAlt?: string; status?: string };
 
 export interface NameExceptionDto {
   id: string;
@@ -104,13 +145,24 @@ export const api = {
     );
     return request<{ total: number; counts: Record<string, number>; items: NameReviewItem[] }>(`/products/review?${qs}`);
   },
-  saveProductNames: (id: string, patch: { nameLatin?: string; nameCyrillic?: string; approve?: boolean }) =>
+  saveProductNames: (id: string, patch: { nameLatin?: string; nameCyrillic?: string; nameRu?: string | null; approve?: boolean }) =>
     request<unknown>(`/products/${id}`, { method: 'PATCH', body: JSON.stringify(patch) }),
   rebuildNames: () => request<{ updated: number }>('/products/rebuild-names', { method: 'POST' }),
   getNameExceptions: () => request<NameExceptionDto[]>('/name-exceptions'),
   addNameException: (latin: string, cyrillic: string) =>
     request<{ updated: number }>('/name-exceptions', { method: 'POST', body: JSON.stringify({ latin, cyrillic }) }),
   deleteNameException: (id: string) => request<{ updated: number }>(`/name-exceptions/${id}`, { method: 'DELETE' }),
+  getTerms: () => request<{ builtin: GlossaryEntry[]; owner: GlossaryTermDto[] }>('/dictionary/terms'),
+  saveTerm: (term: TermInput) => request<{ updated: number }>('/dictionary/terms', { method: 'POST', body: JSON.stringify(term) }),
+  deleteTerm: (id: string) => request<{ updated: number }>(`/dictionary/terms/${id}`, { method: 'DELETE' }),
+  getMissingWords: () => request<MissingWordDto[]>('/dictionary/missing'),
+  aiSuggest: (words: Array<{ word: string; reason: string; example?: string }>) =>
+    request<AiSuggestionDto[]>('/dictionary/ai-suggest', { method: 'POST', body: JSON.stringify({ words }) }),
+  getBrands: () => request<{ builtin: BrandEntry[]; owner: BrandDto[] }>('/dictionary/brands'),
+  getBrandCandidates: () => request<Array<{ name: string; count: number; examples: string[] }>>('/dictionary/brand-candidates'),
+  saveBrand: (brand: { latin: string; cyrillic: string; aliases?: string; status?: string }) =>
+    request<{ updated: number }>('/dictionary/brands', { method: 'POST', body: JSON.stringify(brand) }),
+  deleteBrand: (id: string) => request<{ updated: number }>(`/dictionary/brands/${id}`, { method: 'DELETE' }),
   getProductPrices: (productId: string) =>
     request<{ storeId: string; storeName: string; amount: number }[]>(`/products/${productId}/prices`),
   putPriceMatrix: (entries: { productId: string; storeId: string; amount: number }[]) =>

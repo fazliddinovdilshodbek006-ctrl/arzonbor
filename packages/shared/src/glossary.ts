@@ -55,6 +55,7 @@ const ROWS: Row[] = [
   ['масло', "yog'|sariyog'", n],
   ['масло сливочное', "sariyog'", n],
   ['сливочное масло', "sariyog'", n],
+  ['масло слив', "sariyog'", n],
   ['масло растительное', "o'simlik yog'i", { g: 'n', uzAlt: ["yog'", "yog'i"] }],
   ['растительное масло', "o'simlik yog'i", n],
   ['масло подсолнечное', "kungaboqar yog'i", n],
