@@ -50,6 +50,24 @@ export interface AdminStoreDto {
   posIp: string | null;
 }
 
+export interface NameReviewItem {
+  id: string;
+  name: string;
+  nameOriginal: string | null;
+  nameLatin: string | null;
+  nameCyrillic: string | null;
+  nameLanguage: string | null;
+  reviewReasons: string;
+  imageUrl: string | null;
+  category: ProductCategoryId;
+}
+
+export interface NameExceptionDto {
+  id: string;
+  latin: string;
+  cyrillic: string;
+}
+
 export const api = {
   login: (email: string, password: string) =>
     request<{ token: string }>('/auth/admin', { method: 'POST', body: JSON.stringify({ email, password }) }),
@@ -78,6 +96,21 @@ export const api = {
     request<ProductWithFromPriceDto>(`/products/${id}`, { method: 'PATCH', body: JSON.stringify(patch) }),
   backfillProductTranslations: () =>
     request<{ total: number; translated: number; failed: number }>('/products/backfill-translations', { method: 'POST' }),
+  getNameReview: (params: { reason?: string; q?: string; skip?: number; take?: number }) => {
+    const qs = new URLSearchParams(
+      Object.entries(params)
+        .filter(([, v]) => v !== undefined && v !== '')
+        .map(([k, v]) => [k, String(v)]),
+    );
+    return request<{ total: number; counts: Record<string, number>; items: NameReviewItem[] }>(`/products/review?${qs}`);
+  },
+  saveProductNames: (id: string, patch: { nameLatin?: string; nameCyrillic?: string; approve?: boolean }) =>
+    request<unknown>(`/products/${id}`, { method: 'PATCH', body: JSON.stringify(patch) }),
+  rebuildNames: () => request<{ updated: number }>('/products/rebuild-names', { method: 'POST' }),
+  getNameExceptions: () => request<NameExceptionDto[]>('/name-exceptions'),
+  addNameException: (latin: string, cyrillic: string) =>
+    request<{ updated: number }>('/name-exceptions', { method: 'POST', body: JSON.stringify({ latin, cyrillic }) }),
+  deleteNameException: (id: string) => request<{ updated: number }>(`/name-exceptions/${id}`, { method: 'DELETE' }),
   getProductPrices: (productId: string) =>
     request<{ storeId: string; storeName: string; amount: number }[]>(`/products/${productId}/prices`),
   putPriceMatrix: (entries: { productId: string; storeId: string; amount: number }[]) =>
