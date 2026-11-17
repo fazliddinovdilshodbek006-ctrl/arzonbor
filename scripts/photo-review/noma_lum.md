@@ -268,3 +268,28 @@ Har biriga qisqa izoh kerak (nima ekani, brendi/ishlab chiqaruvchisi). Bo'limlar
 - Djidali серб наъматагидан тайёрланган ширин шиша бутилка 0,5 L (zl_22262) — Djidali brendi topilmadi
 - Gamma do'ro korolevskoe mango 100 ml (zl_19014) — sharbatmi yoki xushbo'y diffuzormi — aniq emas
 - Kampot 3 L (zl_22914) — uy kompoti, brendi noma'lum
+
+## Sut-tuxum (23)
+- Agro brbo 600 (zl_16256) — nima ekani yoki brendi aniq emas
+- Classic sir (zl_21522) — nima ekani yoki brendi aniq emas
+- Domashnie petroidet vishnaya 350 g (zl_22640) — nima ekani yoki brendi aniq emas
+- Domashniy petrodiet brusichnoe 350 g (zl_22639) — nima ekani yoki brendi aniq emas
+- Dumaloq шаклида (zl_21932) — nima ekani yoki brendi aniq emas
+- Emir Mazzarella (zl_21520) — nima ekani yoki brendi aniq emas
+- Koson sir (zl_21323) — nima ekani yoki brendi aniq emas
+- Lazzat sir (zl_21320) — nima ekani yoki brendi aniq emas
+- Omaf 0.35 (zl_22644) — nima ekani yoki brendi aniq emas
+- Sev Premium class cream fresh 150 g (zl_19530) — nima ekani yoki brendi aniq emas
+- Sir baraka 40% rm (zl_14391) — nima ekani yoki brendi aniq emas
+- Sir master (zl_21374) — nima ekani yoki brendi aniq emas
+- Tvaroli dumaloq (zl_21837) — nima ekani yoki brendi aniq emas
+- Vostochniy sir (zl_14506) — nima ekani yoki brendi aniq emas
+- Мили катик (zl_14778) — nima ekani yoki brendi aniq emas
+- Мили сопли 0,4 (zl_22406) — nima ekani yoki brendi aniq emas
+- Clivchni, 200 g (zl_14657) — nima ekani yoki brendi aniq emas
+- Donna tara 82% (zl_22944) — nima ekani yoki brendi aniq emas
+- Maselko (zl_20881) — nima ekani yoki brendi aniq emas
+- Shokalodnoe tara (zl_22945) — nima ekani yoki brendi aniq emas
+- Ukrainskiy 500 g (zl_19623) — nima ekani yoki brendi aniq emas
+- Zastoliya 200 g (zl_21228) — nima ekani yoki brendi aniq emas
+- Украинское 200 g (zl_21227) — nima ekani yoki brendi aniq emas
