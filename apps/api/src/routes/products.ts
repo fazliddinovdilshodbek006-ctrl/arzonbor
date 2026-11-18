@@ -1,7 +1,7 @@
 import type { FastifyInstance } from 'fastify';
 import type { Price, Product } from '@prisma/client';
 import { PRODUCT_CATEGORIES, type ProductCategoryId } from '@arzonbor/shared';
-import { correctToken, guessProductCategory, pickAlternatives, scoreSearchMatch, searchTokens, shouldHidePrefixOnlyMatches } from '@arzonbor/shared';
+import { correctToken, guessProductCategory, pickAlternatives, rankByType, scoreSearchMatch, searchTokens, shouldHidePrefixOnlyMatches } from '@arzonbor/shared';
 import { prisma } from '../db.js';
 import { isAdminRequest, requireAdmin } from '../auth/middleware.js';
 import { databasePriceSource } from '../pricing/priceSource.js';
@@ -82,11 +82,16 @@ async function findProducts(tokens: string[]) {
     scored = anywhere.map((p) => ({ p, score: { tier: 1 as const, inName: false } }));
   }
 
+  // The searched thing itself first (milk for "sut"), then products that
+  // only mention it (biscuits "sut ta'mli", smetana "Sadaf sut").
+  const typeRank = rankByType(scored.map((x) => x.p), tokens);
+
   return scored
-    .map(({ p, score }) => ({ dto: toProductDto(p), score }))
-    // closer match first, then found in the product's own name, then in stock, then A–Z
+    .map(({ p, score }) => ({ dto: toProductDto(p), score, type: typeRank.get(p) ?? 1 }))
+    // main match first, then closer match, then found in the product's own name, then in stock, then A–Z
     .sort(
       (a, b) =>
+        b.type - a.type ||
         b.score.tier - a.score.tier ||
         Number(b.score.inName) - Number(a.score.inName) ||
         Number(b.dto.inStock) - Number(a.dto.inStock) ||
