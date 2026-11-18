@@ -4,6 +4,7 @@ import type {
   ProductPriceDto,
   ProductWithFromPriceDto,
   RegionNode,
+  StoreDto,
 } from '@arzonbor/shared';
 
 const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:4000';
@@ -41,7 +42,17 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 
 export const api = {
   getRegions: () => request<RegionNode[]>('/regions'),
-  getProducts: () => request<ProductWithFromPriceDto[]>('/products'),
+  getStores: () => request<StoreDto[]>('/stores'),
+  getFeaturedProducts: () => request<ProductWithFromPriceDto[]>('/products?featured=1'),
+  getCategoryProducts: (category: string) =>
+    request<ProductWithFromPriceDto[]>(`/products?category=${encodeURIComponent(category)}`),
+  /** Products that could replace this one (not just the same department). */
+  getAlternatives: (productId: string) =>
+    request<ProductWithFromPriceDto[]>(`/products/${encodeURIComponent(productId)}/alternatives`),
+  getCategoryCounts: () => request<Record<string, number>>('/products/category-counts'),
+  /** Fresh data for specific products (e.g. what's in the cart). Deleted ones are simply missing. */
+  getProductsByIds: (ids: string[]) =>
+    request<ProductWithFromPriceDto[]>(`/products?ids=${ids.map(encodeURIComponent).join(',')}`),
   searchProducts: (q: string) => request<ProductWithFromPriceDto[]>(`/products/search?q=${encodeURIComponent(q)}`),
   getProductPrices: (productId: string) => request<ProductPriceDto[]>(`/products/${productId}/prices`),
   getCart: () => request<CartItemDto[]>('/cart'),
@@ -50,6 +61,7 @@ export const api = {
   removeFromCart: (productId: string) => request<void>(`/cart/${productId}`, { method: 'DELETE' }),
   authTelegram: (initData: string) =>
     request<AuthResponse>('/auth/telegram', { method: 'POST', body: JSON.stringify({ initData }) }),
-  authPhone: (phone: string, otp: string) =>
-    request<AuthResponse>('/auth/phone', { method: 'POST', body: JSON.stringify({ phone, otp }) }),
+  shareContact: (initData: string, contact: string | null) =>
+    request<AuthResponse>('/auth/phone/contact', { method: 'POST', body: JSON.stringify({ initData, contact }) }),
+  me: () => request<AuthResponse['user']>('/auth/me'),
 };

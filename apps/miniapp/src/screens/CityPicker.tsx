@@ -1,8 +1,12 @@
 import { useEffect, useState } from 'react';
-import { Check, ChevronDown, X } from 'lucide-react';
+import { Check, ChevronDown } from 'lucide-react';
 import type { RegionNode } from '@arzonbor/shared';
 import { api } from '../api.js';
-import { useTelegramBackButton } from '../telegram.js';
+import { useLanguage } from '../i18n/LanguageContext.js';
+import { Sheet } from '../components/Sheet.js';
+
+/** Regions ArzonBor currently covers. Add more here as stores are connected. */
+const ACTIVE_REGION_IDS = ['namangan-viloyati'];
 
 interface CityPickerProps {
   onClose: () => void;
@@ -15,13 +19,15 @@ function RegionRow({
   depth,
   selectedRegionId,
   onSelect,
+  initiallyExpanded = false,
 }: {
+  initiallyExpanded?: boolean;
   node: RegionNode;
   depth: number;
   selectedRegionId: string;
   onSelect: (region: { id: string; name: string }) => void;
 }) {
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(initiallyExpanded);
   const hasChildren = node.children.length > 0;
   const isSelected = node.id === selectedRegionId;
 
@@ -75,49 +81,34 @@ function RegionRow({
 
 export function CityPicker({ onClose, onSelect, selectedRegionId }: CityPickerProps) {
   const [regions, setRegions] = useState<RegionNode[]>([]);
+  const { t } = useLanguage();
 
   useEffect(() => {
-    api.getRegions().then(setRegions).catch(() => setRegions([]));
+    api.getRegions().then((all) => setRegions(all.filter((r) => ACTIVE_REGION_IDS.includes(r.id)))).catch(() => setRegions([]));
   }, []);
 
-  useTelegramBackButton(onClose, true);
-
   return (
-    <>
-      <div className="sheet-scrim" onClick={onClose} />
-      <div className="sheet">
-        <div style={{ width: 44, height: 5, background: '#E4E4E7', borderRadius: 3, margin: '0 auto 14px' }} />
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-          <h2 style={{ fontSize: 22, fontWeight: 900, margin: 0 }}>Shaharni tanlang</h2>
-          <button
-            onClick={onClose}
-            style={{ width: 30, height: 30, background: 'var(--color-border-alt)', border: 'none', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-          >
-            <X size={14} strokeWidth={2.4} />
-          </button>
-        </div>
-
-        <div
-          style={{
-            background: 'var(--color-primary-tint)',
-            borderRadius: 12,
-            padding: '12px 14px',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            marginBottom: 4,
-          }}
-        >
-          <span style={{ fontWeight: 900, color: 'var(--color-primary)' }}>O'zbekiston</span>
-          <Check size={16} color="var(--color-primary)" strokeWidth={3} />
-        </div>
-
-        <div style={{ paddingLeft: 14, display: 'flex', flexDirection: 'column', overflowY: 'auto', flex: 1 }}>
-          {regions.map((region) => (
-            <RegionRow key={region.id} node={region} depth={0} selectedRegionId={selectedRegionId} onSelect={onSelect} />
-          ))}
-        </div>
+    <Sheet title={t.cityPicker.title} onClose={onClose}>
+      <div
+        style={{
+          background: 'var(--color-primary-tint)',
+          borderRadius: 12,
+          padding: '12px 14px',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          marginBottom: 4,
+        }}
+      >
+        <span style={{ fontWeight: 900, color: 'var(--color-primary)' }}>{t.cityPicker.country}</span>
+        <Check size={16} color="var(--color-primary)" strokeWidth={3} />
       </div>
-    </>
+
+      <div style={{ paddingLeft: 14, display: 'flex', flexDirection: 'column', overflowY: 'auto', flex: 1 }}>
+        {regions.map((region) => (
+          <RegionRow key={region.id} node={region} depth={0} selectedRegionId={selectedRegionId} onSelect={onSelect} initiallyExpanded={regions.length === 1} />
+        ))}
+      </div>
+    </Sheet>
   );
 }

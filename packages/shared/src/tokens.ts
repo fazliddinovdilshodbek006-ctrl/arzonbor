@@ -1,7 +1,7 @@
 export const colors = {
-  primary: '#149E6B',
-  primaryHover: '#0F7C55',
-  primaryTint: '#E5F7EE',
+  primary: '#2F6B4F',
+  primaryHover: '#245740',
+  primaryTint: '#E8F1EC',
   ink: '#1B1D1F',
   mutedDark: '#585D62',
   muted: '#8A8F94',
@@ -15,6 +15,13 @@ export const colors = {
   borderStrong: '#D9DCDB',
   tabInactive: '#B7BBBE',
   danger: '#E5484D',
+  // Reserved for the cheapest price, the "Jami" total and discount emphasis
+  // ONLY — never a general UI color or a button. See the design handoff
+  // README's "Revision 5" section.
+  amber: '#F5B93C',
+  amberTint: '#FFEFD6',
+  amberTintSoft: '#FFF7EA',
+  onAmber: '#4A3200',
 } as const;
 
 export const radii = {

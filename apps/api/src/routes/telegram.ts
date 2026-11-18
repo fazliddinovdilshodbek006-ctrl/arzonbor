@@ -1,0 +1,34 @@
+import { timingSafeEqual } from 'node:crypto';
+import type { FastifyInstance } from 'fastify';
+import { env } from '../env.js';
+import { handleUpdate, type TelegramUpdate } from '../telegram/bot.js';
+
+const isProduction = process.env.NODE_ENV === 'production' || Boolean(process.env.VERCEL);
+
+function secretMatches(received: unknown): boolean {
+  if (typeof received !== 'string') return false;
+  const a = Buffer.from(received);
+  const b = Buffer.from(env.telegramWebhookSecret);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+
+export async function registerTelegramRoutes(app: FastifyInstance) {
+  app.post<{ Body: TelegramUpdate }>('/telegram/webhook', async (req, reply) => {
+    // Without the secret anyone could post a fake "Telegram update" here, e.g.
+    // a shared contact with someone else's phone number, and have it saved as
+    // confirmed. So in production the webhook only works when the secret is
+    // set (and registered with Telegram via `npm run set-webhook`).
+    if (!env.telegramWebhookSecret) {
+      if (isProduction) {
+        req.log.error('TELEGRAM_WEBHOOK_SECRET is not set — rejecting webhook call');
+        reply.code(503);
+        return { error: 'Webhook secret not configured' };
+      }
+    } else if (!secretMatches(req.headers['x-telegram-bot-api-secret-token'])) {
+      reply.code(401);
+      return { error: 'Invalid secret token' };
+    }
+    await handleUpdate(req.body);
+    return { ok: true };
+  });
+}

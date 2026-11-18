@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 /**
  * Minimal typing over the official Telegram WebApp JS SDK
@@ -32,6 +32,12 @@ interface TelegramLocationManager {
 interface TelegramWebApp {
   ready(): void;
   expand(): void;
+  version?: string;
+  /** Bot API 8.0+: true when the Mini App covers the whole screen. */
+  isFullscreen?: boolean;
+  exitFullscreen?(): void;
+  isVersionAtLeast?(version: string): boolean;
+  onEvent?(event: string, cb: () => void): void;
   initData: string;
   initDataUnsafe: { user?: TelegramWebAppUser };
   themeParams: TelegramThemeParams;
@@ -52,6 +58,8 @@ interface TelegramWebApp {
     disable(): void;
   };
   LocationManager?: TelegramLocationManager;
+  openLink?(url: string): void;
+  requestContact?(callback: (shared: boolean, response?: { status?: string; response?: string }) => void): void;
   HapticFeedback?: { impactOccurred(style: string): void };
 }
 
@@ -70,6 +78,26 @@ export function initTelegram(): void {
   if (!webApp) return;
   webApp.ready();
   webApp.expand();
+  leaveFullscreen(webApp);
+}
+
+/**
+ * The "Ochish" button next to the bot in the chat list opens the Main Mini
+ * App, which Telegram may launch in fullscreen mode. In fullscreen Telegram
+ * draws its own Close/menu buttons on top of the page and the phone's system
+ * bars cover the edges, so our header and tab bar end up hidden underneath.
+ * Switching back to the normal (expanded) mode gives the same layout as
+ * opening the app from the bot's menu button. Older clients without
+ * fullscreen support simply skip this.
+ */
+function leaveFullscreen(webApp: TelegramWebApp): void {
+  if (!webApp.exitFullscreen) return;
+  if (webApp.isVersionAtLeast && !webApp.isVersionAtLeast('8.0')) return;
+  if (webApp.isFullscreen) webApp.exitFullscreen();
+  // Some clients report fullscreen a moment after ready(); catch that too.
+  webApp.onEvent?.('fullscreenChanged', () => {
+    if (webApp.isFullscreen) webApp.exitFullscreen?.();
+  });
 }
 
 export function getTelegramUser(): TelegramWebAppUser | null {
@@ -81,19 +109,50 @@ export function getTelegramInitData(): string | null {
   return data && data.length > 0 ? data : null;
 }
 
-/** Shows the native Back Button while `active`, wiring it to `onBack`. */
+/**
+ * Telegram's Back Button keeps every click handler that was ever attached,
+ * so a sheet opened on top of a screen would fire both "close sheet" and
+ * "leave screen" at once. Keep our own stack instead: one handler is bound
+ * to Telegram, and it only runs whatever was opened last.
+ */
+const backStack: { current: () => void }[] = [];
+let backDispatcherBound = false;
+
+function runTopBackHandler(): void {
+  backStack[backStack.length - 1]?.current();
+}
+
+/** Shows the native Back Button while `active`; the most recently opened screen or sheet gets the click. */
 export function useTelegramBackButton(onBack: () => void, active: boolean): void {
+  const handlerRef = useRef({ current: onBack });
+  handlerRef.current.current = onBack;
+
   useEffect(() => {
     const webApp = getTelegramWebApp();
     if (!webApp || !active) return;
+    const entry = handlerRef.current;
+    backStack.push(entry);
+    if (!backDispatcherBound) {
+      webApp.BackButton.onClick(runTopBackHandler);
+      backDispatcherBound = true;
+    }
     webApp.BackButton.show();
-    webApp.BackButton.onClick(onBack);
     return () => {
-      webApp.BackButton.offClick(onBack);
-      webApp.BackButton.hide();
+      const i = backStack.lastIndexOf(entry);
+      if (i !== -1) backStack.splice(i, 1);
+      if (backStack.length === 0) webApp.BackButton.hide();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [active, onBack]);
+  }, [active]);
+}
+
+/** Opens an outside link (maps, taxi apps) without closing the Mini App. */
+export function openExternalLink(url: string): void {
+  const webApp = getTelegramWebApp();
+  if (webApp?.openLink) {
+    webApp.openLink(url);
+    return;
+  }
+  window.open(url, '_blank', 'noopener');
 }
 
 interface MainButtonOptions {
@@ -124,12 +183,47 @@ export function requestTelegramLocation(): Promise<{ latitude: number; longitude
   return new Promise((resolve) => {
     const webApp = getTelegramWebApp();
     const lm = webApp?.LocationManager;
-    if (!lm) {
+    if (lm) {
+      const run = () => lm.getLocation((loc) => resolve(lm.isLocationAvailable ? loc : null));
+      if (lm.isInited) run();
+      else lm.init(run);
+      return;
+    }
+    // LocationManager was only added in Bot API 8.0 — older Telegram clients
+    // (and any regular browser) don't have it. Fall back to the standard
+    // browser Geolocation API, which Telegram's in-app webview also supports.
+    if (!navigator.geolocation) {
       resolve(null);
       return;
     }
-    const run = () => lm.getLocation((loc) => resolve(lm.isLocationAvailable ? loc : null));
-    if (lm.isInited) run();
-    else lm.init(run);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => resolve({ latitude: pos.coords.latitude, longitude: pos.coords.longitude }),
+      () => resolve(null),
+      { timeout: 10000 },
+    );
+  });
+}
+
+export type ContactRequestResult =
+  | { status: 'shared'; signed: string | null }
+  | { status: 'cancelled' }
+  | { status: 'unsupported' };
+
+/**
+ * Opens Telegram's native "Share your phone number" dialog. The number comes
+ * from the user's own Telegram account, so it can't be someone else's.
+ * `signed` is Telegram's signed response, which the server verifies.
+ */
+export function requestTelegramContact(): Promise<ContactRequestResult> {
+  return new Promise((resolve) => {
+    const webApp = getTelegramWebApp();
+    if (!webApp?.requestContact || !webApp.initData) {
+      resolve({ status: 'unsupported' });
+      return;
+    }
+    webApp.requestContact((shared, response) => {
+      if (!shared) resolve({ status: 'cancelled' });
+      else resolve({ status: 'shared', signed: response?.response ?? null });
+    });
   });
 }

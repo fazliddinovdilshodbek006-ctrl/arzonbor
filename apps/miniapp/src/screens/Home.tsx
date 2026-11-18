@@ -1,29 +1,49 @@
 import { useEffect, useState } from 'react';
-import { ChevronDown, MapPin, Pencil, Search as SearchIcon, Store } from 'lucide-react';
+import {
+  ChevronDown,
+  ChevronRight,
+  CircleUserRound,
+  MapPin,
+  Search as SearchIcon,
+  ShoppingBasket,
+  Store,
+  Scale,
+} from 'lucide-react';
 import type { ProductWithFromPriceDto } from '@arzonbor/shared';
+import { localizedProductName } from '../displayName.js';
 import { api } from '../api.js';
-import { useCart } from '../state/CartContext.js';
+import { QuantityStepper } from '../components/QuantityStepper.js';
+import { useLanguage } from '../i18n/LanguageContext.js';
+import { PriceLabel } from '../components/PriceLabel.js';
+import { useProductDetails } from '../state/ProductDetailsContext.js';
+import { splitProductName } from '../productName.js';
+import { ProductImage } from '../components/ProductImage.js';
+import { PhotosFootnote } from '../components/PhotosFootnote.js';
+import { BannerCarousel } from '../components/BannerCarousel.js';
 
 interface HomeProps {
+  cityId: string;
   cityName: string;
   onOpenCityPicker: () => void;
   onGoToSearch: () => void;
+  onGoToProfile: () => void;
+  onOpenStoresList: () => void;
 }
 
-function formatSum(amount: number): string {
-  return amount.toLocaleString('uz-UZ').replace(/,/g, ' ');
-}
-
-export function Home({ cityName, onOpenCityPicker, onGoToSearch }: HomeProps) {
+export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch, onGoToProfile, onOpenStoresList }: HomeProps) {
   const [products, setProducts] = useState<ProductWithFromPriceDto[]>([]);
-  const { addToCart } = useCart();
+  const [productsLoading, setProductsLoading] = useState(true);
+  const { t, language } = useLanguage();
 
   useEffect(() => {
-    api.getProducts().then(setProducts).catch(() => setProducts([]));
+    api.getFeaturedProducts()
+      .then(setProducts)
+      .catch(() => setProducts([]))
+      .finally(() => setProductsLoading(false));
   }, []);
 
   return (
-    <div className="screen" style={{ background: 'var(--color-surface-alt)' }}>
+    <div className="screen" style={{ background: 'var(--color-page-bg)' }}>
       <div className="top-header">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <button
@@ -33,62 +53,88 @@ export function Home({ cityName, onOpenCityPicker, onGoToSearch }: HomeProps) {
             <MapPin size={15} /> {cityName} <ChevronDown size={12} strokeWidth={2.4} />
           </button>
           <button
+            onClick={onGoToProfile}
+            aria-label={t.tabs.profile}
             style={{ width: 34, height: 34, background: 'var(--color-surface-alt)', border: 'none', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-primary)' }}
           >
-            <Pencil size={16} />
+            <CircleUserRound size={18} />
           </button>
         </div>
 
         <button className="search-field" style={{ width: '100%', marginTop: 14, textAlign: 'left' }} onClick={onGoToSearch}>
           <SearchIcon size={17} color="var(--color-primary)" />
-          <span style={{ fontSize: 14, fontWeight: 800, color: 'var(--color-primary)' }}>Qidirish usuli:</span>
-          <span style={{ fontSize: 14, color: 'var(--color-muted)' }}>nomi</span>
+          <span style={{ fontSize: 15, color: 'var(--color-muted)' }}>{t.home.searchPrompt}</span>
         </button>
       </div>
 
       <div style={{ flex: 1, padding: '16px 20px 20px', display: 'flex', flexDirection: 'column', gap: 14 }}>
-        <div className="card">
-          <div style={{ fontSize: 20, fontWeight: 900, color: 'var(--color-primary)' }}>ArzonBor</div>
-          <div style={{ fontSize: 17, fontWeight: 800, marginTop: 8 }}>2 500 ta do'kon — bitta qidiruv</div>
-          <div style={{ fontSize: 13, color: 'var(--color-muted)', marginTop: 2 }}>Yaqinrog'ini va arzonrog'ini topamiz</div>
-          <button
-            onClick={onGoToSearch}
-            style={{ width: '100%', height: 48, marginTop: 14, background: 'var(--color-primary)', color: '#fff', border: 'none', borderRadius: 14, fontWeight: 800, fontSize: 14, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}
-          >
-            <SearchIcon size={15} /> nomi bo'yicha
-          </button>
-        </div>
+        {/* Three banners, each a shortcut to what it talks about (six text-only ones were just noise). */}
+        <BannerCarousel
+          slides={[
+            { ...t.home.bannersPrimary[0], gradient: 'linear-gradient(135deg, #2F6B4F, #245740)', Icon: SearchIcon, onClick: onGoToSearch },
+            { ...t.home.bannersPrimary[1], gradient: 'linear-gradient(135deg, #F5B93C, #D6952A)', Icon: ShoppingBasket, onClick: onGoToSearch },
+            { ...t.home.bannersSecondary[0], gradient: 'linear-gradient(135deg, #4E9B76, #2F6B4F)', Icon: Scale, onClick: onOpenStoresList },
+          ]}
+        />
 
-        <div style={{ fontSize: 16, fontWeight: 900 }}>Ommabop</div>
+        <div style={{ fontSize: 16, fontWeight: 900 }}>{t.home.popular}</div>
         <div style={{ display: 'flex', gap: 12, overflowX: 'auto', paddingBottom: 4 }}>
-          {products.map((p) => (
-            <div key={p.id} style={{ width: 140, flex: 'none', background: '#fff', borderRadius: 18, padding: 12 }}>
-              <div style={{ width: '100%', height: 96, borderRadius: 12, background: 'var(--color-border-alt)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, color: 'var(--color-muted)' }}>
-                Mahsulot rasmi
-              </div>
-              <div style={{ fontSize: 13, fontWeight: 800, marginTop: 8, lineHeight: 1.3 }}>{p.name}</div>
-              <div style={{ fontSize: 14, fontWeight: 900, marginTop: 6 }}>
-                {p.fromPrice ? `${formatSum(p.fromPrice)} so'm dan` : 'Narx yo‘q'}
-              </div>
-              <button
-                onClick={() => addToCart(p)}
-                style={{ width: '100%', height: 36, marginTop: 8, background: 'var(--color-primary)', color: '#fff', border: 'none', borderRadius: 10, fontWeight: 800, fontSize: 12 }}
-              >
-                Savatga
-              </button>
+          {productsLoading && Array.from({ length: 5 }).map((_, i) => (
+            <div key={i} style={{ width: 168, flex: 'none', background: 'var(--color-surface)', borderRadius: 20, padding: 14 }}>
+              <div className="skeleton" style={{ width: 140, height: 168, borderRadius: 16 }} />
+              <div className="skeleton" style={{ width: '90%', height: 13, borderRadius: 6, marginTop: 12 }} />
+              <div className="skeleton" style={{ width: '60%', height: 13, borderRadius: 6, marginTop: 6 }} />
+              <div className="skeleton" style={{ width: '70%', height: 18, borderRadius: 6, marginTop: 14 }} />
+              <div className="skeleton" style={{ width: '100%', height: 44, borderRadius: 12, marginTop: 12 }} />
             </div>
           ))}
+          {!productsLoading && products.map((p) => (
+            <ProductCard key={p.id} product={p} />
+          ))}
         </div>
+        {!productsLoading && products.length > 0 && <PhotosFootnote style={{ marginTop: -6 }} />}
 
-        <div className="card" style={{ display: 'flex', gap: 14, alignItems: 'center', padding: 16, borderRadius: 18 }}>
-          <div style={{ width: 64, height: 64, background: 'var(--color-border-alt)', borderRadius: 14, flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-primary)' }}>
-            <Store size={26} />
+        <button
+          onClick={onOpenStoresList}
+          className="card"
+          style={{ display: 'flex', gap: 12, alignItems: 'center', padding: '14px 16px', borderRadius: 20, width: '100%', border: '1.5px solid var(--color-border)', textAlign: 'left' }}
+        >
+          <div style={{ width: 44, height: 44, background: 'var(--color-primary-tint)', borderRadius: 12, flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-primary)' }}>
+            <Store size={20} />
           </div>
-          <div>
-            <div style={{ fontSize: 14, fontWeight: 900 }}>ArzonBor loyihasida 2 500 dan ortiq do'kon</div>
-            <div style={{ fontSize: 12, color: 'var(--color-primary)', fontWeight: 800, marginTop: 4 }}>Barcha do'konlar</div>
-          </div>
+          <div style={{ flex: 1, fontSize: 15, fontWeight: 900 }}>{t.home.storesCardTitle}</div>
+          <ChevronRight size={16} color="var(--color-muted)" />
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Carousel card. The name area stretches, so the price and the button line up
+ * across the whole row whether a name takes one line or three.
+ */
+function ProductCard({ product }: { product: ProductWithFromPriceDto }) {
+  const { language } = useLanguage();
+  const { openProduct } = useProductDetails();
+  const fullName = localizedProductName(product, language);
+  const { title, size, details } = splitProductName(fullName);
+
+  return (
+    <div className="product-card">
+      <ProductImage src={product.imageUrl} alt={fullName} isApproximate={product.isApproximate} category={product.category} width={140} height={150} radius={14} onClick={() => openProduct(product)} />
+      <div style={{ flex: 1 }} onClick={() => openProduct(product)}>
+        <div className="product-card-title">
+          {title}
+          {size && <span className="product-size"> {size}</span>}
         </div>
+        {details && <div className="product-card-details">{details}</div>}
+      </div>
+      <div style={{ marginTop: 10 }}>
+        <PriceLabel product={product} size={18} />
+      </div>
+      <div style={{ marginTop: 10 }}>
+        <QuantityStepper product={product} block />
       </div>
     </div>
   );

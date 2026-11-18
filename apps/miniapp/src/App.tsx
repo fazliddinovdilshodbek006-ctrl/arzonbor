@@ -1,9 +1,16 @@
 import { useEffect, useState } from 'react';
+import type { ProductCategoryId } from '@arzonbor/shared';
 import { AuthProvider } from './state/AuthContext.js';
 import { CartProvider } from './state/CartContext.js';
+import { CartFlyProvider } from './state/CartFlyContext.js';
+import { ProductDetailsProvider } from './state/ProductDetailsContext.js';
+import { LanguageProvider, useLanguage } from './i18n/LanguageContext.js';
+import { LocationProvider, useLocation } from './state/LocationContext.js';
+import { ThemeProvider } from './state/ThemeContext.js';
 import { initTelegram } from './telegram.js';
+import { useScrollReset } from './hooks/useScrollReset.js';
 import { BottomTabBar, type MainTab } from './components/BottomTabBar.js';
-import { LanguageSelect, type Language } from './screens/LanguageSelect.js';
+import { LanguageSelect } from './screens/LanguageSelect.js';
 import { Welcome } from './screens/Welcome.js';
 import { Terms } from './screens/Terms.js';
 import { LocationPermission } from './screens/LocationPermission.js';
@@ -11,33 +18,55 @@ import { Home } from './screens/Home.js';
 import { CityPicker } from './screens/CityPicker.js';
 import { Search } from './screens/Search.js';
 import { Cart } from './screens/Cart.js';
-import { Orders } from './screens/Orders.js';
+import { StoresList } from './screens/StoresList.js';
 import { Profile } from './screens/Profile.js';
 import { LoginPhone } from './screens/LoginPhone.js';
-import { OtpEntry } from './screens/OtpEntry.js';
-import { useAuth } from './state/AuthContext.js';
 
 type OnboardingStep = 'language' | 'welcome' | 'terms' | 'location';
-type Screen = { kind: 'onboarding'; step: OnboardingStep } | { kind: 'main' } | { kind: 'login-phone' } | { kind: 'otp'; phone: string };
+type Screen = { kind: 'onboarding'; step: OnboardingStep } | { kind: 'main' } | { kind: 'login-phone' };
 
 const ONBOARDING_KEY = 'arzonbor_onboarding_complete';
-const LANGUAGE_KEY = 'arzonbor_language';
-const DEFAULT_CITY = { id: 'toshkent-shahri', name: 'Toshkent' };
+// For now ArzonBor only works in Namangan, so that's the default and the
+// only region offered in the city picker (see ACTIVE_REGION_IDS there).
+const DEFAULT_CITY = { id: 'namangan-viloyati--namangan-shahri', name: 'Namangan shahri' };
+const CITY_KEY = 'arzonbor_city';
+
+function readStoredCity(): { id: string; name: string } {
+  try {
+    const raw = localStorage.getItem(CITY_KEY);
+    const city = raw ? (JSON.parse(raw) as { id: string; name: string }) : null;
+    return city && city.id.startsWith('namangan-viloyati') ? city : DEFAULT_CITY;
+  } catch {
+    return DEFAULT_CITY;
+  }
+}
 
 function AppShell() {
   const [screen, setScreen] = useState<Screen>(() =>
     localStorage.getItem(ONBOARDING_KEY) === 'true' ? { kind: 'main' } : { kind: 'onboarding', step: 'language' },
   );
-  const [language, setLanguage] = useState<Language>(
-    (localStorage.getItem(LANGUAGE_KEY) as Language | null) ?? 'uz',
-  );
+  const { setChoice } = useLanguage();
+  const { refresh: refreshLocation } = useLocation();
   const [tab, setTab] = useState<MainTab>('home');
+  // How Search was opened from the home screen (search box or a category
+  // shortcut); null when it was opened from the tab bar.
+  const [searchStart, setSearchStart] = useState<{ focus: boolean; category: ProductCategoryId | null } | null>(null);
+  const changeTab = (next: MainTab) => {
+    setSearchStart(null);
+    setTab(next);
+  };
   const [cityPickerOpen, setCityPickerOpen] = useState(false);
-  const [city, setCity] = useState(DEFAULT_CITY);
-  const { loginWithPhone } = useAuth();
+  const [storesListOpen, setStoresListOpen] = useState(false);
+  const [city, setCity] = useState(readStoredCity);
+
+  useScrollReset([screen.kind, screen.kind === 'onboarding' ? screen.step : null, tab, storesListOpen]);
 
   useEffect(() => {
     initTelegram();
+    // Silent on repeat opens: Telegram's LocationManager only re-prompts the
+    // user if permission hasn't already been granted/denied.
+    refreshLocation();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const completeOnboarding = () => {
@@ -51,8 +80,7 @@ function AppShell() {
         return (
           <LanguageSelect
             onContinue={(lang) => {
-              setLanguage(lang);
-              localStorage.setItem(LANGUAGE_KEY, lang);
+              setChoice(lang);
               setScreen({ kind: 'onboarding', step: 'welcome' });
             }}
           />
@@ -82,39 +110,35 @@ function AppShell() {
   }
 
   if (screen.kind === 'login-phone') {
-    return (
-      <LoginPhone
-        onSubmit={(phone) => setScreen({ kind: 'otp', phone })}
-        onBack={() => setScreen({ kind: 'main' })}
-      />
-    );
+    return <LoginPhone onDone={() => setScreen({ kind: 'main' })} onBack={() => setScreen({ kind: 'main' })} />;
   }
 
-  if (screen.kind === 'otp') {
-    return (
-      <OtpEntry
-        phone={screen.phone}
-        onVerify={async (otp) => {
-          await loginWithPhone(screen.phone, otp);
-          setTab('orders');
-          setScreen({ kind: 'main' });
-        }}
-        onBack={() => setScreen({ kind: 'login-phone' })}
-      />
-    );
+  if (storesListOpen) {
+    return <StoresList cityId={city.id} onBack={() => setStoresListOpen(false)} />;
   }
 
   return (
     <>
       {tab === 'home' && (
-        <Home cityName={city.name} onOpenCityPicker={() => setCityPickerOpen(true)} onGoToSearch={() => setTab('search')} />
+        <Home
+          cityId={city.id}
+          cityName={city.name}
+          onOpenCityPicker={() => setCityPickerOpen(true)}
+          onGoToSearch={() => {
+            setSearchStart({ focus: true, category: null });
+            setTab('search');
+          }}
+          onGoToProfile={() => changeTab('profile')}
+          onOpenStoresList={() => setStoresListOpen(true)}
+        />
       )}
-      {tab === 'search' && <Search />}
-      {tab === 'cart' && <Cart onGoToSearch={() => setTab('search')} />}
-      {tab === 'orders' && <Orders onLogin={() => setScreen({ kind: 'login-phone' })} />}
-      {tab === 'profile' && <Profile language={language} />}
+      {tab === 'search' && (
+        <Search autoFocus={searchStart?.focus} initialCategory={searchStart?.category} onBackToHome={() => changeTab('home')} />
+      )}
+      {tab === 'cart' && <Cart onGoToSearch={() => changeTab('search')} onOpenStoresList={() => setStoresListOpen(true)} />}
+      {tab === 'profile' && <Profile onConnectPhone={() => setScreen({ kind: 'login-phone' })} />}
 
-      <BottomTabBar active={tab} onChange={setTab} />
+      <BottomTabBar active={tab} onChange={changeTab} />
 
       {cityPickerOpen && (
         <CityPicker
@@ -122,6 +146,11 @@ function AppShell() {
           onClose={() => setCityPickerOpen(false)}
           onSelect={(region) => {
             setCity(region);
+            try {
+              localStorage.setItem(CITY_KEY, JSON.stringify(region));
+            } catch {
+              // storage unavailable — the choice just won't survive a reload
+            }
             setCityPickerOpen(false);
           }}
         />
@@ -132,12 +161,22 @@ function AppShell() {
 
 export function App() {
   return (
-    <AuthProvider>
-      <CartProvider>
-        <div className="app-shell">
-          <AppShell />
-        </div>
-      </CartProvider>
-    </AuthProvider>
+    <ThemeProvider>
+      <LanguageProvider>
+        <LocationProvider>
+          <AuthProvider>
+            <CartProvider>
+              <CartFlyProvider>
+                <ProductDetailsProvider>
+                  <div className="app-shell">
+                    <AppShell />
+                  </div>
+                </ProductDetailsProvider>
+              </CartFlyProvider>
+            </CartProvider>
+          </AuthProvider>
+        </LocationProvider>
+      </LanguageProvider>
+    </ThemeProvider>
   );
 }

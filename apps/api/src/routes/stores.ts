@@ -1,9 +1,11 @@
 import type { FastifyInstance } from 'fastify';
 import { prisma } from '../db.js';
-import { requireAdmin } from '../auth/middleware.js';
+import { isAdminRequest, requireAdmin } from '../auth/middleware.js';
 
 export async function registerStoreRoutes(app: FastifyInstance) {
-  app.get('/stores', async () => {
+  app.get('/stores', async (req) => {
+    // The POS address is internal; only the back-office needs it.
+    const admin = isAdminRequest(req);
     const stores = await prisma.store.findMany({
       include: { region: { select: { name: true } } },
       orderBy: { createdAt: 'desc' },
@@ -17,9 +19,11 @@ export async function registerStoreRoutes(app: FastifyInstance) {
       regionName: s.region.name,
       workingHoursStart: s.workingHoursStart,
       workingHoursEnd: s.workingHoursEnd,
+      phone: s.phone,
       status: s.status,
-      priceSource: s.priceSource,
-      posIp: s.posIp,
+      lat: s.lat,
+      lng: s.lng,
+      ...(admin ? { priceSource: s.priceSource, posIp: s.posIp } : {}),
     }));
   });
 
@@ -31,12 +35,15 @@ export async function registerStoreRoutes(app: FastifyInstance) {
       regionId: string;
       workingHoursStart: string;
       workingHoursEnd: string;
+      phone?: string | null;
+      lat?: number | null;
+      lng?: number | null;
     };
   }>('/stores', async (req, reply) => {
     if (!(await requireAdmin(req, reply))) return;
-    const { name, brand, address, regionId, workingHoursStart, workingHoursEnd } = req.body;
+    const { name, brand, address, regionId, workingHoursStart, workingHoursEnd, phone, lat, lng } = req.body;
     const store = await prisma.store.create({
-      data: { name, brand, address, regionId, workingHoursStart, workingHoursEnd },
+      data: { name, brand, address, regionId, workingHoursStart, workingHoursEnd, phone: phone?.trim() || null, lat, lng },
     });
     reply.code(201);
     return store;
@@ -51,9 +58,12 @@ export async function registerStoreRoutes(app: FastifyInstance) {
       regionId: string;
       workingHoursStart: string;
       workingHoursEnd: string;
+      phone: string | null;
       status: 'ACTIVE' | 'PENDING';
       priceSource: 'MANUAL' | 'POS';
       posIp: string | null;
+      lat: number | null;
+      lng: number | null;
     }>;
   }>('/stores/:id', async (req, reply) => {
     if (!(await requireAdmin(req, reply))) return;

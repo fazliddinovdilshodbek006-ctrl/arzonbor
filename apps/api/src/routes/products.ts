@@ -1,39 +1,179 @@
 import type { FastifyInstance } from 'fastify';
+import type { Price, Product } from '@prisma/client';
+import { PRODUCT_CATEGORIES, type ProductCategoryId } from '@arzonbor/shared';
+import { correctToken, guessProductCategory, pickAlternatives, rankByType, scoreSearchMatch, searchTokens, shouldHidePrefixOnlyMatches } from '@arzonbor/shared';
 import { prisma } from '../db.js';
-import { requireAdmin } from '../auth/middleware.js';
+import { isAdminRequest, requireAdmin } from '../auth/middleware.js';
 import { databasePriceSource } from '../pricing/priceSource.js';
+import { translateProductName } from '../ai/translateProductName.js';
+import { computeNameFields, loadNameContext, rebuildAllNames, refreshOutdatedNames } from '../names/pipeline.js';
 
-async function withFromPrice(productId: string, name: string, unit: string, imageUrl: string | null) {
-  const prices = await prisma.price.findMany({
-    where: { productId },
-    orderBy: { amount: 'asc' },
-  });
+/** Shapes a product (with its prices loaded) for the apps. Only in-stock prices count. */
+function toProductDto(product: Product & { prices: Price[] }) {
+  const inStock = product.prices.filter((p) => p.inStock).sort((a, b) => a.amount - b.amount);
   return {
-    id: productId,
-    name,
-    unit,
-    imageUrl,
-    fromPrice: prices[0]?.amount ?? null,
-    currency: prices[0]?.currency ?? 'UZS',
-    storeCount: prices.length,
+    id: product.id,
+    name: product.name,
+    nameLatin: product.nameLatin,
+    nameCyrillic: product.nameCyrillic,
+    nameRu: product.nameRu,
+    nameEn: product.nameEn,
+    unit: product.unit,
+    imageUrl: product.imageUrl,
+    isApproximate: product.isApproximate,
+    category: product.category,
+    isFeatured: product.isFeatured,
+    fromPrice: inStock[0]?.amount ?? null,
+    currency: inStock[0]?.currency ?? 'UZS',
+    storeCount: inStock.length,
+    inStock: inStock.length > 0,
   };
 }
 
+/**
+ * Every word in the catalogue's search keys with how many products use it,
+ * for correcting typos. Rebuilt every 10 minutes (or after names change).
+ */
+let vocabulary: { words: Map<string, number>; at: number } | null = null;
+async function getVocabulary(): Promise<Map<string, number>> {
+  if (vocabulary && Date.now() - vocabulary.at < 10 * 60_000) return vocabulary.words;
+  const rows = await prisma.product.findMany({ select: { searchKey: true } });
+  const words = new Map<string, number>();
+  for (const r of rows) {
+    for (const w of new Set(r.searchKey.split(/[ |]+/))) {
+      if (w.length >= 3 && !/^\d/.test(w)) words.set(w, (words.get(w) ?? 0) + 1);
+    }
+  }
+  vocabulary = { words, at: Date.now() };
+  return words;
+}
+export const forgetVocabulary = () => {
+  vocabulary = null;
+};
+
+/** Products matching every word, best first (see scoreSearchMatch). */
+async function findProducts(tokens: string[]) {
+  // Candidates: products where every typed word starts some word.
+  const candidates = await prisma.product.findMany({
+    where: { AND: tokens.map((t) => ({ OR: [{ searchKey: { startsWith: t } }, { searchKey: { contains: ` ${t}` } }] })) },
+    include: { prices: true },
+    take: 1500,
+  });
+  let scored = candidates
+    .map((p) => ({ p, score: scoreSearchMatch(p.searchKey, tokens) }))
+    .filter((x): x is { p: (typeof candidates)[number]; score: NonNullable<ReturnType<typeof scoreSearchMatch>> } => x.score !== null);
+
+  // For short words, if the typed word exists as a real word ("un" → flour),
+  // show only those — not every word that merely starts with it ("unitaz").
+  // Longer words ("shok") are likely still being typed, so prefixes stay
+  // (ranked below whole-word matches).
+  if (shouldHidePrefixOnlyMatches(tokens) && scored.some((x) => x.score.tier >= 2)) {
+    scored = scored.filter((x) => x.score.tier >= 2);
+  }
+
+  // Letters in the middle of a word ("un" inside "kukun") only as a last
+  // resort, and never for short words where that's almost always noise.
+  if (scored.length === 0 && tokens.every((t) => t.length >= 4)) {
+    const anywhere = await prisma.product.findMany({
+      where: { AND: tokens.map((t) => ({ searchKey: { contains: t } })) },
+      include: { prices: true },
+      take: 60,
+    });
+    scored = anywhere.map((p) => ({ p, score: { tier: 1 as const, inName: false } }));
+  }
+
+  // The searched thing itself first (milk for "sut"), then products that
+  // only mention it (biscuits "sut ta'mli", smetana "Sadaf sut").
+  const typeRank = rankByType(scored.map((x) => x.p), tokens);
+
+  return scored
+    .map(({ p, score }) => ({ dto: toProductDto(p), score, type: typeRank.get(p) ?? 1 }))
+    // main match first, then closer match, then found in the product's own name, then in stock, then A–Z
+    .sort(
+      (a, b) =>
+        b.type - a.type ||
+        b.score.tier - a.score.tier ||
+        Number(b.score.inName) - Number(a.score.inName) ||
+        Number(b.dto.inStock) - Number(a.dto.inStock) ||
+        a.dto.name.localeCompare(b.dto.name),
+    )
+    .slice(0, 60)
+    .map((x) => x.dto);
+}
+
+const REVIEW_SELECT = {
+  id: true, name: true, nameOriginal: true, nameLatin: true, nameCyrillic: true, nameLanguage: true,
+  reviewReasons: true, imageUrl: true, category: true, nameLocked: true, nameRu: true, brand: true,
+  translationIssues: true,
+} as const;
+
+const CATEGORY_IDS = new Set<string>(PRODUCT_CATEGORIES.map((c) => c.id));
+
 export async function registerProductRoutes(app: FastifyInstance) {
-  app.get('/products', async () => {
-    const products = await prisma.product.findMany({ orderBy: { createdAt: 'desc' } });
-    return Promise.all(products.map((p) => withFromPrice(p.id, p.name, p.unit, p.imageUrl)));
+  // ?featured=1 → Home screen picks; ?category=X → one category;
+  // ?ids=a,b → refresh specific products (cart). No params → everything,
+  // which is the whole price database in one response, so admin only.
+  app.get<{ Querystring: { featured?: string; category?: ProductCategoryId; ids?: string; limit?: string } }>(
+    '/products',
+    async (req, reply) => {
+      const { featured, category, ids, limit } = req.query;
+      if (!featured && !category && !ids && !isAdminRequest(req)) {
+        return reply.code(400).send({ error: 'featured, category or ids is required' });
+      }
+      if (category && !CATEGORY_IDS.has(category)) {
+        return reply.code(400).send({ error: 'Unknown category' });
+      }
+      const products = await prisma.product.findMany({
+        where: {
+          ...(featured ? { isFeatured: true } : {}),
+          ...(category ? { category } : {}),
+          ...(ids ? { id: { in: ids.split(',').filter(Boolean).slice(0, 200) } } : {}),
+        },
+        include: { prices: true },
+        orderBy: featured || category ? { name: 'asc' } : { createdAt: 'desc' },
+        ...(limit ? { take: Math.min(Number(limit) || 50, 500) } : {}),
+      });
+      const list = products.map(toProductDto);
+      // In-stock first, so browsing a category doesn't open on empty shelves.
+      return featured || category ? list.sort((a, b) => Number(b.inStock) - Number(a.inStock)) : list;
+    },
+  );
+
+  app.get('/products/category-counts', async () => {
+    const rows = await prisma.product.groupBy({ by: ['category'], _count: { _all: true } });
+    return Object.fromEntries(rows.map((r) => [r.category, r._count._all]));
   });
 
   app.get<{ Querystring: { q?: string } }>('/products/search', async (req) => {
-    const q = (req.query.q ?? '').trim();
-    if (!q) return [];
-    const products = await prisma.product.findMany({
-      where: { name: { contains: q, mode: 'insensitive' } },
-      orderBy: { name: 'asc' },
-      take: 20,
+    const tokens = searchTokens(req.query.q ?? '');
+    if (tokens.length === 0) return [];
+    // New or outdated products get their Latin/Cyrillic names here (no-op when all are current).
+    if ((await refreshOutdatedNames(5000)) > 0) forgetVocabulary();
+    const results = await findProducts(tokens);
+    if (results.length > 0) return results;
+
+    // Nothing found: forgive small typos ("guruh" → "guruch") in words that
+    // don't start any word in the catalogue.
+    const words = await getVocabulary();
+    const corrected = tokens.map((t) => {
+      for (const w of words.keys()) if (w.startsWith(t)) return t;
+      return correctToken(t, words) ?? t;
     });
-    return Promise.all(products.map((p) => withFromPrice(p.id, p.name, p.unit, p.imageUrl)));
+    if (corrected.every((t, i) => t === tokens[i])) return [];
+    return findProducts(corrected);
+  });
+
+  // Products that could replace this one (same thing from another place,
+  // or same type from another brand) — never just "same department".
+  app.get<{ Params: { id: string } }>('/products/:id/alternatives', async (req, reply) => {
+    const target = await prisma.product.findUnique({ where: { id: req.params.id } });
+    if (!target) return reply.code(404).send({ error: 'Mahsulot topilmadi' });
+    const pool = await prisma.product.findMany({ where: { category: target.category }, include: { prices: true } });
+    const self = pool.find((p) => p.id === target.id);
+    if (!self) return [];
+    return pickAlternatives(self, pool, 30)
+      .map(toProductDto)
+      .sort((a, b) => Number(b.inStock) - Number(a.inStock));
   });
 
   app.get<{ Params: { id: string } }>('/products/:id/prices', async (req) => {
@@ -51,16 +191,198 @@ export async function registerProductRoutes(app: FastifyInstance) {
         storeName: storeNameById.get(row.storeId) ?? 'Noma’lum do’kon',
         amount: row.amount,
         currency: row.currency,
+        inStock: row.inStock,
         updatedAt: row.updatedAt.toISOString(),
       }))
       .sort((a, b) => a.amount - b.amount);
   });
 
-  app.post<{ Body: { name: string; unit: string; imageUrl?: string } }>('/products', async (req, reply) => {
+  app.post<{ Body: { name: string; unit: string; imageUrl?: string; isApproximate?: boolean; category?: ProductCategoryId } }>(
+    '/products',
+    async (req, reply) => {
+      if (!(await requireAdmin(req, reply))) return;
+      const { name, unit, imageUrl, isApproximate, category } = req.body;
+      const translation = await translateProductName(name);
+      const names = computeNameFields(
+        {
+          name,
+          nameOriginal: name,
+          nameRu: translation?.ru ?? null,
+          nameEn: translation?.en ?? null,
+          searchExtra: '',
+          nameLatin: null,
+          nameCyrillic: null,
+          nameLocked: false,
+          nameRuLocked: false,
+          needsReview: false,
+        },
+        await loadNameContext(),
+      );
+      const product = await prisma.product.create({
+        data: {
+          name,
+          unit,
+          imageUrl,
+          isApproximate: isApproximate ?? false,
+          category: category ?? guessProductCategory(name),
+          nameEn: translation?.en ?? null,
+          ...names,
+        },
+      });
+      forgetVocabulary();
+      reply.code(201);
+      return product;
+    },
+  );
+
+  // nameLatin / nameCyrillic: a person's correction — locks the forms so
+  // imports and rebuilds never overwrite them. approve: accept the forms as
+  // they are (also locks them) and take the product off the review list.
+  app.patch<{
+    Params: { id: string };
+    Body: {
+      category?: ProductCategoryId;
+      nameRu?: string | null;
+      nameEn?: string | null;
+      nameLatin?: string;
+      nameCyrillic?: string;
+      approve?: boolean;
+    };
+  }>('/products/:id', async (req, reply) => {
     if (!(await requireAdmin(req, reply))) return;
-    const { name, unit, imageUrl } = req.body;
-    const product = await prisma.product.create({ data: { name, unit, imageUrl } });
-    reply.code(201);
+    const { category, nameRu, nameEn, nameLatin, nameCyrillic, approve } = req.body;
+    if ([category, nameRu, nameEn, nameLatin, nameCyrillic, approve].every((v) => v === undefined)) {
+      return reply.code(400).send({ error: 'Nothing to change' });
+    }
+    if ((nameLatin !== undefined && !nameLatin.trim()) || (nameCyrillic !== undefined && !nameCyrillic.trim())) {
+      return reply.code(400).send({ error: "Nom bo'sh bo'lishi mumkin emas" });
+    }
+    const touchesNames = nameLatin !== undefined || nameCyrillic !== undefined || approve === true;
+    const product = await prisma.product.update({
+      where: { id: req.params.id },
+      data: {
+        ...(category !== undefined ? { category } : {}),
+        // a Russian name typed by a person is kept; clearing it lets the dictionary fill it again
+        ...(nameRu !== undefined ? { nameRu: nameRu?.trim() || null, nameRuLocked: !!nameRu?.trim() } : {}),
+        ...(nameEn !== undefined ? { nameEn } : {}),
+        ...(nameLatin !== undefined ? { nameLatin: nameLatin.trim() } : {}),
+        ...(nameCyrillic !== undefined ? { nameCyrillic: nameCyrillic.trim() } : {}),
+        ...(touchesNames ? { nameLocked: true, needsReview: false, reviewReasons: '' } : {}),
+      },
+    });
+    if (touchesNames || nameRu !== undefined || nameEn !== undefined) {
+      forgetVocabulary();
+      const fields = computeNameFields(product, await loadNameContext());
+      return prisma.product.update({
+        where: { id: product.id },
+        data: {
+          searchKey: fields.searchKey,
+          ...(product.nameRuLocked ? {} : { nameRu: fields.nameRu }),
+          ...(product.nameLocked ? {} : { needsReview: fields.needsReview, reviewReasons: fields.reviewReasons }),
+        },
+      });
+    }
     return product;
+  });
+
+  // ── Name review (admin) ──
+  // Products whose Latin/Cyrillic names the rules weren't sure about.
+  app.get<{ Querystring: { reason?: string; q?: string; skip?: string; take?: string } }>('/products/review', async (req, reply) => {
+    if (!(await requireAdmin(req, reply))) return;
+    await refreshOutdatedNames(5000);
+    const { reason, q } = req.query;
+    const where = {
+      needsReview: true,
+      ...(reason ? { reviewReasons: { contains: reason } } : {}),
+      ...(q ? { OR: [{ name: { contains: q, mode: 'insensitive' as const } }, { nameLatin: { contains: q, mode: 'insensitive' as const } }] } : {}),
+    };
+    const [total, items, counts] = await Promise.all([
+      prisma.product.count({ where }),
+      prisma.product.findMany({
+        where,
+        select: REVIEW_SELECT,
+        orderBy: { name: 'asc' },
+        skip: Math.max(0, Number(req.query.skip) || 0),
+        take: Math.min(200, Math.max(1, Number(req.query.take) || 50)),
+      }),
+      prisma.$queryRaw<Array<{ reason: string; n: bigint }>>`
+        SELECT unnest(string_to_array("reviewReasons", ',')) AS reason, count(*) AS n
+        FROM "Product" WHERE "needsReview" GROUP BY 1`,
+    ]);
+    return { total, counts: Object.fromEntries(counts.map((c) => [c.reason, Number(c.n)])), items };
+  });
+
+  // Rebuilds Latin/Cyrillic names for every product (locked ones keep the person's version).
+  app.post('/products/rebuild-names', async (req, reply) => {
+    if (!(await requireAdmin(req, reply))) return;
+    const updated = await rebuildAllNames();
+    forgetVocabulary();
+    return { updated };
+  });
+
+  // ── Exceptions dictionary (admin) ──
+  app.get('/name-exceptions', async (req, reply) => {
+    if (!(await requireAdmin(req, reply))) return;
+    return prisma.nameException.findMany({ orderBy: { latin: 'asc' } });
+  });
+
+  app.post<{ Body: { latin: string; cyrillic: string } }>('/name-exceptions', async (req, reply) => {
+    if (!(await requireAdmin(req, reply))) return;
+    const latin = (req.body.latin ?? '').trim().toLowerCase().replace(/[‘’ʻʼ`´]/g, "'");
+    const cyrillic = (req.body.cyrillic ?? '').trim().toLowerCase();
+    if (!/^[a-z']+$/.test(latin) || !/^[\u0400-\u04FF]+$/.test(cyrillic)) {
+      return reply.code(400).send({ error: "Bitta so'z kiriting: lotin harflarida va kirill harflarida" });
+    }
+    const row = await prisma.nameException.upsert({ where: { latin }, create: { latin, cyrillic }, update: { cyrillic } });
+    const updated = await rebuildAllNames();
+    forgetVocabulary();
+    reply.code(201);
+    return { exception: row, updated };
+  });
+
+  app.delete<{ Params: { id: string } }>('/name-exceptions/:id', async (req, reply) => {
+    if (!(await requireAdmin(req, reply))) return;
+    await prisma.nameException.delete({ where: { id: req.params.id } });
+    const updated = await rebuildAllNames();
+    forgetVocabulary();
+    return { updated };
+  });
+
+  // One-click catch-up for products created before auto-translation existed
+  // (or where the AI Gateway was down/unbilled at creation time). Safe to
+  // call repeatedly — only touches products still missing a translation.
+  //
+  // Sequential with a spacing delay, not concurrent: the free AI Gateway
+  // tier rate-limits aggressively, and firing several requests at once (each
+  // internally retrying) blew through it almost immediately in production.
+  app.post('/products/backfill-translations', async (req, reply) => {
+    if (!(await requireAdmin(req, reply))) return;
+    const untranslated = await prisma.product.findMany({
+      where: { OR: [{ nameRu: null }, { nameEn: null }] },
+    });
+
+    const DELAY_MS = 2500;
+    let translated = 0;
+    let failed = 0;
+    for (const product of untranslated) {
+      const translation = await translateProductName(product.name);
+      if (!translation) {
+        failed += 1;
+      } else {
+        await prisma.product.update({
+          where: { id: product.id },
+          data: {
+            nameRu: translation.ru,
+            nameEn: translation.en,
+            // the name step rebuilds the search key (with dictionary words) on the next search
+            namesVersion: 0,
+          },
+        });
+        translated += 1;
+      }
+      await new Promise((resolve) => setTimeout(resolve, DELAY_MS));
+    }
+
+    return { total: untranslated.length, translated, failed };
   });
 }

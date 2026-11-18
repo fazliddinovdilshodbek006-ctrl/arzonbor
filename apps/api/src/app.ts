@@ -1,0 +1,33 @@
+import Fastify from 'fastify';
+import cors from '@fastify/cors';
+import { registerRegionRoutes } from './routes/regions.js';
+import { registerStoreRoutes } from './routes/stores.js';
+import { registerProductRoutes } from './routes/products.js';
+import { registerPriceRoutes } from './routes/prices.js';
+import { registerCartRoutes } from './routes/cart.js';
+import { registerAuthRoutes } from './routes/auth.js';
+import { registerStatsRoutes } from './routes/stats.js';
+import { registerTelegramRoutes } from './routes/telegram.js';
+import { registerDictionaryRoutes } from './routes/dictionary.js';
+import { registerRateLimit } from './auth/rateLimit.js';
+
+export async function buildApp() {
+  const app = Fastify({ logger: true });
+
+  await app.register(cors, { origin: true });
+  await registerRateLimit(app);
+
+  app.get('/health', async () => ({ ok: true }));
+
+  await registerRegionRoutes(app);
+  await registerStoreRoutes(app);
+  await registerProductRoutes(app);
+  await registerPriceRoutes(app);
+  await registerCartRoutes(app);
+  await registerAuthRoutes(app);
+  await registerStatsRoutes(app);
+  await registerTelegramRoutes(app);
+  await registerDictionaryRoutes(app);
+
+  return app;
+}

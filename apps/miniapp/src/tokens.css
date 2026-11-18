@@ -1,7 +1,7 @@
 :root {
-  --color-primary: #149E6B;
-  --color-primary-hover: #0F7C55;
-  --color-primary-tint: #E5F7EE;
+  --color-primary: #2F6B4F;
+  --color-primary-hover: #245740;
+  --color-primary-tint: #E8F1EC;
   --color-ink: #1B1D1F;
   --color-muted-dark: #585D62;
   --color-muted: #8A8F94;
@@ -9,12 +9,24 @@
   --color-disabled-text: #9AA8A2;
   --color-surface: #ffffff;
   --color-surface-alt: #F6F6FA;
+  --color-page-bg: #F6F6FA;
   --color-background: #EEF0EF;
   --color-border: #ECEFEE;
   --color-border-alt: #F0F0F3;
   --color-border-strong: #D9DCDB;
-  --color-tab-inactive: #B7BBBE;
+  --color-tab-inactive: #9AA1A6;
   --color-danger: #E5484D;
+  --color-warning: #92400E;
+  /* Amber is reserved for the cheapest price, the "Jami" total and discount
+     emphasis ONLY — never a general UI color or a button. See design
+     handoff README, Revision 5. */
+  --color-amber: #F5B93C;
+  --color-amber-tint: #FFEFD6;
+  --color-amber-tint-soft: #FFF7EA;
+  --color-on-amber: #4A3200;
+  --color-on-primary: #ffffff;
+  --color-drag-handle: #E4E4E7;
+  --color-neutral-tile: #E9EBEC;
 
   --radius-sm: 12px;
   --radius-md: 16px;
@@ -22,6 +34,55 @@
   --radius-xl: 26px;
 
   --font-family: 'Nunito', -apple-system, sans-serif;
+  /* Fallback until BottomTabBar measures its real height on mount. */
+  --tab-bar-height: 78px;
+
+  /* Space covered by the phone's system bars and Telegram's own buttons.
+     telegram-web-app.js sets the --tg-* vars (Bot API 8.0+); they are 0 in
+     the normal expanded mode and only grow when Telegram shows the app
+     fullscreen. env() covers plain browsers (iPhone notch / home bar). */
+  --safe-top: max(
+    env(safe-area-inset-top, 0px),
+    calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px))
+  );
+  --safe-bottom: max(
+    env(safe-area-inset-bottom, 0px),
+    calc(var(--tg-safe-area-inset-bottom, 0px) + var(--tg-content-safe-area-inset-bottom, 0px))
+  );
+}
+
+/* Dark theme token remap — see design handoff README's "Revision 5" section.
+   Toggled by ThemeContext setting data-theme on <html>. Only genuine accent
+   roles (search-field border, active tab, active filter chip, unit price,
+   button fills) use the green accent in dark mode — headings and body text
+   stay off-white (--color-ink). Values not spelled out explicitly there
+   (hover states, tints, disabled colors) are derived to stay consistent
+   with the anchor colors it does specify. */
+:root[data-theme='dark'] {
+  --color-primary: #4E9B76;
+  --color-primary-hover: #3F8262;
+  --color-primary-tint: #1E3229;
+  --color-ink: #E8EDEE;
+  --color-muted-dark: #C3CBC5;
+  --color-muted: #99A29A;
+  --color-disabled-bg: #232B25;
+  --color-disabled-text: #5C665F;
+  --color-surface: #1A211C;
+  --color-surface-alt: #28312A;
+  --color-page-bg: #111713;
+  --color-background: #111713;
+  --color-border: #28312A;
+  --color-border-alt: #232B25;
+  --color-border-strong: #3A443C;
+  --color-tab-inactive: #7C8880;
+  --color-warning: #F0A73D;
+  --color-amber: #F5B93C;
+  --color-amber-tint: #FFEFD6;
+  --color-amber-tint-soft: #FFF7EA;
+  --color-on-amber: #4A3200;
+  --color-on-primary: #0E2119;
+  --color-drag-handle: #3A443C;
+  --color-neutral-tile: #28312A;
 }
 
 * {
@@ -42,6 +103,7 @@ body {
 
 button {
   font-family: inherit;
+  color: inherit;
   cursor: pointer;
 }
 
@@ -53,7 +115,11 @@ button {
   display: flex;
   flex-direction: column;
   position: relative;
-  overflow-x: hidden;
+  /* `clip` (not `hidden`) so this box doesn't get promoted to a scroll
+     container — that would silently break `position: sticky` on the
+     header/tab-bar below, since the page actually scrolls at the
+     document level, not inside .app-shell. */
+  overflow-x: clip;
 }
 
 .screen {
@@ -61,13 +127,35 @@ button {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  padding-top: var(--safe-top);
+}
+
+/* Screens without the tab bar (onboarding, login) keep their bottom buttons
+   above the phone's navigation bar. */
+.screen:last-child {
+  padding-bottom: var(--safe-bottom);
+}
+
+/* A header at the top of a screen paints its own background behind the
+   safe area instead, so it stays readable when it sticks while scrolling. */
+.screen > .top-header:first-child,
+.screen > .page-header:first-child {
+  margin-top: calc(-1 * var(--safe-top));
+}
+
+.screen > .top-header:first-child {
+  padding-top: calc(8px + var(--safe-top));
+}
+
+.screen > .page-header:first-child {
+  padding-top: calc(10px + var(--safe-top));
 }
 
 .btn {
   width: 100%;
   height: 56px;
   border: none;
-  border-radius: 18px;
+  border-radius: 16px;
   font-size: 17px;
   font-weight: 800;
   font-family: inherit;
@@ -75,7 +163,7 @@ button {
 
 .btn-primary {
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-on-primary);
 }
 
 .btn-primary:disabled {
@@ -138,29 +226,70 @@ button {
   background: var(--color-surface);
   display: flex;
   justify-content: space-around;
-  padding: 10px 0 max(20px, env(safe-area-inset-bottom));
+  padding: 12px 0 max(20px, calc(var(--safe-bottom) + 8px));
   border-radius: 20px 20px 0 0;
   flex: none;
   position: sticky;
   bottom: 0;
+  z-index: 20;
   border-top: 1px solid var(--color-border-alt);
+}
+
+.sticky-footer {
+  position: sticky;
+  bottom: var(--tab-bar-height);
+  z-index: 16;
+  border-top: 1px solid var(--color-border-alt);
+}
+
+.tab-badge {
+  position: absolute;
+  top: -2px;
+  right: -10px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--color-danger);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page-header {
+  background: var(--color-surface);
+  padding: 10px 20px 18px;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  flex: none;
 }
 
 .tab-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
+  gap: 4px;
   color: var(--color-tab-inactive);
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 800;
   background: none;
   border: none;
+  position: relative;
+}
+
+.tab-icon {
+  position: relative;
+  display: flex;
 }
 
 .tab-item.active {
   color: var(--color-primary);
-  font-weight: 800;
+  font-weight: 900;
 }
 
 .card {
@@ -173,6 +302,10 @@ button {
   background: var(--color-surface);
   padding: 8px 20px 16px;
   border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  flex: none;
 }
 
 .search-field {
@@ -202,18 +335,475 @@ button {
   animation: spin 1s linear infinite;
 }
 
+.typewriter-caret {
+  display: inline-block;
+  width: 1.5px;
+  height: 1em;
+  margin-left: 2px;
+  background: var(--color-muted);
+  animation: caret-blink 1s step-start infinite;
+}
+
+@keyframes caret-blink {
+  50% { opacity: 0; }
+}
+
+/* Custom scrollbar — replaces each browser/OS's own look with one consistent,
+   thin, brand-green bar everywhere the app scrolls. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-primary) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--color-primary);
+  border-radius: 999px;
+  border: none;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes arrow-hint-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.arrow-hint {
+  animation: arrow-hint-bounce 1.8s ease-in-out infinite;
+}
+
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+.skeleton {
+  background: var(--color-border-alt);
+  animation: skeleton-pulse 1.3s ease-in-out infinite;
+}
+
+@keyframes cart-icon-bump {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.35); }
+  60% { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+
+.cart-icon-bump {
+  animation: cart-icon-bump 0.4s cubic-bezier(.34,1.56,.64,1);
+}
+
 .sheet {
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
-  top: 6%;
+  top: max(6%, calc(var(--safe-top) + 8px));
   background: var(--color-surface);
   border-radius: 26px 26px 0 0;
-  padding: 16px 20px 24px;
+  padding: 10px 20px calc(20px + var(--safe-bottom));
   z-index: 41;
   display: flex;
   flex-direction: column;
   max-width: 480px;
   margin: 0 auto;
+  animation: sheet-up 0.22s ease-out;
+}
+
+/* Short sheets (pickers, menus) hug their content instead of filling the screen. */
+.sheet.sheet-auto {
+  top: auto;
+  max-height: calc(100% - max(6%, calc(var(--safe-top) + 8px)));
+}
+
+@keyframes sheet-up {
+  from { transform: translateY(24px); opacity: 0.6; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.sheet-handle {
+  width: 44px;
+  height: 5px;
+  background: var(--color-drag-handle);
+  border-radius: 3px;
+  margin: 0 auto 12px;
+  flex: none;
+}
+
+.sheet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex: none;
+}
+
+.sheet-title {
+  font-size: 20px;
+  font-weight: 900;
+  margin: 0;
+  min-width: 0;
+}
+
+.sheet-close {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  background: var(--color-border-alt);
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-ink);
+}
+
+.sheet-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Content scrolls instead of being squeezed (a map or card would shrink otherwise). */
+.sheet-body > * {
+  flex-shrink: 0;
+}
+
+.sheet-auto .sheet-body {
+  flex: none;
+}
+
+.sheet-footer {
+  flex: none;
+  padding-top: 16px;
+  display: flex;
+  gap: 10px;
+}
+
+/* ---- Add-to-cart button and quantity stepper (same size everywhere) ---- */
+.add-btn {
+  border: none;
+  border-radius: 12px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 800;
+  font-size: 13px;
+  flex: none;
+}
+
+.add-btn:disabled {
+  background: var(--color-surface-alt);
+  color: var(--color-muted);
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  background: var(--color-surface-alt);
+  border-radius: 12px;
+  flex: none;
+  overflow: hidden;
+}
+
+.stepper-btn {
+  height: 100%;
+  border: none;
+  background: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-ink);
+  flex: none;
+}
+
+.stepper-btn.danger {
+  color: var(--color-danger);
+}
+
+.stepper-btn.primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-radius: 12px;
+}
+
+.stepper-value {
+  flex: 1;
+  min-width: 34px;
+  height: 100%;
+  border: none;
+  background: none;
+  font-weight: 900;
+  font-size: 14px;
+  color: var(--color-ink);
+  white-space: nowrap;
+  padding: 0 6px;
+  /* Tapping the amount opens a picker for an exact number — hint that it can be tapped. */
+  text-decoration: underline dotted;
+  text-decoration-color: var(--color-muted);
+  text-underline-offset: 4px;
+}
+
+.chip {
+  height: 42px;
+  border-radius: 12px;
+  border: 1.5px solid var(--color-border);
+  background: var(--color-surface);
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--color-ink);
+}
+
+.chip.active {
+  border: 2px solid var(--color-primary);
+  background: var(--color-primary-tint);
+  color: var(--color-primary);
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 50px;
+  padding: 0 14px;
+  border-radius: 16px;
+  border: 1.5px solid var(--color-border);
+  background: var(--color-surface-alt);
+}
+
+.text-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: none;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+/* Filter/sort pills: one line that scrolls sideways instead of wrapping. */
+.pill-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 -20px;
+  padding: 0 20px;
+}
+
+.pill-row::-webkit-scrollbar {
+  display: none;
+}
+
+.pill-row > * {
+  flex: none;
+  white-space: nowrap;
+}
+
+.filter-pill {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  background: var(--color-surface-alt);
+  color: var(--color-muted-dark);
+  font-weight: 800;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.filter-pill.active {
+  border-color: var(--color-primary);
+  background: var(--color-primary-tint);
+  color: var(--color-primary);
+}
+
+.info-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border-alt);
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--color-primary-tint);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+/* Leaflet store pins */
+.store-pin {
+  background: none;
+  border: none;
+}
+
+
+.info-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--color-muted);
+}
+
+.info-value {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--color-ink);
+  margin-top: 2px;
+  line-height: 1.35;
+}
+
+.status-chip {
+  font-size: 12px;
+  font-weight: 900;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.status-chip.open {
+  background: var(--color-primary-tint);
+  color: var(--color-primary);
+}
+
+.status-chip.closed {
+  background: #FDECEC;
+  color: var(--color-danger);
+}
+
+.soon-badge {
+  font-size: 10px;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--color-amber-tint);
+  color: var(--color-on-amber);
+}
+
+/* ---- Product photo: placeholder, "price may vary" dot and its tooltip ---- */
+.photo-placeholder {
+  background: var(--color-primary-tint);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.85;
+}
+
+.approx-badge-hit {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.approx-badge {
+  border-radius: 50%;
+  /* Quiet on purpose: a dark glass dot that doesn't add colour to the photo. */
+  background: rgba(17, 23, 19, 0.72);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-style: normal;
+  line-height: 1;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.photo-tip {
+  position: absolute;
+  left: 0;
+  background: #2b2d30;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  border-radius: 12px;
+  padding: 9px 11px;
+  z-index: 5;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  text-align: left;
+  white-space: normal;
+}
+
+/* ---- Product card (home carousel): price + button always sit at the bottom ---- */
+.product-card {
+  width: 168px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border-radius: 20px;
+  padding: 14px;
+}
+
+.product-card-title {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+  margin-top: 12px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.product-size {
+  font-size: 0.82em;
+  font-weight: 700;
+  color: var(--color-muted-dark);
+  white-space: nowrap;
+}
+
+.product-card-details {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-muted-dark);
+  margin-top: 3px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
 }

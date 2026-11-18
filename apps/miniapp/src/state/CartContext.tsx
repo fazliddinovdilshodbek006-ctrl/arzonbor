@@ -8,15 +8,26 @@ interface LocalCartItem {
   quantity: number;
 }
 
+export interface SelectedStore {
+  storeId: string;
+  storeName: string;
+  total: number;
+}
+
 interface CartContextValue {
   items: LocalCartItem[];
   addToCart: (product: ProductWithFromPriceDto) => void;
   removeFromCart: (productId: string) => void;
+  clearCart: () => void;
+  setQuantity: (productId: string, quantity: number) => void;
   count: number;
+  selectedStore: SelectedStore | null;
+  selectStore: (store: SelectedStore | null) => void;
 }
 
 const CartContext = createContext<CartContextValue | null>(null);
 const STORAGE_KEY = 'arzonbor_cart';
+const SELECTED_STORE_KEY = 'arzonbor_cart_selected_store';
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const { user } = useAuth();
@@ -28,10 +39,41 @@ export function CartProvider({ children }: { children: ReactNode }) {
       return [];
     }
   });
+  const [selectedStore, setSelectedStore] = useState<SelectedStore | null>(() => {
+    try {
+      const raw = localStorage.getItem(SELECTED_STORE_KEY);
+      return raw ? (JSON.parse(raw) as SelectedStore) : null;
+    } catch {
+      return null;
+    }
+  });
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    // A stale store pick doesn't mean anything once the cart it was chosen for is gone.
+    if (items.length === 0 && selectedStore) setSelectedStore(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [items]);
+
+  // Products in a saved cart can be stale (price/stock changed) or deleted
+  // altogether, so refresh them from the server once per app open.
+  useEffect(() => {
+    const ids = items.map((i) => i.product.id);
+    if (ids.length === 0) return;
+    api
+      .getProductsByIds(ids)
+      .then((fresh) => {
+        const byId = new Map(fresh.map((p) => [p.id, p]));
+        setItems((prev) => prev.filter((i) => byId.has(i.product.id)).map((i) => ({ ...i, product: byId.get(i.product.id)! })));
+      })
+      .catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (selectedStore) localStorage.setItem(SELECTED_STORE_KEY, JSON.stringify(selectedStore));
+    else localStorage.removeItem(SELECTED_STORE_KEY);
+  }, [selectedStore]);
 
   const addToCart = (product: ProductWithFromPriceDto) => {
     setItems((prev) => {
@@ -49,10 +91,29 @@ export function CartProvider({ children }: { children: ReactNode }) {
     if (user) api.removeFromCart(productId).catch(() => {});
   };
 
-  const count = items.reduce((sum, i) => sum + i.quantity, 0);
+  const clearCart = () => {
+    const ids = items.map((i) => i.product.id);
+    setItems([]);
+    if (user) ids.forEach((id) => api.removeFromCart(id).catch(() => {}));
+  };
+
+  const setQuantity = (productId: string, rawQuantity: number) => {
+    // Half steps only (0.5 kg, 1.5 kg); also cleans up float noise like 1.4999999.
+    const quantity = Math.round(rawQuantity * 2) / 2;
+    if (quantity <= 0) {
+      removeFromCart(productId);
+      return;
+    }
+    setItems((prev) => prev.map((i) => (i.product.id === productId ? { ...i, quantity } : i)));
+    if (user) api.addToCart(productId, quantity).catch(() => {});
+  };
+
+  // Number of different products, not the sum of quantities — "2,5 kg" of
+  // potatoes is one line in the cart, not two and a half.
+  const count = items.length;
 
   return (
-    <CartContext.Provider value={{ items, addToCart, removeFromCart, count }}>
+    <CartContext.Provider value={{ items, addToCart, removeFromCart, clearCart, setQuantity, count, selectedStore, selectStore: setSelectedStore }}>
       {children}
     </CartContext.Provider>
   );

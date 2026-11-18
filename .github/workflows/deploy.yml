@@ -1,0 +1,57 @@
+# Publishes ArzonBor to Vercel automatically whenever a PR is merged into
+# feat/telegram-bot (or anything is pushed there), so no computer is needed.
+#
+# Needs two repository secrets (GitHub → Settings → Secrets and variables → Actions):
+#   VERCEL_TOKEN           — a token from vercel.com/account/tokens
+#   VERCEL_API_PROJECT_ID  — "Project ID" from the API project's Vercel settings
+#                            (optional: without it only the mini app is published)
+name: Deploy
+
+on:
+  push:
+    branches: [feat/telegram-bot]
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install -g vercel
+
+      - name: Check token
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "::error::VERCEL_TOKEN secret is missing — add it in Settings → Secrets and variables → Actions"
+            exit 1
+          fi
+
+      - name: Deploy API
+        env:
+          VERCEL_ORG_ID: team_VVISmHFl8tPNVjd4nj8pkpyG
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_API_PROJECT_ID }}
+        run: |
+          if [ -z "$VERCEL_PROJECT_ID" ]; then
+            echo "VERCEL_API_PROJECT_ID not set — skipping API deploy"
+            exit 0
+          fi
+          vercel deploy --prod --yes --token "$VERCEL_TOKEN"
+
+      - name: Deploy mini app
+        run: node scripts/deploy-app.mjs miniapp --prod
+
+      - name: Deploy admin
+        run: node scripts/deploy-app.mjs admin --prod
+
+      - name: Summary
+        run: |
+          echo "### Tayyor ✅" >> "$GITHUB_STEP_SUMMARY"
+          echo "Mini app: https://arzonbor-miniapp.vercel.app" >> "$GITHUB_STEP_SUMMARY"

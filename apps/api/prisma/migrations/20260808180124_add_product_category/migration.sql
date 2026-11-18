@@ -1,0 +1,5 @@
+-- CreateEnum
+CREATE TYPE "ProductCategory" AS ENUM ('MEVA_SABZAVOT', 'SUT_TUXUM', 'NON', 'YORMA_DON', 'ICHIMLIK', 'MAISHIY_KIMYO', 'GOSHT_KOLBASA', 'SHIRINLIK_GAZAK');
+
+-- AlterTable
+ALTER TABLE "Product" ADD COLUMN     "category" "ProductCategory" NOT NULL DEFAULT 'YORMA_DON';

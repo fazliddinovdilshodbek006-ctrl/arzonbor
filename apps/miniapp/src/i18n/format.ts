@@ -1,0 +1,24 @@
+export function formatSum(amount: number): string {
+  return amount.toLocaleString('uz-UZ').replace(/,/g, ' ');
+}
+
+/** Goods sold by weight/volume, which can be bought in half steps (0.5 kg, 1.5 kg, ...). */
+export function isWeighedUnit(unit: string): boolean {
+  return unit === 'kg' || unit === 'litr';
+}
+
+export function quantityStep(unit: string): number {
+  return isWeighedUnit(unit) ? 0.5 : 1;
+}
+
+/** "3,5" for Uzbek/Russian, "3.5" for English. */
+export function formatQuantityNumber(q: number, language: string): string {
+  const s = Number.isInteger(q) ? String(q) : q.toFixed(1);
+  return language === 'en' ? s : s.replace('.', ',');
+}
+
+export function unitShortLabel(unit: string, t: { qty: { kg: string; litr: string; pcs: string } }): string {
+  if (unit === 'kg') return t.qty.kg;
+  if (unit === 'litr') return t.qty.litr;
+  return t.qty.pcs;
+}

@@ -17,6 +17,11 @@ export async function registerCartRoutes(app: FastifyInstance) {
     const userId = await requireUser(req, reply);
     if (!userId) return;
     const { productId, quantity = 1 } = req.body;
+    // Whole numbers for packaged goods, half-steps for weighed ones (0.5 kg, 1.5 kg).
+    if (typeof productId !== 'string' || typeof quantity !== 'number' || !Number.isFinite(quantity) || quantity <= 0 || quantity > 1000 || Math.round(quantity * 2) !== quantity * 2) {
+      reply.code(400);
+      return { error: "Noto'g'ri miqdor" };
+    }
     const item = await prisma.cartItem.upsert({
       where: { userId_productId: { userId, productId } },
       create: { userId, productId, quantity },

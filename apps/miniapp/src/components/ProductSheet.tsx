@@ -1,0 +1,144 @@
+import { useEffect, useState } from 'react';
+import { Info, MapPin, Store } from 'lucide-react';
+import { productCategoryLabel, type ProductPriceDto, type ProductWithFromPriceDto, type StoreDto } from '@arzonbor/shared';
+import { api } from '../api.js';
+import { localizedProductName } from '../displayName.js';
+import { splitProductName } from '../productName.js';
+import { useLanguage } from '../i18n/LanguageContext.js';
+import { formatSum } from '../i18n/format.js';
+import { distanceKm, useLocation } from '../state/LocationContext.js';
+import { formatKm } from '../stores.js';
+import { PriceLabel } from './PriceLabel.js';
+import { ProductImage } from './ProductImage.js';
+import { QuantityStepper } from './QuantityStepper.js';
+import { Sheet } from './Sheet.js';
+import './ProductSheet.css';
+
+interface ProductSheetProps {
+  product: ProductWithFromPriceDto;
+  /** Tapping a similar product shows it in this same sheet instead of stacking another one. */
+  onOpenOther: (product: ProductWithFromPriceDto) => void;
+  onClose: () => void;
+}
+
+/**
+ * Everything about one product in one place: a large photo, the full
+ * (untruncated) name, what it costs in each store, and what could replace it.
+ */
+export function ProductSheet({ product, onOpenOther, onClose }: ProductSheetProps) {
+  const { t, language } = useLanguage();
+  const { coords } = useLocation();
+  const [prices, setPrices] = useState<ProductPriceDto[] | null>(null);
+  const [stores, setStores] = useState<StoreDto[]>([]);
+  const [similar, setSimilar] = useState<ProductWithFromPriceDto[]>([]);
+
+  useEffect(() => {
+    let cancelled = false;
+    api.getProductPrices(product.id).then((p) => !cancelled && setPrices(p)).catch(() => !cancelled && setPrices([]));
+    api.getStores().then((s) => !cancelled && setStores(s)).catch(() => {});
+    api.getAlternatives(product.id).then((list) => !cancelled && setSimilar(list.filter((p) => p.inStock))).catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [product.id]);
+
+  const fullName = localizedProductName(product, language);
+  const { title, size, details } = splitProductName(fullName);
+
+  // In stock first, cheapest first.
+  const rows = [...(prices ?? [])].sort((a, b) => Number(b.inStock) - Number(a.inStock) || a.amount - b.amount);
+  const inStockCount = rows.filter((r) => r.inStock).length;
+  const unitSuffix = product.unit === 'kg' ? ` / ${t.qty.kg}` : product.unit === 'litr' ? ` / ${t.qty.litr}` : '';
+
+  return (
+    <Sheet title={productCategoryLabel(product.category, language)} onClose={onClose} footer={<QuantityStepper product={product} block />}>
+      <div className="product-sheet-photo">
+        <ProductImage src={product.imageUrl} alt={fullName} category={product.category} size={200} radius={18} />
+      </div>
+
+      <div style={{ fontSize: 20, fontWeight: 900, lineHeight: 1.25, marginTop: 14 }}>
+        {title}
+        {size && <span style={{ fontSize: 15, fontWeight: 700, color: 'var(--color-muted-dark)' }}> {size}</span>}
+      </div>
+      {details && <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--color-muted-dark)', lineHeight: 1.4, marginTop: 4 }}>{details}</div>}
+
+      <div style={{ marginTop: 10 }}>
+        <PriceLabel product={product} size={24} />
+      </div>
+
+      <div className="product-sheet-note">
+        <Info size={14} style={{ flex: 'none', marginTop: 1 }} />
+        <span>{product.isApproximate ? t.search.variablePriceNote : t.common.photoNote}</span>
+      </div>
+
+      <div className="product-sheet-heading">{t.product.storePrices}</div>
+      {prices == null ? (
+        <div className="skeleton" style={{ height: 56, borderRadius: 16 }} />
+      ) : rows.length === 0 ? (
+        <div style={{ fontSize: 13, color: 'var(--color-muted)' }}>{t.common.noPrice}</div>
+      ) : (
+        <div className="product-sheet-list">
+          {rows.map((r, i) => {
+            const store = stores.find((s) => s.id === r.storeId);
+            const km = coords && store?.lat != null && store?.lng != null ? distanceKm(coords, { lat: store.lat, lng: store.lng }) : null;
+            // Only when it really is cheaper than the next store — not on a tie.
+            const cheapest = r.inStock && i === 0 && inStockCount > 1 && rows[1].amount > r.amount;
+            return (
+              <div key={r.storeId} className="product-sheet-row" style={{ opacity: r.inStock ? 1 : 0.55 }}>
+                <div className="icon-tile" style={{ width: 36, height: 36, borderRadius: 12, flex: 'none' }}>
+                  <Store size={17} />
+                </div>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <span style={{ fontSize: 14, fontWeight: 800, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.storeName}</span>
+                    {cheapest && <span className="product-sheet-best">{t.storesList.bestPriceBadge}</span>}
+                  </div>
+                  <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--color-muted)', marginTop: 1, display: 'flex', alignItems: 'center', gap: 3 }}>
+                    {km != null && (
+                      <>
+                        <MapPin size={11} /> {t.cart.distanceAway(formatKm(km))} ·
+                      </>
+                    )}
+                    {t.product.updated(new Date(r.updatedAt).toLocaleDateString(language === 'en' ? 'en-GB' : 'ru-RU', { day: '2-digit', month: '2-digit' }))}
+                  </div>
+                </div>
+                <div style={{ flex: 'none', textAlign: 'right', fontSize: 15, fontWeight: 900, color: r.inStock ? 'var(--color-ink)' : 'var(--color-muted)' }}>
+                  {r.inStock ? (
+                    <>
+                      {formatSum(r.amount)} <span style={{ fontSize: 12, fontWeight: 700 }}>{t.common.currency}{unitSuffix}</span>
+                    </>
+                  ) : (
+                    <span style={{ fontSize: 13 }}>{t.common.outOfStock}</span>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {similar.length > 0 && (
+        <>
+          <div className="product-sheet-heading">{t.search.similarProductsTitle}</div>
+          <div className="product-sheet-list">
+            {similar.map((p) => {
+              const name = localizedProductName(p, language);
+              return (
+                <div key={p.id} className="product-sheet-row">
+                  <button className="product-sheet-open" onClick={() => onOpenOther(p)}>
+                    <ProductImage src={p.imageUrl} alt={name} category={p.category} size={48} radius={12} onClick={() => onOpenOther(p)} />
+                    <span style={{ flex: 1, minWidth: 0 }}>
+                      <span className="product-sheet-similar-name">{name}</span>
+                      <PriceLabel product={p} size={14} />
+                    </span>
+                  </button>
+                  <QuantityStepper product={p} size="sm" />
+                </div>
+              );
+            })}
+          </div>
+        </>
+      )}
+    </Sheet>
+  );
+}

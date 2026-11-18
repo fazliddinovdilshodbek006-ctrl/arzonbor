@@ -1,5 +1,6 @@
 generator client {
-  provider = "prisma-client-js"
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
 }
 
 datasource db {
@@ -15,6 +16,17 @@ enum StoreStatus {
 enum PriceSourceKind {
   MANUAL
   POS
+}
+
+enum ProductCategory {
+  MEVA_SABZAVOT
+  SUT_TUXUM
+  NON
+  YORMA_DON
+  ICHIMLIK
+  MAISHIY_KIMYO
+  GOSHT_KOLBASA
+  SHIRINLIK_GAZAK
 }
 
 model Region {
@@ -35,6 +47,7 @@ model Store {
   region             Region          @relation(fields: [regionId], references: [id])
   workingHoursStart  String
   workingHoursEnd    String
+  phone              String?
   status             StoreStatus     @default(PENDING)
   lat                Float?
   lng                Float?
@@ -48,12 +61,98 @@ model Store {
 }
 
 model Product {
+  id            String     @id @default(cuid())
+  name          String
+  // Auto-translated from `name` (the Uzbek source of truth) via AI Gateway
+  // when a product is created/renamed — see src/ai/translateProductName.ts.
+  // Null until translation succeeds; the frontend falls back to `name`.
+  nameRu        String?
+  nameEn        String?
+  unit          String
+  imageUrl      String?
+  // Produce/bulk items (fruit, vegetables) where price/quality can vary by
+  // batch, as opposed to packaged branded goods with a fixed, exact price.
+  isApproximate Boolean    @default(false)
+  category      ProductCategory @default(YORMA_DON)
+  // Shown on the Home screen. Later this can be driven by search popularity.
+  isFeatured    Boolean    @default(false)
+  // Lowercase Latin form of all names (Cyrillic transliterated, apostrophes
+  // removed) so "yog'", "ёғ" and "YOG`" all match — see packages/shared/src/search.ts.
+  searchKey     String     @default("")
+  // Extra words that should find this product (product type in uz/ru/en,
+  // Cyrillic spelling, common misspellings). Folded into searchKey.
+  searchExtra   String     @default("")
+  // ── Name forms (see packages/shared/src/script.ts) ──
+  // The store's name exactly as it came in. Never changed after it is set.
+  nameOriginal  String?
+  // The name in Uzbek Latin and Uzbek Cyrillic, made from `name`.
+  nameLatin     String?
+  nameCyrillic  String?
+  // uz / ru / mixed / unknown — a rough guess, for the review list.
+  nameLanguage  String?
+  // true once a person corrected the Latin/Cyrillic name: imports and
+  // rebuilds keep their version and only refresh the search key.
+  nameLocked    Boolean    @default(false)
+  // Shown on the admin "Tekshirish" page until a person approves it.
+  needsReview   Boolean    @default(false)
+  // Comma-separated ReviewReason codes ("russian,ts_ambiguous").
+  reviewReasons String     @default("")
+  // Pack size in base units (grams / millilitres / pieces); null when unknown.
+  sizeValue     Float?
+  sizeUnit      String?
+  // NAMES_VERSION the forms were built with; older rows are rebuilt automatically.
+  namesVersion  Int        @default(0)
+  // Brand found by the dictionary (its Latin form), e.g. "Yashkino".
+  brand         String?
+  // true once a person wrote the Russian name (or it existed before the
+  // automatic translation): the pipeline never overwrites it.
+  nameRuLocked  Boolean    @default(false)
+  // Words the dictionary doesn't know yet, "missing_ru:слово|missing_uz:so'z".
+  translationIssues String   @default("")
+  prices        Price[]
+  cartItems     CartItem[]
+  createdAt     DateTime   @default(now())
+
+  @@index([needsReview])
+  @@index([namesVersion])
+}
+
+/// Russian ↔ Uzbek dictionary entries added or changed by the owner (on top of
+/// the built-in list in packages/shared/src/glossary.ts). status "disabled"
+/// switches a built-in entry off.
+model GlossaryTerm {
   id        String   @id @default(cuid())
-  name      String
-  unit      String
-  imageUrl  String?
-  prices    Price[]
-  cartItems CartItem[]
+  ru        String   @unique
+  uz        String
+  gender    String?
+  isAdj     Boolean  @default(false)
+  gen       String?
+  ins       String?
+  uzAlt     String   @default("")
+  status    String   @default("approved")
+  source    String   @default("owner")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+/// Brands added by the owner (on top of the built-in list). status
+/// "rejected" = not a brand, don't suggest it again (and switch off a
+/// built-in one with the same name).
+model Brand {
+  id        String   @id @default(cuid())
+  latin     String   @unique
+  cyrillic  String
+  aliases   String   @default("")
+  status    String   @default("approved")
+  createdAt DateTime @default(now())
+}
+
+/// Words the Latin ↔ Cyrillic rules get wrong, added by the owner in the
+/// admin panel (on top of the built-in list in packages/shared/src/script.ts).
+model NameException {
+  id        String   @id @default(cuid())
+  latin     String   @unique
+  cyrillic  String
   createdAt DateTime @default(now())
 }
 
@@ -65,6 +164,10 @@ model Price {
   store     Store    @relation(fields: [storeId], references: [id])
   amount    Int
   currency  String   @default("UZS")
+  // false when the store has 0 left — the product stays listed as "out of stock".
+  inStock   Boolean  @default(true)
+  // The store's own product code, so later price/stock imports can match rows.
+  externalCode String?
   updatedAt DateTime @updatedAt
 
   @@unique([productId, storeId])
@@ -77,6 +180,8 @@ model User {
   lastName     String?
   phone        String?
   languageCode String?
+  otpCode      String?
+  otpExpiresAt DateTime?
   cartItems    CartItem[]
   createdAt    DateTime   @default(now())
 }
@@ -87,7 +192,8 @@ model CartItem {
   user      User     @relation(fields: [userId], references: [id])
   productId String
   product   Product  @relation(fields: [productId], references: [id])
-  quantity  Int      @default(1)
+  // Float so weighed goods can be 0.5 kg, 1.5 kg, ...; packaged goods stay whole numbers.
+  quantity  Float    @default(1)
   createdAt DateTime @default(now())
 
   @@unique([userId, productId])

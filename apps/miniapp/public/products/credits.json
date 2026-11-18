@@ -1,0 +1,307 @@
+{
+ "apple-red": {
+  "source": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg",
+  "author": "Abhijit Tembhekar from Mumbai, India",
+  "license": "CC BY 2.0"
+ },
+ "apple-yellow": {
+  "source": "https://commons.wikimedia.org/wiki/File:Golden_Delicious_apples.jpg",
+  "author": "Ivar Leidus",
+  "license": "CC BY-SA 4.0"
+ },
+ "pear": {
+  "source": "https://commons.wikimedia.org/wiki/File:D%27anjou_pear.jpg",
+  "author": "Rhododendrites",
+  "license": "CC BY-SA 4.0"
+ },
+ "lime": {
+  "source": "https://commons.wikimedia.org/wiki/File:Lime-Whole-Split.jpg",
+  "author": "Evan-Amos",
+  "license": "CC0"
+ },
+ "pomegranate": {
+  "source": "https://commons.wikimedia.org/wiki/File:Pomegranate_fruit_-_whole_and_piece_with_arils.jpg",
+  "author": "Ivar Leidus",
+  "license": "CC BY-SA 4.0"
+ },
+ "avocado": {
+  "source": "https://commons.wikimedia.org/wiki/File:Avocado_Hass_-_single_and_halved.jpg",
+  "author": "Ivar Leidus",
+  "license": "CC BY-SA 4.0"
+ },
+ "raspberry": {
+  "source": "https://commons.wikimedia.org/wiki/File:Three_Raspberries.jpg",
+  "author": "Petr Kratochvil",
+  "license": "CC0"
+ },
+ "tomato": {
+  "source": "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg",
+  "author": "Softeis",
+  "license": "CC BY-SA 3.0"
+ },
+ "pepper-red": {
+  "source": "https://commons.wikimedia.org/wiki/File:Red_bell_pepper.jpg",
+  "author": "AntanO",
+  "license": "CC BY-SA 4.0"
+ },
+ "turnip": {
+  "source": "https://commons.wikimedia.org/wiki/File:Turnip_2622027.jpg",
+  "author": "thebittenword.com",
+  "license": "CC BY 2.0"
+ },
+ "celery": {
+  "source": "https://commons.wikimedia.org/wiki/File:C%C3%A9leri.jpg",
+  "author": "",
+  "license": "CC BY-SA 3.0"
+ },
+ "lettuce": {
+  "source": "https://commons.wikimedia.org/wiki/File:Romaine_lettuce.jpg",
+  "author": "Rainer Zenz",
+  "license": "CC BY-SA 3.0"
+ },
+ "raisins": {
+  "source": "https://commons.wikimedia.org/wiki/File:2023_Rodzynki_(1).jpg",
+  "author": "Jacek Halicki",
+  "license": "CC BY-SA 4.0"
+ },
+ "chicken-breast": {
+  "source": "https://commons.wikimedia.org/wiki/File:Raw_chicken_slices.jpg",
+  "author": "kakyusei",
+  "license": "CC0"
+ },
+ "zl_12997": {
+  "source": "https://zakaz.ua/ru/products/banan--08000001539628/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_21487": {
+  "source": "https://zakaz.ua/ru/products/ovochi-buriak--ekomarket00000000646097/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_21485": {
+  "source": "https://zakaz.ua/ru/products/ovochi-kapusta-bez-tm--onde00000000024379/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_21494": {
+  "source": "https://zakaz.ua/ru/products/ovochi-morkva-bez-tm-ukrayina--09900052010006/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_21484": {
+  "source": "https://zakaz.ua/ru/products/tsvitna-kapusta--08000002360478/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_21482": {
+  "source": "https://zakaz.ua/ru/products/ovochi-ogirki--auchan02203095000000/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_12781": {
+  "source": "https://zakaz.ua/ru/products/frukt-finik--onde00000000080060/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_21502": {
+  "source": "https://zakaz.ua/ru/products/zelen-krip-bez-tm-ukrayina--09900117010002/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_13283": {
+  "source": "https://zakaz.ua/ru/products/sukhofrukti-kuraga-bez-tm--onde00000000024566/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_21495": {
+  "source": "https://zakaz.ua/ru/products/ovochi-baklazhan-bez-tm-turechchina--epicentr02261608130010/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_21486": {
+  "source": "https://zakaz.ua/ru/products/chasnik--08000016986464/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_21553": {
+  "source": "https://zakaz.ua/ru/products/ovochi-imbir-bez-tm-kitai--09900025010002/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_18305": {
+  "source": "https://zakaz.ua/ru/products/imbir--08000019904596/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_13169": {
+  "source": "https://zakaz.ua/ru/products/frukti-vinograd-bez-tm-turechchina--auchan02538959000000/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_13161": {
+  "source": "https://zakaz.ua/ru/products/frukt-iagoda--ekomarket00000000647298/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_21792": {
+  "source": "https://zakaz.ua/ru/products/frukti-red-glob-turechchina--auchan02523264000000/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_21504": {
+  "source": "https://zakaz.ua/ru/products/zelen-tsibulia-bez-tm-ukrayina--09900045010006/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_13432": {
+  "source": "https://zakaz.ua/ru/products/frukt-kivi-bez-tm--00250004623952/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_13068": {
+  "source": "https://zakaz.ua/ru/products/frukt-kivi-bez-tm-gretsiia--09900039010005/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_13005": {
+  "source": "https://zakaz.ua/ru/products/frukt-limon--cosmos00000000019379/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_13095": {
+  "source": "https://zakaz.ua/ru/products/frukt-dinia-bez-tm-braziliia--chudomarket02108543000001/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_21491": {
+  "source": "https://zakaz.ua/ru/products/ovochi-tsibulia-bez-tm-ukrayina--09900047010004/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_13096": {
+  "source": "https://zakaz.ua/ru/products/frukt-apelsin-bez-tm-ispaniia--cosmos00000000009569/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_13340": {
+  "source": "https://zakaz.ua/ru/products/frukt-marakuiia--novus02050000019159/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_13158": {
+  "source": "https://zakaz.ua/ru/products/frukt-persik--novus02866442000000/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_21499": {
+  "source": "https://zakaz.ua/ru/products/ovochi-perets-bez-tm-turechchina--megamarket00000000124003/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_21554": {
+  "source": "https://zakaz.ua/ru/products/ovochi-perets--kharkiv00000029021677/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_13090": {
+  "source": "https://zakaz.ua/ru/products/frukt-ananas-tayiland--08435409303612/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_21716": {
+  "source": "https://zakaz.ua/ru/products/frukt-bez-tm--04014071051133/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_21497": {
+  "source": "https://zakaz.ua/ru/products/ovochi-kartoplia--onde00000000024415/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_22246": {
+  "source": "https://zakaz.ua/ru/products/aiva--08000016986396/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_22905": {
+  "source": "https://zakaz.ua/ru/products/ovochi-rediska--auchan02207053000000/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_22767": {
+  "source": "https://zakaz.ua/ru/products/iagoda-polunitsia-bez-tm--chudomarket02102057000007/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_13131": {
+  "source": "https://zakaz.ua/ru/products/frukt-kavun-ukrayina--epicentr02261604598012/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_13102": {
+  "source": "https://zakaz.ua/ru/products/frukt-grusha--cosmos00000000025254/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_14862": {
+  "source": "https://zakaz.ua/ru/products/izium--megamarket00000000104777/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_10736": {
+  "source": "https://zakaz.ua/ru/products/m-iaso--auchan02211793000000/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_10727": {
+  "source": "https://zakaz.ua/ru/products/m-iaso-fud-vorks--metro28498300000000/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_21469": {
+  "source": "https://zakaz.ua/ru/products/m-iaso-maistri-smaku--novus02856451000000/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_21246": {
+  "source": "https://zakaz.ua/ru/products/tushka-maistri-smaku--novus02880207000000/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_10758": {
+  "source": "https://zakaz.ua/ru/products/farsh--auchan02215354000000/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_21239": {
+  "source": "https://zakaz.ua/ru/products/iaitse-kuriache-avangard-ukrayina--megamarket02651950000000/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_21238": {
+  "source": "https://zakaz.ua/ru/products/iaitse-kvochka--04820187460536/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_21461": {
+  "source": "https://zakaz.ua/ru/products/krupa-gorokh-nut--megamarket02085050000000/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_10761": {
+  "source": "https://zakaz.ua/ru/products/krupa-ris--ekomarket00000000664590/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_14863": {
+  "source": "https://zakaz.ua/ru/products/krupa-ukrayina--09935861010008/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ },
+ "zl_12951": {
+  "source": "https://zakaz.ua/ru/products/iadra-voloskii--megamarket00000000104371/",
+  "author": "zakaz.ua catalog",
+  "license": "store catalog photo"
+ }
+}

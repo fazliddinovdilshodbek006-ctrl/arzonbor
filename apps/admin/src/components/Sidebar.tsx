@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { BarChart3, Store, LayoutGrid, ArrowLeftRight, Users } from 'lucide-react';
+import { BarChart3, Store, LayoutGrid, ArrowLeftRight, Users, Languages, BookOpen } from 'lucide-react';
 import { useAdminAuth } from '../state/AdminAuthContext.js';
 
 const LINKS = [
@@ -7,6 +7,8 @@ const LINKS = [
   { to: '/stores', label: "Do'konlar", Icon: Store, end: false },
   { to: '/catalog', label: 'Katalog', Icon: LayoutGrid, end: false },
   { to: '/prices', label: 'Narxlar', Icon: ArrowLeftRight, end: false },
+  { to: '/names', label: 'Nomlarni tekshirish', Icon: Languages, end: false },
+  { to: '/dictionary', label: "Lug'at va brendlar", Icon: BookOpen, end: false },
 ];
 
 export function Sidebar() {
