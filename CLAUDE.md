@@ -84,8 +84,12 @@ Both apps' UI text is in Uzbek (Latin script) — match that when adding user-fa
   `git push origin <current-branch>`.
 - Do NOT ask for confirmation before committing/pushing — just do it.
 - NEVER push directly to `main`. Work on a feature branch
-  (e.g. `dev`, or `feat/<short-name>`); `main` only gets updated via PR,
-  reviewed by hand.
+  (e.g. `feat/<short-name>`, `fix/<short-name>`) cut from `main`, and open
+  the PR **into `main`**; `main` only gets updated via PR, merged by hand.
+  (`feat/telegram-bot` was the old working branch; it is fully merged into
+  `main` and is no longer the PR target.)
+- `main` is the production branch for all three Vercel projects
+  (`arzonbor-api`, `arzonbor-miniapp`, `arzonbor-admin`).
 - NEVER run `git push --force` or rewrite history on any shared branch.
 - If a migration (`prisma migrate dev`) is involved, commit the generated
   migration files together with the schema change in the same commit.
