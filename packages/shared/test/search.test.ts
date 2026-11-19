@@ -282,3 +282,9 @@ for (const [query, mustFind, mustNotFind = []] of CASES) {
     assert.deepEqual(wrong, [], `"${query}" should not find ${wrong.join(', ')}`);
   });
 }
+
+test('two-letter word "un" matches "un" as a whole word, not "uni" as a near-whole word', () => {
+  assert.equal(scoreSearchMatch('un 1 nav', ['un'])?.tier, 3);
+  assert.equal(scoreSearchMatch('mandarin uni', ['un'])?.tier, 1);
+  assert.equal(scoreSearchMatch('sutli shokolad', ['sut'])?.tier, 2);
+});
