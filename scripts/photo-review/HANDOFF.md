@@ -111,3 +111,6 @@ Ko'rib chiqish sahifasi (artifakt): https://claude.ai/artifact/R3eBpnpfjKWZJjAfT
 
 ## Non + meva-sabzavot (2026-11-17 kechqurun)
 - +38 karta (versiya 1794926672-37da). Brendli nonlar (Anzur, Benazir, YJF, Royal Bread, Aydin, Ixlosmand...) — umumiy rasm qo'yilmadi, ro'yxatda.
+
+## 2026-11-20
+- +186 karta (versiya 1795151894-e887): Maishiy 58, Yorma-don 79, Shirinlik 49. Tasdiqlangan 32 tuzatish hali PR'da emas (foydalanuvchi aytganda PR).
