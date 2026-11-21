@@ -155,10 +155,10 @@ for (const r of byName.values()) {
     `(${q(id)},${q(r.name.trim())},${q(r.original?.trim() || r.name.trim())},${q(r.unit)},${isApproximate},${q(category ?? 'YORMA_DON')}::"ProductCategory",${isFeatured},${q(buildSearchKey([r.name, extra]))},${q(extra)})`,
   );
   if (r.price) {
-    // Only an exact 0 (or an empty cell) means "none left". Negative stock is
-    // a till bookkeeping artefact (sold more than was recorded as received),
-    // so the item is on the shelf.
-    const inStock = r.stock != null && r.stock !== 0;
+    // Stores' till stock is unreliable: goods are sold without being entered
+    // as received, so items on the shelf show 0 or negative stock. Any
+    // product with a price counts as available.
+    const inStock = true;
     prices.push(`(${q(`${store.idPrefix}p_${r.code}`)},${q(id)},${q(store.id)},${Math.round(r.price)},'UZS',${inStock},${q(r.code)},NOW())`);
   }
 }
@@ -168,7 +168,7 @@ for (const r of byName.values()) {
 const linkedPrices: string[] = [];
 for (const r of linked) {
   if (!r.price) continue;
-  const inStock = r.stock != null && r.stock !== 0;
+  const inStock = true;
   linkedPrices.push(
     `SELECT ${q(`${store.idPrefix}p_${r.code}`)},${q(r.linkTo!)},${q(store.id)},${Math.round(r.price)},'UZS',${inStock},${q(r.code)},NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = ${q(r.linkTo!)})`,
   );

@@ -1884,16 +1884,16 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_21900','bs_21900','bisyor',22000,'UZS',true,'21900',NOW()),
 ('bsp_21898','bs_21898','bisyor',56000,'UZS',true,'21898',NOW()),
 ('bsp_10964','bs_10964','bisyor',42000,'UZS',true,'10964',NOW()),
-('bsp_21896','bs_21896','bisyor',20000,'UZS',false,'21896',NOW()),
+('bsp_21896','bs_21896','bisyor',20000,'UZS',true,'21896',NOW()),
 ('bsp_21895','bs_21895','bisyor',48000,'UZS',true,'21895',NOW()),
 ('bsp_21894','bs_21894','bisyor',13000,'UZS',true,'21894',NOW()),
-('bsp_21891','bs_21891','bisyor',42000,'UZS',false,'21891',NOW()),
-('bsp_21886','bs_21886','bisyor',18000,'UZS',false,'21886',NOW()),
+('bsp_21891','bs_21891','bisyor',42000,'UZS',true,'21891',NOW()),
+('bsp_21886','bs_21886','bisyor',18000,'UZS',true,'21886',NOW()),
 ('bsp_21885','bs_21885','bisyor',6000,'UZS',true,'21885',NOW()),
 ('bsp_21884','bs_21884','bisyor',7000,'UZS',true,'21884',NOW()),
 ('bsp_21882','bs_21882','bisyor',12000,'UZS',true,'21882',NOW()),
-('bsp_21879','bs_21879','bisyor',7000,'UZS',false,'21879',NOW()),
-('bsp_21878','bs_21878','bisyor',34000,'UZS',false,'21878',NOW()),
+('bsp_21879','bs_21879','bisyor',7000,'UZS',true,'21879',NOW()),
+('bsp_21878','bs_21878','bisyor',34000,'UZS',true,'21878',NOW()),
 ('bsp_21874','bs_21874','bisyor',2000,'UZS',true,'21874',NOW()),
 ('bsp_21872','bs_21872','bisyor',7000,'UZS',true,'21872',NOW()),
 ('bsp_21871','bs_21871','bisyor',3000,'UZS',true,'21871',NOW()),
@@ -1901,7 +1901,7 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_21869','bs_21869','bisyor',10000,'UZS',true,'21869',NOW()),
 ('bsp_21868','bs_21868','bisyor',6000,'UZS',true,'21868',NOW()),
 ('bsp_21867','bs_21867','bisyor',10000,'UZS',true,'21867',NOW()),
-('bsp_21865','bs_21865','bisyor',242000,'UZS',false,'21865',NOW()),
+('bsp_21865','bs_21865','bisyor',242000,'UZS',true,'21865',NOW()),
 ('bsp_21864','bs_21864','bisyor',12000,'UZS',true,'21864',NOW()),
 ('bsp_21861','bs_21861','bisyor',34000,'UZS',true,'21861',NOW()),
 ('bsp_21856','bs_21856','bisyor',45000,'UZS',true,'21856',NOW()),
@@ -1912,7 +1912,7 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_21840','bs_21840','bisyor',2000,'UZS',true,'21840',NOW()),
 ('bsp_21839','bs_21839','bisyor',2000,'UZS',true,'21839',NOW()),
 ('bsp_21838','bs_21838','bisyor',75000,'UZS',true,'21838',NOW()),
-('bsp_21836','bs_21836','bisyor',10000,'UZS',false,'21836',NOW()),
+('bsp_21836','bs_21836','bisyor',10000,'UZS',true,'21836',NOW()),
 ('bsp_21829','bs_21829','bisyor',10000,'UZS',true,'21829',NOW()),
 ('bsp_21828','bs_21828','bisyor',42000,'UZS',true,'21828',NOW()),
 ('bsp_21823','bs_21823','bisyor',22000,'UZS',true,'21823',NOW()),
@@ -1922,10 +1922,10 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_21814','bs_21814','bisyor',15000,'UZS',true,'21814',NOW()),
 ('bsp_21813','bs_21813','bisyor',7000,'UZS',true,'21813',NOW()),
 ('bsp_21812','bs_21812','bisyor',3000,'UZS',true,'21812',NOW()),
-('bsp_21810','bs_21810','bisyor',35000,'UZS',false,'21810',NOW()),
+('bsp_21810','bs_21810','bisyor',35000,'UZS',true,'21810',NOW()),
 ('bsp_21809','bs_21809','bisyor',32000,'UZS',true,'21809',NOW()),
 ('bsp_21808','bs_21808','bisyor',15000,'UZS',true,'21808',NOW()),
-('bsp_21807','bs_21807','bisyor',9000,'UZS',false,'21807',NOW()),
+('bsp_21807','bs_21807','bisyor',9000,'UZS',true,'21807',NOW()),
 ('bsp_21801','bs_21801','bisyor',4000,'UZS',true,'21801',NOW()),
 ('bsp_21790','bs_21790','bisyor',2000,'UZS',true,'21790',NOW()),
 ('bsp_21788','bs_21788','bisyor',8000,'UZS',true,'21788',NOW()),
@@ -1938,7 +1938,7 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_21756','bs_21756','bisyor',28000,'UZS',true,'21756',NOW()),
 ('bsp_21755','bs_21755','bisyor',20000,'UZS',true,'21755',NOW()),
 ('bsp_21753','bs_21753','bisyor',27000,'UZS',true,'21753',NOW()),
-('bsp_21752','bs_21752','bisyor',103000,'UZS',false,'21752',NOW()),
+('bsp_21752','bs_21752','bisyor',103000,'UZS',true,'21752',NOW()),
 ('bsp_21750','bs_21750','bisyor',22000,'UZS',true,'21750',NOW()),
 ('bsp_21745','bs_21745','bisyor',8000,'UZS',true,'21745',NOW()),
 ('bsp_21737','bs_21737','bisyor',42000,'UZS',true,'21737',NOW()),
@@ -1955,11 +1955,11 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_21713','bs_21713','bisyor',16000,'UZS',true,'21713',NOW()),
 ('bsp_21708','bs_21708','bisyor',2000,'UZS',true,'21708',NOW()),
 ('bsp_21706','bs_21706','bisyor',11000,'UZS',true,'21706',NOW()),
-('bsp_21703','bs_21703','bisyor',34000,'UZS',false,'21703',NOW()),
+('bsp_21703','bs_21703','bisyor',34000,'UZS',true,'21703',NOW()),
 ('bsp_21700','bs_21700','bisyor',42000,'UZS',true,'21700',NOW()),
-('bsp_21699','bs_21699','bisyor',26000,'UZS',false,'21699',NOW()),
+('bsp_21699','bs_21699','bisyor',26000,'UZS',true,'21699',NOW()),
 ('bsp_21696','bs_21696','bisyor',3000,'UZS',true,'21696',NOW()),
-('bsp_21694','bs_21694','bisyor',82000,'UZS',false,'21694',NOW()),
+('bsp_21694','bs_21694','bisyor',82000,'UZS',true,'21694',NOW()),
 ('bsp_21690','bs_21690','bisyor',5000,'UZS',true,'21690',NOW()),
 ('bsp_21688','bs_21688','bisyor',15000,'UZS',true,'21688',NOW()),
 ('bsp_21687','bs_21687','bisyor',50000,'UZS',true,'21687',NOW()),
@@ -1972,13 +1972,13 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_21679','bs_21679','bisyor',18000,'UZS',true,'21679',NOW()),
 ('bsp_21677','bs_21677','bisyor',45000,'UZS',true,'21677',NOW()),
 ('bsp_21676','bs_21676','bisyor',16000,'UZS',true,'21676',NOW()),
-('bsp_21673','bs_21673','bisyor',36000,'UZS',false,'21673',NOW()),
+('bsp_21673','bs_21673','bisyor',36000,'UZS',true,'21673',NOW()),
 ('bsp_21668','bs_21668','bisyor',11000,'UZS',true,'21668',NOW()),
 ('bsp_21664','bs_21664','bisyor',32000,'UZS',true,'21664',NOW()),
 ('bsp_21660','bs_21660','bisyor',20000,'UZS',true,'21660',NOW()),
 ('bsp_21657','bs_21657','bisyor',102000,'UZS',true,'21657',NOW()),
 ('bsp_21655','bs_21655','bisyor',32000,'UZS',true,'21655',NOW()),
-('bsp_21652','bs_21652','bisyor',155000,'UZS',false,'21652',NOW()),
+('bsp_21652','bs_21652','bisyor',155000,'UZS',true,'21652',NOW()),
 ('bsp_21647','bs_21647','bisyor',4000,'UZS',true,'21647',NOW()),
 ('bsp_21640','bs_21640','bisyor',3000,'UZS',true,'21640',NOW()),
 ('bsp_21636','bs_21636','bisyor',45000,'UZS',true,'21636',NOW()),
@@ -1997,8 +1997,8 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_21610','bs_21610','bisyor',14000,'UZS',true,'21610',NOW()),
 ('bsp_21606','bs_21606','bisyor',14000,'UZS',true,'21606',NOW()),
 ('bsp_21605','bs_21605','bisyor',6000,'UZS',true,'21605',NOW()),
-('bsp_21604','bs_21604','bisyor',54000,'UZS',false,'21604',NOW()),
-('bsp_21601','bs_21601','bisyor',21000,'UZS',false,'21601',NOW()),
+('bsp_21604','bs_21604','bisyor',54000,'UZS',true,'21604',NOW()),
+('bsp_21601','bs_21601','bisyor',21000,'UZS',true,'21601',NOW()),
 ('bsp_21599','bs_21599','bisyor',20000,'UZS',true,'21599',NOW()),
 ('bsp_21598','bs_21598','bisyor',12000,'UZS',true,'21598',NOW()),
 ('bsp_21596','bs_21596','bisyor',20000,'UZS',true,'21596',NOW()),
@@ -2027,7 +2027,7 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_21515','bs_21515','bisyor',20000,'UZS',true,'21515',NOW()),
 ('bsp_21508','bs_21508','bisyor',15000,'UZS',true,'21508',NOW()),
 ('bsp_21507','bs_21507','bisyor',15000,'UZS',true,'21507',NOW()),
-('bsp_21506','bs_21506','bisyor',16000,'UZS',false,'21506',NOW()),
+('bsp_21506','bs_21506','bisyor',16000,'UZS',true,'21506',NOW()),
 ('bsp_21504','bs_21504','bisyor',70000,'UZS',true,'21504',NOW()),
 ('bsp_21491','bs_21491','bisyor',105000,'UZS',true,'21491',NOW()),
 ('bsp_21485','bs_21485','bisyor',21000,'UZS',true,'21485',NOW()),
@@ -2047,49 +2047,49 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_21440','bs_21440','bisyor',7000,'UZS',true,'21440',NOW()),
 ('bsp_21439','bs_21439','bisyor',5000,'UZS',true,'21439',NOW()),
 ('bsp_21437','bs_21437','bisyor',7000,'UZS',true,'21437',NOW()),
-('bsp_21436','bs_21436','bisyor',26000,'UZS',false,'21436',NOW()),
+('bsp_21436','bs_21436','bisyor',26000,'UZS',true,'21436',NOW()),
 ('bsp_21435','bs_21435','bisyor',32000,'UZS',true,'21435',NOW()),
 ('bsp_21434','bs_21434','bisyor',11000,'UZS',true,'21434',NOW()),
 ('bsp_21432','bs_21432','bisyor',4000,'UZS',true,'21432',NOW()),
 ('bsp_21427','bs_21427','bisyor',9000,'UZS',true,'21427',NOW()),
-('bsp_11547','bs_11547','bisyor',36000,'UZS',false,'11547',NOW()),
+('bsp_11547','bs_11547','bisyor',36000,'UZS',true,'11547',NOW()),
 ('bsp_21423','bs_21423','bisyor',30000,'UZS',true,'21423',NOW()),
 ('bsp_21418','bs_21418','bisyor',10000,'UZS',true,'21418',NOW()),
-('bsp_21414','bs_21414','bisyor',82000,'UZS',false,'21414',NOW()),
+('bsp_21414','bs_21414','bisyor',82000,'UZS',true,'21414',NOW()),
 ('bsp_21413','bs_21413','bisyor',104000,'UZS',true,'21413',NOW()),
 ('bsp_21412','bs_21412','bisyor',10000,'UZS',true,'21412',NOW()),
 ('bsp_21411','bs_21411','bisyor',15000,'UZS',true,'21411',NOW()),
 ('bsp_21410','bs_21410','bisyor',13000,'UZS',true,'21410',NOW()),
 ('bsp_21407','bs_21407','bisyor',1000,'UZS',true,'21407',NOW()),
 ('bsp_21406','bs_21406','bisyor',3000,'UZS',true,'21406',NOW()),
-('bsp_21404','bs_21404','bisyor',29000,'UZS',false,'21404',NOW()),
+('bsp_21404','bs_21404','bisyor',29000,'UZS',true,'21404',NOW()),
 ('bsp_21401','bs_21401','bisyor',26000,'UZS',true,'21401',NOW()),
-('bsp_21397','bs_21397','bisyor',8000,'UZS',false,'21397',NOW()),
+('bsp_21397','bs_21397','bisyor',8000,'UZS',true,'21397',NOW()),
 ('bsp_21395','bs_21395','bisyor',11000,'UZS',true,'21395',NOW()),
 ('bsp_21392','bs_21392','bisyor',73000,'UZS',true,'21392',NOW()),
 ('bsp_21389','bs_21389','bisyor',11000,'UZS',true,'21389',NOW()),
 ('bsp_21388','bs_21388','bisyor',13000,'UZS',true,'21388',NOW()),
 ('bsp_21384','bs_21384','bisyor',14000,'UZS',true,'21384',NOW()),
-('bsp_21383','bs_21383','bisyor',12000,'UZS',false,'21383',NOW()),
+('bsp_21383','bs_21383','bisyor',12000,'UZS',true,'21383',NOW()),
 ('bsp_21382','bs_21382','bisyor',24000,'UZS',true,'21382',NOW()),
 ('bsp_21381','bs_21381','bisyor',22000,'UZS',true,'21381',NOW()),
 ('bsp_21378','bs_21378','bisyor',14000,'UZS',true,'21378',NOW()),
-('bsp_21374','bs_21374','bisyor',12000,'UZS',false,'21374',NOW()),
+('bsp_21374','bs_21374','bisyor',12000,'UZS',true,'21374',NOW()),
 ('bsp_21372','bs_21372','bisyor',11000,'UZS',true,'21372',NOW()),
 ('bsp_21370','bs_21370','bisyor',3000,'UZS',true,'21370',NOW()),
 ('bsp_21368','bs_21368','bisyor',36000,'UZS',true,'21368',NOW()),
-('bsp_21367','bs_21367','bisyor',15000,'UZS',false,'21367',NOW()),
+('bsp_21367','bs_21367','bisyor',15000,'UZS',true,'21367',NOW()),
 ('bsp_21360','bs_21360','bisyor',17000,'UZS',true,'21360',NOW()),
-('bsp_21359','bs_21359','bisyor',14000,'UZS',false,'21359',NOW()),
+('bsp_21359','bs_21359','bisyor',14000,'UZS',true,'21359',NOW()),
 ('bsp_21350','bs_21350','bisyor',110000,'UZS',true,'21350',NOW()),
-('bsp_21337','bs_21337','bisyor',80000,'UZS',false,'21337',NOW()),
-('bsp_21334','bs_21334','bisyor',128000,'UZS',false,'21334',NOW()),
-('bsp_21328','bs_21328','bisyor',28000,'UZS',false,'21328',NOW()),
+('bsp_21337','bs_21337','bisyor',80000,'UZS',true,'21337',NOW()),
+('bsp_21334','bs_21334','bisyor',128000,'UZS',true,'21334',NOW()),
+('bsp_21328','bs_21328','bisyor',28000,'UZS',true,'21328',NOW()),
 ('bsp_21293','bs_21293','bisyor',105000,'UZS',true,'21293',NOW()),
 ('bsp_21284','bs_21284','bisyor',5000,'UZS',true,'21284',NOW()),
-('bsp_21283','bs_21283','bisyor',10000,'UZS',false,'21283',NOW()),
+('bsp_21283','bs_21283','bisyor',10000,'UZS',true,'21283',NOW()),
 ('bsp_21281','bs_21281','bisyor',105000,'UZS',true,'21281',NOW()),
-('bsp_21280','bs_21280','bisyor',92000,'UZS',false,'21280',NOW()),
+('bsp_21280','bs_21280','bisyor',92000,'UZS',true,'21280',NOW()),
 ('bsp_21279','bs_21279','bisyor',22000,'UZS',true,'21279',NOW()),
 ('bsp_21264','bs_21264','bisyor',32000,'UZS',true,'21264',NOW()),
 ('bsp_21259','bs_21259','bisyor',44000,'UZS',true,'21259',NOW()),
@@ -2101,28 +2101,28 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_21243','bs_21243','bisyor',23000,'UZS',true,'21243',NOW()),
 ('bsp_21240','bs_21240','bisyor',13000,'UZS',true,'21240',NOW()),
 ('bsp_21235','bs_21235','bisyor',15000,'UZS',true,'21235',NOW()),
-('bsp_21234','bs_21234','bisyor',18000,'UZS',false,'21234',NOW()),
+('bsp_21234','bs_21234','bisyor',18000,'UZS',true,'21234',NOW()),
 ('bsp_21233','bs_21233','bisyor',30000,'UZS',true,'21233',NOW()),
 ('bsp_21231','bs_21231','bisyor',14000,'UZS',true,'21231',NOW()),
 ('bsp_21225','bs_21225','bisyor',12000,'UZS',true,'21225',NOW()),
-('bsp_21220','bs_21220','bisyor',28000,'UZS',false,'21220',NOW()),
+('bsp_21220','bs_21220','bisyor',28000,'UZS',true,'21220',NOW()),
 ('bsp_21215','bs_21215','bisyor',32000,'UZS',true,'21215',NOW()),
 ('bsp_21214','bs_21214','bisyor',5000,'UZS',true,'21214',NOW()),
 ('bsp_21213','bs_21213','bisyor',6000,'UZS',true,'21213',NOW()),
 ('bsp_21212','bs_21212','bisyor',2000,'UZS',true,'21212',NOW()),
-('bsp_21211','bs_21211','bisyor',42000,'UZS',false,'21211',NOW()),
+('bsp_21211','bs_21211','bisyor',42000,'UZS',true,'21211',NOW()),
 ('bsp_21209','bs_21209','bisyor',14000,'UZS',true,'21209',NOW()),
-('bsp_21208','bs_21208','bisyor',20000,'UZS',false,'21208',NOW()),
+('bsp_21208','bs_21208','bisyor',20000,'UZS',true,'21208',NOW()),
 ('bsp_21207','bs_21207','bisyor',23000,'UZS',true,'21207',NOW()),
 ('bsp_21205','bs_21205','bisyor',17000,'UZS',true,'21205',NOW()),
-('bsp_21199','bs_21199','bisyor',10000,'UZS',false,'21199',NOW()),
+('bsp_21199','bs_21199','bisyor',10000,'UZS',true,'21199',NOW()),
 ('bsp_21017','bs_21017','bisyor',11000,'UZS',true,'21017',NOW()),
 ('bsp_21197','bs_21197','bisyor',10000,'UZS',true,'21197',NOW()),
 ('bsp_21196','bs_21196','bisyor',10000,'UZS',true,'21196',NOW()),
 ('bsp_21189','bs_21189','bisyor',20000,'UZS',true,'21189',NOW()),
 ('bsp_21188','bs_21188','bisyor',7000,'UZS',true,'21188',NOW()),
-('bsp_21186','bs_21186','bisyor',79000,'UZS',false,'21186',NOW()),
-('bsp_21185','bs_21185','bisyor',48000,'UZS',false,'21185',NOW()),
+('bsp_21186','bs_21186','bisyor',79000,'UZS',true,'21186',NOW()),
+('bsp_21185','bs_21185','bisyor',48000,'UZS',true,'21185',NOW()),
 ('bsp_21183','bs_21183','bisyor',30000,'UZS',true,'21183',NOW()),
 ('bsp_21171','bs_21171','bisyor',32000,'UZS',true,'21171',NOW()),
 ('bsp_21170','bs_21170','bisyor',24000,'UZS',true,'21170',NOW()),
@@ -2134,24 +2134,24 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_21152','bs_21152','bisyor',3000,'UZS',true,'21152',NOW()),
 ('bsp_21150','bs_21150','bisyor',27000,'UZS',true,'21150',NOW()),
 ('bsp_21149','bs_21149','bisyor',18000,'UZS',true,'21149',NOW()),
-('bsp_21148','bs_21148','bisyor',10000,'UZS',false,'21148',NOW()),
-('bsp_21147','bs_21147','bisyor',14000,'UZS',false,'21147',NOW()),
+('bsp_21148','bs_21148','bisyor',10000,'UZS',true,'21148',NOW()),
+('bsp_21147','bs_21147','bisyor',14000,'UZS',true,'21147',NOW()),
 ('bsp_21146','bs_21146','bisyor',39000,'UZS',true,'21146',NOW()),
 ('bsp_21145','bs_21145','bisyor',5000,'UZS',true,'21145',NOW()),
-('bsp_21142','bs_21142','bisyor',9000,'UZS',false,'21142',NOW()),
-('bsp_21139','bs_21139','bisyor',11000,'UZS',false,'21139',NOW()),
+('bsp_21142','bs_21142','bisyor',9000,'UZS',true,'21142',NOW()),
+('bsp_21139','bs_21139','bisyor',11000,'UZS',true,'21139',NOW()),
 ('bsp_21131','bs_21131','bisyor',2000,'UZS',true,'21131',NOW()),
 ('bsp_21130','bs_21130','bisyor',3000,'UZS',true,'21130',NOW()),
-('bsp_21127','bs_21127','bisyor',12000,'UZS',false,'21127',NOW()),
+('bsp_21127','bs_21127','bisyor',12000,'UZS',true,'21127',NOW()),
 ('bsp_21126','bs_21126','bisyor',14000,'UZS',true,'21126',NOW()),
 ('bsp_21125','bs_21125','bisyor',25000,'UZS',true,'21125',NOW()),
 ('bsp_21123','bs_21123','bisyor',14000,'UZS',true,'21123',NOW()),
-('bsp_21122','bs_21122','bisyor',18000,'UZS',false,'21122',NOW()),
+('bsp_21122','bs_21122','bisyor',18000,'UZS',true,'21122',NOW()),
 ('bsp_21120','bs_21120','bisyor',5000,'UZS',true,'21120',NOW()),
 ('bsp_21118','bs_21118','bisyor',17000,'UZS',true,'21118',NOW()),
 ('bsp_21115','bs_21115','bisyor',10000,'UZS',true,'21115',NOW()),
 ('bsp_21114','bs_21114','bisyor',60000,'UZS',true,'21114',NOW()),
-('bsp_21111','bs_21111','bisyor',32000,'UZS',false,'21111',NOW()),
+('bsp_21111','bs_21111','bisyor',32000,'UZS',true,'21111',NOW()),
 ('bsp_21109','bs_21109','bisyor',8000,'UZS',true,'21109',NOW()),
 ('bsp_21104','bs_21104','bisyor',2000,'UZS',true,'21104',NOW()),
 ('bsp_21103','bs_21103','bisyor',15000,'UZS',true,'21103',NOW()),
@@ -2163,11 +2163,11 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_21084','bs_21084','bisyor',12000,'UZS',true,'21084',NOW()),
 ('bsp_21083','bs_21083','bisyor',9000,'UZS',true,'21083',NOW()),
 ('bsp_21080','bs_21080','bisyor',11000,'UZS',true,'21080',NOW()),
-('bsp_21079','bs_21079','bisyor',30000,'UZS',false,'21079',NOW()),
-('bsp_21078','bs_21078','bisyor',29000,'UZS',false,'21078',NOW()),
+('bsp_21079','bs_21079','bisyor',30000,'UZS',true,'21079',NOW()),
+('bsp_21078','bs_21078','bisyor',29000,'UZS',true,'21078',NOW()),
 ('bsp_21077','bs_21077','bisyor',40000,'UZS',true,'21077',NOW()),
 ('bsp_21075','bs_21075','bisyor',8000,'UZS',true,'21075',NOW()),
-('bsp_21074','bs_21074','bisyor',7000,'UZS',false,'21074',NOW()),
+('bsp_21074','bs_21074','bisyor',7000,'UZS',true,'21074',NOW()),
 ('bsp_21071','bs_21071','bisyor',50000,'UZS',true,'21071',NOW()),
 ('bsp_21069','bs_21069','bisyor',15000,'UZS',true,'21069',NOW()),
 ('bsp_21066','bs_21066','bisyor',5000,'UZS',true,'21066',NOW()),
@@ -2185,7 +2185,7 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_21044','bs_21044','bisyor',30000,'UZS',true,'21044',NOW()),
 ('bsp_21040','bs_21040','bisyor',36000,'UZS',true,'21040',NOW()),
 ('bsp_21039','bs_21039','bisyor',23000,'UZS',true,'21039',NOW()),
-('bsp_21038','bs_21038','bisyor',52000,'UZS',false,'21038',NOW()),
+('bsp_21038','bs_21038','bisyor',52000,'UZS',true,'21038',NOW()),
 ('bsp_21037','bs_21037','bisyor',20000,'UZS',true,'21037',NOW()),
 ('bsp_21032','bs_21032','bisyor',4000,'UZS',true,'21032',NOW()),
 ('bsp_21031','bs_21031','bisyor',5000,'UZS',true,'21031',NOW()),
@@ -2194,7 +2194,7 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_21026','bs_21026','bisyor',9000,'UZS',true,'21026',NOW()),
 ('bsp_21022','bs_21022','bisyor',2000,'UZS',true,'21022',NOW()),
 ('bsp_21016','bs_21016','bisyor',13000,'UZS',true,'21016',NOW()),
-('bsp_21015','bs_21015','bisyor',14000,'UZS',false,'21015',NOW()),
+('bsp_21015','bs_21015','bisyor',14000,'UZS',true,'21015',NOW()),
 ('bsp_21013','bs_21013','bisyor',38000,'UZS',true,'21013',NOW()),
 ('bsp_21012','bs_21012','bisyor',38000,'UZS',true,'21012',NOW()),
 ('bsp_21011','bs_21011','bisyor',38000,'UZS',true,'21011',NOW()),
@@ -2203,11 +2203,11 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_21001','bs_21001','bisyor',18000,'UZS',true,'21001',NOW()),
 ('bsp_21000','bs_21000','bisyor',15000,'UZS',true,'21000',NOW()),
 ('bsp_20998','bs_20998','bisyor',2000,'UZS',true,'20998',NOW()),
-('bsp_20991','bs_20991','bisyor',38000,'UZS',false,'20991',NOW()),
+('bsp_20991','bs_20991','bisyor',38000,'UZS',true,'20991',NOW()),
 ('bsp_20990','bs_20990','bisyor',18000,'UZS',true,'20990',NOW()),
 ('bsp_20988','bs_20988','bisyor',13000,'UZS',true,'20988',NOW()),
 ('bsp_20987','bs_20987','bisyor',60000,'UZS',true,'20987',NOW()),
-('bsp_20986','bs_20986','bisyor',180000,'UZS',false,'20986',NOW()),
+('bsp_20986','bs_20986','bisyor',180000,'UZS',true,'20986',NOW()),
 ('bsp_20985','bs_20985','bisyor',82000,'UZS',true,'20985',NOW()),
 ('bsp_20984','bs_20984','bisyor',15000,'UZS',true,'20984',NOW()),
 ('bsp_20980','bs_20980','bisyor',10000,'UZS',true,'20980',NOW()),
@@ -2217,41 +2217,41 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_20973','bs_20973','bisyor',17000,'UZS',true,'20973',NOW()),
 ('bsp_20972','bs_20972','bisyor',9000,'UZS',true,'20972',NOW()),
 ('bsp_20971','bs_20971','bisyor',16000,'UZS',true,'20971',NOW()),
-('bsp_20970','bs_20970','bisyor',18000,'UZS',false,'20970',NOW()),
-('bsp_20969','bs_20969','bisyor',22000,'UZS',false,'20969',NOW()),
-('bsp_20967','bs_20967','bisyor',108000,'UZS',false,'20967',NOW()),
+('bsp_20970','bs_20970','bisyor',18000,'UZS',true,'20970',NOW()),
+('bsp_20969','bs_20969','bisyor',22000,'UZS',true,'20969',NOW()),
+('bsp_20967','bs_20967','bisyor',108000,'UZS',true,'20967',NOW()),
 ('bsp_20965','bs_20965','bisyor',22000,'UZS',true,'20965',NOW()),
 ('bsp_20964','bs_20964','bisyor',12000,'UZS',true,'20964',NOW()),
 ('bsp_20961','bs_20961','bisyor',54000,'UZS',true,'20961',NOW()),
 ('bsp_20955','bs_20955','bisyor',24000,'UZS',true,'20955',NOW()),
-('bsp_20954','bs_20954','bisyor',32000,'UZS',false,'20954',NOW()),
+('bsp_20954','bs_20954','bisyor',32000,'UZS',true,'20954',NOW()),
 ('bsp_20949','bs_20949','bisyor',12000,'UZS',true,'20949',NOW()),
 ('bsp_20947','bs_20947','bisyor',18000,'UZS',true,'20947',NOW()),
 ('bsp_20946','bs_20946','bisyor',2000,'UZS',true,'20946',NOW()),
 ('bsp_20939','bs_20939','bisyor',15000,'UZS',true,'20939',NOW()),
-('bsp_20934','bs_20934','bisyor',10000,'UZS',false,'20934',NOW()),
+('bsp_20934','bs_20934','bisyor',10000,'UZS',true,'20934',NOW()),
 ('bsp_20921','bs_20921','bisyor',80000,'UZS',true,'20921',NOW()),
 ('bsp_20918','bs_20918','bisyor',106000,'UZS',true,'20918',NOW()),
-('bsp_20915','bs_20915','bisyor',30000,'UZS',false,'20915',NOW()),
-('bsp_20914','bs_20914','bisyor',32000,'UZS',false,'20914',NOW()),
+('bsp_20915','bs_20915','bisyor',30000,'UZS',true,'20915',NOW()),
+('bsp_20914','bs_20914','bisyor',32000,'UZS',true,'20914',NOW()),
 ('bsp_20909','bs_20909','bisyor',17000,'UZS',true,'20909',NOW()),
 ('bsp_20908','bs_20908','bisyor',2000,'UZS',true,'20908',NOW()),
 ('bsp_20907','bs_20907','bisyor',33000,'UZS',true,'20907',NOW()),
 ('bsp_20905','bs_20905','bisyor',5000,'UZS',true,'20905',NOW()),
 ('bsp_20898','bs_20898','bisyor',7000,'UZS',true,'20898',NOW()),
 ('bsp_10110','bs_10110','bisyor',4000,'UZS',true,'10110',NOW()),
-('bsp_20891','bs_20891','bisyor',32000,'UZS',false,'20891',NOW()),
+('bsp_20891','bs_20891','bisyor',32000,'UZS',true,'20891',NOW()),
 ('bsp_20886','bs_20886','bisyor',16000,'UZS',true,'20886',NOW()),
-('bsp_20885','bs_20885','bisyor',15000,'UZS',false,'20885',NOW()),
+('bsp_20885','bs_20885','bisyor',15000,'UZS',true,'20885',NOW()),
 ('bsp_20884','bs_20884','bisyor',7000,'UZS',true,'20884',NOW()),
 ('bsp_20881','bs_20881','bisyor',172000,'UZS',true,'20881',NOW()),
-('bsp_20880','bs_20880','bisyor',28000,'UZS',false,'20880',NOW()),
-('bsp_20878','bs_20878','bisyor',24000,'UZS',false,'20878',NOW()),
+('bsp_20880','bs_20880','bisyor',28000,'UZS',true,'20880',NOW()),
+('bsp_20878','bs_20878','bisyor',24000,'UZS',true,'20878',NOW()),
 ('bsp_20877','bs_20877','bisyor',11000,'UZS',true,'20877',NOW()),
 ('bsp_20876','bs_20876','bisyor',22000,'UZS',true,'20876',NOW()),
-('bsp_20875','bs_20875','bisyor',28000,'UZS',false,'20875',NOW()),
+('bsp_20875','bs_20875','bisyor',28000,'UZS',true,'20875',NOW()),
 ('bsp_20868','bs_20868','bisyor',8000,'UZS',true,'20868',NOW()),
-('bsp_20867','bs_20867','bisyor',12000,'UZS',false,'20867',NOW()),
+('bsp_20867','bs_20867','bisyor',12000,'UZS',true,'20867',NOW()),
 ('bsp_20866','bs_20866','bisyor',30000,'UZS',true,'20866',NOW()),
 ('bsp_20863','bs_20863','bisyor',18000,'UZS',true,'20863',NOW()),
 ('bsp_20862','bs_20862','bisyor',12000,'UZS',true,'20862',NOW()),
@@ -2268,11 +2268,11 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_20844','bs_20844','bisyor',9000,'UZS',true,'20844',NOW()),
 ('bsp_20837','bs_20837','bisyor',7000,'UZS',true,'20837',NOW()),
 ('bsp_20834','bs_20834','bisyor',5000,'UZS',true,'20834',NOW()),
-('bsp_20831','bs_20831','bisyor',16000,'UZS',false,'20831',NOW()),
+('bsp_20831','bs_20831','bisyor',16000,'UZS',true,'20831',NOW()),
 ('bsp_20830','bs_20830','bisyor',37000,'UZS',true,'20830',NOW()),
-('bsp_20826','bs_20826','bisyor',31000,'UZS',false,'20826',NOW()),
+('bsp_20826','bs_20826','bisyor',31000,'UZS',true,'20826',NOW()),
 ('bsp_20825','bs_20825','bisyor',24000,'UZS',true,'20825',NOW()),
-('bsp_20824','bs_20824','bisyor',72000,'UZS',false,'20824',NOW()),
+('bsp_20824','bs_20824','bisyor',72000,'UZS',true,'20824',NOW()),
 ('bsp_20823','bs_20823','bisyor',13000,'UZS',true,'20823',NOW()),
 ('bsp_20820','bs_20820','bisyor',43000,'UZS',true,'20820',NOW()),
 ('bsp_20819','bs_20819','bisyor',29000,'UZS',true,'20819',NOW()),
@@ -2284,8 +2284,8 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_20789','bs_20789','bisyor',10000,'UZS',true,'20789',NOW()),
 ('bsp_20785','bs_20785','bisyor',8000,'UZS',true,'20785',NOW()),
 ('bsp_20784','bs_20784','bisyor',17000,'UZS',true,'20784',NOW()),
-('bsp_20782','bs_20782','bisyor',25000,'UZS',false,'20782',NOW()),
-('bsp_20780','bs_20780','bisyor',34000,'UZS',false,'20780',NOW()),
+('bsp_20782','bs_20782','bisyor',25000,'UZS',true,'20782',NOW()),
+('bsp_20780','bs_20780','bisyor',34000,'UZS',true,'20780',NOW()),
 ('bsp_20777','bs_20777','bisyor',11000,'UZS',true,'20777',NOW()),
 ('bsp_20776','bs_20776','bisyor',12000,'UZS',true,'20776',NOW()),
 ('bsp_20768','bs_20768','bisyor',20000,'UZS',true,'20768',NOW()),
@@ -2296,9 +2296,9 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_20740','bs_20740','bisyor',4000,'UZS',true,'20740',NOW()),
 ('bsp_20739','bs_20739','bisyor',24000,'UZS',true,'20739',NOW()),
 ('bsp_20738','bs_20738','bisyor',22000,'UZS',true,'20738',NOW()),
-('bsp_20737','bs_20737','bisyor',19000,'UZS',false,'20737',NOW()),
+('bsp_20737','bs_20737','bisyor',19000,'UZS',true,'20737',NOW()),
 ('bsp_20734','bs_20734','bisyor',3000,'UZS',true,'20734',NOW()),
-('bsp_20729','bs_20729','bisyor',12000,'UZS',false,'20729',NOW()),
+('bsp_20729','bs_20729','bisyor',12000,'UZS',true,'20729',NOW()),
 ('bsp_20726','bs_20726','bisyor',28000,'UZS',true,'20726',NOW()),
 ('bsp_20721','bs_20721','bisyor',112000,'UZS',true,'20721',NOW()),
 ('bsp_20719','bs_20719','bisyor',29000,'UZS',true,'20719',NOW()),
@@ -2306,7 +2306,7 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_20716','bs_20716','bisyor',12000,'UZS',true,'20716',NOW()),
 ('bsp_20715','bs_20715','bisyor',10000,'UZS',true,'20715',NOW()),
 ('bsp_20711','bs_20711','bisyor',18000,'UZS',true,'20711',NOW()),
-('bsp_20710','bs_20710','bisyor',19000,'UZS',false,'20710',NOW()),
+('bsp_20710','bs_20710','bisyor',19000,'UZS',true,'20710',NOW()),
 ('bsp_20706','bs_20706','bisyor',2000,'UZS',true,'20706',NOW()),
 ('bsp_20705','bs_20705','bisyor',15000,'UZS',true,'20705',NOW()),
 ('bsp_20704','bs_20704','bisyor',10000,'UZS',true,'20704',NOW()),
@@ -2316,39 +2316,39 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_20696','bs_20696','bisyor',6000,'UZS',true,'20696',NOW()),
 ('bsp_20693','bs_20693','bisyor',2000,'UZS',true,'20693',NOW()),
 ('bsp_20684','bs_20684','bisyor',11000,'UZS',true,'20684',NOW()),
-('bsp_20683','bs_20683','bisyor',119000,'UZS',false,'20683',NOW()),
+('bsp_20683','bs_20683','bisyor',119000,'UZS',true,'20683',NOW()),
 ('bsp_20681','bs_20681','bisyor',11000,'UZS',true,'20681',NOW()),
-('bsp_20680','bs_20680','bisyor',18000,'UZS',false,'20680',NOW()),
-('bsp_20679','bs_20679','bisyor',20000,'UZS',false,'20679',NOW()),
+('bsp_20680','bs_20680','bisyor',18000,'UZS',true,'20680',NOW()),
+('bsp_20679','bs_20679','bisyor',20000,'UZS',true,'20679',NOW()),
 ('bsp_20676','bs_20676','bisyor',18000,'UZS',true,'20676',NOW()),
 ('bsp_20675','bs_20675','bisyor',13000,'UZS',true,'20675',NOW()),
 ('bsp_20674','bs_20674','bisyor',13000,'UZS',true,'20674',NOW()),
 ('bsp_20672','bs_20672','bisyor',20000,'UZS',true,'20672',NOW()),
-('bsp_20671','bs_20671','bisyor',14000,'UZS',false,'20671',NOW()),
+('bsp_20671','bs_20671','bisyor',14000,'UZS',true,'20671',NOW()),
 ('bsp_20670','bs_20670','bisyor',19000,'UZS',true,'20670',NOW()),
 ('bsp_20668','bs_20668','bisyor',14000,'UZS',true,'20668',NOW()),
 ('bsp_20665','bs_20665','bisyor',22000,'UZS',true,'20665',NOW()),
 ('bsp_20663','bs_20663','bisyor',24000,'UZS',true,'20663',NOW()),
 ('bsp_20661','bs_20661','bisyor',5000,'UZS',true,'20661',NOW()),
 ('bsp_20660','bs_20660','bisyor',18000,'UZS',true,'20660',NOW()),
-('bsp_20659','bs_20659','bisyor',27000,'UZS',false,'20659',NOW()),
-('bsp_20657','bs_20657','bisyor',58000,'UZS',false,'20657',NOW()),
+('bsp_20659','bs_20659','bisyor',27000,'UZS',true,'20659',NOW()),
+('bsp_20657','bs_20657','bisyor',58000,'UZS',true,'20657',NOW()),
 ('bsp_20655','bs_20655','bisyor',12000,'UZS',true,'20655',NOW()),
 ('bsp_20653','bs_20653','bisyor',11000,'UZS',true,'20653',NOW()),
 ('bsp_20652','bs_20652','bisyor',46500,'UZS',true,'20652',NOW()),
 ('bsp_20649','bs_20649','bisyor',10000,'UZS',true,'20649',NOW()),
 ('bsp_20648','bs_20648','bisyor',4000,'UZS',true,'20648',NOW()),
-('bsp_20636','bs_20636','bisyor',93000,'UZS',false,'20636',NOW()),
+('bsp_20636','bs_20636','bisyor',93000,'UZS',true,'20636',NOW()),
 ('bsp_20635','bs_20635','bisyor',46000,'UZS',true,'20635',NOW()),
-('bsp_20633','bs_20633','bisyor',28000,'UZS',false,'20633',NOW()),
-('bsp_20632','bs_20632','bisyor',5000,'UZS',false,'20632',NOW()),
-('bsp_20631','bs_20631','bisyor',8000,'UZS',false,'20631',NOW()),
-('bsp_20629','bs_20629','bisyor',38000,'UZS',false,'20629',NOW()),
-('bsp_20628','bs_20628','bisyor',50000,'UZS',false,'20628',NOW()),
+('bsp_20633','bs_20633','bisyor',28000,'UZS',true,'20633',NOW()),
+('bsp_20632','bs_20632','bisyor',5000,'UZS',true,'20632',NOW()),
+('bsp_20631','bs_20631','bisyor',8000,'UZS',true,'20631',NOW()),
+('bsp_20629','bs_20629','bisyor',38000,'UZS',true,'20629',NOW()),
+('bsp_20628','bs_20628','bisyor',50000,'UZS',true,'20628',NOW()),
 ('bsp_20626','bs_20626','bisyor',6000,'UZS',true,'20626',NOW()),
 ('bsp_20622','bs_20622','bisyor',38000,'UZS',true,'20622',NOW()),
 ('bsp_20621','bs_20621','bisyor',7000,'UZS',true,'20621',NOW()),
-('bsp_20617','bs_20617','bisyor',14000,'UZS',false,'20617',NOW()),
+('bsp_20617','bs_20617','bisyor',14000,'UZS',true,'20617',NOW()),
 ('bsp_20616','bs_20616','bisyor',24000,'UZS',true,'20616',NOW()),
 ('bsp_20615','bs_20615','bisyor',2000,'UZS',true,'20615',NOW()),
 ('bsp_20614','bs_20614','bisyor',5000,'UZS',true,'20614',NOW()),
@@ -2363,7 +2363,7 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_20563','bs_20563','bisyor',6000,'UZS',true,'20563',NOW()),
 ('bsp_20562','bs_20562','bisyor',5000,'UZS',true,'20562',NOW()),
 ('bsp_20555','bs_20555','bisyor',20000,'UZS',true,'20555',NOW()),
-('bsp_20554','bs_20554','bisyor',14000,'UZS',false,'20554',NOW()),
+('bsp_20554','bs_20554','bisyor',14000,'UZS',true,'20554',NOW()),
 ('bsp_20550','bs_20550','bisyor',16000,'UZS',true,'20550',NOW()),
 ('bsp_20548','bs_20548','bisyor',6000,'UZS',true,'20548',NOW()),
 ('bsp_20545','bs_20545','bisyor',7000,'UZS',true,'20545',NOW()),
@@ -2372,19 +2372,19 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_20532','bs_20532','bisyor',22000,'UZS',true,'20532',NOW()),
 ('bsp_20531','bs_20531','bisyor',26000,'UZS',true,'20531',NOW()),
 ('bsp_20530','bs_20530','bisyor',19000,'UZS',true,'20530',NOW()),
-('bsp_20527','bs_20527','bisyor',31000,'UZS',false,'20527',NOW()),
-('bsp_20520','bs_20520','bisyor',30000,'UZS',false,'20520',NOW());
+('bsp_20527','bs_20527','bisyor',31000,'UZS',true,'20527',NOW()),
+('bsp_20520','bs_20520','bisyor',30000,'UZS',true,'20520',NOW());
 
 INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","externalCode","updatedAt") VALUES
 ('bsp_20501','bs_20501','bisyor',70000,'UZS',true,'20501',NOW()),
 ('bsp_20495','bs_20495','bisyor',18000,'UZS',true,'20495',NOW()),
 ('bsp_13737','bs_13737','bisyor',6000,'UZS',true,'13737',NOW()),
 ('bsp_20486','bs_20486','bisyor',13000,'UZS',true,'20486',NOW()),
-('bsp_20484','bs_20484','bisyor',32000,'UZS',false,'20484',NOW()),
+('bsp_20484','bs_20484','bisyor',32000,'UZS',true,'20484',NOW()),
 ('bsp_20483','bs_20483','bisyor',5000,'UZS',true,'20483',NOW()),
-('bsp_20480','bs_20480','bisyor',22000,'UZS',false,'20480',NOW()),
+('bsp_20480','bs_20480','bisyor',22000,'UZS',true,'20480',NOW()),
 ('bsp_20479','bs_20479','bisyor',34000,'UZS',true,'20479',NOW()),
-('bsp_20478','bs_20478','bisyor',34000,'UZS',false,'20478',NOW()),
+('bsp_20478','bs_20478','bisyor',34000,'UZS',true,'20478',NOW()),
 ('bsp_20476','bs_20476','bisyor',52000,'UZS',true,'20476',NOW()),
 ('bsp_20473','bs_20473','bisyor',7000,'UZS',true,'20473',NOW()),
 ('bsp_20470','bs_20470','bisyor',3000,'UZS',true,'20470',NOW()),
@@ -2399,14 +2399,14 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_20450','bs_20450','bisyor',38000,'UZS',true,'20450',NOW()),
 ('bsp_20449','bs_20449','bisyor',12000,'UZS',true,'20449',NOW()),
 ('bsp_20447','bs_20447','bisyor',7000,'UZS',true,'20447',NOW()),
-('bsp_20445','bs_20445','bisyor',6000,'UZS',false,'20445',NOW()),
+('bsp_20445','bs_20445','bisyor',6000,'UZS',true,'20445',NOW()),
 ('bsp_20441','bs_20441','bisyor',27000,'UZS',true,'20441',NOW()),
-('bsp_20425','bs_20425','bisyor',24000,'UZS',false,'20425',NOW()),
+('bsp_20425','bs_20425','bisyor',24000,'UZS',true,'20425',NOW()),
 ('bsp_20424','bs_20424','bisyor',23000,'UZS',true,'20424',NOW()),
 ('bsp_20422','bs_20422','bisyor',38000,'UZS',true,'20422',NOW()),
 ('bsp_20415','bs_20415','bisyor',120000,'UZS',true,'20415',NOW()),
 ('bsp_20414','bs_20414','bisyor',24000,'UZS',true,'20414',NOW()),
-('bsp_20412','bs_20412','bisyor',32000,'UZS',false,'20412',NOW()),
+('bsp_20412','bs_20412','bisyor',32000,'UZS',true,'20412',NOW()),
 ('bsp_20411','bs_20411','bisyor',3000,'UZS',true,'20411',NOW()),
 ('bsp_20408','bs_20408','bisyor',50000,'UZS',true,'20408',NOW()),
 ('bsp_20405','bs_20405','bisyor',15000,'UZS',true,'20405',NOW()),
@@ -2417,20 +2417,20 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_20391','bs_20391','bisyor',52000,'UZS',true,'20391',NOW()),
 ('bsp_20389','bs_20389','bisyor',22000,'UZS',true,'20389',NOW()),
 ('bsp_20388','bs_20388','bisyor',46000,'UZS',true,'20388',NOW()),
-('bsp_20387','bs_20387','bisyor',38000,'UZS',false,'20387',NOW()),
+('bsp_20387','bs_20387','bisyor',38000,'UZS',true,'20387',NOW()),
 ('bsp_20385','bs_20385','bisyor',47000,'UZS',true,'20385',NOW()),
 ('bsp_20380','bs_20380','bisyor',8000,'UZS',true,'20380',NOW()),
-('bsp_20379','bs_20379','bisyor',7000,'UZS',false,'20379',NOW()),
-('bsp_20378','bs_20378','bisyor',7000,'UZS',false,'20378',NOW()),
+('bsp_20379','bs_20379','bisyor',7000,'UZS',true,'20379',NOW()),
+('bsp_20378','bs_20378','bisyor',7000,'UZS',true,'20378',NOW()),
 ('bsp_20376','bs_20376','bisyor',6000,'UZS',true,'20376',NOW()),
 ('bsp_20375','bs_20375','bisyor',26000,'UZS',true,'20375',NOW()),
 ('bsp_20374','bs_20374','bisyor',7000,'UZS',true,'20374',NOW()),
-('bsp_20370','bs_20370','bisyor',20000,'UZS',false,'20370',NOW()),
+('bsp_20370','bs_20370','bisyor',20000,'UZS',true,'20370',NOW()),
 ('bsp_20361','bs_20361','bisyor',3000,'UZS',true,'20361',NOW()),
-('bsp_20358','bs_20358','bisyor',27000,'UZS',false,'20358',NOW()),
-('bsp_20357','bs_20357','bisyor',13000,'UZS',false,'20357',NOW()),
-('bsp_20355','bs_20355','bisyor',49000,'UZS',false,'20355',NOW()),
-('bsp_20354','bs_20354','bisyor',20000,'UZS',false,'20354',NOW()),
+('bsp_20358','bs_20358','bisyor',27000,'UZS',true,'20358',NOW()),
+('bsp_20357','bs_20357','bisyor',13000,'UZS',true,'20357',NOW()),
+('bsp_20355','bs_20355','bisyor',49000,'UZS',true,'20355',NOW()),
+('bsp_20354','bs_20354','bisyor',20000,'UZS',true,'20354',NOW()),
 ('bsp_20340','bs_20340','bisyor',8000,'UZS',true,'20340',NOW()),
 ('bsp_20339','bs_20339','bisyor',27000,'UZS',true,'20339',NOW()),
 ('bsp_20338','bs_20338','bisyor',14000,'UZS',true,'20338',NOW()),
@@ -2443,8 +2443,8 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_20320','bs_20320','bisyor',9000,'UZS',true,'20320',NOW()),
 ('bsp_20316','bs_20316','bisyor',4000,'UZS',true,'20316',NOW()),
 ('bsp_20314','bs_20314','bisyor',10000,'UZS',true,'20314',NOW()),
-('bsp_20312','bs_20312','bisyor',56000,'UZS',false,'20312',NOW()),
-('bsp_20311','bs_20311','bisyor',70000,'UZS',false,'20311',NOW()),
+('bsp_20312','bs_20312','bisyor',56000,'UZS',true,'20312',NOW()),
+('bsp_20311','bs_20311','bisyor',70000,'UZS',true,'20311',NOW()),
 ('bsp_20307','bs_20307','bisyor',40000,'UZS',true,'20307',NOW()),
 ('bsp_20299','bs_20299','bisyor',5000,'UZS',true,'20299',NOW()),
 ('bsp_20297','bs_20297','bisyor',15000,'UZS',true,'20297',NOW()),
@@ -2453,58 +2453,58 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_20287','bs_20287','bisyor',11000,'UZS',true,'20287',NOW()),
 ('bsp_20283','bs_20283','bisyor',8000,'UZS',true,'20283',NOW()),
 ('bsp_20282','bs_20282','bisyor',19000,'UZS',true,'20282',NOW()),
-('bsp_20278','bs_20278','bisyor',25000,'UZS',false,'20278',NOW()),
+('bsp_20278','bs_20278','bisyor',25000,'UZS',true,'20278',NOW()),
 ('bsp_20277','bs_20277','bisyor',21000,'UZS',true,'20277',NOW()),
 ('bsp_20275','bs_20275','bisyor',35000,'UZS',true,'20275',NOW()),
 ('bsp_20274','bs_20274','bisyor',9000,'UZS',true,'20274',NOW()),
 ('bsp_20271','bs_20271','bisyor',66000,'UZS',true,'20271',NOW()),
-('bsp_20270','bs_20270','bisyor',15000,'UZS',false,'20270',NOW()),
+('bsp_20270','bs_20270','bisyor',15000,'UZS',true,'20270',NOW()),
 ('bsp_20268','bs_20268','bisyor',5000,'UZS',true,'20268',NOW()),
 ('bsp_1761','bs_1761','bisyor',150000,'UZS',true,'1761',NOW()),
 ('bsp_20259','bs_20259','bisyor',17000,'UZS',true,'20259',NOW()),
-('bsp_20258','bs_20258','bisyor',44000,'UZS',false,'20258',NOW()),
+('bsp_20258','bs_20258','bisyor',44000,'UZS',true,'20258',NOW()),
 ('bsp_20256','bs_20256','bisyor',18000,'UZS',true,'20256',NOW()),
-('bsp_20255','bs_20255','bisyor',13000,'UZS',false,'20255',NOW()),
+('bsp_20255','bs_20255','bisyor',13000,'UZS',true,'20255',NOW()),
 ('bsp_20254','bs_20254','bisyor',5000,'UZS',true,'20254',NOW()),
-('bsp_20253','bs_20253','bisyor',14000,'UZS',false,'20253',NOW()),
+('bsp_20253','bs_20253','bisyor',14000,'UZS',true,'20253',NOW()),
 ('bsp_20250','bs_20250','bisyor',5000,'UZS',true,'20250',NOW()),
-('bsp_20249','bs_20249','bisyor',26000,'UZS',false,'20249',NOW()),
+('bsp_20249','bs_20249','bisyor',26000,'UZS',true,'20249',NOW()),
 ('bsp_20248','bs_20248','bisyor',22000,'UZS',true,'20248',NOW()),
 ('bsp_20246','bs_20246','bisyor',16000,'UZS',true,'20246',NOW()),
 ('bsp_20245','bs_20245','bisyor',6000,'UZS',true,'20245',NOW()),
 ('bsp_971','bs_971','bisyor',72000,'UZS',true,'971',NOW()),
 ('bsp_20241','bs_20241','bisyor',14000,'UZS',true,'20241',NOW()),
 ('bsp_20240','bs_20240','bisyor',24000,'UZS',true,'20240',NOW()),
-('bsp_20235','bs_20235','bisyor',64000,'UZS',false,'20235',NOW()),
-('bsp_20232','bs_20232','bisyor',16000,'UZS',false,'20232',NOW()),
-('bsp_20231','bs_20231','bisyor',16000,'UZS',false,'20231',NOW()),
+('bsp_20235','bs_20235','bisyor',64000,'UZS',true,'20235',NOW()),
+('bsp_20232','bs_20232','bisyor',16000,'UZS',true,'20232',NOW()),
+('bsp_20231','bs_20231','bisyor',16000,'UZS',true,'20231',NOW()),
 ('bsp_20230','bs_20230','bisyor',13000,'UZS',true,'20230',NOW()),
 ('bsp_20229','bs_20229','bisyor',103000,'UZS',true,'20229',NOW()),
-('bsp_20228','bs_20228','bisyor',66000,'UZS',false,'20228',NOW()),
+('bsp_20228','bs_20228','bisyor',66000,'UZS',true,'20228',NOW()),
 ('bsp_20227','bs_20227','bisyor',22000,'UZS',true,'20227',NOW()),
 ('bsp_20226','bs_20226','bisyor',5000,'UZS',true,'20226',NOW()),
 ('bsp_20223','bs_20223','bisyor',5000,'UZS',true,'20223',NOW()),
 ('bsp_20221','bs_20221','bisyor',12000,'UZS',true,'20221',NOW()),
 ('bsp_20219','bs_20219','bisyor',29000,'UZS',true,'20219',NOW()),
-('bsp_20217','bs_20217','bisyor',64000,'UZS',false,'20217',NOW()),
+('bsp_20217','bs_20217','bisyor',64000,'UZS',true,'20217',NOW()),
 ('bsp_20212','bs_20212','bisyor',30000,'UZS',true,'20212',NOW()),
 ('bsp_20207','bs_20207','bisyor',6000,'UZS',true,'20207',NOW()),
 ('bsp_20206','bs_20206','bisyor',18000,'UZS',true,'20206',NOW()),
-('bsp_20200','bs_20200','bisyor',10000,'UZS',false,'20200',NOW()),
-('bsp_20199','bs_20199','bisyor',10000,'UZS',false,'20199',NOW()),
-('bsp_20198','bs_20198','bisyor',18000,'UZS',false,'20198',NOW()),
+('bsp_20200','bs_20200','bisyor',10000,'UZS',true,'20200',NOW()),
+('bsp_20199','bs_20199','bisyor',10000,'UZS',true,'20199',NOW()),
+('bsp_20198','bs_20198','bisyor',18000,'UZS',true,'20198',NOW()),
 ('bsp_20196','bs_20196','bisyor',13000,'UZS',true,'20196',NOW()),
 ('bsp_20195','bs_20195','bisyor',13000,'UZS',true,'20195',NOW()),
 ('bsp_20194','bs_20194','bisyor',2000,'UZS',true,'20194',NOW()),
 ('bsp_20193','bs_20193','bisyor',4000,'UZS',true,'20193',NOW()),
 ('bsp_20185','bs_20185','bisyor',5000,'UZS',true,'20185',NOW()),
-('bsp_20184','bs_20184','bisyor',38000,'UZS',false,'20184',NOW()),
+('bsp_20184','bs_20184','bisyor',38000,'UZS',true,'20184',NOW()),
 ('bsp_20181','bs_20181','bisyor',4000,'UZS',true,'20181',NOW()),
-('bsp_20180','bs_20180','bisyor',5000,'UZS',false,'20180',NOW()),
+('bsp_20180','bs_20180','bisyor',5000,'UZS',true,'20180',NOW()),
 ('bsp_20179','bs_20179','bisyor',10000,'UZS',true,'20179',NOW()),
 ('bsp_20178','bs_20178','bisyor',7000,'UZS',true,'20178',NOW()),
 ('bsp_20177','bs_20177','bisyor',7000,'UZS',true,'20177',NOW()),
-('bsp_20172','bs_20172','bisyor',7000,'UZS',false,'20172',NOW()),
+('bsp_20172','bs_20172','bisyor',7000,'UZS',true,'20172',NOW()),
 ('bsp_20170','bs_20170','bisyor',2000,'UZS',true,'20170',NOW()),
 ('bsp_20169','bs_20169','bisyor',42000,'UZS',true,'20169',NOW()),
 ('bsp_20165','bs_20165','bisyor',19000,'UZS',true,'20165',NOW()),
@@ -2520,7 +2520,7 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_20141','bs_20141','bisyor',7000,'UZS',true,'20141',NOW()),
 ('bsp_20138','bs_20138','bisyor',9000,'UZS',true,'20138',NOW()),
 ('bsp_20133','bs_20133','bisyor',12000,'UZS',true,'20133',NOW()),
-('bsp_20132','bs_20132','bisyor',56000,'UZS',false,'20132',NOW()),
+('bsp_20132','bs_20132','bisyor',56000,'UZS',true,'20132',NOW()),
 ('bsp_20130','bs_20130','bisyor',4000,'UZS',true,'20130',NOW()),
 ('bsp_20128','bs_20128','bisyor',7000,'UZS',true,'20128',NOW()),
 ('bsp_20126','bs_20126','bisyor',9000,'UZS',true,'20126',NOW()),
@@ -2537,9 +2537,9 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_20105','bs_20105','bisyor',12000,'UZS',true,'20105',NOW()),
 ('bsp_20100','bs_20100','bisyor',89000,'UZS',true,'20100',NOW()),
 ('bsp_20099','bs_20099','bisyor',13000,'UZS',true,'20099',NOW()),
-('bsp_20096','bs_20096','bisyor',25000,'UZS',false,'20096',NOW()),
+('bsp_20096','bs_20096','bisyor',25000,'UZS',true,'20096',NOW()),
 ('bsp_20093','bs_20093','bisyor',36000,'UZS',true,'20093',NOW()),
-('bsp_20092','bs_20092','bisyor',23000,'UZS',false,'20092',NOW()),
+('bsp_20092','bs_20092','bisyor',23000,'UZS',true,'20092',NOW()),
 ('bsp_20086','bs_20086','bisyor',30000,'UZS',true,'20086',NOW()),
 ('bsp_20084','bs_20084','bisyor',15000,'UZS',true,'20084',NOW()),
 ('bsp_20081','bs_20081','bisyor',17000,'UZS',true,'20081',NOW()),
@@ -2552,94 +2552,94 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_20032','bs_20032','bisyor',26000,'UZS',true,'20032',NOW()),
 ('bsp_20016','bs_20016','bisyor',6000,'UZS',true,'20016',NOW()),
 ('bsp_20015','bs_20015','bisyor',11000,'UZS',true,'20015',NOW()),
-('bsp_20014','bs_20014','bisyor',6000,'UZS',false,'20014',NOW()),
+('bsp_20014','bs_20014','bisyor',6000,'UZS',true,'20014',NOW()),
 ('bsp_20013','bs_20013','bisyor',87000,'UZS',true,'20013',NOW()),
 ('bsp_20012','bs_20012','bisyor',80000,'UZS',true,'20012',NOW()),
-('bsp_20010','bs_20010','bisyor',13000,'UZS',false,'20010',NOW()),
+('bsp_20010','bs_20010','bisyor',13000,'UZS',true,'20010',NOW()),
 ('bsp_20008','bs_20008','bisyor',550000,'UZS',true,'20008',NOW()),
 ('bsp_20002','bs_20002','bisyor',30000,'UZS',true,'20002',NOW()),
-('bsp_13978','bs_13978','bisyor',12000,'UZS',false,'13978',NOW()),
+('bsp_13978','bs_13978','bisyor',12000,'UZS',true,'13978',NOW()),
 ('bsp_13976','bs_13976','bisyor',38000,'UZS',true,'13976',NOW()),
 ('bsp_13975','bs_13975','bisyor',29000,'UZS',true,'13975',NOW()),
 ('bsp_13970','bs_13970','bisyor',28000,'UZS',true,'13970',NOW()),
 ('bsp_13968','bs_13968','bisyor',5000,'UZS',true,'13968',NOW()),
 ('bsp_13966','bs_13966','bisyor',9000,'UZS',true,'13966',NOW()),
-('bsp_13958','bs_13958','bisyor',10000,'UZS',false,'13958',NOW()),
-('bsp_13957','bs_13957','bisyor',23000,'UZS',false,'13957',NOW()),
+('bsp_13958','bs_13958','bisyor',10000,'UZS',true,'13958',NOW()),
+('bsp_13957','bs_13957','bisyor',23000,'UZS',true,'13957',NOW()),
 ('bsp_13956','bs_13956','bisyor',16000,'UZS',true,'13956',NOW()),
 ('bsp_13955','bs_13955','bisyor',7000,'UZS',true,'13955',NOW()),
-('bsp_13954','bs_13954','bisyor',58000,'UZS',false,'13954',NOW()),
+('bsp_13954','bs_13954','bisyor',58000,'UZS',true,'13954',NOW()),
 ('bsp_13953','bs_13953','bisyor',28000,'UZS',true,'13953',NOW()),
 ('bsp_13952','bs_13952','bisyor',8000,'UZS',true,'13952',NOW()),
 ('bsp_13950','bs_13950','bisyor',68000,'UZS',true,'13950',NOW()),
 ('bsp_13949','bs_13949','bisyor',110000,'UZS',true,'13949',NOW()),
-('bsp_13948','bs_13948','bisyor',66000,'UZS',false,'13948',NOW()),
+('bsp_13948','bs_13948','bisyor',66000,'UZS',true,'13948',NOW()),
 ('bsp_13947','bs_13947','bisyor',5000,'UZS',true,'13947',NOW()),
-('bsp_13946','bs_13946','bisyor',46000,'UZS',false,'13946',NOW()),
+('bsp_13946','bs_13946','bisyor',46000,'UZS',true,'13946',NOW()),
 ('bsp_13941','bs_13941','bisyor',15000,'UZS',true,'13941',NOW()),
 ('bsp_13940','bs_13940','bisyor',22000,'UZS',true,'13940',NOW()),
 ('bsp_13939','bs_13939','bisyor',3000,'UZS',true,'13939',NOW()),
 ('bsp_13936','bs_13936','bisyor',14000,'UZS',true,'13936',NOW()),
-('bsp_13934','bs_13934','bisyor',20000,'UZS',false,'13934',NOW()),
+('bsp_13934','bs_13934','bisyor',20000,'UZS',true,'13934',NOW()),
 ('bsp_13933','bs_13933','bisyor',12000,'UZS',true,'13933',NOW()),
 ('bsp_13932','bs_13932','bisyor',6000,'UZS',true,'13932',NOW()),
 ('bsp_13931','bs_13931','bisyor',15000,'UZS',true,'13931',NOW()),
 ('bsp_13929','bs_13929','bisyor',3000,'UZS',true,'13929',NOW()),
 ('bsp_13924','bs_13924','bisyor',62000,'UZS',true,'13924',NOW()),
 ('bsp_13923','bs_13923','bisyor',42000,'UZS',true,'13923',NOW()),
-('bsp_13920','bs_13920','bisyor',44000,'UZS',false,'13920',NOW()),
+('bsp_13920','bs_13920','bisyor',44000,'UZS',true,'13920',NOW()),
 ('bsp_13919','bs_13919','bisyor',40000,'UZS',true,'13919',NOW()),
 ('bsp_13918','bs_13918','bisyor',28000,'UZS',true,'13918',NOW()),
-('bsp_13915','bs_13915','bisyor',9000,'UZS',false,'13915',NOW()),
+('bsp_13915','bs_13915','bisyor',9000,'UZS',true,'13915',NOW()),
 ('bsp_13912','bs_13912','bisyor',30000,'UZS',true,'13912',NOW()),
-('bsp_13911','bs_13911','bisyor',36000,'UZS',false,'13911',NOW()),
+('bsp_13911','bs_13911','bisyor',36000,'UZS',true,'13911',NOW()),
 ('bsp_13904','bs_13904','bisyor',9000,'UZS',true,'13904',NOW()),
 ('bsp_13901','bs_13901','bisyor',19000,'UZS',true,'13901',NOW()),
 ('bsp_13900','bs_13900','bisyor',16000,'UZS',true,'13900',NOW()),
-('bsp_13898','bs_13898','bisyor',40000,'UZS',false,'13898',NOW()),
-('bsp_13897','bs_13897','bisyor',25000,'UZS',false,'13897',NOW()),
+('bsp_13898','bs_13898','bisyor',40000,'UZS',true,'13898',NOW()),
+('bsp_13897','bs_13897','bisyor',25000,'UZS',true,'13897',NOW()),
 ('bsp_13891','bs_13891','bisyor',9000,'UZS',true,'13891',NOW()),
 ('bsp_13889','bs_13889','bisyor',52000,'UZS',true,'13889',NOW()),
 ('bsp_13888','bs_13888','bisyor',8000,'UZS',true,'13888',NOW()),
-('bsp_13887','bs_13887','bisyor',6000,'UZS',false,'13887',NOW()),
+('bsp_13887','bs_13887','bisyor',6000,'UZS',true,'13887',NOW()),
 ('bsp_13886','bs_13886','bisyor',5000,'UZS',true,'13886',NOW()),
 ('bsp_13884','bs_13884','bisyor',19200,'UZS',true,'13884',NOW()),
-('bsp_13882','bs_13882','bisyor',141600,'UZS',false,'13882',NOW()),
-('bsp_13881','bs_13881','bisyor',168000,'UZS',false,'13881',NOW()),
-('bsp_13880','bs_13880','bisyor',83000,'UZS',false,'13880',NOW()),
+('bsp_13882','bs_13882','bisyor',141600,'UZS',true,'13882',NOW()),
+('bsp_13881','bs_13881','bisyor',168000,'UZS',true,'13881',NOW()),
+('bsp_13880','bs_13880','bisyor',83000,'UZS',true,'13880',NOW()),
 ('bsp_13878','bs_13878','bisyor',5000,'UZS',true,'13878',NOW()),
-('bsp_13873','bs_13873','bisyor',4000,'UZS',false,'13873',NOW()),
+('bsp_13873','bs_13873','bisyor',4000,'UZS',true,'13873',NOW()),
 ('bsp_13872','bs_13872','bisyor',12000,'UZS',true,'13872',NOW()),
-('bsp_13870','bs_13870','bisyor',12000,'UZS',false,'13870',NOW()),
-('bsp_13867','bs_13867','bisyor',82000,'UZS',false,'13867',NOW()),
+('bsp_13870','bs_13870','bisyor',12000,'UZS',true,'13870',NOW()),
+('bsp_13867','bs_13867','bisyor',82000,'UZS',true,'13867',NOW()),
 ('bsp_13864','bs_13864','bisyor',24000,'UZS',true,'13864',NOW()),
 ('bsp_13857','bs_13857','bisyor',28000,'UZS',true,'13857',NOW()),
 ('bsp_13854','bs_13854','bisyor',104000,'UZS',true,'13854',NOW()),
 ('bsp_13853','bs_13853','bisyor',66000,'UZS',true,'13853',NOW()),
 ('bsp_13850','bs_13850','bisyor',78000,'UZS',true,'13850',NOW()),
 ('bsp_13843','bs_13843','bisyor',12000,'UZS',true,'13843',NOW()),
-('bsp_13842','bs_13842','bisyor',51000,'UZS',false,'13842',NOW()),
+('bsp_13842','bs_13842','bisyor',51000,'UZS',true,'13842',NOW()),
 ('bsp_13836','bs_13836','bisyor',4000,'UZS',true,'13836',NOW()),
 ('bsp_13835','bs_13835','bisyor',28000,'UZS',true,'13835',NOW()),
 ('bsp_13833','bs_13833','bisyor',29000,'UZS',true,'13833',NOW()),
-('bsp_13832','bs_13832','bisyor',22000,'UZS',false,'13832',NOW()),
-('bsp_13830','bs_13830','bisyor',20000,'UZS',false,'13830',NOW()),
+('bsp_13832','bs_13832','bisyor',22000,'UZS',true,'13832',NOW()),
+('bsp_13830','bs_13830','bisyor',20000,'UZS',true,'13830',NOW()),
 ('bsp_13829','bs_13829','bisyor',28000,'UZS',true,'13829',NOW()),
-('bsp_13827','bs_13827','bisyor',34000,'UZS',false,'13827',NOW()),
-('bsp_13825','bs_13825','bisyor',20000,'UZS',false,'13825',NOW()),
-('bsp_13824','bs_13824','bisyor',32000,'UZS',false,'13824',NOW()),
-('bsp_13823','bs_13823','bisyor',22000,'UZS',false,'13823',NOW()),
+('bsp_13827','bs_13827','bisyor',34000,'UZS',true,'13827',NOW()),
+('bsp_13825','bs_13825','bisyor',20000,'UZS',true,'13825',NOW()),
+('bsp_13824','bs_13824','bisyor',32000,'UZS',true,'13824',NOW()),
+('bsp_13823','bs_13823','bisyor',22000,'UZS',true,'13823',NOW()),
 ('bsp_13822','bs_13822','bisyor',7000,'UZS',true,'13822',NOW()),
 ('bsp_13820','bs_13820','bisyor',45000,'UZS',true,'13820',NOW()),
 ('bsp_13818','bs_13818','bisyor',2000,'UZS',true,'13818',NOW()),
 ('bsp_13817','bs_13817','bisyor',10000,'UZS',true,'13817',NOW()),
 ('bsp_13816','bs_13816','bisyor',36000,'UZS',true,'13816',NOW()),
-('bsp_13815','bs_13815','bisyor',46000,'UZS',false,'13815',NOW()),
+('bsp_13815','bs_13815','bisyor',46000,'UZS',true,'13815',NOW()),
 ('bsp_13814','bs_13814','bisyor',22000,'UZS',true,'13814',NOW()),
-('bsp_13811','bs_13811','bisyor',13000,'UZS',false,'13811',NOW()),
-('bsp_13809','bs_13809','bisyor',9000,'UZS',false,'13809',NOW()),
+('bsp_13811','bs_13811','bisyor',13000,'UZS',true,'13811',NOW()),
+('bsp_13809','bs_13809','bisyor',9000,'UZS',true,'13809',NOW()),
 ('bsp_13801','bs_13801','bisyor',9000,'UZS',true,'13801',NOW()),
-('bsp_13794','bs_13794','bisyor',12000,'UZS',false,'13794',NOW()),
+('bsp_13794','bs_13794','bisyor',12000,'UZS',true,'13794',NOW()),
 ('bsp_13793','bs_13793','bisyor',7000,'UZS',true,'13793',NOW()),
 ('bsp_13791','bs_13791','bisyor',4000,'UZS',true,'13791',NOW()),
 ('bsp_13787','bs_13787','bisyor',5000,'UZS',true,'13787',NOW()),
@@ -2648,11 +2648,11 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_13775','bs_13775','bisyor',17000,'UZS',true,'13775',NOW()),
 ('bsp_13773','bs_13773','bisyor',4000,'UZS',true,'13773',NOW()),
 ('bsp_13772','bs_13772','bisyor',6000,'UZS',true,'13772',NOW()),
-('bsp_13771','bs_13771','bisyor',52000,'UZS',false,'13771',NOW()),
+('bsp_13771','bs_13771','bisyor',52000,'UZS',true,'13771',NOW()),
 ('bsp_13769','bs_13769','bisyor',12000,'UZS',true,'13769',NOW()),
 ('bsp_13767','bs_13767','bisyor',12000,'UZS',true,'13767',NOW()),
 ('bsp_13765','bs_13765','bisyor',12000,'UZS',true,'13765',NOW()),
-('bsp_13762','bs_13762','bisyor',8000,'UZS',false,'13762',NOW()),
+('bsp_13762','bs_13762','bisyor',8000,'UZS',true,'13762',NOW()),
 ('bsp_13761','bs_13761','bisyor',2000,'UZS',true,'13761',NOW()),
 ('bsp_13760','bs_13760','bisyor',6000,'UZS',true,'13760',NOW()),
 ('bsp_13759','bs_13759','bisyor',6000,'UZS',true,'13759',NOW()),
@@ -2666,32 +2666,32 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_13743','bs_13743','bisyor',6000,'UZS',true,'13743',NOW()),
 ('bsp_13741','bs_13741','bisyor',14000,'UZS',true,'13741',NOW()),
 ('bsp_13738','bs_13738','bisyor',18000,'UZS',true,'13738',NOW()),
-('bsp_13734','bs_13734','bisyor',18000,'UZS',false,'13734',NOW()),
-('bsp_13733','bs_13733','bisyor',18000,'UZS',false,'13733',NOW()),
+('bsp_13734','bs_13734','bisyor',18000,'UZS',true,'13734',NOW()),
+('bsp_13733','bs_13733','bisyor',18000,'UZS',true,'13733',NOW()),
 ('bsp_13732','bs_13732','bisyor',18000,'UZS',true,'13732',NOW()),
 ('bsp_13725','bs_13725','bisyor',12000,'UZS',true,'13725',NOW()),
-('bsp_13724','bs_13724','bisyor',11000,'UZS',false,'13724',NOW()),
+('bsp_13724','bs_13724','bisyor',11000,'UZS',true,'13724',NOW()),
 ('bsp_13723','bs_13723','bisyor',12000,'UZS',true,'13723',NOW()),
-('bsp_13722','bs_13722','bisyor',7000,'UZS',false,'13722',NOW()),
+('bsp_13722','bs_13722','bisyor',7000,'UZS',true,'13722',NOW()),
 ('bsp_13720','bs_13720','bisyor',6000,'UZS',true,'13720',NOW()),
-('bsp_13719','bs_13719','bisyor',7000,'UZS',false,'13719',NOW()),
+('bsp_13719','bs_13719','bisyor',7000,'UZS',true,'13719',NOW()),
 ('bsp_13717','bs_13717','bisyor',19000,'UZS',true,'13717',NOW()),
 ('bsp_13711','bs_13711','bisyor',4500,'UZS',true,'13711',NOW()),
 ('bsp_13706','bs_13706','bisyor',8000,'UZS',true,'13706',NOW()),
-('bsp_13705','bs_13705','bisyor',44000,'UZS',false,'13705',NOW()),
+('bsp_13705','bs_13705','bisyor',44000,'UZS',true,'13705',NOW()),
 ('bsp_13704','bs_13704','bisyor',66000,'UZS',true,'13704',NOW()),
 ('bsp_13703','bs_13703','bisyor',28000,'UZS',true,'13703',NOW()),
-('bsp_13702','bs_13702','bisyor',36000,'UZS',false,'13702',NOW()),
+('bsp_13702','bs_13702','bisyor',36000,'UZS',true,'13702',NOW()),
 ('bsp_13701','bs_13701','bisyor',14000,'UZS',true,'13701',NOW()),
 ('bsp_13699','bs_13699','bisyor',88000,'UZS',true,'13699',NOW()),
-('bsp_13697','bs_13697','bisyor',4000,'UZS',false,'13697',NOW()),
+('bsp_13697','bs_13697','bisyor',4000,'UZS',true,'13697',NOW()),
 ('bsp_13696','bs_13696','bisyor',4000,'UZS',true,'13696',NOW()),
 ('bsp_13693','bs_13693','bisyor',6000,'UZS',true,'13693',NOW()),
-('bsp_13692','bs_13692','bisyor',7000,'UZS',false,'13692',NOW()),
-('bsp_13691','bs_13691','bisyor',5000,'UZS',false,'13691',NOW()),
-('bsp_13690','bs_13690','bisyor',15000,'UZS',false,'13690',NOW()),
+('bsp_13692','bs_13692','bisyor',7000,'UZS',true,'13692',NOW()),
+('bsp_13691','bs_13691','bisyor',5000,'UZS',true,'13691',NOW()),
+('bsp_13690','bs_13690','bisyor',15000,'UZS',true,'13690',NOW()),
 ('bsp_13688','bs_13688','bisyor',11000,'UZS',true,'13688',NOW()),
-('bsp_13687','bs_13687','bisyor',7000,'UZS',false,'13687',NOW()),
+('bsp_13687','bs_13687','bisyor',7000,'UZS',true,'13687',NOW()),
 ('bsp_13682','bs_13682','bisyor',150000,'UZS',true,'13682',NOW()),
 ('bsp_13681','bs_13681','bisyor',170000,'UZS',true,'13681',NOW()),
 ('bsp_13676','bs_13676','bisyor',334,'UZS',true,'13676',NOW()),
@@ -2703,44 +2703,44 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_13657','bs_13657','bisyor',19000,'UZS',true,'13657',NOW()),
 ('bsp_13652','bs_13652','bisyor',350000,'UZS',true,'13652',NOW()),
 ('bsp_13644','bs_13644','bisyor',27000,'UZS',true,'13644',NOW()),
-('bsp_13642','bs_13642','bisyor',24000,'UZS',false,'13642',NOW()),
+('bsp_13642','bs_13642','bisyor',24000,'UZS',true,'13642',NOW()),
 ('bsp_13641','bs_13641','bisyor',45000,'UZS',true,'13641',NOW()),
 ('bsp_13640','bs_13640','bisyor',10000,'UZS',true,'13640',NOW()),
 ('bsp_13639','bs_13639','bisyor',6000,'UZS',true,'13639',NOW()),
 ('bsp_13637','bs_13637','bisyor',19000,'UZS',true,'13637',NOW()),
-('bsp_13635','bs_13635','bisyor',70000,'UZS',false,'13635',NOW()),
+('bsp_13635','bs_13635','bisyor',70000,'UZS',true,'13635',NOW()),
 ('bsp_13633','bs_13633','bisyor',59000,'UZS',true,'13633',NOW()),
 ('bsp_13630','bs_13630','bisyor',20000,'UZS',true,'13630',NOW()),
 ('bsp_13627','bs_13627','bisyor',24000,'UZS',true,'13627',NOW()),
 ('bsp_13626','bs_13626','bisyor',190000,'UZS',true,'13626',NOW()),
 ('bsp_13624','bs_13624','bisyor',10000,'UZS',true,'13624',NOW()),
 ('bsp_13612','bs_13612','bisyor',12000,'UZS',true,'13612',NOW()),
-('bsp_13610','bs_13610','bisyor',6000,'UZS',false,'13610',NOW()),
+('bsp_13610','bs_13610','bisyor',6000,'UZS',true,'13610',NOW()),
 ('bsp_13609','bs_13609','bisyor',68000,'UZS',true,'13609',NOW()),
 ('bsp_13595','bs_13595','bisyor',16000,'UZS',true,'13595',NOW()),
 ('bsp_13593','bs_13593','bisyor',2000,'UZS',true,'13593',NOW()),
-('bsp_13590','bs_13590','bisyor',67000,'UZS',false,'13590',NOW()),
+('bsp_13590','bs_13590','bisyor',67000,'UZS',true,'13590',NOW()),
 ('bsp_13589','bs_13589','bisyor',30000,'UZS',true,'13589',NOW()),
 ('bsp_13588','bs_13588','bisyor',30000,'UZS',true,'13588',NOW()),
 ('bsp_13587','bs_13587','bisyor',18000,'UZS',true,'13587',NOW()),
 ('bsp_13586','bs_13586','bisyor',18000,'UZS',true,'13586',NOW()),
 ('bsp_13585','bs_13585','bisyor',22000,'UZS',true,'13585',NOW()),
 ('bsp_13583','bs_13583','bisyor',300000,'UZS',true,'13583',NOW()),
-('bsp_13577','bs_13577','bisyor',16000,'UZS',false,'13577',NOW()),
+('bsp_13577','bs_13577','bisyor',16000,'UZS',true,'13577',NOW()),
 ('bsp_13571','bs_13571','bisyor',15000,'UZS',true,'13571',NOW()),
 ('bsp_13569','bs_13569','bisyor',7000,'UZS',true,'13569',NOW()),
-('bsp_13567','bs_13567','bisyor',27000,'UZS',false,'13567',NOW()),
+('bsp_13567','bs_13567','bisyor',27000,'UZS',true,'13567',NOW()),
 ('bsp_13565','bs_13565','bisyor',28000,'UZS',true,'13565',NOW()),
-('bsp_13564','bs_13564','bisyor',52000,'UZS',false,'13564',NOW()),
+('bsp_13564','bs_13564','bisyor',52000,'UZS',true,'13564',NOW()),
 ('bsp_13559','bs_13559','bisyor',2000,'UZS',true,'13559',NOW()),
-('bsp_13557','bs_13557','bisyor',42000,'UZS',false,'13557',NOW()),
+('bsp_13557','bs_13557','bisyor',42000,'UZS',true,'13557',NOW()),
 ('bsp_13555','bs_13555','bisyor',3000,'UZS',true,'13555',NOW()),
 ('bsp_13548','bs_13548','bisyor',17000,'UZS',true,'13548',NOW()),
 ('bsp_13545','bs_13545','bisyor',34000,'UZS',true,'13545',NOW()),
 ('bsp_13540','bs_13540','bisyor',13000,'UZS',true,'13540',NOW()),
 ('bsp_13537','bs_13537','bisyor',10000,'UZS',true,'13537',NOW()),
 ('bsp_13529','bs_13529','bisyor',28000,'UZS',true,'13529',NOW()),
-('bsp_13528','bs_13528','bisyor',40000,'UZS',false,'13528',NOW()),
+('bsp_13528','bs_13528','bisyor',40000,'UZS',true,'13528',NOW()),
 ('bsp_13526','bs_13526','bisyor',105000,'UZS',true,'13526',NOW()),
 ('bsp_13524','bs_13524','bisyor',7000,'UZS',true,'13524',NOW()),
 ('bsp_13523','bs_13523','bisyor',5000,'UZS',true,'13523',NOW()),
@@ -2748,20 +2748,20 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_13520','bs_13520','bisyor',6000,'UZS',true,'13520',NOW()),
 ('bsp_598','bs_598','bisyor',145000,'UZS',true,'598',NOW()),
 ('bsp_13518','bs_13518','bisyor',89000,'UZS',true,'13518',NOW()),
-('bsp_13517','bs_13517','bisyor',8000,'UZS',false,'13517',NOW()),
+('bsp_13517','bs_13517','bisyor',8000,'UZS',true,'13517',NOW()),
 ('bsp_13515','bs_13515','bisyor',56000,'UZS',true,'13515',NOW()),
 ('bsp_13510','bs_13510','bisyor',70000,'UZS',true,'13510',NOW()),
 ('bsp_13505','bs_13505','bisyor',48000,'UZS',true,'13505',NOW()),
-('bsp_13501','bs_13501','bisyor',42000,'UZS',false,'13501',NOW()),
-('bsp_13500','bs_13500','bisyor',9000,'UZS',false,'13500',NOW()),
+('bsp_13501','bs_13501','bisyor',42000,'UZS',true,'13501',NOW()),
+('bsp_13500','bs_13500','bisyor',9000,'UZS',true,'13500',NOW()),
 ('bsp_13499','bs_13499','bisyor',26000,'UZS',true,'13499',NOW()),
 ('bsp_13486','bs_13486','bisyor',105000,'UZS',true,'13486',NOW()),
 ('bsp_13485','bs_13485','bisyor',125000,'UZS',true,'13485',NOW()),
-('bsp_13479','bs_13479','bisyor',22000,'UZS',false,'13479',NOW()),
-('bsp_13475','bs_13475','bisyor',14000,'UZS',false,'13475',NOW()),
+('bsp_13479','bs_13479','bisyor',22000,'UZS',true,'13479',NOW()),
+('bsp_13475','bs_13475','bisyor',14000,'UZS',true,'13475',NOW()),
 ('bsp_13470','bs_13470','bisyor',19000,'UZS',true,'13470',NOW()),
 ('bsp_13468','bs_13468','bisyor',6000,'UZS',true,'13468',NOW()),
-('bsp_13465','bs_13465','bisyor',8000,'UZS',false,'13465',NOW()),
+('bsp_13465','bs_13465','bisyor',8000,'UZS',true,'13465',NOW()),
 ('bsp_13464','bs_13464','bisyor',2000,'UZS',true,'13464',NOW()),
 ('bsp_13462','bs_13462','bisyor',8000,'UZS',true,'13462',NOW()),
 ('bsp_13460','bs_13460','bisyor',17000,'UZS',true,'13460',NOW()),
@@ -2776,10 +2776,10 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_13444','bs_13444','bisyor',30000,'UZS',true,'13444',NOW()),
 ('bsp_13442','bs_13442','bisyor',28000,'UZS',true,'13442',NOW()),
 ('bsp_13441','bs_13441','bisyor',26000,'UZS',true,'13441',NOW()),
-('bsp_13433','bs_13433','bisyor',22000,'UZS',false,'13433',NOW()),
+('bsp_13433','bs_13433','bisyor',22000,'UZS',true,'13433',NOW()),
 ('bsp_13430','bs_13430','bisyor',105000,'UZS',true,'13430',NOW()),
 ('bsp_13427','bs_13427','bisyor',40000,'UZS',true,'13427',NOW()),
-('bsp_13425','bs_13425','bisyor',10000,'UZS',false,'13425',NOW()),
+('bsp_13425','bs_13425','bisyor',10000,'UZS',true,'13425',NOW()),
 ('bsp_13424','bs_13424','bisyor',18000,'UZS',true,'13424',NOW()),
 ('bsp_13423','bs_13423','bisyor',2000,'UZS',true,'13423',NOW()),
 ('bsp_13419','bs_13419','bisyor',4000,'UZS',true,'13419',NOW()),
@@ -2790,17 +2790,17 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_13405','bs_13405','bisyor',146000,'UZS',true,'13405',NOW()),
 ('bsp_13402','bs_13402','bisyor',5000,'UZS',true,'13402',NOW()),
 ('bsp_13396','bs_13396','bisyor',1000,'UZS',true,'13396',NOW()),
-('bsp_13394','bs_13394','bisyor',30000,'UZS',false,'13394',NOW()),
+('bsp_13394','bs_13394','bisyor',30000,'UZS',true,'13394',NOW()),
 ('bsp_13393','bs_13393','bisyor',106000,'UZS',true,'13393',NOW()),
 ('bsp_13391','bs_13391','bisyor',15000,'UZS',true,'13391',NOW()),
 ('bsp_13390','bs_13390','bisyor',12000,'UZS',true,'13390',NOW()),
 ('bsp_13387','bs_13387','bisyor',170000,'UZS',true,'13387',NOW()),
-('bsp_13375','bs_13375','bisyor',65000,'UZS',false,'13375',NOW()),
+('bsp_13375','bs_13375','bisyor',65000,'UZS',true,'13375',NOW()),
 ('bsp_13374','bs_13374','bisyor',18000,'UZS',true,'13374',NOW()),
-('bsp_13373','bs_13373','bisyor',28000,'UZS',false,'13373',NOW()),
+('bsp_13373','bs_13373','bisyor',28000,'UZS',true,'13373',NOW()),
 ('bsp_13372','bs_13372','bisyor',5000,'UZS',true,'13372',NOW()),
 ('bsp_13369','bs_13369','bisyor',1000,'UZS',true,'13369',NOW()),
-('bsp_13363','bs_13363','bisyor',30000,'UZS',false,'13363',NOW()),
+('bsp_13363','bs_13363','bisyor',30000,'UZS',true,'13363',NOW()),
 ('bsp_13359','bs_13359','bisyor',30000,'UZS',true,'13359',NOW()),
 ('bsp_13356','bs_13356','bisyor',12000,'UZS',true,'13356',NOW()),
 ('bsp_13354','bs_13354','bisyor',24000,'UZS',true,'13354',NOW()),
@@ -2813,7 +2813,7 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_13316','bs_13316','bisyor',7000,'UZS',true,'13316',NOW()),
 ('bsp_13315','bs_13315','bisyor',92000,'UZS',true,'13315',NOW()),
 ('bsp_13312','bs_13312','bisyor',6000,'UZS',true,'13312',NOW()),
-('bsp_13311','bs_13311','bisyor',29000,'UZS',false,'13311',NOW()),
+('bsp_13311','bs_13311','bisyor',29000,'UZS',true,'13311',NOW()),
 ('bsp_13308','bs_13308','bisyor',23000,'UZS',true,'13308',NOW()),
 ('bsp_13299','bs_13299','bisyor',5000,'UZS',true,'13299',NOW()),
 ('bsp_13285','bs_13285','bisyor',12000,'UZS',true,'13285',NOW()),
@@ -2821,14 +2821,14 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_13280','bs_13280','bisyor',15000,'UZS',true,'13280',NOW()),
 ('bsp_13276','bs_13276','bisyor',5000,'UZS',true,'13276',NOW()),
 ('bsp_13269','bs_13269','bisyor',4000,'UZS',true,'13269',NOW()),
-('bsp_13243','bs_13243','bisyor',5000,'UZS',false,'13243',NOW()),
+('bsp_13243','bs_13243','bisyor',5000,'UZS',true,'13243',NOW()),
 ('bsp_13215','bs_13215','bisyor',5000,'UZS',true,'13215',NOW()),
 ('bsp_13214','bs_13214','bisyor',26000,'UZS',true,'13214',NOW()),
 ('bsp_13212','bs_13212','bisyor',24000,'UZS',true,'13212',NOW()),
-('bsp_13209','bs_13209','bisyor',10000,'UZS',false,'13209',NOW()),
+('bsp_13209','bs_13209','bisyor',10000,'UZS',true,'13209',NOW()),
 ('bsp_13200','bs_13200','bisyor',20000,'UZS',true,'13200',NOW()),
 ('bsp_13198','bs_13198','bisyor',22000,'UZS',true,'13198',NOW()),
-('bsp_13197','bs_13197','bisyor',16000,'UZS',false,'13197',NOW()),
+('bsp_13197','bs_13197','bisyor',16000,'UZS',true,'13197',NOW()),
 ('bsp_13192','bs_13192','bisyor',15000,'UZS',true,'13192',NOW()),
 ('bsp_13177','bs_13177','bisyor',24000,'UZS',true,'13177',NOW()),
 ('bsp_13172','bs_13172','bisyor',82000,'UZS',true,'13172',NOW()),
@@ -2860,7 +2860,7 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_13077','bs_13077','bisyor',18000,'UZS',true,'13077',NOW()),
 ('bsp_13076','bs_13076','bisyor',105000,'UZS',true,'13076',NOW()),
 ('bsp_13074','bs_13074','bisyor',42000,'UZS',true,'13074',NOW()),
-('bsp_13073','bs_13073','bisyor',80000,'UZS',false,'13073',NOW()),
+('bsp_13073','bs_13073','bisyor',80000,'UZS',true,'13073',NOW()),
 ('bsp_13072','bs_13072','bisyor',70000,'UZS',true,'13072',NOW()),
 ('bsp_13069','bs_13069','bisyor',30000,'UZS',true,'13069',NOW()),
 ('bsp_13064','bs_13064','bisyor',380000,'UZS',true,'13064',NOW()),
@@ -2871,7 +2871,7 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_13054','bs_13054','bisyor',15000,'UZS',true,'13054',NOW()),
 ('bsp_13051','bs_13051','bisyor',7000,'UZS',true,'13051',NOW()),
 ('bsp_13050','bs_13050','bisyor',12000,'UZS',true,'13050',NOW()),
-('bsp_13046','bs_13046','bisyor',32000,'UZS',false,'13046',NOW()),
+('bsp_13046','bs_13046','bisyor',32000,'UZS',true,'13046',NOW()),
 ('bsp_13039','bs_13039','bisyor',35000,'UZS',true,'13039',NOW()),
 ('bsp_13038','bs_13038','bisyor',25000,'UZS',true,'13038',NOW()),
 ('bsp_13033','bs_13033','bisyor',22000,'UZS',true,'13033',NOW()),
@@ -2897,18 +2897,18 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_12876','bs_12876','bisyor',17000,'UZS',true,'12876',NOW()),
 ('bsp_12875','bs_12875','bisyor',14000,'UZS',true,'12875',NOW()),
 ('bsp_12874','bs_12874','bisyor',20000,'UZS',true,'12874',NOW()),
-('bsp_12869','bs_12869','bisyor',28000,'UZS',false,'12869',NOW()),
+('bsp_12869','bs_12869','bisyor',28000,'UZS',true,'12869',NOW()),
 ('bsp_12868','bs_12868','bisyor',10000,'UZS',true,'12868',NOW()),
-('bsp_12867','bs_12867','bisyor',7000,'UZS',false,'12867',NOW()),
+('bsp_12867','bs_12867','bisyor',7000,'UZS',true,'12867',NOW()),
 ('bsp_12865','bs_12865','bisyor',12000,'UZS',true,'12865',NOW()),
 ('bsp_12863','bs_12863','bisyor',11000,'UZS',true,'12863',NOW()),
 ('bsp_12861','bs_12861','bisyor',7000,'UZS',true,'12861',NOW()),
 ('bsp_12858','bs_12858','bisyor',11000,'UZS',true,'12858',NOW()),
 ('bsp_12853','bs_12853','bisyor',10000,'UZS',true,'12853',NOW()),
 ('bsp_12852','bs_12852','bisyor',6000,'UZS',true,'12852',NOW()),
-('bsp_12849','bs_12849','bisyor',6000,'UZS',false,'12849',NOW()),
-('bsp_12847','bs_12847','bisyor',6000,'UZS',false,'12847',NOW()),
-('bsp_12845','bs_12845','bisyor',9000,'UZS',false,'12845',NOW()),
+('bsp_12849','bs_12849','bisyor',6000,'UZS',true,'12849',NOW()),
+('bsp_12847','bs_12847','bisyor',6000,'UZS',true,'12847',NOW()),
+('bsp_12845','bs_12845','bisyor',9000,'UZS',true,'12845',NOW()),
 ('bsp_12843','bs_12843','bisyor',11000,'UZS',true,'12843',NOW()),
 ('bsp_12842','bs_12842','bisyor',8000,'UZS',true,'12842',NOW()),
 ('bsp_12841','bs_12841','bisyor',9000,'UZS',true,'12841',NOW()),
@@ -2918,8 +2918,8 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_12825','bs_12825','bisyor',10000,'UZS',true,'12825',NOW()),
 ('bsp_12823','bs_12823','bisyor',5000,'UZS',true,'12823',NOW()),
 ('bsp_12812','bs_12812','bisyor',33000,'UZS',true,'12812',NOW()),
-('bsp_12811','bs_12811','bisyor',30000,'UZS',false,'12811',NOW()),
-('bsp_12809','bs_12809','bisyor',25000,'UZS',false,'12809',NOW()),
+('bsp_12811','bs_12811','bisyor',30000,'UZS',true,'12811',NOW()),
+('bsp_12809','bs_12809','bisyor',25000,'UZS',true,'12809',NOW()),
 ('bsp_12806','bs_12806','bisyor',10000,'UZS',true,'12806',NOW()),
 ('bsp_12805','bs_12805','bisyor',6000,'UZS',true,'12805',NOW()),
 ('bsp_12804','bs_12804','bisyor',2020,'UZS',true,'12804',NOW()),
@@ -2930,7 +2930,7 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_12756','bs_12756','bisyor',72000,'UZS',true,'12756',NOW()),
 ('bsp_12748','bs_12748','bisyor',22000,'UZS',true,'12748',NOW()),
 ('bsp_12747','bs_12747','bisyor',9000,'UZS',true,'12747',NOW()),
-('bsp_12743','bs_12743','bisyor',38000,'UZS',false,'12743',NOW()),
+('bsp_12743','bs_12743','bisyor',38000,'UZS',true,'12743',NOW()),
 ('bsp_12734','bs_12734','bisyor',10000,'UZS',true,'12734',NOW()),
 ('bsp_12733','bs_12733','bisyor',15000,'UZS',true,'12733',NOW()),
 ('bsp_12713','bs_12713','bisyor',5000,'UZS',true,'12713',NOW()),
@@ -2948,7 +2948,7 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_12638','bs_12638','bisyor',6000,'UZS',true,'12638',NOW()),
 ('bsp_12630','bs_12630','bisyor',8000,'UZS',true,'12630',NOW()),
 ('bsp_12613','bs_12613','bisyor',5000,'UZS',true,'12613',NOW()),
-('bsp_12606','bs_12606','bisyor',5000,'UZS',false,'12606',NOW()),
+('bsp_12606','bs_12606','bisyor',5000,'UZS',true,'12606',NOW()),
 ('bsp_12595','bs_12595','bisyor',13000,'UZS',true,'12595',NOW()),
 ('bsp_12593','bs_12593','bisyor',4000,'UZS',true,'12593',NOW()),
 ('bsp_12588','bs_12588','bisyor',3000,'UZS',true,'12588',NOW()),
@@ -2970,10 +2970,10 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_12498','bs_12498','bisyor',5000,'UZS',true,'12498',NOW()),
 ('bsp_12491','bs_12491','bisyor',12000,'UZS',true,'12491',NOW()),
 ('bsp_12482','bs_12482','bisyor',7000,'UZS',true,'12482',NOW()),
-('bsp_12458','bs_12458','bisyor',11000,'UZS',false,'12458',NOW()),
+('bsp_12458','bs_12458','bisyor',11000,'UZS',true,'12458',NOW()),
 ('bsp_12427','bs_12427','bisyor',150000,'UZS',true,'12427',NOW()),
 ('bsp_12425','bs_12425','bisyor',140000,'UZS',true,'12425',NOW()),
-('bsp_12410','bs_12410','bisyor',9000,'UZS',false,'12410',NOW()),
+('bsp_12410','bs_12410','bisyor',9000,'UZS',true,'12410',NOW()),
 ('bsp_12408','bs_12408','bisyor',23000,'UZS',true,'12408',NOW()),
 ('bsp_12406','bs_12406','bisyor',25000,'UZS',true,'12406',NOW()),
 ('bsp_12405','bs_12405','bisyor',24000,'UZS',true,'12405',NOW()),
@@ -2988,8 +2988,8 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_12367','bs_12367','bisyor',90000,'UZS',true,'12367',NOW()),
 ('bsp_12361','bs_12361','bisyor',60000,'UZS',true,'12361',NOW()),
 ('bsp_12355','bs_12355','bisyor',35000,'UZS',true,'12355',NOW()),
-('bsp_12351','bs_12351','bisyor',40000,'UZS',false,'12351',NOW()),
-('bsp_12343','bs_12343','bisyor',15000,'UZS',false,'12343',NOW()),
+('bsp_12351','bs_12351','bisyor',40000,'UZS',true,'12351',NOW()),
+('bsp_12343','bs_12343','bisyor',15000,'UZS',true,'12343',NOW()),
 ('bsp_12339','bs_12339','bisyor',24000,'UZS',true,'12339',NOW()),
 ('bsp_12338','bs_12338','bisyor',26000,'UZS',true,'12338',NOW()),
 ('bsp_12329','bs_12329','bisyor',54000,'UZS',true,'12329',NOW()),
@@ -3001,7 +3001,7 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_12313','bs_12313','bisyor',15000,'UZS',true,'12313',NOW()),
 ('bsp_12311','bs_12311','bisyor',70000,'UZS',true,'12311',NOW()),
 ('bsp_12308','bs_12308','bisyor',72000,'UZS',true,'12308',NOW()),
-('bsp_12305','bs_12305','bisyor',38000,'UZS',false,'12305',NOW()),
+('bsp_12305','bs_12305','bisyor',38000,'UZS',true,'12305',NOW()),
 ('bsp_12304','bs_12304','bisyor',55000,'UZS',true,'12304',NOW()),
 ('bsp_12302','bs_12302','bisyor',54000,'UZS',true,'12302',NOW()),
 ('bsp_12296','bs_12296','bisyor',48000,'UZS',true,'12296',NOW()),
@@ -3041,36 +3041,36 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_12183','bs_12183','bisyor',74000,'UZS',true,'12183',NOW()),
 ('bsp_12182','bs_12182','bisyor',95000,'UZS',true,'12182',NOW()),
 ('bsp_12174','bs_12174','bisyor',4000,'UZS',true,'12174',NOW()),
-('bsp_12171','bs_12171','bisyor',180000,'UZS',false,'12171',NOW()),
+('bsp_12171','bs_12171','bisyor',180000,'UZS',true,'12171',NOW()),
 ('bsp_12166','bs_12166','bisyor',7000,'UZS',true,'12166',NOW()),
 ('bsp_12162','bs_12162','bisyor',5000,'UZS',true,'12162',NOW()),
 ('bsp_12161','bs_12161','bisyor',140000,'UZS',true,'12161',NOW()),
 ('bsp_12158','bs_12158','bisyor',6000,'UZS',true,'12158',NOW()),
 ('bsp_12157','bs_12157','bisyor',3000,'UZS',true,'12157',NOW()),
 ('bsp_12156','bs_12156','bisyor',3000,'UZS',true,'12156',NOW()),
-('bsp_12150','bs_12150','bisyor',44000,'UZS',false,'12150',NOW()),
+('bsp_12150','bs_12150','bisyor',44000,'UZS',true,'12150',NOW()),
 ('bsp_12149','bs_12149','bisyor',4000,'UZS',true,'12149',NOW()),
 ('bsp_12147','bs_12147','bisyor',2000,'UZS',true,'12147',NOW()),
 ('bsp_12143','bs_12143','bisyor',55000,'UZS',true,'12143',NOW()),
-('bsp_12140','bs_12140','bisyor',38000,'UZS',false,'12140',NOW()),
+('bsp_12140','bs_12140','bisyor',38000,'UZS',true,'12140',NOW()),
 ('bsp_12136','bs_12136','bisyor',65000,'UZS',true,'12136',NOW()),
 ('bsp_12133','bs_12133','bisyor',55000,'UZS',true,'12133',NOW()),
 ('bsp_12132','bs_12132','bisyor',70000,'UZS',true,'12132',NOW()),
 ('bsp_12125','bs_12125','bisyor',47000,'UZS',true,'12125',NOW()),
 ('bsp_12123','bs_12123','bisyor',25000,'UZS',true,'12123',NOW()),
 ('bsp_12122','bs_12122','bisyor',34000,'UZS',true,'12122',NOW()),
-('bsp_12121','bs_12121','bisyor',38000,'UZS',false,'12121',NOW()),
+('bsp_12121','bs_12121','bisyor',38000,'UZS',true,'12121',NOW()),
 ('bsp_12119','bs_12119','bisyor',130000,'UZS',true,'12119',NOW()),
 ('bsp_12118','bs_12118','bisyor',75000,'UZS',true,'12118',NOW()),
-('bsp_12117','bs_12117','bisyor',96000,'UZS',false,'12117',NOW()),
+('bsp_12117','bs_12117','bisyor',96000,'UZS',true,'12117',NOW()),
 ('bsp_12116','bs_12116','bisyor',87000,'UZS',true,'12116',NOW()),
 ('bsp_12113','bs_12113','bisyor',3000,'UZS',true,'12113',NOW()),
 ('bsp_12112','bs_12112','bisyor',4000,'UZS',true,'12112',NOW()),
-('bsp_12110','bs_12110','bisyor',9000,'UZS',false,'12110',NOW()),
+('bsp_12110','bs_12110','bisyor',9000,'UZS',true,'12110',NOW()),
 ('bsp_12105','bs_12105','bisyor',36000,'UZS',true,'12105',NOW()),
 ('bsp_12103','bs_12103','bisyor',2000,'UZS',true,'12103',NOW()),
 ('bsp_12102','bs_12102','bisyor',11000,'UZS',true,'12102',NOW()),
-('bsp_12100','bs_12100','bisyor',4000,'UZS',false,'12100',NOW()),
+('bsp_12100','bs_12100','bisyor',4000,'UZS',true,'12100',NOW()),
 ('bsp_12099','bs_12099','bisyor',4000,'UZS',true,'12099',NOW()),
 ('bsp_12098','bs_12098','bisyor',29000,'UZS',true,'12098',NOW()),
 ('bsp_12097','bs_12097','bisyor',115000,'UZS',true,'12097',NOW()),
@@ -3080,27 +3080,27 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_12082','bs_12082','bisyor',5000,'UZS',true,'12082',NOW()),
 ('bsp_12078','bs_12078','bisyor',3000,'UZS',true,'12078',NOW()),
 ('bsp_12076','bs_12076','bisyor',2000,'UZS',true,'12076',NOW()),
-('bsp_12068','bs_12068','bisyor',25000,'UZS',false,'12068',NOW()),
+('bsp_12068','bs_12068','bisyor',25000,'UZS',true,'12068',NOW()),
 ('bsp_12061','bs_12061','bisyor',210000,'UZS',true,'12061',NOW()),
 ('bsp_12056','bs_12056','bisyor',8000,'UZS',true,'12056',NOW()),
 ('bsp_12055','bs_12055','bisyor',10000,'UZS',true,'12055',NOW()),
 ('bsp_12052','bs_12052','bisyor',8000,'UZS',true,'12052',NOW()),
 ('bsp_12042','bs_12042','bisyor',95000,'UZS',true,'12042',NOW()),
-('bsp_12040','bs_12040','bisyor',21000,'UZS',false,'12040',NOW()),
+('bsp_12040','bs_12040','bisyor',21000,'UZS',true,'12040',NOW()),
 ('bsp_12038','bs_12038','bisyor',8000,'UZS',true,'12038',NOW()),
-('bsp_12036','bs_12036','bisyor',30000,'UZS',false,'12036',NOW()),
-('bsp_12026','bs_12026','bisyor',22000,'UZS',false,'12026',NOW()),
+('bsp_12036','bs_12036','bisyor',30000,'UZS',true,'12036',NOW()),
+('bsp_12026','bs_12026','bisyor',22000,'UZS',true,'12026',NOW()),
 ('bsp_12025','bs_12025','bisyor',36000,'UZS',true,'12025',NOW()),
 ('bsp_12023','bs_12023','bisyor',106000,'UZS',true,'12023',NOW()),
-('bsp_11998','bs_11998','bisyor',11000,'UZS',false,'11998',NOW()),
-('bsp_11988','bs_11988','bisyor',13000,'UZS',false,'11988',NOW()),
+('bsp_11998','bs_11998','bisyor',11000,'UZS',true,'11998',NOW()),
+('bsp_11988','bs_11988','bisyor',13000,'UZS',true,'11988',NOW()),
 ('bsp_11986','bs_11986','bisyor',9000,'UZS',true,'11986',NOW()),
 ('bsp_11981','bs_11981','bisyor',38000,'UZS',true,'11981',NOW()),
-('bsp_11974','bs_11974','bisyor',60000,'UZS',false,'11974',NOW()),
+('bsp_11974','bs_11974','bisyor',60000,'UZS',true,'11974',NOW()),
 ('bsp_11966','bs_11966','bisyor',12000,'UZS',true,'11966',NOW()),
 ('bsp_11958','bs_11958','bisyor',10000,'UZS',true,'11958',NOW()),
 ('bsp_11956','bs_11956','bisyor',11000,'UZS',true,'11956',NOW()),
-('bsp_11955','bs_11955','bisyor',9000,'UZS',false,'11955',NOW()),
+('bsp_11955','bs_11955','bisyor',9000,'UZS',true,'11955',NOW()),
 ('bsp_11953','bs_11953','bisyor',11000,'UZS',true,'11953',NOW()),
 ('bsp_11952','bs_11952','bisyor',17000,'UZS',true,'11952',NOW()),
 ('bsp_11945','bs_11945','bisyor',13000,'UZS',true,'11945',NOW()),
@@ -3110,7 +3110,7 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_11936','bs_11936','bisyor',18000,'UZS',true,'11936',NOW()),
 ('bsp_11931','bs_11931','bisyor',15000,'UZS',true,'11931',NOW()),
 ('bsp_11929','bs_11929','bisyor',12000,'UZS',true,'11929',NOW()),
-('bsp_11908','bs_11908','bisyor',24000,'UZS',false,'11908',NOW()),
+('bsp_11908','bs_11908','bisyor',24000,'UZS',true,'11908',NOW()),
 ('bsp_11907','bs_11907','bisyor',13000,'UZS',true,'11907',NOW()),
 ('bsp_11906','bs_11906','bisyor',8000,'UZS',true,'11906',NOW()),
 ('bsp_11903','bs_11903','bisyor',40000,'UZS',true,'11903',NOW()),
@@ -3120,65 +3120,65 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_11893','bs_11893','bisyor',10000,'UZS',true,'11893',NOW()),
 ('bsp_11892','bs_11892','bisyor',15000,'UZS',true,'11892',NOW()),
 ('bsp_11891','bs_11891','bisyor',3000,'UZS',true,'11891',NOW()),
-('bsp_11886','bs_11886','bisyor',25000,'UZS',false,'11886',NOW()),
+('bsp_11886','bs_11886','bisyor',25000,'UZS',true,'11886',NOW()),
 ('bsp_11885','bs_11885','bisyor',10000,'UZS',true,'11885',NOW()),
-('bsp_11876','bs_11876','bisyor',23000,'UZS',false,'11876',NOW()),
+('bsp_11876','bs_11876','bisyor',23000,'UZS',true,'11876',NOW()),
 ('bsp_11875','bs_11875','bisyor',12000,'UZS',true,'11875',NOW()),
 ('bsp_11874','bs_11874','bisyor',10000,'UZS',true,'11874',NOW()),
 ('bsp_11873','bs_11873','bisyor',20000,'UZS',true,'11873',NOW()),
-('bsp_11871','bs_11871','bisyor',15000,'UZS',false,'11871',NOW()),
+('bsp_11871','bs_11871','bisyor',15000,'UZS',true,'11871',NOW()),
 ('bsp_11861','bs_11861','bisyor',42000,'UZS',true,'11861',NOW()),
-('bsp_11858','bs_11858','bisyor',8000,'UZS',false,'11858',NOW()),
-('bsp_11857','bs_11857','bisyor',44000,'UZS',false,'11857',NOW()),
+('bsp_11858','bs_11858','bisyor',8000,'UZS',true,'11858',NOW()),
+('bsp_11857','bs_11857','bisyor',44000,'UZS',true,'11857',NOW()),
 ('bsp_11856','bs_11856','bisyor',20000,'UZS',true,'11856',NOW()),
 ('bsp_11852','bs_11852','bisyor',10000,'UZS',true,'11852',NOW()),
 ('bsp_11849','bs_11849','bisyor',10000,'UZS',true,'11849',NOW()),
 ('bsp_11841','bs_11841','bisyor',24000,'UZS',true,'11841',NOW()),
 ('bsp_11840','bs_11840','bisyor',14000,'UZS',true,'11840',NOW()),
-('bsp_11836','bs_11836','bisyor',94000,'UZS',false,'11836',NOW()),
+('bsp_11836','bs_11836','bisyor',94000,'UZS',true,'11836',NOW()),
 ('bsp_11833','bs_11833','bisyor',10000,'UZS',true,'11833',NOW()),
-('bsp_11818','bs_11818','bisyor',20000,'UZS',false,'11818',NOW()),
-('bsp_11814','bs_11814','bisyor',19000,'UZS',false,'11814',NOW()),
+('bsp_11818','bs_11818','bisyor',20000,'UZS',true,'11818',NOW()),
+('bsp_11814','bs_11814','bisyor',19000,'UZS',true,'11814',NOW()),
 ('bsp_11813','bs_11813','bisyor',28000,'UZS',true,'11813',NOW()),
 ('bsp_11810','bs_11810','bisyor',28000,'UZS',true,'11810',NOW()),
 ('bsp_11809','bs_11809','bisyor',49000,'UZS',true,'11809',NOW()),
 ('bsp_11807','bs_11807','bisyor',56000,'UZS',true,'11807',NOW()),
 ('bsp_11806','bs_11806','bisyor',63000,'UZS',true,'11806',NOW()),
-('bsp_11805','bs_11805','bisyor',56000,'UZS',false,'11805',NOW()),
+('bsp_11805','bs_11805','bisyor',56000,'UZS',true,'11805',NOW()),
 ('bsp_11802','bs_11802','bisyor',3000,'UZS',true,'11802',NOW()),
 ('bsp_11796','bs_11796','bisyor',78000,'UZS',true,'11796',NOW()),
-('bsp_11794','bs_11794','bisyor',165000,'UZS',false,'11794',NOW()),
+('bsp_11794','bs_11794','bisyor',165000,'UZS',true,'11794',NOW()),
 ('bsp_11793','bs_11793','bisyor',235000,'UZS',true,'11793',NOW()),
 ('bsp_11787','bs_11787','bisyor',14000,'UZS',true,'11787',NOW()),
-('bsp_11785','bs_11785','bisyor',12000,'UZS',false,'11785',NOW()),
+('bsp_11785','bs_11785','bisyor',12000,'UZS',true,'11785',NOW()),
 ('bsp_11771','bs_11771','bisyor',6000,'UZS',true,'11771',NOW()),
 ('bsp_11769','bs_11769','bisyor',25000,'UZS',true,'11769',NOW()),
-('bsp_11764','bs_11764','bisyor',12000,'UZS',false,'11764',NOW()),
+('bsp_11764','bs_11764','bisyor',12000,'UZS',true,'11764',NOW()),
 ('bsp_11758','bs_11758','bisyor',15000,'UZS',true,'11758',NOW()),
 ('bsp_11757','bs_11757','bisyor',10000,'UZS',true,'11757',NOW()),
 ('bsp_11755','bs_11755','bisyor',41000,'UZS',true,'11755',NOW()),
-('bsp_11749','bs_11749','bisyor',31000,'UZS',false,'11749',NOW()),
+('bsp_11749','bs_11749','bisyor',31000,'UZS',true,'11749',NOW()),
 ('bsp_11747','bs_11747','bisyor',67000,'UZS',true,'11747',NOW()),
 ('bsp_11742','bs_11742','bisyor',28000,'UZS',true,'11742',NOW()),
 ('bsp_11741','bs_11741','bisyor',11000,'UZS',true,'11741',NOW()),
 ('bsp_11734','bs_11734','bisyor',17000,'UZS',true,'11734',NOW()),
 ('bsp_11728','bs_11728','bisyor',23000,'UZS',true,'11728',NOW()),
 ('bsp_11727','bs_11727','bisyor',48000,'UZS',true,'11727',NOW()),
-('bsp_11725','bs_11725','bisyor',84000,'UZS',false,'11725',NOW()),
-('bsp_11721','bs_11721','bisyor',34000,'UZS',false,'11721',NOW()),
+('bsp_11725','bs_11725','bisyor',84000,'UZS',true,'11725',NOW()),
+('bsp_11721','bs_11721','bisyor',34000,'UZS',true,'11721',NOW()),
 ('bsp_11719','bs_11719','bisyor',42000,'UZS',true,'11719',NOW()),
 ('bsp_11714','bs_11714','bisyor',22000,'UZS',true,'11714',NOW()),
 ('bsp_11709','bs_11709','bisyor',24000,'UZS',true,'11709',NOW()),
-('bsp_11708','bs_11708','bisyor',24000,'UZS',false,'11708',NOW()),
+('bsp_11708','bs_11708','bisyor',24000,'UZS',true,'11708',NOW()),
 ('bsp_11706','bs_11706','bisyor',8000,'UZS',true,'11706',NOW()),
 ('bsp_11694','bs_11694','bisyor',16000,'UZS',true,'11694',NOW()),
 ('bsp_11693','bs_11693','bisyor',30000,'UZS',true,'11693',NOW()),
-('bsp_11691','bs_11691','bisyor',32000,'UZS',false,'11691',NOW()),
+('bsp_11691','bs_11691','bisyor',32000,'UZS',true,'11691',NOW()),
 ('bsp_11689','bs_11689','bisyor',16000,'UZS',true,'11689',NOW()),
 ('bsp_11688','bs_11688','bisyor',8000,'UZS',true,'11688',NOW()),
 ('bsp_11685','bs_11685','bisyor',22000,'UZS',true,'11685',NOW()),
 ('bsp_11686','bs_11686','bisyor',14000,'UZS',true,'11686',NOW()),
-('bsp_11682','bs_11682','bisyor',15000,'UZS',false,'11682',NOW()),
+('bsp_11682','bs_11682','bisyor',15000,'UZS',true,'11682',NOW()),
 ('bsp_11681','bs_11681','bisyor',25000,'UZS',true,'11681',NOW()),
 ('bsp_11680','bs_11680','bisyor',25000,'UZS',true,'11680',NOW()),
 ('bsp_11679','bs_11679','bisyor',12000,'UZS',true,'11679',NOW()),
@@ -3188,18 +3188,18 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_11666','bs_11666','bisyor',27000,'UZS',true,'11666',NOW()),
 ('bsp_11665','bs_11665','bisyor',30000,'UZS',true,'11665',NOW()),
 ('bsp_11663','bs_11663','bisyor',5000,'UZS',true,'11663',NOW()),
-('bsp_11662','bs_11662','bisyor',30000,'UZS',false,'11662',NOW()),
-('bsp_11660','bs_11660','bisyor',56000,'UZS',false,'11660',NOW()),
-('bsp_11659','bs_11659','bisyor',23000,'UZS',false,'11659',NOW()),
-('bsp_11658','bs_11658','bisyor',21000,'UZS',false,'11658',NOW()),
+('bsp_11662','bs_11662','bisyor',30000,'UZS',true,'11662',NOW()),
+('bsp_11660','bs_11660','bisyor',56000,'UZS',true,'11660',NOW()),
+('bsp_11659','bs_11659','bisyor',23000,'UZS',true,'11659',NOW()),
+('bsp_11658','bs_11658','bisyor',21000,'UZS',true,'11658',NOW()),
 ('bsp_11657','bs_11657','bisyor',28000,'UZS',true,'11657',NOW()),
 ('bsp_11656','bs_11656','bisyor',25000,'UZS',true,'11656',NOW()),
 ('bsp_11655','bs_11655','bisyor',42000,'UZS',true,'11655',NOW()),
 ('bsp_11653','bs_11653','bisyor',5000,'UZS',true,'11653',NOW()),
 ('bsp_11650','bs_11650','bisyor',3500,'UZS',true,'11650',NOW()),
-('bsp_11649','bs_11649','bisyor',3000,'UZS',false,'11649',NOW()),
+('bsp_11649','bs_11649','bisyor',3000,'UZS',true,'11649',NOW()),
 ('bsp_11648','bs_11648','bisyor',11000,'UZS',true,'11648',NOW()),
-('bsp_11647','bs_11647','bisyor',5000,'UZS',false,'11647',NOW()),
+('bsp_11647','bs_11647','bisyor',5000,'UZS',true,'11647',NOW()),
 ('bsp_11643','bs_11643','bisyor',4000,'UZS',true,'11643',NOW()),
 ('bsp_11635','bs_11635','bisyor',18000,'UZS',true,'11635',NOW()),
 ('bsp_11633','bs_11633','bisyor',20000,'UZS',true,'11633',NOW()),
@@ -3208,15 +3208,15 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_11624','bs_11624','bisyor',12000,'UZS',true,'11624',NOW()),
 ('bsp_11623','bs_11623','bisyor',16000,'UZS',true,'11623',NOW()),
 ('bsp_11616','bs_11616','bisyor',4000,'UZS',true,'11616',NOW()),
-('bsp_11615','bs_11615','bisyor',6000,'UZS',false,'11615',NOW()),
+('bsp_11615','bs_11615','bisyor',6000,'UZS',true,'11615',NOW()),
 ('bsp_11611','bs_11611','bisyor',4000,'UZS',true,'11611',NOW()),
 ('bsp_11608','bs_11608','bisyor',9000,'UZS',true,'11608',NOW()),
 ('bsp_11607','bs_11607','bisyor',10000,'UZS',true,'11607',NOW()),
-('bsp_11606','bs_11606','bisyor',9000,'UZS',false,'11606',NOW()),
+('bsp_11606','bs_11606','bisyor',9000,'UZS',true,'11606',NOW()),
 ('bsp_11601','bs_11601','bisyor',5000,'UZS',true,'11601',NOW()),
-('bsp_11596','bs_11596','bisyor',11000,'UZS',false,'11596',NOW()),
-('bsp_11593','bs_11593','bisyor',5000,'UZS',false,'11593',NOW()),
-('bsp_11592','bs_11592','bisyor',10000,'UZS',false,'11592',NOW()),
+('bsp_11596','bs_11596','bisyor',11000,'UZS',true,'11596',NOW()),
+('bsp_11593','bs_11593','bisyor',5000,'UZS',true,'11593',NOW()),
+('bsp_11592','bs_11592','bisyor',10000,'UZS',true,'11592',NOW()),
 ('bsp_11589','bs_11589','bisyor',43000,'UZS',true,'11589',NOW()),
 ('bsp_11588','bs_11588','bisyor',7000,'UZS',true,'11588',NOW()),
 ('bsp_11585','bs_11585','bisyor',6000,'UZS',true,'11585',NOW()),
@@ -3224,7 +3224,7 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_11576','bs_11576','bisyor',9000,'UZS',true,'11576',NOW()),
 ('bsp_11571','bs_11571','bisyor',46000,'UZS',true,'11571',NOW()),
 ('bsp_11566','bs_11566','bisyor',10000,'UZS',true,'11566',NOW()),
-('bsp_11565','bs_11565','bisyor',16000,'UZS',false,'11565',NOW()),
+('bsp_11565','bs_11565','bisyor',16000,'UZS',true,'11565',NOW()),
 ('bsp_11561','bs_11561','bisyor',15000,'UZS',true,'11561',NOW()),
 ('bsp_11558','bs_11558','bisyor',25000,'UZS',true,'11558',NOW()),
 ('bsp_11557','bs_11557','bisyor',7000,'UZS',true,'11557',NOW()),
@@ -3235,10 +3235,10 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_11530','bs_11530','bisyor',10000,'UZS',true,'11530',NOW()),
 ('bsp_11529','bs_11529','bisyor',14000,'UZS',true,'11529',NOW()),
 ('bsp_11527','bs_11527','bisyor',90000,'UZS',true,'11527',NOW()),
-('bsp_11524','bs_11524','bisyor',21000,'UZS',false,'11524',NOW()),
-('bsp_11521','bs_11521','bisyor',25000,'UZS',false,'11521',NOW()),
-('bsp_11520','bs_11520','bisyor',31000,'UZS',false,'11520',NOW()),
-('bsp_11519','bs_11519','bisyor',21000,'UZS',false,'11519',NOW()),
+('bsp_11524','bs_11524','bisyor',21000,'UZS',true,'11524',NOW()),
+('bsp_11521','bs_11521','bisyor',25000,'UZS',true,'11521',NOW()),
+('bsp_11520','bs_11520','bisyor',31000,'UZS',true,'11520',NOW()),
+('bsp_11519','bs_11519','bisyor',21000,'UZS',true,'11519',NOW()),
 ('bsp_11516','bs_11516','bisyor',28000,'UZS',true,'11516',NOW()),
 ('bsp_11512','bs_11512','bisyor',7000,'UZS',true,'11512',NOW()),
 ('bsp_11509','bs_11509','bisyor',50000,'UZS',true,'11509',NOW()),
@@ -3251,13 +3251,13 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_11497','bs_11497','bisyor',76000,'UZS',true,'11497',NOW()),
 ('bsp_11493','bs_11493','bisyor',34000,'UZS',true,'11493',NOW()),
 ('bsp_11491','bs_11491','bisyor',19000,'UZS',true,'11491',NOW()),
-('bsp_11489','bs_11489','bisyor',14000,'UZS',false,'11489',NOW()),
+('bsp_11489','bs_11489','bisyor',14000,'UZS',true,'11489',NOW()),
 ('bsp_11488','bs_11488','bisyor',18000,'UZS',true,'11488',NOW()),
-('bsp_11485','bs_11485','bisyor',12000,'UZS',false,'11485',NOW()),
-('bsp_11482','bs_11482','bisyor',19000,'UZS',false,'11482',NOW()),
+('bsp_11485','bs_11485','bisyor',12000,'UZS',true,'11485',NOW()),
+('bsp_11482','bs_11482','bisyor',19000,'UZS',true,'11482',NOW()),
 ('bsp_11480','bs_11480','bisyor',32000,'UZS',true,'11480',NOW()),
-('bsp_11476','bs_11476','bisyor',24000,'UZS',false,'11476',NOW()),
-('bsp_11474','bs_11474','bisyor',33000,'UZS',false,'11474',NOW()),
+('bsp_11476','bs_11476','bisyor',24000,'UZS',true,'11476',NOW()),
+('bsp_11474','bs_11474','bisyor',33000,'UZS',true,'11474',NOW()),
 ('bsp_11467','bs_11467','bisyor',33000,'UZS',true,'11467',NOW()),
 ('bsp_11466','bs_11466','bisyor',25000,'UZS',true,'11466',NOW()),
 ('bsp_11459','bs_11459','bisyor',45000,'UZS',true,'11459',NOW()),
@@ -3269,45 +3269,45 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_11418','bs_11418','bisyor',3000,'UZS',true,'11418',NOW()),
 ('bsp_11413','bs_11413','bisyor',31000,'UZS',true,'11413',NOW()),
 ('bsp_11409','bs_11409','bisyor',16000,'UZS',true,'11409',NOW()),
-('bsp_11403','bs_11403','bisyor',21000,'UZS',false,'11403',NOW()),
-('bsp_11397','bs_11397','bisyor',10000,'UZS',false,'11397',NOW()),
+('bsp_11403','bs_11403','bisyor',21000,'UZS',true,'11403',NOW()),
+('bsp_11397','bs_11397','bisyor',10000,'UZS',true,'11397',NOW()),
 ('bsp_11394','bs_11394','bisyor',10000,'UZS',true,'11394',NOW()),
 ('bsp_11385','bs_11385','bisyor',8000,'UZS',true,'11385',NOW()),
 ('bsp_11378','bs_11378','bisyor',44000,'UZS',true,'11378',NOW()),
-('bsp_11375','bs_11375','bisyor',22000,'UZS',false,'11375',NOW()),
+('bsp_11375','bs_11375','bisyor',22000,'UZS',true,'11375',NOW()),
 ('bsp_11374','bs_11374','bisyor',24000,'UZS',true,'11374',NOW()),
 ('bsp_11373','bs_11373','bisyor',20000,'UZS',true,'11373',NOW()),
-('bsp_11372','bs_11372','bisyor',57000,'UZS',false,'11372',NOW()),
-('bsp_11369','bs_11369','bisyor',50000,'UZS',false,'11369',NOW()),
+('bsp_11372','bs_11372','bisyor',57000,'UZS',true,'11372',NOW()),
+('bsp_11369','bs_11369','bisyor',50000,'UZS',true,'11369',NOW()),
 ('bsp_11363','bs_11363','bisyor',13000,'UZS',true,'11363',NOW()),
 ('bsp_11359','bs_11359','bisyor',21000,'UZS',true,'11359',NOW()),
 ('bsp_11357','bs_11357','bisyor',2000,'UZS',true,'11357',NOW()),
 ('bsp_11355','bs_11355','bisyor',6000,'UZS',true,'11355',NOW()),
 ('bsp_11350','bs_11350','bisyor',3000,'UZS',true,'11350',NOW()),
 ('bsp_11342','bs_11342','bisyor',12000,'UZS',true,'11342',NOW()),
-('bsp_11341','bs_11341','bisyor',12000,'UZS',false,'11341',NOW()),
+('bsp_11341','bs_11341','bisyor',12000,'UZS',true,'11341',NOW()),
 ('bsp_11340','bs_11340','bisyor',16000,'UZS',true,'11340',NOW()),
 ('bsp_11336','bs_11336','bisyor',3000,'UZS',true,'11336',NOW()),
-('bsp_11335','bs_11335','bisyor',2000,'UZS',false,'11335',NOW()),
+('bsp_11335','bs_11335','bisyor',2000,'UZS',true,'11335',NOW()),
 ('bsp_11333','bs_11333','bisyor',14000,'UZS',true,'11333',NOW()),
 ('bsp_11332','bs_11332','bisyor',25000,'UZS',true,'11332',NOW()),
-('bsp_11330','bs_11330','bisyor',14000,'UZS',false,'11330',NOW()),
-('bsp_11329','bs_11329','bisyor',16000,'UZS',false,'11329',NOW()),
-('bsp_11328','bs_11328','bisyor',14000,'UZS',false,'11328',NOW()),
+('bsp_11330','bs_11330','bisyor',14000,'UZS',true,'11330',NOW()),
+('bsp_11329','bs_11329','bisyor',16000,'UZS',true,'11329',NOW()),
+('bsp_11328','bs_11328','bisyor',14000,'UZS',true,'11328',NOW()),
 ('bsp_11327','bs_11327','bisyor',20000,'UZS',true,'11327',NOW()),
 ('bsp_11325','bs_11325','bisyor',15000,'UZS',true,'11325',NOW()),
-('bsp_11323','bs_11323','bisyor',20000,'UZS',false,'11323',NOW()),
+('bsp_11323','bs_11323','bisyor',20000,'UZS',true,'11323',NOW()),
 ('bsp_11319','bs_11319','bisyor',1000,'UZS',true,'11319',NOW()),
 ('bsp_11313','bs_11313','bisyor',23000,'UZS',true,'11313',NOW()),
 ('bsp_11312','bs_11312','bisyor',20000,'UZS',true,'11312',NOW()),
 ('bsp_11308','bs_11308','bisyor',3000,'UZS',true,'11308',NOW()),
 ('bsp_11304','bs_11304','bisyor',2000,'UZS',true,'11304',NOW()),
-('bsp_11298','bs_11298','bisyor',60000,'UZS',false,'11298',NOW()),
+('bsp_11298','bs_11298','bisyor',60000,'UZS',true,'11298',NOW()),
 ('bsp_11293','bs_11293','bisyor',81420,'UZS',true,'11293',NOW()),
 ('bsp_11290','bs_11290','bisyor',35000,'UZS',true,'11290',NOW()),
 ('bsp_11285','bs_11285','bisyor',46000,'UZS',true,'11285',NOW()),
 ('bsp_11281','bs_11281','bisyor',66000,'UZS',true,'11281',NOW()),
-('bsp_11277','bs_11277','bisyor',45000,'UZS',false,'11277',NOW()),
+('bsp_11277','bs_11277','bisyor',45000,'UZS',true,'11277',NOW()),
 ('bsp_11275','bs_11275','bisyor',45000,'UZS',true,'11275',NOW()),
 ('bsp_11273','bs_11273','bisyor',10000,'UZS',true,'11273',NOW()),
 ('bsp_11271','bs_11271','bisyor',6000,'UZS',true,'11271',NOW()),
@@ -3317,50 +3317,50 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_11260','bs_11260','bisyor',50000,'UZS',true,'11260',NOW()),
 ('bsp_11258','bs_11258','bisyor',48000,'UZS',true,'11258',NOW()),
 ('bsp_11256','bs_11256','bisyor',48000,'UZS',true,'11256',NOW()),
-('bsp_11248','bs_11248','bisyor',18000,'UZS',false,'11248',NOW()),
+('bsp_11248','bs_11248','bisyor',18000,'UZS',true,'11248',NOW()),
 ('bsp_11244','bs_11244','bisyor',20000,'UZS',true,'11244',NOW()),
 ('bsp_11239','bs_11239','bisyor',28000,'UZS',true,'11239',NOW()),
 ('bsp_11236','bs_11236','bisyor',18000,'UZS',true,'11236',NOW()),
-('bsp_11234','bs_11234','bisyor',19000,'UZS',false,'11234',NOW()),
+('bsp_11234','bs_11234','bisyor',19000,'UZS',true,'11234',NOW()),
 ('bsp_11227','bs_11227','bisyor',28000,'UZS',true,'11227',NOW()),
 ('bsp_11225','bs_11225','bisyor',2000,'UZS',true,'11225',NOW()),
 ('bsp_11223','bs_11223','bisyor',35000,'UZS',true,'11223',NOW()),
 ('bsp_11221','bs_11221','bisyor',30000,'UZS',true,'11221',NOW()),
 ('bsp_11218','bs_11218','bisyor',3000,'UZS',true,'11218',NOW()),
-('bsp_11213','bs_11213','bisyor',4000,'UZS',false,'11213',NOW()),
+('bsp_11213','bs_11213','bisyor',4000,'UZS',true,'11213',NOW()),
 ('bsp_11207','bs_11207','bisyor',26000,'UZS',true,'11207',NOW()),
-('bsp_11206','bs_11206','bisyor',22000,'UZS',false,'11206',NOW()),
+('bsp_11206','bs_11206','bisyor',22000,'UZS',true,'11206',NOW()),
 ('bsp_11204','bs_11204','bisyor',47000,'UZS',true,'11204',NOW()),
 ('bsp_11200','bs_11200','bisyor',41000,'UZS',true,'11200',NOW()),
 ('bsp_11198','bs_11198','bisyor',20000,'UZS',true,'11198',NOW()),
 ('bsp_11196','bs_11196','bisyor',25000,'UZS',true,'11196',NOW()),
-('bsp_11193','bs_11193','bisyor',45000,'UZS',false,'11193',NOW()),
+('bsp_11193','bs_11193','bisyor',45000,'UZS',true,'11193',NOW()),
 ('bsp_11190','bs_11190','bisyor',12000,'UZS',true,'11190',NOW()),
-('bsp_11189','bs_11189','bisyor',16000,'UZS',false,'11189',NOW()),
+('bsp_11189','bs_11189','bisyor',16000,'UZS',true,'11189',NOW()),
 ('bsp_11185','bs_11185','bisyor',12000,'UZS',true,'11185',NOW()),
-('bsp_11184','bs_11184','bisyor',38000,'UZS',false,'11184',NOW()),
+('bsp_11184','bs_11184','bisyor',38000,'UZS',true,'11184',NOW()),
 ('bsp_11180','bs_11180','bisyor',52000,'UZS',true,'11180',NOW()),
-('bsp_11177','bs_11177','bisyor',41000,'UZS',false,'11177',NOW()),
+('bsp_11177','bs_11177','bisyor',41000,'UZS',true,'11177',NOW()),
 ('bsp_11171','bs_11171','bisyor',33000,'UZS',true,'11171',NOW()),
 ('bsp_11165','bs_11165','bisyor',16500,'UZS',true,'11165',NOW()),
 ('bsp_11161','bs_11161','bisyor',30000,'UZS',true,'11161',NOW()),
 ('bsp_11155','bs_11155','bisyor',13000,'UZS',true,'11155',NOW()),
-('bsp_11097','bs_11097','bisyor',26000,'UZS',false,'11097',NOW()),
+('bsp_11097','bs_11097','bisyor',26000,'UZS',true,'11097',NOW()),
 ('bsp_11145','bs_11145','bisyor',19000,'UZS',true,'11145',NOW()),
-('bsp_11144','bs_11144','bisyor',12000,'UZS',false,'11144',NOW()),
-('bsp_11141','bs_11141','bisyor',64000,'UZS',false,'11141',NOW()),
+('bsp_11144','bs_11144','bisyor',12000,'UZS',true,'11144',NOW()),
+('bsp_11141','bs_11141','bisyor',64000,'UZS',true,'11141',NOW()),
 ('bsp_11139','bs_11139','bisyor',32000,'UZS',true,'11139',NOW()),
 ('bsp_11137','bs_11137','bisyor',25000,'UZS',true,'11137',NOW()),
 ('bsp_11135','bs_11135','bisyor',25000,'UZS',true,'11135',NOW()),
 ('bsp_11130','bs_11130','bisyor',15000,'UZS',true,'11130',NOW()),
 ('bsp_11128','bs_11128','bisyor',15000,'UZS',true,'11128',NOW()),
 ('bsp_11121','bs_11121','bisyor',4000,'UZS',true,'11121',NOW()),
-('bsp_11116','bs_11116','bisyor',10000,'UZS',false,'11116',NOW()),
+('bsp_11116','bs_11116','bisyor',10000,'UZS',true,'11116',NOW()),
 ('bsp_11106','bs_11106','bisyor',35000,'UZS',true,'11106',NOW()),
 ('bsp_11105','bs_11105','bisyor',90000,'UZS',true,'11105',NOW()),
 ('bsp_11104','bs_11104','bisyor',55000,'UZS',true,'11104',NOW()),
 ('bsp_11099','bs_11099','bisyor',6000,'UZS',true,'11099',NOW()),
-('bsp_11098','bs_11098','bisyor',84000,'UZS',false,'11098',NOW()),
+('bsp_11098','bs_11098','bisyor',84000,'UZS',true,'11098',NOW()),
 ('bsp_11095','bs_11095','bisyor',29000,'UZS',true,'11095',NOW()),
 ('bsp_11094','bs_11094','bisyor',4000,'UZS',true,'11094',NOW()),
 ('bsp_11092','bs_11092','bisyor',27000,'UZS',true,'11092',NOW()),
@@ -3369,22 +3369,22 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_11089','bs_11089','bisyor',28000,'UZS',true,'11089',NOW()),
 ('bsp_11088','bs_11088','bisyor',100000,'UZS',true,'11088',NOW()),
 ('bsp_11082','bs_11082','bisyor',32000,'UZS',true,'11082',NOW()),
-('bsp_11072','bs_11072','bisyor',26000,'UZS',false,'11072',NOW()),
-('bsp_11069','bs_11069','bisyor',25000,'UZS',false,'11069',NOW()),
+('bsp_11072','bs_11072','bisyor',26000,'UZS',true,'11072',NOW()),
+('bsp_11069','bs_11069','bisyor',25000,'UZS',true,'11069',NOW()),
 ('bsp_11066','bs_11066','bisyor',22000,'UZS',true,'11066',NOW()),
 ('bsp_11064','bs_11064','bisyor',20000,'UZS',true,'11064',NOW()),
-('bsp_11063','bs_11063','bisyor',10000,'UZS',false,'11063',NOW()),
-('bsp_11060','bs_11060','bisyor',5000,'UZS',false,'11060',NOW()),
-('bsp_11058','bs_11058','bisyor',28000,'UZS',false,'11058',NOW()),
+('bsp_11063','bs_11063','bisyor',10000,'UZS',true,'11063',NOW()),
+('bsp_11060','bs_11060','bisyor',5000,'UZS',true,'11060',NOW()),
+('bsp_11058','bs_11058','bisyor',28000,'UZS',true,'11058',NOW()),
 ('bsp_11050','bs_11050','bisyor',25000,'UZS',true,'11050',NOW()),
 ('bsp_11045','bs_11045','bisyor',12000,'UZS',true,'11045',NOW());
 
 INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","externalCode","updatedAt") VALUES
-('bsp_11033','bs_11033','bisyor',120000,'UZS',false,'11033',NOW()),
+('bsp_11033','bs_11033','bisyor',120000,'UZS',true,'11033',NOW()),
 ('bsp_11032','bs_11032','bisyor',30000,'UZS',true,'11032',NOW()),
 ('bsp_11030','bs_11030','bisyor',29000,'UZS',true,'11030',NOW()),
 ('bsp_11024','bs_11024','bisyor',27000,'UZS',true,'11024',NOW()),
-('bsp_11018','bs_11018','bisyor',30000,'UZS',false,'11018',NOW()),
+('bsp_11018','bs_11018','bisyor',30000,'UZS',true,'11018',NOW()),
 ('bsp_11017','bs_11017','bisyor',30000,'UZS',true,'11017',NOW()),
 ('bsp_11016','bs_11016','bisyor',30000,'UZS',true,'11016',NOW()),
 ('bsp_11015','bs_11015','bisyor',37000,'UZS',true,'11015',NOW()),
@@ -3392,10 +3392,10 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_11010','bs_11010','bisyor',27000,'UZS',true,'11010',NOW()),
 ('bsp_11009','bs_11009','bisyor',265000,'UZS',true,'11009',NOW()),
 ('bsp_11008','bs_11008','bisyor',314000,'UZS',true,'11008',NOW()),
-('bsp_11007','bs_11007','bisyor',23000,'UZS',false,'11007',NOW()),
+('bsp_11007','bs_11007','bisyor',23000,'UZS',true,'11007',NOW()),
 ('bsp_11001','bs_11001','bisyor',38000,'UZS',true,'11001',NOW()),
 ('bsp_10995','bs_10995','bisyor',26000,'UZS',true,'10995',NOW()),
-('bsp_10992','bs_10992','bisyor',25000,'UZS',false,'10992',NOW()),
+('bsp_10992','bs_10992','bisyor',25000,'UZS',true,'10992',NOW()),
 ('bsp_10991','bs_10991','bisyor',200000,'UZS',true,'10991',NOW()),
 ('bsp_10989','bs_10989','bisyor',210000,'UZS',true,'10989',NOW()),
 ('bsp_10984','bs_10984','bisyor',25000,'UZS',true,'10984',NOW()),
@@ -3403,18 +3403,18 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_10976','bs_10976','bisyor',7000,'UZS',true,'10976',NOW()),
 ('bsp_10970','bs_10970','bisyor',5000,'UZS',true,'10970',NOW()),
 ('bsp_10966','bs_10966','bisyor',33000,'UZS',true,'10966',NOW()),
-('bsp_10965','bs_10965','bisyor',40000,'UZS',false,'10965',NOW()),
+('bsp_10965','bs_10965','bisyor',40000,'UZS',true,'10965',NOW()),
 ('bsp_10963','bs_10963','bisyor',86000,'UZS',true,'10963',NOW()),
 ('bsp_10961','bs_10961','bisyor',9000,'UZS',true,'10961',NOW()),
 ('bsp_10959','bs_10959','bisyor',5000,'UZS',true,'10959',NOW()),
 ('bsp_10946','bs_10946','bisyor',31000,'UZS',true,'10946',NOW()),
-('bsp_10945','bs_10945','bisyor',42000,'UZS',false,'10945',NOW()),
-('bsp_10934','bs_10934','bisyor',155000,'UZS',false,'10934',NOW()),
+('bsp_10945','bs_10945','bisyor',42000,'UZS',true,'10945',NOW()),
+('bsp_10934','bs_10934','bisyor',155000,'UZS',true,'10934',NOW()),
 ('bsp_10933','bs_10933','bisyor',355000,'UZS',true,'10933',NOW()),
 ('bsp_10932','bs_10932','bisyor',345000,'UZS',true,'10932',NOW()),
 ('bsp_10928','bs_10928','bisyor',46000,'UZS',true,'10928',NOW()),
-('bsp_10925','bs_10925','bisyor',28000,'UZS',false,'10925',NOW()),
-('bsp_10924','bs_10924','bisyor',7000,'UZS',false,'10924',NOW()),
+('bsp_10925','bs_10925','bisyor',28000,'UZS',true,'10925',NOW()),
+('bsp_10924','bs_10924','bisyor',7000,'UZS',true,'10924',NOW()),
 ('bsp_10923','bs_10923','bisyor',16000,'UZS',true,'10923',NOW()),
 ('bsp_10922','bs_10922','bisyor',13000,'UZS',true,'10922',NOW()),
 ('bsp_10921','bs_10921','bisyor',12000,'UZS',true,'10921',NOW()),
@@ -3426,7 +3426,7 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_10900','bs_10900','bisyor',5000,'UZS',true,'10900',NOW()),
 ('bsp_10896','bs_10896','bisyor',2000,'UZS',true,'10896',NOW()),
 ('bsp_10894','bs_10894','bisyor',6000,'UZS',true,'10894',NOW()),
-('bsp_10891','bs_10891','bisyor',8000,'UZS',false,'10891',NOW()),
+('bsp_10891','bs_10891','bisyor',8000,'UZS',true,'10891',NOW()),
 ('bsp_10890','bs_10890','bisyor',6000,'UZS',true,'10890',NOW()),
 ('bsp_10889','bs_10889','bisyor',10000,'UZS',true,'10889',NOW()),
 ('bsp_10885','bs_10885','bisyor',4000,'UZS',true,'10885',NOW()),
@@ -3438,7 +3438,7 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_10871','bs_10871','bisyor',12000,'UZS',true,'10871',NOW()),
 ('bsp_10869','bs_10869','bisyor',14000,'UZS',true,'10869',NOW()),
 ('bsp_10867','bs_10867','bisyor',18000,'UZS',true,'10867',NOW()),
-('bsp_10864','bs_10864','bisyor',12000,'UZS',false,'10864',NOW()),
+('bsp_10864','bs_10864','bisyor',12000,'UZS',true,'10864',NOW()),
 ('bsp_10859','bs_10859','bisyor',14000,'UZS',true,'10859',NOW()),
 ('bsp_10858','bs_10858','bisyor',8000,'UZS',true,'10858',NOW()),
 ('bsp_10854','bs_10854','bisyor',13000,'UZS',true,'10854',NOW()),
@@ -3451,12 +3451,12 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_10837','bs_10837','bisyor',5000,'UZS',true,'10837',NOW()),
 ('bsp_10833','bs_10833','bisyor',8000,'UZS',true,'10833',NOW()),
 ('bsp_10832','bs_10832','bisyor',10000,'UZS',true,'10832',NOW()),
-('bsp_10829','bs_10829','bisyor',10000,'UZS',false,'10829',NOW()),
+('bsp_10829','bs_10829','bisyor',10000,'UZS',true,'10829',NOW()),
 ('bsp_10823','bs_10823','bisyor',14000,'UZS',true,'10823',NOW()),
 ('bsp_10814','bs_10814','bisyor',11000,'UZS',true,'10814',NOW()),
 ('bsp_10811','bs_10811','bisyor',20000,'UZS',true,'10811',NOW()),
 ('bsp_10809','bs_10809','bisyor',42000,'UZS',true,'10809',NOW()),
-('bsp_10808','bs_10808','bisyor',17000,'UZS',false,'10808',NOW()),
+('bsp_10808','bs_10808','bisyor',17000,'UZS',true,'10808',NOW()),
 ('bsp_10806','bs_10806','bisyor',9000,'UZS',true,'10806',NOW()),
 ('bsp_10805','bs_10805','bisyor',3000,'UZS',true,'10805',NOW()),
 ('bsp_10800','bs_10800','bisyor',4000,'UZS',true,'10800',NOW()),
@@ -3465,7 +3465,7 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_10788','bs_10788','bisyor',23000,'UZS',true,'10788',NOW()),
 ('bsp_10787','bs_10787','bisyor',22000,'UZS',true,'10787',NOW()),
 ('bsp_10779','bs_10779','bisyor',20000,'UZS',true,'10779',NOW()),
-('bsp_10774','bs_10774','bisyor',46000,'UZS',false,'10774',NOW()),
+('bsp_10774','bs_10774','bisyor',46000,'UZS',true,'10774',NOW()),
 ('bsp_10769','bs_10769','bisyor',3000,'UZS',true,'10769',NOW()),
 ('bsp_10763','bs_10763','bisyor',4000,'UZS',true,'10763',NOW()),
 ('bsp_10761','bs_10761','bisyor',4000,'UZS',true,'10761',NOW()),
@@ -3475,7 +3475,7 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_10750','bs_10750','bisyor',3000,'UZS',true,'10750',NOW()),
 ('bsp_10741','bs_10741','bisyor',18000,'UZS',true,'10741',NOW()),
 ('bsp_10738','bs_10738','bisyor',25000,'UZS',true,'10738',NOW()),
-('bsp_10736','bs_10736','bisyor',3000,'UZS',false,'10736',NOW()),
+('bsp_10736','bs_10736','bisyor',3000,'UZS',true,'10736',NOW()),
 ('bsp_10734','bs_10734','bisyor',3000,'UZS',true,'10734',NOW()),
 ('bsp_10732','bs_10732','bisyor',3000,'UZS',true,'10732',NOW()),
 ('bsp_10725','bs_10725','bisyor',7000,'UZS',true,'10725',NOW()),
@@ -3492,24 +3492,24 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_10671','bs_10671','bisyor',10000,'UZS',true,'10671',NOW()),
 ('bsp_10667','bs_10667','bisyor',5000,'UZS',true,'10667',NOW()),
 ('bsp_10664','bs_10664','bisyor',12000,'UZS',true,'10664',NOW()),
-('bsp_10663','bs_10663','bisyor',115000,'UZS',false,'10663',NOW()),
+('bsp_10663','bs_10663','bisyor',115000,'UZS',true,'10663',NOW()),
 ('bsp_10662','bs_10662','bisyor',4000,'UZS',true,'10662',NOW()),
-('bsp_10661','bs_10661','bisyor',13000,'UZS',false,'10661',NOW()),
-('bsp_10660','bs_10660','bisyor',17000,'UZS',false,'10660',NOW()),
+('bsp_10661','bs_10661','bisyor',13000,'UZS',true,'10661',NOW()),
+('bsp_10660','bs_10660','bisyor',17000,'UZS',true,'10660',NOW()),
 ('bsp_10659','bs_10659','bisyor',30000,'UZS',true,'10659',NOW()),
 ('bsp_10654','bs_10654','bisyor',10000,'UZS',true,'10654',NOW()),
 ('bsp_10650','bs_10650','bisyor',13000,'UZS',true,'10650',NOW()),
-('bsp_10644','bs_10644','bisyor',19000,'UZS',false,'10644',NOW()),
-('bsp_10643','bs_10643','bisyor',8000,'UZS',false,'10643',NOW()),
+('bsp_10644','bs_10644','bisyor',19000,'UZS',true,'10644',NOW()),
+('bsp_10643','bs_10643','bisyor',8000,'UZS',true,'10643',NOW()),
 ('bsp_10642','bs_10642','bisyor',9000,'UZS',true,'10642',NOW()),
 ('bsp_10638','bs_10638','bisyor',13000,'UZS',true,'10638',NOW()),
-('bsp_10634','bs_10634','bisyor',6000,'UZS',false,'10634',NOW()),
-('bsp_10633','bs_10633','bisyor',10000,'UZS',false,'10633',NOW()),
+('bsp_10634','bs_10634','bisyor',6000,'UZS',true,'10634',NOW()),
+('bsp_10633','bs_10633','bisyor',10000,'UZS',true,'10633',NOW()),
 ('bsp_10629','bs_10629','bisyor',100000,'UZS',true,'10629',NOW()),
 ('bsp_10628','bs_10628','bisyor',12000,'UZS',true,'10628',NOW()),
 ('bsp_10626','bs_10626','bisyor',6000,'UZS',true,'10626',NOW()),
 ('bsp_10625','bs_10625','bisyor',9000,'UZS',true,'10625',NOW()),
-('bsp_10624','bs_10624','bisyor',21000,'UZS',false,'10624',NOW()),
+('bsp_10624','bs_10624','bisyor',21000,'UZS',true,'10624',NOW()),
 ('bsp_10622','bs_10622','bisyor',14000,'UZS',true,'10622',NOW()),
 ('bsp_10620','bs_10620','bisyor',17000,'UZS',true,'10620',NOW()),
 ('bsp_10618','bs_10618','bisyor',7000,'UZS',true,'10618',NOW()),
@@ -3525,12 +3525,12 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_10595','bs_10595','bisyor',17000,'UZS',true,'10595',NOW()),
 ('bsp_10593','bs_10593','bisyor',18000,'UZS',true,'10593',NOW()),
 ('bsp_10591','bs_10591','bisyor',10000,'UZS',true,'10591',NOW()),
-('bsp_10586','bs_10586','bisyor',42000,'UZS',false,'10586',NOW()),
+('bsp_10586','bs_10586','bisyor',42000,'UZS',true,'10586',NOW()),
 ('bsp_10585','bs_10585','bisyor',32000,'UZS',true,'10585',NOW()),
 ('bsp_10583','bs_10583','bisyor',23000,'UZS',true,'10583',NOW()),
 ('bsp_10554','bs_10554','bisyor',245000,'UZS',true,'10554',NOW()),
 ('bsp_10553','bs_10553','bisyor',164000,'UZS',true,'10553',NOW()),
-('bsp_10551','bs_10551','bisyor',164000,'UZS',false,'10551',NOW()),
+('bsp_10551','bs_10551','bisyor',164000,'UZS',true,'10551',NOW()),
 ('bsp_10550','bs_10550','bisyor',176000,'UZS',true,'10550',NOW()),
 ('bsp_10549','bs_10549','bisyor',31000,'UZS',true,'10549',NOW()),
 ('bsp_10547','bs_10547','bisyor',25000,'UZS',true,'10547',NOW()),
@@ -3542,24 +3542,24 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_10537','bs_10537','bisyor',33000,'UZS',true,'10537',NOW()),
 ('bsp_10536','bs_10536','bisyor',65000,'UZS',true,'10536',NOW()),
 ('bsp_10533','bs_10533','bisyor',62000,'UZS',true,'10533',NOW()),
-('bsp_10532','bs_10532','bisyor',42000,'UZS',false,'10532',NOW()),
+('bsp_10532','bs_10532','bisyor',42000,'UZS',true,'10532',NOW()),
 ('bsp_10530','bs_10530','bisyor',21000,'UZS',true,'10530',NOW()),
-('bsp_10529','bs_10529','bisyor',33000,'UZS',false,'10529',NOW()),
+('bsp_10529','bs_10529','bisyor',33000,'UZS',true,'10529',NOW()),
 ('bsp_10527','bs_10527','bisyor',36000,'UZS',true,'10527',NOW()),
-('bsp_10523','bs_10523','bisyor',37000,'UZS',false,'10523',NOW()),
+('bsp_10523','bs_10523','bisyor',37000,'UZS',true,'10523',NOW()),
 ('bsp_10521','bs_10521','bisyor',38000,'UZS',true,'10521',NOW()),
 ('bsp_10518','bs_10518','bisyor',8000,'UZS',true,'10518',NOW()),
 ('bsp_10517','bs_10517','bisyor',20000,'UZS',true,'10517',NOW()),
-('bsp_10514','bs_10514','bisyor',12000,'UZS',false,'10514',NOW()),
+('bsp_10514','bs_10514','bisyor',12000,'UZS',true,'10514',NOW()),
 ('bsp_10513','bs_10513','bisyor',12000,'UZS',true,'10513',NOW()),
 ('bsp_10508','bs_10508','bisyor',20000,'UZS',true,'10508',NOW()),
 ('bsp_10499','bs_10499','bisyor',19000,'UZS',true,'10499',NOW()),
-('bsp_10497','bs_10497','bisyor',11000,'UZS',false,'10497',NOW()),
+('bsp_10497','bs_10497','bisyor',11000,'UZS',true,'10497',NOW()),
 ('bsp_10494','bs_10494','bisyor',10000,'UZS',true,'10494',NOW()),
 ('bsp_10493','bs_10493','bisyor',7000,'UZS',true,'10493',NOW()),
 ('bsp_10491','bs_10491','bisyor',46000,'UZS',true,'10491',NOW()),
 ('bsp_10489','bs_10489','bisyor',25000,'UZS',true,'10489',NOW()),
-('bsp_10487','bs_10487','bisyor',8000,'UZS',false,'10487',NOW()),
+('bsp_10487','bs_10487','bisyor',8000,'UZS',true,'10487',NOW()),
 ('bsp_10485','bs_10485','bisyor',9000,'UZS',true,'10485',NOW()),
 ('bsp_10484','bs_10484','bisyor',42000,'UZS',true,'10484',NOW()),
 ('bsp_10480','bs_10480','bisyor',9000,'UZS',true,'10480',NOW()),
@@ -3570,40 +3570,40 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_10467','bs_10467','bisyor',36000,'UZS',true,'10467',NOW()),
 ('bsp_10464','bs_10464','bisyor',25000,'UZS',true,'10464',NOW()),
 ('bsp_10463','bs_10463','bisyor',67000,'UZS',true,'10463',NOW()),
-('bsp_10461','bs_10461','bisyor',62000,'UZS',false,'10461',NOW()),
+('bsp_10461','bs_10461','bisyor',62000,'UZS',true,'10461',NOW()),
 ('bsp_10457','bs_10457','bisyor',64000,'UZS',true,'10457',NOW()),
-('bsp_10456','bs_10456','bisyor',60000,'UZS',false,'10456',NOW()),
+('bsp_10456','bs_10456','bisyor',60000,'UZS',true,'10456',NOW()),
 ('bsp_10447','bs_10447','bisyor',50000,'UZS',true,'10447',NOW()),
 ('bsp_10440','bs_10440','bisyor',28000,'UZS',true,'10440',NOW()),
-('bsp_10438','bs_10438','bisyor',30000,'UZS',false,'10438',NOW()),
+('bsp_10438','bs_10438','bisyor',30000,'UZS',true,'10438',NOW()),
 ('bsp_10437','bs_10437','bisyor',2000,'UZS',true,'10437',NOW()),
 ('bsp_10436','bs_10436','bisyor',12000,'UZS',true,'10436',NOW()),
-('bsp_10427','bs_10427','bisyor',14000,'UZS',false,'10427',NOW()),
-('bsp_10425','bs_10425','bisyor',35000,'UZS',false,'10425',NOW()),
+('bsp_10427','bs_10427','bisyor',14000,'UZS',true,'10427',NOW()),
+('bsp_10425','bs_10425','bisyor',35000,'UZS',true,'10425',NOW()),
 ('bsp_10424','bs_10424','bisyor',18000,'UZS',true,'10424',NOW()),
 ('bsp_10423','bs_10423','bisyor',84000,'UZS',true,'10423',NOW()),
 ('bsp_10422','bs_10422','bisyor',5000,'UZS',true,'10422',NOW()),
-('bsp_10421','bs_10421','bisyor',18000,'UZS',false,'10421',NOW()),
-('bsp_10420','bs_10420','bisyor',18000,'UZS',false,'10420',NOW()),
+('bsp_10421','bs_10421','bisyor',18000,'UZS',true,'10421',NOW()),
+('bsp_10420','bs_10420','bisyor',18000,'UZS',true,'10420',NOW()),
 ('bsp_10418','bs_10418','bisyor',39000,'UZS',true,'10418',NOW()),
 ('bsp_10417','bs_10417','bisyor',46000,'UZS',true,'10417',NOW()),
 ('bsp_10415','bs_10415','bisyor',8000,'UZS',true,'10415',NOW()),
-('bsp_10414','bs_10414','bisyor',18000,'UZS',false,'10414',NOW()),
+('bsp_10414','bs_10414','bisyor',18000,'UZS',true,'10414',NOW()),
 ('bsp_10413','bs_10413','bisyor',5000,'UZS',true,'10413',NOW()),
 ('bsp_10411','bs_10411','bisyor',6000,'UZS',true,'10411',NOW()),
-('bsp_10406','bs_10406','bisyor',26000,'UZS',false,'10406',NOW()),
+('bsp_10406','bs_10406','bisyor',26000,'UZS',true,'10406',NOW()),
 ('bsp_10405','bs_10405','bisyor',36000,'UZS',true,'10405',NOW()),
 ('bsp_10403','bs_10403','bisyor',57000,'UZS',true,'10403',NOW()),
 ('bsp_10402','bs_10402','bisyor',51000,'UZS',true,'10402',NOW()),
 ('bsp_10401','bs_10401','bisyor',8000,'UZS',true,'10401',NOW()),
-('bsp_10400','bs_10400','bisyor',15000,'UZS',false,'10400',NOW()),
+('bsp_10400','bs_10400','bisyor',15000,'UZS',true,'10400',NOW()),
 ('bsp_10399','bs_10399','bisyor',6000,'UZS',true,'10399',NOW()),
 ('bsp_10398','bs_10398','bisyor',38000,'UZS',true,'10398',NOW()),
 ('bsp_10396','bs_10396','bisyor',29000,'UZS',true,'10396',NOW()),
-('bsp_10395','bs_10395','bisyor',18000,'UZS',false,'10395',NOW()),
+('bsp_10395','bs_10395','bisyor',18000,'UZS',true,'10395',NOW()),
 ('bsp_10394','bs_10394','bisyor',130000,'UZS',true,'10394',NOW()),
 ('bsp_10391','bs_10391','bisyor',18000,'UZS',true,'10391',NOW()),
-('bsp_10388','bs_10388','bisyor',24000,'UZS',false,'10388',NOW()),
+('bsp_10388','bs_10388','bisyor',24000,'UZS',true,'10388',NOW()),
 ('bsp_10385','bs_10385','bisyor',15000,'UZS',true,'10385',NOW()),
 ('bsp_10383','bs_10383','bisyor',25000,'UZS',true,'10383',NOW()),
 ('bsp_10377','bs_10377','bisyor',20000,'UZS',true,'10377',NOW()),
@@ -3611,74 +3611,74 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_10366','bs_10366','bisyor',35000,'UZS',true,'10366',NOW()),
 ('bsp_10363','bs_10363','bisyor',28000,'UZS',true,'10363',NOW()),
 ('bsp_10362','bs_10362','bisyor',12000,'UZS',true,'10362',NOW()),
-('bsp_10361','bs_10361','bisyor',22000,'UZS',false,'10361',NOW()),
+('bsp_10361','bs_10361','bisyor',22000,'UZS',true,'10361',NOW()),
 ('bsp_10360','bs_10360','bisyor',20000,'UZS',true,'10360',NOW()),
 ('bsp_10358','bs_10358','bisyor',11000,'UZS',true,'10358',NOW()),
-('bsp_10355','bs_10355','bisyor',22000,'UZS',false,'10355',NOW()),
+('bsp_10355','bs_10355','bisyor',22000,'UZS',true,'10355',NOW()),
 ('bsp_10354','bs_10354','bisyor',9500,'UZS',true,'10354',NOW()),
 ('bsp_10353','bs_10353','bisyor',14000,'UZS',true,'10353',NOW()),
 ('bsp_10351','bs_10351','bisyor',13000,'UZS',true,'10351',NOW()),
 ('bsp_10349','bs_10349','bisyor',68000,'UZS',true,'10349',NOW()),
-('bsp_10348','bs_10348','bisyor',33000,'UZS',false,'10348',NOW()),
+('bsp_10348','bs_10348','bisyor',33000,'UZS',true,'10348',NOW()),
 ('bsp_10347','bs_10347','bisyor',18000,'UZS',true,'10347',NOW()),
-('bsp_10346','bs_10346','bisyor',18000,'UZS',false,'10346',NOW()),
+('bsp_10346','bs_10346','bisyor',18000,'UZS',true,'10346',NOW()),
 ('bsp_10344','bs_10344','bisyor',23000,'UZS',true,'10344',NOW()),
-('bsp_10343','bs_10343','bisyor',79000,'UZS',false,'10343',NOW()),
-('bsp_10342','bs_10342','bisyor',30000,'UZS',false,'10342',NOW()),
+('bsp_10343','bs_10343','bisyor',79000,'UZS',true,'10343',NOW()),
+('bsp_10342','bs_10342','bisyor',30000,'UZS',true,'10342',NOW()),
 ('bsp_10341','bs_10341','bisyor',16000,'UZS',true,'10341',NOW()),
-('bsp_10340','bs_10340','bisyor',15000,'UZS',false,'10340',NOW()),
+('bsp_10340','bs_10340','bisyor',15000,'UZS',true,'10340',NOW()),
 ('bsp_10339','bs_10339','bisyor',25000,'UZS',true,'10339',NOW()),
-('bsp_10338','bs_10338','bisyor',38000,'UZS',false,'10338',NOW()),
+('bsp_10338','bs_10338','bisyor',38000,'UZS',true,'10338',NOW()),
 ('bsp_10337','bs_10337','bisyor',26000,'UZS',true,'10337',NOW()),
 ('bsp_10336','bs_10336','bisyor',14000,'UZS',true,'10336',NOW()),
 ('bsp_10334','bs_10334','bisyor',25000,'UZS',true,'10334',NOW()),
-('bsp_10333','bs_10333','bisyor',15000,'UZS',false,'10333',NOW()),
+('bsp_10333','bs_10333','bisyor',15000,'UZS',true,'10333',NOW()),
 ('bsp_10332','bs_10332','bisyor',16000,'UZS',true,'10332',NOW()),
 ('bsp_10331','bs_10331','bisyor',27000,'UZS',true,'10331',NOW()),
 ('bsp_10330','bs_10330','bisyor',17000,'UZS',true,'10330',NOW()),
 ('bsp_10328','bs_10328','bisyor',9000,'UZS',true,'10328',NOW()),
 ('bsp_10326','bs_10326','bisyor',30000,'UZS',true,'10326',NOW()),
-('bsp_10324','bs_10324','bisyor',19000,'UZS',false,'10324',NOW()),
-('bsp_10320','bs_10320','bisyor',36000,'UZS',false,'10320',NOW()),
+('bsp_10324','bs_10324','bisyor',19000,'UZS',true,'10324',NOW()),
+('bsp_10320','bs_10320','bisyor',36000,'UZS',true,'10320',NOW()),
 ('bsp_10319','bs_10319','bisyor',7000,'UZS',true,'10319',NOW()),
 ('bsp_10317','bs_10317','bisyor',23000,'UZS',true,'10317',NOW()),
 ('bsp_10313','bs_10313','bisyor',20000,'UZS',true,'10313',NOW()),
 ('bsp_10312','bs_10312','bisyor',30000,'UZS',true,'10312',NOW()),
-('bsp_10311','bs_10311','bisyor',40000,'UZS',false,'10311',NOW()),
-('bsp_10309','bs_10309','bisyor',37000,'UZS',false,'10309',NOW()),
+('bsp_10311','bs_10311','bisyor',40000,'UZS',true,'10311',NOW()),
+('bsp_10309','bs_10309','bisyor',37000,'UZS',true,'10309',NOW()),
 ('bsp_10308','bs_10308','bisyor',29000,'UZS',true,'10308',NOW()),
-('bsp_10306','bs_10306','bisyor',29000,'UZS',false,'10306',NOW()),
-('bsp_10304','bs_10304','bisyor',18000,'UZS',false,'10304',NOW()),
+('bsp_10306','bs_10306','bisyor',29000,'UZS',true,'10306',NOW()),
+('bsp_10304','bs_10304','bisyor',18000,'UZS',true,'10304',NOW()),
 ('bsp_10302','bs_10302','bisyor',28000,'UZS',true,'10302',NOW()),
-('bsp_10298','bs_10298','bisyor',21000,'UZS',false,'10298',NOW()),
+('bsp_10298','bs_10298','bisyor',21000,'UZS',true,'10298',NOW()),
 ('bsp_10297','bs_10297','bisyor',30000,'UZS',true,'10297',NOW()),
 ('bsp_10294','bs_10294','bisyor',27000,'UZS',true,'10294',NOW()),
 ('bsp_10292','bs_10292','bisyor',18000,'UZS',true,'10292',NOW()),
-('bsp_10291','bs_10291','bisyor',14000,'UZS',false,'10291',NOW()),
+('bsp_10291','bs_10291','bisyor',14000,'UZS',true,'10291',NOW()),
 ('bsp_10289','bs_10289','bisyor',15000,'UZS',true,'10289',NOW()),
-('bsp_10288','bs_10288','bisyor',19000,'UZS',false,'10288',NOW()),
-('bsp_10287','bs_10287','bisyor',12000,'UZS',false,'10287',NOW()),
-('bsp_10282','bs_10282','bisyor',29000,'UZS',false,'10282',NOW()),
+('bsp_10288','bs_10288','bisyor',19000,'UZS',true,'10288',NOW()),
+('bsp_10287','bs_10287','bisyor',12000,'UZS',true,'10287',NOW()),
+('bsp_10282','bs_10282','bisyor',29000,'UZS',true,'10282',NOW()),
 ('bsp_10281','bs_10281','bisyor',30000,'UZS',true,'10281',NOW()),
 ('bsp_10279','bs_10279','bisyor',30000,'UZS',true,'10279',NOW()),
 ('bsp_10278','bs_10278','bisyor',28000,'UZS',true,'10278',NOW()),
 ('bsp_10264','bs_10264','bisyor',4000,'UZS',true,'10264',NOW()),
 ('bsp_10263','bs_10263','bisyor',8000,'UZS',true,'10263',NOW()),
-('bsp_10260','bs_10260','bisyor',40000,'UZS',false,'10260',NOW()),
+('bsp_10260','bs_10260','bisyor',40000,'UZS',true,'10260',NOW()),
 ('bsp_10255','bs_10255','bisyor',18000,'UZS',true,'10255',NOW()),
-('bsp_10252','bs_10252','bisyor',15000,'UZS',false,'10252',NOW()),
-('bsp_10251','bs_10251','bisyor',21000,'UZS',false,'10251',NOW()),
+('bsp_10252','bs_10252','bisyor',15000,'UZS',true,'10252',NOW()),
+('bsp_10251','bs_10251','bisyor',21000,'UZS',true,'10251',NOW()),
 ('bsp_10244','bs_10244','bisyor',30000,'UZS',true,'10244',NOW()),
 ('bsp_10243','bs_10243','bisyor',30000,'UZS',true,'10243',NOW()),
 ('bsp_10242','bs_10242','bisyor',39000,'UZS',true,'10242',NOW()),
 ('bsp_10241','bs_10241','bisyor',57000,'UZS',true,'10241',NOW()),
-('bsp_10239','bs_10239','bisyor',28000,'UZS',false,'10239',NOW()),
-('bsp_10238','bs_10238','bisyor',35000,'UZS',false,'10238',NOW()),
+('bsp_10239','bs_10239','bisyor',28000,'UZS',true,'10239',NOW()),
+('bsp_10238','bs_10238','bisyor',35000,'UZS',true,'10238',NOW()),
 ('bsp_10237','bs_10237','bisyor',35000,'UZS',true,'10237',NOW()),
 ('bsp_10236','bs_10236','bisyor',33000,'UZS',true,'10236',NOW()),
 ('bsp_10235','bs_10235','bisyor',33000,'UZS',true,'10235',NOW()),
-('bsp_10233','bs_10233','bisyor',27000,'UZS',false,'10233',NOW()),
-('bsp_10232','bs_10232','bisyor',24000,'UZS',false,'10232',NOW()),
+('bsp_10233','bs_10233','bisyor',27000,'UZS',true,'10233',NOW()),
+('bsp_10232','bs_10232','bisyor',24000,'UZS',true,'10232',NOW()),
 ('bsp_10231','bs_10231','bisyor',29000,'UZS',true,'10231',NOW()),
 ('bsp_10229','bs_10229','bisyor',37000,'UZS',true,'10229',NOW()),
 ('bsp_10227','bs_10227','bisyor',9000,'UZS',true,'10227',NOW()),
@@ -3688,7 +3688,7 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_10215','bs_10215','bisyor',52000,'UZS',true,'10215',NOW()),
 ('bsp_10209','bs_10209','bisyor',94000,'UZS',true,'10209',NOW()),
 ('bsp_10208','bs_10208','bisyor',124000,'UZS',true,'10208',NOW()),
-('bsp_10206','bs_10206','bisyor',124000,'UZS',false,'10206',NOW()),
+('bsp_10206','bs_10206','bisyor',124000,'UZS',true,'10206',NOW()),
 ('bsp_10205','bs_10205','bisyor',74000,'UZS',true,'10205',NOW()),
 ('bsp_10192','bs_10192','bisyor',500,'UZS',true,'10192',NOW()),
 ('bsp_10190','bs_10190','bisyor',56000,'UZS',true,'10190',NOW()),
@@ -3698,29 +3698,29 @@ INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","e
 ('bsp_10176','bs_10176','bisyor',32000,'UZS',true,'10176',NOW()),
 ('bsp_10170','bs_10170','bisyor',90000,'UZS',true,'10170',NOW()),
 ('bsp_10169','bs_10169','bisyor',47000,'UZS',true,'10169',NOW()),
-('bsp_10168','bs_10168','bisyor',144000,'UZS',false,'10168',NOW()),
+('bsp_10168','bs_10168','bisyor',144000,'UZS',true,'10168',NOW()),
 ('bsp_10167','bs_10167','bisyor',6000,'UZS',true,'10167',NOW()),
 ('bsp_10166','bs_10166','bisyor',64000,'UZS',true,'10166',NOW()),
 ('bsp_10165','bs_10165','bisyor',4000,'UZS',true,'10165',NOW()),
-('bsp_10163','bs_10163','bisyor',66000,'UZS',false,'10163',NOW()),
-('bsp_10162','bs_10162','bisyor',70000,'UZS',false,'10162',NOW()),
+('bsp_10163','bs_10163','bisyor',66000,'UZS',true,'10163',NOW()),
+('bsp_10162','bs_10162','bisyor',70000,'UZS',true,'10162',NOW()),
 ('bsp_10160','bs_10160','bisyor',88000,'UZS',true,'10160',NOW()),
 ('bsp_10159','bs_10159','bisyor',26000,'UZS',true,'10159',NOW()),
-('bsp_10158','bs_10158','bisyor',47000,'UZS',false,'10158',NOW()),
+('bsp_10158','bs_10158','bisyor',47000,'UZS',true,'10158',NOW()),
 ('bsp_10154','bs_10154','bisyor',112000,'UZS',true,'10154',NOW()),
 ('bsp_10149','bs_10149','bisyor',24000,'UZS',true,'10149',NOW()),
-('bsp_10148','bs_10148','bisyor',59000,'UZS',false,'10148',NOW()),
+('bsp_10148','bs_10148','bisyor',59000,'UZS',true,'10148',NOW()),
 ('bsp_10147','bs_10147','bisyor',15000,'UZS',true,'10147',NOW()),
-('bsp_10145','bs_10145','bisyor',35000,'UZS',false,'10145',NOW()),
+('bsp_10145','bs_10145','bisyor',35000,'UZS',true,'10145',NOW()),
 ('bsp_10144','bs_10144','bisyor',39000,'UZS',true,'10144',NOW()),
-('bsp_10143','bs_10143','bisyor',35000,'UZS',false,'10143',NOW()),
+('bsp_10143','bs_10143','bisyor',35000,'UZS',true,'10143',NOW()),
 ('bsp_10141','bs_10141','bisyor',20000,'UZS',true,'10141',NOW()),
 ('bsp_10138','bs_10138','bisyor',5000,'UZS',true,'10138',NOW()),
-('bsp_10136','bs_10136','bisyor',22000,'UZS',false,'10136',NOW()),
+('bsp_10136','bs_10136','bisyor',22000,'UZS',true,'10136',NOW()),
 ('bsp_10127','bs_10127','bisyor',2000,'UZS',true,'10127',NOW()),
 ('bsp_10124','bs_10124','bisyor',6000,'UZS',true,'10124',NOW()),
 ('bsp_10122','bs_10122','bisyor',15000,'UZS',true,'10122',NOW()),
-('bsp_10121','bs_10121','bisyor',85000,'UZS',false,'10121',NOW()),
+('bsp_10121','bs_10121','bisyor',85000,'UZS',true,'10121',NOW()),
 ('bsp_10120','bs_10120','bisyor',500,'UZS',true,'10120',NOW()),
 ('bsp_10114','bs_10114','bisyor',75000,'UZS',true,'10114',NOW()),
 ('bsp_10108','bs_10108','bisyor',1000,'UZS',true,'10108',NOW()),
@@ -3748,7 +3748,7 @@ SELECT 'bsp_21880','zn_r6938','bisyor',4000,'UZS',true,'21880',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_21876','zl_20888','bisyor',11000,'UZS',true,'21876',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20888')
 UNION ALL
-SELECT 'bsp_21875','zn_r258','bisyor',29000,'UZS',false,'21875',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r258')
+SELECT 'bsp_21875','zn_r258','bisyor',29000,'UZS',true,'21875',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r258')
 UNION ALL
 SELECT 'bsp_21863','zn_r1073','bisyor',6000,'UZS',true,'21863',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1073')
 UNION ALL
@@ -3800,13 +3800,13 @@ SELECT 'bsp_21747','zn_r254','bisyor',24000,'UZS',true,'21747',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_21746','zl_16258','bisyor',15000,'UZS',true,'21746',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_16258')
 UNION ALL
-SELECT 'bsp_21744','zl_20524','bisyor',22000,'UZS',false,'21744',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20524')
+SELECT 'bsp_21744','zl_20524','bisyor',22000,'UZS',true,'21744',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20524')
 UNION ALL
 SELECT 'bsp_21743','zl_22024','bisyor',48000,'UZS',true,'21743',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22024')
 UNION ALL
-SELECT 'bsp_21742','zl_22023','bisyor',53000,'UZS',false,'21742',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22023')
+SELECT 'bsp_21742','zl_22023','bisyor',53000,'UZS',true,'21742',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22023')
 UNION ALL
-SELECT 'bsp_21741','zl_21167','bisyor',74000,'UZS',false,'21741',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21167')
+SELECT 'bsp_21741','zl_21167','bisyor',74000,'UZS',true,'21741',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21167')
 UNION ALL
 SELECT 'bsp_21740','zn_r190','bisyor',15000,'UZS',true,'21740',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r190')
 UNION ALL
@@ -3830,7 +3830,7 @@ SELECT 'bsp_21698','zn_r7676','bisyor',34000,'UZS',true,'21698',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_21697','zl_22117','bisyor',56000,'UZS',true,'21697',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22117')
 UNION ALL
-SELECT 'bsp_21695','zl_22695','bisyor',120000,'UZS',false,'21695',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22695')
+SELECT 'bsp_21695','zl_22695','bisyor',120000,'UZS',true,'21695',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22695')
 UNION ALL
 SELECT 'bsp_21693','zl_20911','bisyor',16000,'UZS',true,'21693',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20911')
 UNION ALL
@@ -3854,7 +3854,7 @@ SELECT 'bsp_21666','zl_22919','bisyor',8000,'UZS',true,'21666',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_21665','zn_r2292','bisyor',10000,'UZS',true,'21665',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2292')
 UNION ALL
-SELECT 'bsp_21656','zl_22227','bisyor',83000,'UZS',false,'21656',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22227')
+SELECT 'bsp_21656','zl_22227','bisyor',83000,'UZS',true,'21656',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22227')
 UNION ALL
 SELECT 'bsp_21651','zn_r55','bisyor',83000,'UZS',true,'21651',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r55')
 UNION ALL
@@ -3870,11 +3870,11 @@ SELECT 'bsp_21643','zl_21002','bisyor',5000,'UZS',true,'21643',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_21637','zn_r14','bisyor',32000,'UZS',true,'21637',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r14')
 UNION ALL
-SELECT 'bsp_21630','zl_22303','bisyor',20000,'UZS',false,'21630',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22303')
+SELECT 'bsp_21630','zl_22303','bisyor',20000,'UZS',true,'21630',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22303')
 UNION ALL
 SELECT 'bsp_21623','zl_22036','bisyor',72000,'UZS',true,'21623',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22036')
 UNION ALL
-SELECT 'bsp_21622','zl_21942','bisyor',48000,'UZS',false,'21622',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21942')
+SELECT 'bsp_21622','zl_21942','bisyor',48000,'UZS',true,'21622',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21942')
 UNION ALL
 SELECT 'bsp_21611','zl_10667','bisyor',11000,'UZS',true,'21611',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_10667')
 UNION ALL
@@ -3894,15 +3894,15 @@ SELECT 'bsp_21561','zn_r4130','bisyor',39000,'UZS',true,'21561',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_21559','zl_20555','bisyor',350000,'UZS',true,'21559',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20555')
 UNION ALL
-SELECT 'bsp_21558','zn_r8119','bisyor',142000,'UZS',false,'21558',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r8119')
+SELECT 'bsp_21558','zn_r8119','bisyor',142000,'UZS',true,'21558',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r8119')
 UNION ALL
 SELECT 'bsp_21557','zl_22084','bisyor',45000,'UZS',true,'21557',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22084')
 UNION ALL
 SELECT 'bsp_21555','zl_20752','bisyor',30000,'UZS',true,'21555',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20752')
 UNION ALL
-SELECT 'bsp_21550','zn_r2426','bisyor',42000,'UZS',false,'21550',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2426')
+SELECT 'bsp_21550','zn_r2426','bisyor',42000,'UZS',true,'21550',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2426')
 UNION ALL
-SELECT 'bsp_21549','zn_r8162','bisyor',21000,'UZS',false,'21549',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r8162')
+SELECT 'bsp_21549','zn_r8162','bisyor',21000,'UZS',true,'21549',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r8162')
 UNION ALL
 SELECT 'bsp_21548','zl_20571','bisyor',65000,'UZS',true,'21548',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20571')
 UNION ALL
@@ -3948,7 +3948,7 @@ SELECT 'bsp_21484','zn_r3060','bisyor',14000,'UZS',true,'21484',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_21479','zn_r1425','bisyor',18000,'UZS',true,'21479',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1425')
 UNION ALL
-SELECT 'bsp_21468','zn_r61','bisyor',80000,'UZS',false,'21468',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r61')
+SELECT 'bsp_21468','zn_r61','bisyor',80000,'UZS',true,'21468',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r61')
 UNION ALL
 SELECT 'bsp_21466','zl_14473','bisyor',55000,'UZS',true,'21466',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_14473')
 UNION ALL
@@ -3968,7 +3968,7 @@ SELECT 'bsp_21445','zl_21926','bisyor',40000,'UZS',true,'21445',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_21444','zl_13736','bisyor',13000,'UZS',true,'21444',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_13736')
 UNION ALL
-SELECT 'bsp_21442','zl_21123','bisyor',32000,'UZS',false,'21442',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21123')
+SELECT 'bsp_21442','zl_21123','bisyor',32000,'UZS',true,'21442',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21123')
 UNION ALL
 SELECT 'bsp_21433','zn_r1081','bisyor',8000,'UZS',true,'21433',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1081')
 UNION ALL
@@ -3976,7 +3976,7 @@ SELECT 'bsp_21430','zl_22698','bisyor',10000,'UZS',true,'21430',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_21429','zn_r297','bisyor',30000,'UZS',true,'21429',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r297')
 UNION ALL
-SELECT 'bsp_21426','zn_r328','bisyor',15000,'UZS',false,'21426',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r328')
+SELECT 'bsp_21426','zn_r328','bisyor',15000,'UZS',true,'21426',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r328')
 UNION ALL
 SELECT 'bsp_21419','zl_19430','bisyor',8000,'UZS',true,'21419',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_19430')
 UNION ALL
@@ -4000,7 +4000,7 @@ SELECT 'bsp_21391','zl_13421','bisyor',4000,'UZS',true,'21391',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_21386','zn_r201','bisyor',17000,'UZS',true,'21386',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r201')
 UNION ALL
-SELECT 'bsp_21385','zn_r2388','bisyor',13000,'UZS',false,'21385',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2388')
+SELECT 'bsp_21385','zn_r2388','bisyor',13000,'UZS',true,'21385',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2388')
 UNION ALL
 SELECT 'bsp_21379','zl_11114','bisyor',15000,'UZS',true,'21379',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_11114')
 UNION ALL
@@ -4022,7 +4022,7 @@ SELECT 'bsp_21244','zn_r4674','bisyor',25000,'UZS',true,'21244',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_21242','zn_r3575','bisyor',23000,'UZS',true,'21242',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3575')
 UNION ALL
-SELECT 'bsp_21238','zn_r761','bisyor',105000,'UZS',false,'21238',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r761')
+SELECT 'bsp_21238','zn_r761','bisyor',105000,'UZS',true,'21238',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r761')
 UNION ALL
 SELECT 'bsp_21237','zn_r21','bisyor',9000,'UZS',true,'21237',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r21')
 UNION ALL
@@ -4038,7 +4038,7 @@ SELECT 'bsp_21222','zl_20825','bisyor',26000,'UZS',true,'21222',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_21221','zl_18114','bisyor',14000,'UZS',true,'21221',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_18114')
 UNION ALL
-SELECT 'bsp_21218','zl_22186','bisyor',20000,'UZS',false,'21218',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22186')
+SELECT 'bsp_21218','zl_22186','bisyor',20000,'UZS',true,'21218',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22186')
 UNION ALL
 SELECT 'bsp_21217','zl_18456','bisyor',11000,'UZS',true,'21217',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_18456')
 UNION ALL
@@ -4050,11 +4050,11 @@ SELECT 'bsp_21201','zn_r391','bisyor',3000,'UZS',true,'21201',NOW() WHERE EXISTS
 UNION ALL
 SELECT 'bsp_21200','zn_r1835','bisyor',5000,'UZS',true,'21200',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1835')
 UNION ALL
-SELECT 'bsp_21194','zn_r114','bisyor',10000,'UZS',false,'21194',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r114')
+SELECT 'bsp_21194','zn_r114','bisyor',10000,'UZS',true,'21194',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r114')
 UNION ALL
 SELECT 'bsp_21187','zn_r5373','bisyor',10000,'UZS',true,'21187',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r5373')
 UNION ALL
-SELECT 'bsp_21184','zn_r664','bisyor',10000,'UZS',false,'21184',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r664')
+SELECT 'bsp_21184','zn_r664','bisyor',10000,'UZS',true,'21184',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r664')
 UNION ALL
 SELECT 'bsp_21182','zn_r464','bisyor',16000,'UZS',true,'21182',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r464')
 UNION ALL
@@ -4064,13 +4064,13 @@ SELECT 'bsp_21180','zl_16107','bisyor',24000,'UZS',true,'21180',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_21178','zl_21772','bisyor',85000,'UZS',true,'21178',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21772')
 UNION ALL
-SELECT 'bsp_21176','zl_12888','bisyor',12000,'UZS',false,'21176',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_12888')
+SELECT 'bsp_21176','zl_12888','bisyor',12000,'UZS',true,'21176',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_12888')
 UNION ALL
 SELECT 'bsp_21169','zl_10613','bisyor',18000,'UZS',true,'21169',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_10613')
 UNION ALL
 SELECT 'bsp_21168','zl_10646','bisyor',49000,'UZS',true,'21168',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_10646')
 UNION ALL
-SELECT 'bsp_21166','zl_18651','bisyor',56000,'UZS',false,'21166',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_18651')
+SELECT 'bsp_21166','zl_18651','bisyor',56000,'UZS',true,'21166',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_18651')
 UNION ALL
 SELECT 'bsp_21164','zl_10607','bisyor',5000,'UZS',true,'21164',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_10607')
 UNION ALL
@@ -4082,13 +4082,13 @@ SELECT 'bsp_21156','zn_r1664','bisyor',9000,'UZS',true,'21156',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_21155','zn_r2278','bisyor',8000,'UZS',true,'21155',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2278')
 UNION ALL
-SELECT 'bsp_21154','zl_20601','bisyor',34000,'UZS',false,'21154',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20601')
+SELECT 'bsp_21154','zl_20601','bisyor',34000,'UZS',true,'21154',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20601')
 UNION ALL
 SELECT 'bsp_21153','zl_20593','bisyor',33000,'UZS',true,'21153',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20593')
 UNION ALL
 SELECT 'bsp_21151','zl_22885','bisyor',4000,'UZS',true,'21151',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22885')
 UNION ALL
-SELECT 'bsp_21144','zl_21625','bisyor',29000,'UZS',false,'21144',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21625')
+SELECT 'bsp_21144','zl_21625','bisyor',29000,'UZS',true,'21144',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21625')
 UNION ALL
 SELECT 'bsp_21140','zl_21104','bisyor',15000,'UZS',true,'21140',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21104')
 UNION ALL
@@ -4144,7 +4144,7 @@ SELECT 'bsp_21018','zl_10370','bisyor',24000,'UZS',true,'21018',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_21014','zl_21297','bisyor',12000,'UZS',true,'21014',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21297')
 UNION ALL
-SELECT 'bsp_21009','zl_19468','bisyor',12000,'UZS',false,'21009',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_19468')
+SELECT 'bsp_21009','zl_19468','bisyor',12000,'UZS',true,'21009',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_19468')
 UNION ALL
 SELECT 'bsp_21003','zn_r5362','bisyor',15000,'UZS',true,'21003',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r5362')
 UNION ALL
@@ -4152,13 +4152,13 @@ SELECT 'bsp_20996','zn_r681','bisyor',5000,'UZS',true,'20996',NOW() WHERE EXISTS
 UNION ALL
 SELECT 'bsp_20994','zl_20148','bisyor',15000,'UZS',true,'20994',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20148')
 UNION ALL
-SELECT 'bsp_20993','zn_r2781','bisyor',16000,'UZS',false,'20993',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2781')
+SELECT 'bsp_20993','zn_r2781','bisyor',16000,'UZS',true,'20993',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2781')
 UNION ALL
 SELECT 'bsp_20992','zl_21682','bisyor',20000,'UZS',true,'20992',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21682')
 UNION ALL
 SELECT 'bsp_20981','zn_r712','bisyor',5000,'UZS',true,'20981',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r712')
 UNION ALL
-SELECT 'bsp_20978','zl_20971','bisyor',19000,'UZS',false,'20978',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20971')
+SELECT 'bsp_20978','zl_20971','bisyor',19000,'UZS',true,'20978',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20971')
 UNION ALL
 SELECT 'bsp_20975','zn_r6156','bisyor',12000,'UZS',true,'20975',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r6156')
 UNION ALL
@@ -4182,7 +4182,7 @@ SELECT 'bsp_20924','zl_20423','bisyor',25000,'UZS',true,'20924',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_20919','zn_r2275','bisyor',106000,'UZS',true,'20919',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2275')
 UNION ALL
-SELECT 'bsp_20917','zn_r7875','bisyor',18000,'UZS',false,'20917',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r7875')
+SELECT 'bsp_20917','zn_r7875','bisyor',18000,'UZS',true,'20917',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r7875')
 UNION ALL
 SELECT 'bsp_20912','zl_21295','bisyor',30000,'UZS',true,'20912',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21295')
 UNION ALL
@@ -4204,13 +4204,13 @@ SELECT 'bsp_20879','zn_r1362','bisyor',15000,'UZS',true,'20879',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_20874','zn_r901','bisyor',5000,'UZS',true,'20874',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r901')
 UNION ALL
-SELECT 'bsp_20873','zn_r8200','bisyor',24000,'UZS',false,'20873',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r8200')
+SELECT 'bsp_20873','zn_r8200','bisyor',24000,'UZS',true,'20873',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r8200')
 UNION ALL
 SELECT 'bsp_20865','zn_r4024','bisyor',10000,'UZS',true,'20865',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r4024')
 UNION ALL
 SELECT 'bsp_20853','zl_21983','bisyor',23000,'UZS',true,'20853',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21983')
 UNION ALL
-SELECT 'bsp_20845','zn_r642','bisyor',20000,'UZS',false,'20845',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r642')
+SELECT 'bsp_20845','zn_r642','bisyor',20000,'UZS',true,'20845',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r642')
 UNION ALL
 SELECT 'bsp_20841','zl_20654','bisyor',12000,'UZS',true,'20841',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20654')
 UNION ALL
@@ -4240,7 +4240,7 @@ SELECT 'bsp_20788','zl_22394','bisyor',16000,'UZS',true,'20788',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_20781','zn_r54','bisyor',6000,'UZS',true,'20781',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r54')
 UNION ALL
-SELECT 'bsp_20779','zn_r589','bisyor',7000,'UZS',false,'20779',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r589')
+SELECT 'bsp_20779','zn_r589','bisyor',7000,'UZS',true,'20779',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r589')
 UNION ALL
 SELECT 'bsp_20775','zn_r7320','bisyor',12000,'UZS',true,'20775',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r7320')
 UNION ALL
@@ -4250,7 +4250,7 @@ SELECT 'bsp_20773','zl_20953','bisyor',4000,'UZS',true,'20773',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_20772','zl_20957','bisyor',2000,'UZS',true,'20772',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20957')
 UNION ALL
-SELECT 'bsp_20770','zn_r845','bisyor',28000,'UZS',false,'20770',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r845')
+SELECT 'bsp_20770','zn_r845','bisyor',28000,'UZS',true,'20770',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r845')
 UNION ALL
 SELECT 'bsp_20769','zn_r846','bisyor',22000,'UZS',true,'20769',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r846')
 UNION ALL
@@ -4262,9 +4262,9 @@ SELECT 'bsp_20762','zl_19736','bisyor',10000,'UZS',true,'20762',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_20760','zl_21200','bisyor',175000,'UZS',true,'20760',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21200')
 UNION ALL
-SELECT 'bsp_20748','zl_21190','bisyor',42000,'UZS',false,'20748',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21190')
+SELECT 'bsp_20748','zl_21190','bisyor',42000,'UZS',true,'20748',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21190')
 UNION ALL
-SELECT 'bsp_20736','zl_12040','bisyor',50000,'UZS',false,'20736',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_12040')
+SELECT 'bsp_20736','zl_12040','bisyor',50000,'UZS',true,'20736',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_12040')
 UNION ALL
 SELECT 'bsp_20733','zl_21549','bisyor',4000,'UZS',true,'20733',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21549')
 UNION ALL
@@ -4284,9 +4284,9 @@ SELECT 'bsp_20707','zl_22122','bisyor',21000,'UZS',true,'20707',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_20703','zl_20901','bisyor',9000,'UZS',true,'20703',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20901')
 UNION ALL
-SELECT 'bsp_20702','zn_r2580','bisyor',12000,'UZS',false,'20702',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2580')
+SELECT 'bsp_20702','zn_r2580','bisyor',12000,'UZS',true,'20702',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2580')
 UNION ALL
-SELECT 'bsp_20701','zn_r2896','bisyor',18000,'UZS',false,'20701',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2896')
+SELECT 'bsp_20701','zn_r2896','bisyor',18000,'UZS',true,'20701',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2896')
 UNION ALL
 SELECT 'bsp_20695','zl_17274','bisyor',5000,'UZS',true,'20695',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_17274')
 UNION ALL
@@ -4298,7 +4298,7 @@ SELECT 'bsp_20686','zl_20589','bisyor',27000,'UZS',true,'20686',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_20685','zl_19348','bisyor',200000,'UZS',true,'20685',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_19348')
 UNION ALL
-SELECT 'bsp_20682','zl_22053','bisyor',13000,'UZS',false,'20682',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22053')
+SELECT 'bsp_20682','zl_22053','bisyor',13000,'UZS',true,'20682',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22053')
 UNION ALL
 SELECT 'bsp_20678','zn_r743','bisyor',22000,'UZS',true,'20678',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r743')
 UNION ALL
@@ -4314,7 +4314,7 @@ SELECT 'bsp_20664','zn_r6952','bisyor',24000,'UZS',true,'20664',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_20662','zl_11495','bisyor',5000,'UZS',true,'20662',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_11495')
 UNION ALL
-SELECT 'bsp_20656','zn_r1523','bisyor',59000,'UZS',false,'20656',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1523')
+SELECT 'bsp_20656','zn_r1523','bisyor',59000,'UZS',true,'20656',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1523')
 UNION ALL
 SELECT 'bsp_20645','zl_22438','bisyor',12000,'UZS',true,'20645',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22438')
 UNION ALL
@@ -4342,7 +4342,7 @@ SELECT 'bsp_20624','zn_r765','bisyor',10000,'UZS',true,'20624',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_20623','zn_r2078','bisyor',27000,'UZS',true,'20623',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2078')
 UNION ALL
-SELECT 'bsp_20619','zl_20132','bisyor',12000,'UZS',false,'20619',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20132')
+SELECT 'bsp_20619','zl_20132','bisyor',12000,'UZS',true,'20619',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20132')
 UNION ALL
 SELECT 'bsp_20613','zn_r3708','bisyor',4000,'UZS',true,'20613',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3708')
 UNION ALL
@@ -4384,7 +4384,7 @@ SELECT 'bsp_20540','zn_r3469','bisyor',19000,'UZS',true,'20540',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_20538','zn_r5279','bisyor',15000,'UZS',true,'20538',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r5279')
 UNION ALL
-SELECT 'bsp_20537','zl_14670','bisyor',14000,'UZS',false,'20537',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_14670')
+SELECT 'bsp_20537','zl_14670','bisyor',14000,'UZS',true,'20537',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_14670')
 UNION ALL
 SELECT 'bsp_20536','zn_r815','bisyor',50000,'UZS',true,'20536',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r815')
 UNION ALL
@@ -4394,7 +4394,7 @@ SELECT 'bsp_20529','zl_22861','bisyor',65000,'UZS',true,'20529',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_20528','zl_22862','bisyor',33000,'UZS',true,'20528',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22862')
 UNION ALL
-SELECT 'bsp_20526','zn_r2620','bisyor',17000,'UZS',false,'20526',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2620')
+SELECT 'bsp_20526','zn_r2620','bisyor',17000,'UZS',true,'20526',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2620')
 UNION ALL
 SELECT 'bsp_20525','zn_r2612','bisyor',21000,'UZS',true,'20525',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2612')
 UNION ALL
@@ -4410,11 +4410,11 @@ SELECT 'bsp_20500','zn_r2655','bisyor',22000,'UZS',true,'20500',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_20499','zl_20976','bisyor',6000,'UZS',true,'20499',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20976')
 UNION ALL
-SELECT 'bsp_20497','zn_r151','bisyor',63000,'UZS',false,'20497',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r151')
+SELECT 'bsp_20497','zn_r151','bisyor',63000,'UZS',true,'20497',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r151')
 UNION ALL
 SELECT 'bsp_20496','zn_r528','bisyor',18000,'UZS',true,'20496',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r528')
 UNION ALL
-SELECT 'bsp_20494','zl_20531','bisyor',20000,'UZS',false,'20494',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20531')
+SELECT 'bsp_20494','zl_20531','bisyor',20000,'UZS',true,'20494',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20531')
 UNION ALL
 SELECT 'bsp_20493','zn_r978','bisyor',33000,'UZS',true,'20493',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r978')
 UNION ALL
@@ -4440,19 +4440,19 @@ SELECT 'bsp_20446','zl_21984','bisyor',15000,'UZS',true,'20446',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_20440','zl_20887','bisyor',18000,'UZS',true,'20440',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20887')
 UNION ALL
-SELECT 'bsp_20439','zn_r2797','bisyor',12000,'UZS',false,'20439',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2797')
+SELECT 'bsp_20439','zn_r2797','bisyor',12000,'UZS',true,'20439',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2797')
 UNION ALL
 SELECT 'bsp_20438','zn_r3409','bisyor',28000,'UZS',true,'20438',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3409')
 UNION ALL
-SELECT 'bsp_20437','zn_r3407','bisyor',43000,'UZS',false,'20437',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3407')
+SELECT 'bsp_20437','zn_r3407','bisyor',43000,'UZS',true,'20437',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3407')
 UNION ALL
-SELECT 'bsp_20436','zn_r3412','bisyor',69000,'UZS',false,'20436',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3412')
+SELECT 'bsp_20436','zn_r3412','bisyor',69000,'UZS',true,'20436',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3412')
 UNION ALL
-SELECT 'bsp_20435','zn_r3402','bisyor',21000,'UZS',false,'20435',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3402')
+SELECT 'bsp_20435','zn_r3402','bisyor',21000,'UZS',true,'20435',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3402')
 UNION ALL
-SELECT 'bsp_20434','zn_r3406','bisyor',47000,'UZS',false,'20434',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3406')
+SELECT 'bsp_20434','zn_r3406','bisyor',47000,'UZS',true,'20434',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3406')
 UNION ALL
-SELECT 'bsp_20433','zn_r3401','bisyor',29000,'UZS',false,'20433',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3401')
+SELECT 'bsp_20433','zn_r3401','bisyor',29000,'UZS',true,'20433',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3401')
 UNION ALL
 SELECT 'bsp_20432','zn_r3395','bisyor',13000,'UZS',true,'20432',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3395')
 UNION ALL
@@ -4462,7 +4462,7 @@ SELECT 'bsp_20429','zl_22039','bisyor',5000,'UZS',true,'20429',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_20418','zn_r5860','bisyor',13000,'UZS',true,'20418',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r5860')
 UNION ALL
-SELECT 'bsp_20416','zn_r3229','bisyor',114000,'UZS',false,'20416',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3229')
+SELECT 'bsp_20416','zn_r3229','bisyor',114000,'UZS',true,'20416',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3229')
 UNION ALL
 SELECT 'bsp_20413','zl_19222','bisyor',54000,'UZS',true,'20413',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_19222')
 UNION ALL
@@ -4472,19 +4472,19 @@ SELECT 'bsp_20403','zl_13370','bisyor',10000,'UZS',true,'20403',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_20402','zn_r3163','bisyor',5000,'UZS',true,'20402',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3163')
 UNION ALL
-SELECT 'bsp_20399','zl_22022','bisyor',52000,'UZS',false,'20399',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22022')
+SELECT 'bsp_20399','zl_22022','bisyor',52000,'UZS',true,'20399',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22022')
 UNION ALL
-SELECT 'bsp_20396','zn_r590','bisyor',9000,'UZS',false,'20396',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r590')
+SELECT 'bsp_20396','zn_r590','bisyor',9000,'UZS',true,'20396',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r590')
 UNION ALL
 SELECT 'bsp_20390','zn_r408','bisyor',2000,'UZS',true,'20390',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r408')
 UNION ALL
-SELECT 'bsp_20384','zl_19751','bisyor',30000,'UZS',false,'20384',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_19751')
+SELECT 'bsp_20384','zl_19751','bisyor',30000,'UZS',true,'20384',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_19751')
 UNION ALL
-SELECT 'bsp_20383','zn_r6588','bisyor',57000,'UZS',false,'20383',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r6588')
+SELECT 'bsp_20383','zn_r6588','bisyor',57000,'UZS',true,'20383',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r6588')
 UNION ALL
 SELECT 'bsp_20382','zl_13052','bisyor',11000,'UZS',true,'20382',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_13052')
 UNION ALL
-SELECT 'bsp_20359','zl_21226','bisyor',25000,'UZS',false,'20359',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21226')
+SELECT 'bsp_20359','zl_21226','bisyor',25000,'UZS',true,'20359',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21226')
 UNION ALL
 SELECT 'bsp_20353','zn_r7122','bisyor',12000,'UZS',true,'20353',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r7122')
 UNION ALL
@@ -4542,9 +4542,9 @@ SELECT 'bsp_20269','zn_r1780','bisyor',5000,'UZS',true,'20269',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_20266','zn_r2127','bisyor',21000,'UZS',true,'20266',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2127')
 UNION ALL
-SELECT 'bsp_20265','zl_21374','bisyor',74000,'UZS',false,'20265',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21374')
+SELECT 'bsp_20265','zl_21374','bisyor',74000,'UZS',true,'20265',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21374')
 UNION ALL
-SELECT 'bsp_20252','zn_r4684','bisyor',35000,'UZS',false,'20252',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r4684')
+SELECT 'bsp_20252','zn_r4684','bisyor',35000,'UZS',true,'20252',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r4684')
 UNION ALL
 SELECT 'bsp_20247','zn_r532','bisyor',14000,'UZS',true,'20247',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r532')
 UNION ALL
@@ -4552,7 +4552,7 @@ SELECT 'bsp_20244','zn_r4186','bisyor',8000,'UZS',true,'20244',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_20243','zn_r3997','bisyor',14000,'UZS',true,'20243',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3997')
 UNION ALL
-SELECT 'bsp_20233','zl_20965','bisyor',16000,'UZS',false,'20233',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20965')
+SELECT 'bsp_20233','zl_20965','bisyor',16000,'UZS',true,'20233',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20965')
 UNION ALL
 SELECT 'bsp_20225','zl_21517','bisyor',14000,'UZS',true,'20225',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21517')
 UNION ALL
@@ -4578,7 +4578,7 @@ SELECT 'bsp_20201','zn_r1097','bisyor',6000,'UZS',true,'20201',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_20190','zl_22508','bisyor',21000,'UZS',true,'20190',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22508')
 UNION ALL
-SELECT 'bsp_20189','zl_22505','bisyor',44000,'UZS',false,'20189',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22505')
+SELECT 'bsp_20189','zl_22505','bisyor',44000,'UZS',true,'20189',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22505')
 UNION ALL
 SELECT 'bsp_20188','zn_r4876','bisyor',34000,'UZS',true,'20188',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r4876')
 UNION ALL
@@ -4594,7 +4594,7 @@ SELECT 'bsp_20168','zn_r953','bisyor',32000,'UZS',true,'20168',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_20167','zl_16251','bisyor',29000,'UZS',true,'20167',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_16251')
 UNION ALL
-SELECT 'bsp_20166','zn_r1175','bisyor',19000,'UZS',false,'20166',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1175')
+SELECT 'bsp_20166','zn_r1175','bisyor',19000,'UZS',true,'20166',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1175')
 UNION ALL
 SELECT 'bsp_20163','zn_r5247','bisyor',3000,'UZS',true,'20163',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r5247')
 UNION ALL
@@ -4602,11 +4602,11 @@ SELECT 'bsp_20162','zl_15672','bisyor',25000,'UZS',true,'20162',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_20160','zl_19322','bisyor',12000,'UZS',true,'20160',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_19322')
 UNION ALL
-SELECT 'bsp_20157','zl_21225','bisyor',29000,'UZS',false,'20157',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21225')
+SELECT 'bsp_20157','zl_21225','bisyor',29000,'UZS',true,'20157',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21225')
 UNION ALL
-SELECT 'bsp_20155','zn_r1173','bisyor',38000,'UZS',false,'20155',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1173')
+SELECT 'bsp_20155','zn_r1173','bisyor',38000,'UZS',true,'20155',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1173')
 UNION ALL
-SELECT 'bsp_20154','zl_14288','bisyor',37000,'UZS',false,'20154',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_14288')
+SELECT 'bsp_20154','zl_14288','bisyor',37000,'UZS',true,'20154',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_14288')
 UNION ALL
 SELECT 'bsp_20153','zl_14299','bisyor',37000,'UZS',true,'20153',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_14299')
 UNION ALL
@@ -4632,13 +4632,13 @@ SELECT 'bsp_20118','zn_r5297','bisyor',35000,'UZS',true,'20118',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_20113','zl_22109','bisyor',2000,'UZS',true,'20113',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22109')
 UNION ALL
-SELECT 'bsp_20111','zn_r1191','bisyor',9000,'UZS',false,'20111',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1191')
+SELECT 'bsp_20111','zn_r1191','bisyor',9000,'UZS',true,'20111',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1191')
 UNION ALL
 SELECT 'bsp_20102','zl_16524','bisyor',25000,'UZS',true,'20102',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_16524')
 UNION ALL
-SELECT 'bsp_20101','zn_r1113','bisyor',14000,'UZS',false,'20101',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1113')
+SELECT 'bsp_20101','zn_r1113','bisyor',14000,'UZS',true,'20101',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1113')
 UNION ALL
-SELECT 'bsp_20098','zn_r7977','bisyor',72000,'UZS',false,'20098',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r7977')
+SELECT 'bsp_20098','zn_r7977','bisyor',72000,'UZS',true,'20098',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r7977')
 UNION ALL
 SELECT 'bsp_20097','zl_13651','bisyor',110000,'UZS',true,'20097',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_13651')
 UNION ALL
@@ -4670,7 +4670,7 @@ SELECT 'bsp_13965','zn_r2594','bisyor',27000,'UZS',true,'13965',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_13962','zn_r3616','bisyor',4000,'UZS',true,'13962',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3616')
 UNION ALL
-SELECT 'bsp_13960','zl_22592','bisyor',21000,'UZS',false,'13960',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22592')
+SELECT 'bsp_13960','zl_22592','bisyor',21000,'UZS',true,'13960',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22592')
 UNION ALL
 SELECT 'bsp_13959','zn_r3022','bisyor',44000,'UZS',true,'13959',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3022')
 UNION ALL
@@ -4680,7 +4680,7 @@ SELECT 'bsp_13943','zn_r1341','bisyor',72000,'UZS',true,'13943',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_13942','zn_r2377','bisyor',10000,'UZS',true,'13942',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2377')
 UNION ALL
-SELECT 'bsp_13935','zn_r5293','bisyor',25000,'UZS',false,'13935',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r5293')
+SELECT 'bsp_13935','zn_r5293','bisyor',25000,'UZS',true,'13935',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r5293')
 UNION ALL
 SELECT 'bsp_13930','zn_r4166','bisyor',2000,'UZS',true,'13930',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r4166')
 UNION ALL
@@ -4718,7 +4718,7 @@ SELECT 'bsp_13879','zl_13050','bisyor',7000,'UZS',true,'13879',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_13877','zl_15422','bisyor',12000,'UZS',true,'13877',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_15422')
 UNION ALL
-SELECT 'bsp_13876','zl_18872','bisyor',12000,'UZS',false,'13876',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_18872')
+SELECT 'bsp_13876','zl_18872','bisyor',12000,'UZS',true,'13876',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_18872')
 UNION ALL
 SELECT 'bsp_13866','zn_r4006','bisyor',10000,'UZS',true,'13866',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r4006')
 UNION ALL
@@ -4726,9 +4726,9 @@ SELECT 'bsp_13865','zl_16755','bisyor',18000,'UZS',true,'13865',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_13863','zl_22269','bisyor',20000,'UZS',true,'13863',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22269')
 UNION ALL
-SELECT 'bsp_13860','zn_r4683','bisyor',24000,'UZS',false,'13860',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r4683')
+SELECT 'bsp_13860','zn_r4683','bisyor',24000,'UZS',true,'13860',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r4683')
 UNION ALL
-SELECT 'bsp_13859','zn_r4677','bisyor',38000,'UZS',false,'13859',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r4677')
+SELECT 'bsp_13859','zn_r4677','bisyor',38000,'UZS',true,'13859',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r4677')
 UNION ALL
 SELECT 'bsp_13856','zn_r3689','bisyor',47000,'UZS',true,'13856',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3689')
 UNION ALL
@@ -4744,7 +4744,7 @@ SELECT 'bsp_13834','zn_r6041','bisyor',18000,'UZS',true,'13834',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_13831','zl_19887','bisyor',32000,'UZS',true,'13831',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_19887')
 UNION ALL
-SELECT 'bsp_13826','zl_12014','bisyor',27000,'UZS',false,'13826',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_12014')
+SELECT 'bsp_13826','zl_12014','bisyor',27000,'UZS',true,'13826',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_12014')
 UNION ALL
 SELECT 'bsp_13813','zn_r3773','bisyor',14000,'UZS',true,'13813',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3773')
 UNION ALL
@@ -4762,7 +4762,7 @@ SELECT 'bsp_13802','zn_r458','bisyor',34000,'UZS',true,'13802',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_13790','zl_20857','bisyor',30000,'UZS',true,'13790',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20857')
 UNION ALL
-SELECT 'bsp_13786','zl_21110','bisyor',65000,'UZS',false,'13786',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21110')
+SELECT 'bsp_13786','zl_21110','bisyor',65000,'UZS',true,'13786',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21110')
 UNION ALL
 SELECT 'bsp_13785','zl_22211','bisyor',122000,'UZS',true,'13785',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22211')
 UNION ALL
@@ -4782,7 +4782,7 @@ SELECT 'bsp_13774','zn_r2328','bisyor',5000,'UZS',true,'13774',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_13770','zl_21290','bisyor',33000,'UZS',true,'13770',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21290')
 UNION ALL
-SELECT 'bsp_13768','zn_r1181','bisyor',33000,'UZS',false,'13768',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1181')
+SELECT 'bsp_13768','zn_r1181','bisyor',33000,'UZS',true,'13768',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1181')
 UNION ALL
 SELECT 'bsp_13764','zn_r5181','bisyor',10000,'UZS',true,'13764',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r5181')
 UNION ALL
@@ -4798,7 +4798,7 @@ SELECT 'bsp_13749','zl_22123','bisyor',7000,'UZS',true,'13749',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_13747','zl_10177','bisyor',41000,'UZS',true,'13747',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_10177')
 UNION ALL
-SELECT 'bsp_13742','zl_10268','bisyor',160000,'UZS',false,'13742',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_10268')
+SELECT 'bsp_13742','zl_10268','bisyor',160000,'UZS',true,'13742',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_10268')
 UNION ALL
 SELECT 'bsp_13740','zl_21992','bisyor',6000,'UZS',true,'13740',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21992')
 UNION ALL
@@ -4810,7 +4810,7 @@ SELECT 'bsp_13729','zl_21860','bisyor',9000,'UZS',true,'13729',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_13728','zn_r2999','bisyor',7000,'UZS',true,'13728',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2999')
 UNION ALL
-SELECT 'bsp_13718','zn_r3044','bisyor',18000,'UZS',false,'13718',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3044')
+SELECT 'bsp_13718','zn_r3044','bisyor',18000,'UZS',true,'13718',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3044')
 UNION ALL
 SELECT 'bsp_13716','zn_r2049','bisyor',32000,'UZS',true,'13716',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2049')
 UNION ALL
@@ -4836,9 +4836,9 @@ SELECT 'bsp_13675','zl_12081','bisyor',25000,'UZS',true,'13675',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_13674','zn_r6549','bisyor',19000,'UZS',true,'13674',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r6549')
 UNION ALL
-SELECT 'bsp_13671','zl_10198','bisyor',37000,'UZS',false,'13671',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_10198')
+SELECT 'bsp_13671','zl_10198','bisyor',37000,'UZS',true,'13671',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_10198')
 UNION ALL
-SELECT 'bsp_13670','zl_22217','bisyor',44000,'UZS',false,'13670',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22217')
+SELECT 'bsp_13670','zl_22217','bisyor',44000,'UZS',true,'13670',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22217')
 UNION ALL
 SELECT 'bsp_13669','zl_10192','bisyor',38000,'UZS',true,'13669',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_10192')
 UNION ALL
@@ -4864,7 +4864,7 @@ SELECT 'bsp_13648','zl_21750','bisyor',7000,'UZS',true,'13648',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_13647','zl_12527','bisyor',13000,'UZS',true,'13647',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_12527')
 UNION ALL
-SELECT 'bsp_13634','zn_r7719','bisyor',162000,'UZS',false,'13634',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r7719')
+SELECT 'bsp_13634','zn_r7719','bisyor',162000,'UZS',true,'13634',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r7719')
 UNION ALL
 SELECT 'bsp_13629','zl_21149','bisyor',16000,'UZS',true,'13629',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21149')
 UNION ALL
@@ -4888,11 +4888,11 @@ SELECT 'bsp_13616','zn_r609','bisyor',5000,'UZS',true,'13616',NOW() WHERE EXISTS
 UNION ALL
 SELECT 'bsp_13615','zl_17792','bisyor',9000,'UZS',true,'13615',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_17792')
 UNION ALL
-SELECT 'bsp_13614','zl_20975','bisyor',10000,'UZS',false,'13614',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20975')
+SELECT 'bsp_13614','zl_20975','bisyor',10000,'UZS',true,'13614',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20975')
 UNION ALL
 SELECT 'bsp_13613','zl_19023','bisyor',2000,'UZS',true,'13613',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_19023')
 UNION ALL
-SELECT 'bsp_13611','zn_r2331','bisyor',13000,'UZS',false,'13611',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2331')
+SELECT 'bsp_13611','zn_r2331','bisyor',13000,'UZS',true,'13611',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2331')
 UNION ALL
 SELECT 'bsp_13608','zn_r2785','bisyor',119000,'UZS',true,'13608',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2785')
 UNION ALL
@@ -4902,7 +4902,7 @@ SELECT 'bsp_13605','zl_21937','bisyor',7000,'UZS',true,'13605',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_13604','zl_22067','bisyor',12000,'UZS',true,'13604',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22067')
 UNION ALL
-SELECT 'bsp_13603','zn_r5869','bisyor',23000,'UZS',false,'13603',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r5869')
+SELECT 'bsp_13603','zn_r5869','bisyor',23000,'UZS',true,'13603',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r5869')
 UNION ALL
 SELECT 'bsp_13601','zl_19542','bisyor',10000,'UZS',true,'13601',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_19542')
 UNION ALL
@@ -4918,7 +4918,7 @@ SELECT 'bsp_13580','zl_20156','bisyor',12000,'UZS',true,'13580',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_13578','zl_20966','bisyor',10000,'UZS',true,'13578',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20966')
 UNION ALL
-SELECT 'bsp_13575','zn_r4717','bisyor',50000,'UZS',false,'13575',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r4717')
+SELECT 'bsp_13575','zn_r4717','bisyor',50000,'UZS',true,'13575',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r4717')
 UNION ALL
 SELECT 'bsp_13574','zl_15744','bisyor',26000,'UZS',true,'13574',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_15744')
 UNION ALL
@@ -4936,7 +4936,7 @@ SELECT 'bsp_13562','zl_21581','bisyor',16000,'UZS',true,'13562',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_13560','zl_12029','bisyor',118000,'UZS',true,'13560',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_12029')
 UNION ALL
-SELECT 'bsp_13554','zl_17488','bisyor',22000,'UZS',false,'13554',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_17488')
+SELECT 'bsp_13554','zl_17488','bisyor',22000,'UZS',true,'13554',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_17488')
 UNION ALL
 SELECT 'bsp_13550','zl_21690','bisyor',54000,'UZS',true,'13550',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21690')
 UNION ALL
@@ -4970,7 +4970,7 @@ SELECT 'bsp_13504','zl_21847','bisyor',12000,'UZS',true,'13504',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_13503','zl_21848','bisyor',17000,'UZS',true,'13503',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21848')
 UNION ALL
-SELECT 'bsp_13502','zl_21849','bisyor',30000,'UZS',false,'13502',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21849')
+SELECT 'bsp_13502','zl_21849','bisyor',30000,'UZS',true,'13502',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21849')
 UNION ALL
 SELECT 'bsp_13498','zn_r7639','bisyor',34000,'UZS',true,'13498',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r7639')
 UNION ALL
@@ -4992,7 +4992,7 @@ SELECT 'bsp_13488','zl_12949','bisyor',24000,'UZS',true,'13488',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_13484','zn_r5152','bisyor',13000,'UZS',true,'13484',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r5152')
 UNION ALL
-SELECT 'bsp_13483','zn_r5151','bisyor',15000,'UZS',false,'13483',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r5151')
+SELECT 'bsp_13483','zn_r5151','bisyor',15000,'UZS',true,'13483',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r5151')
 UNION ALL
 SELECT 'bsp_13482','zn_r388','bisyor',5000,'UZS',true,'13482',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r388')
 UNION ALL
@@ -5010,7 +5010,7 @@ SELECT 'bsp_13469','zn_r284','bisyor',12000,'UZS',true,'13469',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_13467','zl_20804','bisyor',16000,'UZS',true,'13467',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20804')
 UNION ALL
-SELECT 'bsp_13463','zn_r4979','bisyor',6000,'UZS',false,'13463',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r4979')
+SELECT 'bsp_13463','zn_r4979','bisyor',6000,'UZS',true,'13463',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r4979')
 UNION ALL
 SELECT 'bsp_13461','zl_15530','bisyor',8000,'UZS',true,'13461',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_15530')
 UNION ALL
@@ -5026,7 +5026,7 @@ SELECT 'bsp_13443','zl_20858','bisyor',33000,'UZS',true,'13443',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_13440','zl_20856','bisyor',33000,'UZS',true,'13440',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20856')
 UNION ALL
-SELECT 'bsp_13438','zn_r3459','bisyor',28000,'UZS',false,'13438',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3459')
+SELECT 'bsp_13438','zn_r3459','bisyor',28000,'UZS',true,'13438',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3459')
 UNION ALL
 SELECT 'bsp_13435','zl_22581','bisyor',29000,'UZS',true,'13435',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22581')
 UNION ALL
@@ -5042,7 +5042,7 @@ SELECT 'bsp_13418','zl_15387','bisyor',4000,'UZS',true,'13418',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_13416','zn_r6034','bisyor',17000,'UZS',true,'13416',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r6034')
 UNION ALL
-SELECT 'bsp_13415','zl_21573','bisyor',42000,'UZS',false,'13415',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21573')
+SELECT 'bsp_13415','zl_21573','bisyor',42000,'UZS',true,'13415',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21573')
 UNION ALL
 SELECT 'bsp_13413','zl_12848','bisyor',22000,'UZS',true,'13413',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_12848')
 UNION ALL
@@ -5118,13 +5118,13 @@ SELECT 'bsp_13328','zl_21400','bisyor',48000,'UZS',true,'13328',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_13326','zl_20591','bisyor',27000,'UZS',true,'13326',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20591')
 UNION ALL
-SELECT 'bsp_13325','zn_r7313','bisyor',53000,'UZS',false,'13325',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r7313')
+SELECT 'bsp_13325','zn_r7313','bisyor',53000,'UZS',true,'13325',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r7313')
 UNION ALL
 SELECT 'bsp_13324','zl_20592','bisyor',135000,'UZS',true,'13324',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20592')
 UNION ALL
 SELECT 'bsp_13323','zn_r3210','bisyor',10000,'UZS',true,'13323',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3210')
 UNION ALL
-SELECT 'bsp_13318','zn_r1924','bisyor',6000,'UZS',false,'13318',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1924')
+SELECT 'bsp_13318','zn_r1924','bisyor',6000,'UZS',true,'13318',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1924')
 UNION ALL
 SELECT 'bsp_13317','zn_r4093','bisyor',24000,'UZS',true,'13317',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r4093')
 UNION ALL
@@ -5132,11 +5132,11 @@ SELECT 'bsp_13314','zl_22210','bisyor',127000,'UZS',true,'13314',NOW() WHERE EXI
 UNION ALL
 SELECT 'bsp_13313','zn_r7028','bisyor',35000,'UZS',true,'13313',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r7028')
 UNION ALL
-SELECT 'bsp_13309','zl_13201','bisyor',19000,'UZS',false,'13309',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_13201')
+SELECT 'bsp_13309','zl_13201','bisyor',19000,'UZS',true,'13309',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_13201')
 UNION ALL
 SELECT 'bsp_13303','zn_r2834','bisyor',10000,'UZS',true,'13303',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2834')
 UNION ALL
-SELECT 'bsp_13302','zn_r2833','bisyor',13000,'UZS',false,'13302',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2833')
+SELECT 'bsp_13302','zn_r2833','bisyor',13000,'UZS',true,'13302',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2833')
 UNION ALL
 SELECT 'bsp_13301','zl_14815','bisyor',15000,'UZS',true,'13301',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_14815')
 UNION ALL
@@ -5150,7 +5150,7 @@ SELECT 'bsp_13279','zl_17710','bisyor',11000,'UZS',true,'13279',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_13278','zl_10830','bisyor',6000,'UZS',true,'13278',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_10830')
 UNION ALL
-SELECT 'bsp_13273','zn_r5092','bisyor',13000,'UZS',false,'13273',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r5092')
+SELECT 'bsp_13273','zn_r5092','bisyor',13000,'UZS',true,'13273',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r5092')
 UNION ALL
 SELECT 'bsp_13272','zl_14774','bisyor',6000,'UZS',true,'13272',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_14774')
 UNION ALL
@@ -5160,9 +5160,9 @@ SELECT 'bsp_13268','zl_17783','bisyor',4000,'UZS',true,'13268',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_13213','zl_20489','bisyor',52000,'UZS',true,'13213',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20489')
 UNION ALL
-SELECT 'bsp_13207','zn_r3168','bisyor',33000,'UZS',false,'13207',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3168')
+SELECT 'bsp_13207','zn_r3168','bisyor',33000,'UZS',true,'13207',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3168')
 UNION ALL
-SELECT 'bsp_13199','zl_22732','bisyor',15000,'UZS',false,'13199',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22732')
+SELECT 'bsp_13199','zl_22732','bisyor',15000,'UZS',true,'13199',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22732')
 UNION ALL
 SELECT 'bsp_13180','zn_r4782','bisyor',8000,'UZS',true,'13180',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r4782')
 UNION ALL
@@ -5178,7 +5178,7 @@ SELECT 'bsp_13169','zl_10790','bisyor',7000,'UZS',true,'13169',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_13166','zn_r4756','bisyor',35000,'UZS',true,'13166',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r4756')
 UNION ALL
-SELECT 'bsp_13159','zn_r5163','bisyor',12000,'UZS',false,'13159',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r5163')
+SELECT 'bsp_13159','zn_r5163','bisyor',12000,'UZS',true,'13159',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r5163')
 UNION ALL
 SELECT 'bsp_13155','zn_r5153','bisyor',11000,'UZS',true,'13155',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r5153')
 UNION ALL
@@ -5268,11 +5268,11 @@ SELECT 'bsp_13052','zl_22532','bisyor',17000,'UZS',true,'13052',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_13049','zn_r5012','bisyor',22000,'UZS',true,'13049',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r5012')
 UNION ALL
-SELECT 'bsp_13048','zl_13069','bisyor',18000,'UZS',false,'13048',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_13069')
+SELECT 'bsp_13048','zl_13069','bisyor',18000,'UZS',true,'13048',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_13069')
 UNION ALL
 SELECT 'bsp_13040','zl_22246','bisyor',18000,'UZS',true,'13040',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22246')
 UNION ALL
-SELECT 'bsp_13037','zn_r2808','bisyor',25000,'UZS',false,'13037',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2808')
+SELECT 'bsp_13037','zn_r2808','bisyor',25000,'UZS',true,'13037',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2808')
 UNION ALL
 SELECT 'bsp_13036','zn_r5013','bisyor',23000,'UZS',true,'13036',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r5013')
 UNION ALL
@@ -5314,7 +5314,7 @@ SELECT 'bsp_13000','zl_15278','bisyor',5000,'UZS',true,'13000',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_12999','zl_21730','bisyor',6000,'UZS',true,'12999',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21730')
 UNION ALL
-SELECT 'bsp_12998','zn_r3112','bisyor',11000,'UZS',false,'12998',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3112')
+SELECT 'bsp_12998','zn_r3112','bisyor',11000,'UZS',true,'12998',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3112')
 UNION ALL
 SELECT 'bsp_12997','zn_r4013','bisyor',11000,'UZS',true,'12997',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r4013')
 UNION ALL
@@ -5350,15 +5350,15 @@ SELECT 'bsp_12866','zn_r5264','bisyor',7000,'UZS',true,'12866',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_12862','zl_15462','bisyor',15000,'UZS',true,'12862',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_15462')
 UNION ALL
-SELECT 'bsp_12860','zl_22836','bisyor',12000,'UZS',false,'12860',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22836')
+SELECT 'bsp_12860','zl_22836','bisyor',12000,'UZS',true,'12860',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22836')
 UNION ALL
-SELECT 'bsp_12859','zl_15061','bisyor',11000,'UZS',false,'12859',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_15061')
+SELECT 'bsp_12859','zl_15061','bisyor',11000,'UZS',true,'12859',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_15061')
 UNION ALL
 SELECT 'bsp_12857','zl_21275','bisyor',14000,'UZS',true,'12857',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21275')
 UNION ALL
 SELECT 'bsp_12856','zn_r4289','bisyor',18000,'UZS',true,'12856',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r4289')
 UNION ALL
-SELECT 'bsp_12854','zn_r5256','bisyor',10000,'UZS',false,'12854',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r5256')
+SELECT 'bsp_12854','zn_r5256','bisyor',10000,'UZS',true,'12854',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r5256')
 UNION ALL
 SELECT 'bsp_12851','zl_14705','bisyor',18000,'UZS',true,'12851',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_14705')
 UNION ALL
@@ -5388,7 +5388,7 @@ SELECT 'bsp_12771','zl_22528','bisyor',135000,'UZS',true,'12771',NOW() WHERE EXI
 UNION ALL
 SELECT 'bsp_12770','zl_20977','bisyor',30000,'UZS',true,'12770',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20977')
 UNION ALL
-SELECT 'bsp_12751','zn_r6539','bisyor',25000,'UZS',false,'12751',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r6539')
+SELECT 'bsp_12751','zn_r6539','bisyor',25000,'UZS',true,'12751',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r6539')
 UNION ALL
 SELECT 'bsp_12746','zn_r1734','bisyor',6000,'UZS',true,'12746',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1734')
 UNION ALL
@@ -5398,7 +5398,7 @@ SELECT 'bsp_12741','zl_14478','bisyor',16000,'UZS',true,'12741',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_12740','zl_14474','bisyor',55000,'UZS',true,'12740',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_14474')
 UNION ALL
-SELECT 'bsp_12735','zn_r1828','bisyor',6000,'UZS',false,'12735',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1828')
+SELECT 'bsp_12735','zn_r1828','bisyor',6000,'UZS',true,'12735',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1828')
 UNION ALL
 SELECT 'bsp_12732','zl_14480','bisyor',33000,'UZS',true,'12732',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_14480')
 UNION ALL
@@ -5504,7 +5504,7 @@ SELECT 'bsp_12580','zn_r5779','bisyor',6000,'UZS',true,'12580',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_12579','zl_11298','bisyor',6000,'UZS',true,'12579',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_11298')
 UNION ALL
-SELECT 'bsp_12578','zl_21668','bisyor',3000,'UZS',false,'12578',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21668')
+SELECT 'bsp_12578','zl_21668','bisyor',3000,'UZS',true,'12578',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21668')
 UNION ALL
 SELECT 'bsp_12574','zn_r5376','bisyor',13000,'UZS',true,'12574',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r5376')
 UNION ALL
@@ -5522,9 +5522,9 @@ SELECT 'bsp_12557','zn_r2799','bisyor',3000,'UZS',true,'12557',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_12556','zn_r6757','bisyor',4000,'UZS',true,'12556',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r6757')
 UNION ALL
-SELECT 'bsp_12554','zn_r2720','bisyor',9000,'UZS',false,'12554',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2720')
+SELECT 'bsp_12554','zn_r2720','bisyor',9000,'UZS',true,'12554',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2720')
 UNION ALL
-SELECT 'bsp_12553','zl_21842','bisyor',15000,'UZS',false,'12553',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21842')
+SELECT 'bsp_12553','zl_21842','bisyor',15000,'UZS',true,'12553',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21842')
 UNION ALL
 SELECT 'bsp_12536','zl_13039','bisyor',7000,'UZS',true,'12536',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_13039')
 UNION ALL
@@ -5596,7 +5596,7 @@ SELECT 'bsp_12340','zl_18026','bisyor',18000,'UZS',true,'12340',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_12337','zn_r5233','bisyor',16000,'UZS',true,'12337',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r5233')
 UNION ALL
-SELECT 'bsp_12336','zl_22900','bisyor',38000,'UZS',false,'12336',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22900')
+SELECT 'bsp_12336','zl_22900','bisyor',38000,'UZS',true,'12336',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22900')
 UNION ALL
 SELECT 'bsp_12335','zl_22721','bisyor',64000,'UZS',true,'12335',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22721')
 UNION ALL
@@ -5608,9 +5608,9 @@ SELECT 'bsp_12330','zn_r4967','bisyor',60000,'UZS',true,'12330',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_12324','zl_20161','bisyor',12000,'UZS',true,'12324',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20161')
 UNION ALL
-SELECT 'bsp_12315','zn_r6385','bisyor',26000,'UZS',false,'12315',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r6385')
+SELECT 'bsp_12315','zn_r6385','bisyor',26000,'UZS',true,'12315',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r6385')
 UNION ALL
-SELECT 'bsp_12314','zn_r6384','bisyor',29000,'UZS',false,'12314',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r6384')
+SELECT 'bsp_12314','zn_r6384','bisyor',29000,'UZS',true,'12314',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r6384')
 UNION ALL
 SELECT 'bsp_12310','zn_r1847','bisyor',96000,'UZS',true,'12310',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1847')
 UNION ALL
@@ -5692,7 +5692,7 @@ SELECT 'bsp_12127','zl_10128','bisyor',29000,'UZS',true,'12127',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_12124','zl_20462','bisyor',50000,'UZS',true,'12124',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20462')
 UNION ALL
-SELECT 'bsp_12120','zl_10311','bisyor',54000,'UZS',false,'12120',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_10311')
+SELECT 'bsp_12120','zl_10311','bisyor',54000,'UZS',true,'12120',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_10311')
 UNION ALL
 SELECT 'bsp_12114','zl_21520','bisyor',90000,'UZS',true,'12114',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21520')
 UNION ALL
@@ -5704,7 +5704,7 @@ SELECT 'bsp_12108','zl_20129','bisyor',17000,'UZS',true,'12108',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_12107','zl_21681','bisyor',62000,'UZS',true,'12107',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21681')
 UNION ALL
-SELECT 'bsp_12101','zn_r2041','bisyor',15000,'UZS',false,'12101',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2041')
+SELECT 'bsp_12101','zn_r2041','bisyor',15000,'UZS',true,'12101',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2041')
 UNION ALL
 SELECT 'bsp_12096','zn_r1693','bisyor',2000,'UZS',true,'12096',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1693')
 UNION ALL
@@ -5724,7 +5724,7 @@ SELECT 'bsp_12085','zl_22415','bisyor',3000,'UZS',true,'12085',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_12084','zl_21370','bisyor',59000,'UZS',true,'12084',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21370')
 UNION ALL
-SELECT 'bsp_12083','zn_r4609','bisyor',5000,'UZS',false,'12083',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r4609')
+SELECT 'bsp_12083','zn_r4609','bisyor',5000,'UZS',true,'12083',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r4609')
 UNION ALL
 SELECT 'bsp_12081','zn_r5142','bisyor',33000,'UZS',true,'12081',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r5142')
 UNION ALL
@@ -5742,7 +5742,7 @@ ON CONFLICT ("productId","storeId") DO NOTHING;
 INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","externalCode","updatedAt")
 SELECT 'bsp_12071','zl_22092','bisyor',2000,'UZS',true,'12071',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22092')
 UNION ALL
-SELECT 'bsp_12067','zl_21615','bisyor',25000,'UZS',false,'12067',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21615')
+SELECT 'bsp_12067','zl_21615','bisyor',25000,'UZS',true,'12067',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21615')
 UNION ALL
 SELECT 'bsp_12066','zl_22763','bisyor',28000,'UZS',true,'12066',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22763')
 UNION ALL
@@ -5780,7 +5780,7 @@ SELECT 'bsp_12041','zn_r5039','bisyor',98000,'UZS',true,'12041',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_12037','zl_22336','bisyor',51000,'UZS',true,'12037',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22336')
 UNION ALL
-SELECT 'bsp_12035','zn_r2211','bisyor',17000,'UZS',false,'12035',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2211')
+SELECT 'bsp_12035','zn_r2211','bisyor',17000,'UZS',true,'12035',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2211')
 UNION ALL
 SELECT 'bsp_12034','zn_r6472','bisyor',2000,'UZS',true,'12034',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r6472')
 UNION ALL
@@ -5848,7 +5848,7 @@ SELECT 'bsp_11968','zn_r6199','bisyor',11000,'UZS',true,'11968',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_11967','zn_r6198','bisyor',8000,'UZS',true,'11967',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r6198')
 UNION ALL
-SELECT 'bsp_11965','zn_r6197','bisyor',18000,'UZS',false,'11965',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r6197')
+SELECT 'bsp_11965','zn_r6197','bisyor',18000,'UZS',true,'11965',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r6197')
 UNION ALL
 SELECT 'bsp_11963','zn_r7305','bisyor',60000,'UZS',true,'11963',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r7305')
 UNION ALL
@@ -5870,7 +5870,7 @@ SELECT 'bsp_11930','zn_r1213','bisyor',25000,'UZS',true,'11930',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_11928','zl_13710','bisyor',15000,'UZS',true,'11928',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_13710')
 UNION ALL
-SELECT 'bsp_11927','zn_r2982','bisyor',16000,'UZS',false,'11927',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2982')
+SELECT 'bsp_11927','zn_r2982','bisyor',16000,'UZS',true,'11927',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2982')
 UNION ALL
 SELECT 'bsp_11926','zn_r7487','bisyor',11000,'UZS',true,'11926',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r7487')
 UNION ALL
@@ -5880,7 +5880,7 @@ SELECT 'bsp_11924','zn_r4951','bisyor',28000,'UZS',true,'11924',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_11923','zn_r7498','bisyor',13000,'UZS',true,'11923',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r7498')
 UNION ALL
-SELECT 'bsp_11922','zl_21048','bisyor',20000,'UZS',false,'11922',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21048')
+SELECT 'bsp_11922','zl_21048','bisyor',20000,'UZS',true,'11922',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21048')
 UNION ALL
 SELECT 'bsp_11921','zn_r4852','bisyor',45000,'UZS',true,'11921',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r4852')
 UNION ALL
@@ -5940,7 +5940,7 @@ SELECT 'bsp_11865','zn_r791','bisyor',7000,'UZS',true,'11865',NOW() WHERE EXISTS
 UNION ALL
 SELECT 'bsp_11862','zn_r7448','bisyor',35000,'UZS',true,'11862',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r7448')
 UNION ALL
-SELECT 'bsp_11855','zl_10310','bisyor',108000,'UZS',false,'11855',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_10310')
+SELECT 'bsp_11855','zl_10310','bisyor',108000,'UZS',true,'11855',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_10310')
 UNION ALL
 SELECT 'bsp_11850','zl_22441','bisyor',10000,'UZS',true,'11850',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22441')
 UNION ALL
@@ -5950,7 +5950,7 @@ SELECT 'bsp_11845','zn_r7196','bisyor',10000,'UZS',true,'11845',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_11844','zl_22487','bisyor',10000,'UZS',true,'11844',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22487')
 UNION ALL
-SELECT 'bsp_11843','zl_20596','bisyor',33000,'UZS',false,'11843',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20596')
+SELECT 'bsp_11843','zl_20596','bisyor',33000,'UZS',true,'11843',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20596')
 UNION ALL
 SELECT 'bsp_11842','zl_22489','bisyor',11000,'UZS',true,'11842',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22489')
 UNION ALL
@@ -5968,7 +5968,7 @@ SELECT 'bsp_11830','zl_10153','bisyor',50000,'UZS',true,'11830',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_11829','zl_12013','bisyor',15000,'UZS',true,'11829',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_12013')
 UNION ALL
-SELECT 'bsp_11828','zl_22003','bisyor',95000,'UZS',false,'11828',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22003')
+SELECT 'bsp_11828','zl_22003','bisyor',95000,'UZS',true,'11828',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22003')
 UNION ALL
 SELECT 'bsp_11827','zl_12305','bisyor',9000,'UZS',true,'11827',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_12305')
 UNION ALL
@@ -5978,7 +5978,7 @@ SELECT 'bsp_11825','zl_20780','bisyor',18000,'UZS',true,'11825',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_11824','zl_20783','bisyor',18000,'UZS',true,'11824',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20783')
 UNION ALL
-SELECT 'bsp_11822','zl_20934','bisyor',115000,'UZS',false,'11822',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20934')
+SELECT 'bsp_11822','zl_20934','bisyor',115000,'UZS',true,'11822',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20934')
 UNION ALL
 SELECT 'bsp_11821','zn_r7153','bisyor',15000,'UZS',true,'11821',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r7153')
 UNION ALL
@@ -5998,13 +5998,13 @@ SELECT 'bsp_11803','zl_10137','bisyor',68000,'UZS',true,'11803',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_11801','zn_r7451','bisyor',130000,'UZS',true,'11801',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r7451')
 UNION ALL
-SELECT 'bsp_11800','zl_20796','bisyor',12000,'UZS',false,'11800',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20796')
+SELECT 'bsp_11800','zl_20796','bisyor',12000,'UZS',true,'11800',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20796')
 UNION ALL
 SELECT 'bsp_11799','zl_20648','bisyor',162000,'UZS',true,'11799',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20648')
 UNION ALL
 SELECT 'bsp_11798','zl_10136','bisyor',220000,'UZS',true,'11798',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_10136')
 UNION ALL
-SELECT 'bsp_11797','zl_15745','bisyor',39000,'UZS',false,'11797',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_15745')
+SELECT 'bsp_11797','zl_15745','bisyor',39000,'UZS',true,'11797',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_15745')
 UNION ALL
 SELECT 'bsp_11795','zl_20793','bisyor',19000,'UZS',true,'11795',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20793')
 UNION ALL
@@ -6018,7 +6018,7 @@ SELECT 'bsp_11789','zl_22437','bisyor',15000,'UZS',true,'11789',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_11788','zn_r6751','bisyor',5000,'UZS',true,'11788',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r6751')
 UNION ALL
-SELECT 'bsp_11786','zl_11999','bisyor',5000,'UZS',false,'11786',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_11999')
+SELECT 'bsp_11786','zl_11999','bisyor',5000,'UZS',true,'11786',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_11999')
 UNION ALL
 SELECT 'bsp_11783','zl_22478','bisyor',13000,'UZS',true,'11783',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22478')
 UNION ALL
@@ -6038,7 +6038,7 @@ SELECT 'bsp_11773','zl_17120','bisyor',6000,'UZS',true,'11773',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_11772','zl_16314','bisyor',6000,'UZS',true,'11772',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_16314')
 UNION ALL
-SELECT 'bsp_11770','zn_r1606','bisyor',29000,'UZS',false,'11770',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1606')
+SELECT 'bsp_11770','zn_r1606','bisyor',29000,'UZS',true,'11770',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1606')
 UNION ALL
 SELECT 'bsp_11767','zl_14392','bisyor',52000,'UZS',true,'11767',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_14392')
 UNION ALL
@@ -6110,9 +6110,9 @@ SELECT 'bsp_11705','zl_12807','bisyor',24000,'UZS',true,'11705',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_11704','zn_r4095','bisyor',24000,'UZS',true,'11704',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r4095')
 UNION ALL
-SELECT 'bsp_11703','zn_r3301','bisyor',24000,'UZS',false,'11703',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3301')
+SELECT 'bsp_11703','zn_r3301','bisyor',24000,'UZS',true,'11703',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3301')
 UNION ALL
-SELECT 'bsp_11702','zn_r3300','bisyor',24000,'UZS',false,'11702',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3300')
+SELECT 'bsp_11702','zn_r3300','bisyor',24000,'UZS',true,'11702',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3300')
 UNION ALL
 SELECT 'bsp_11701','zl_14773','bisyor',14000,'UZS',true,'11701',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_14773')
 UNION ALL
@@ -6168,7 +6168,7 @@ SELECT 'bsp_11625','zn_r1955','bisyor',6000,'UZS',true,'11625',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_11620','zn_r1442','bisyor',7000,'UZS',true,'11620',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1442')
 UNION ALL
-SELECT 'bsp_11619','zl_21927','bisyor',7000,'UZS',false,'11619',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21927')
+SELECT 'bsp_11619','zl_21927','bisyor',7000,'UZS',true,'11619',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21927')
 UNION ALL
 SELECT 'bsp_11618','zl_22474','bisyor',2500,'UZS',true,'11618',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22474')
 UNION ALL
@@ -6186,7 +6186,7 @@ SELECT 'bsp_11598','zl_13224','bisyor',12000,'UZS',true,'11598',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_11597','zl_20961','bisyor',21000,'UZS',true,'11597',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20961')
 UNION ALL
-SELECT 'bsp_11595','zn_r2133','bisyor',10000,'UZS',false,'11595',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2133')
+SELECT 'bsp_11595','zn_r2133','bisyor',10000,'UZS',true,'11595',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2133')
 UNION ALL
 SELECT 'bsp_11591','zn_r3388','bisyor',15000,'UZS',true,'11591',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3388')
 UNION ALL
@@ -6204,7 +6204,7 @@ SELECT 'bsp_11579','zn_r7082','bisyor',16000,'UZS',true,'11579',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_11578','zl_13930','bisyor',13000,'UZS',true,'11578',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_13930')
 UNION ALL
-SELECT 'bsp_11577','zn_r128','bisyor',35000,'UZS',false,'11577',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r128')
+SELECT 'bsp_11577','zn_r128','bisyor',35000,'UZS',true,'11577',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r128')
 UNION ALL
 SELECT 'bsp_11575','zl_13394','bisyor',11000,'UZS',true,'11575',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_13394')
 UNION ALL
@@ -6238,11 +6238,11 @@ SELECT 'bsp_11551','zl_18015','bisyor',40000,'UZS',true,'11551',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_11549','zl_17215','bisyor',5000,'UZS',true,'11549',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_17215')
 UNION ALL
-SELECT 'bsp_11548','zn_r2162','bisyor',20000,'UZS',false,'11548',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2162')
+SELECT 'bsp_11548','zn_r2162','bisyor',20000,'UZS',true,'11548',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2162')
 UNION ALL
 SELECT 'bsp_11546','zl_22525','bisyor',19000,'UZS',true,'11546',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22525')
 UNION ALL
-SELECT 'bsp_11545','zn_r2821','bisyor',19000,'UZS',false,'11545',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2821')
+SELECT 'bsp_11545','zn_r2821','bisyor',19000,'UZS',true,'11545',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2821')
 UNION ALL
 SELECT 'bsp_11543','zl_13374','bisyor',10000,'UZS',true,'11543',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_13374')
 UNION ALL
@@ -6298,25 +6298,25 @@ SELECT 'bsp_11494','zn_r1907','bisyor',15000,'UZS',true,'11494',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_11492','zl_15703','bisyor',22000,'UZS',true,'11492',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_15703')
 UNION ALL
-SELECT 'bsp_11490','zl_20526','bisyor',18000,'UZS',false,'11490',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20526')
+SELECT 'bsp_11490','zl_20526','bisyor',18000,'UZS',true,'11490',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20526')
 UNION ALL
 SELECT 'bsp_11487','zn_r3867','bisyor',13000,'UZS',true,'11487',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3867')
 UNION ALL
-SELECT 'bsp_11484','zn_r7256','bisyor',19000,'UZS',false,'11484',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r7256')
+SELECT 'bsp_11484','zn_r7256','bisyor',19000,'UZS',true,'11484',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r7256')
 UNION ALL
 SELECT 'bsp_11483','zl_20578','bisyor',26000,'UZS',true,'11483',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20578')
 UNION ALL
 SELECT 'bsp_11481','zl_10644','bisyor',21000,'UZS',true,'11481',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_10644')
 UNION ALL
-SELECT 'bsp_11479','zn_r1338','bisyor',26000,'UZS',false,'11479',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1338')
+SELECT 'bsp_11479','zn_r1338','bisyor',26000,'UZS',true,'11479',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1338')
 UNION ALL
 SELECT 'bsp_11478','zl_10643','bisyor',21000,'UZS',true,'11478',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_10643')
 UNION ALL
 SELECT 'bsp_11477','zl_10642','bisyor',21000,'UZS',true,'11477',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_10642')
 UNION ALL
-SELECT 'bsp_11475','zl_16076','bisyor',18000,'UZS',false,'11475',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_16076')
+SELECT 'bsp_11475','zl_16076','bisyor',18000,'UZS',true,'11475',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_16076')
 UNION ALL
-SELECT 'bsp_11471','zn_r1905','bisyor',49000,'UZS',false,'11471',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1905')
+SELECT 'bsp_11471','zn_r1905','bisyor',49000,'UZS',true,'11471',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1905')
 UNION ALL
 SELECT 'bsp_11470','zl_10579','bisyor',28000,'UZS',true,'11470',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_10579')
 UNION ALL
@@ -6330,9 +6330,9 @@ SELECT 'bsp_11464','zn_r6674','bisyor',32000,'UZS',true,'11464',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_11463','zl_10584','bisyor',33000,'UZS',true,'11463',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_10584')
 UNION ALL
-SELECT 'bsp_11454','zl_22103','bisyor',80000,'UZS',false,'11454',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22103')
+SELECT 'bsp_11454','zl_22103','bisyor',80000,'UZS',true,'11454',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22103')
 UNION ALL
-SELECT 'bsp_11453','zl_22101','bisyor',80000,'UZS',false,'11453',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22101')
+SELECT 'bsp_11453','zl_22101','bisyor',80000,'UZS',true,'11453',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22101')
 UNION ALL
 SELECT 'bsp_11452','zn_r800','bisyor',80000,'UZS',true,'11452',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r800')
 UNION ALL
@@ -6374,9 +6374,9 @@ SELECT 'bsp_11407','zl_20854','bisyor',3900,'UZS',true,'11407',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_11406','zl_20853','bisyor',3200,'UZS',true,'11406',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20853')
 UNION ALL
-SELECT 'bsp_11405','zl_20154','bisyor',15000,'UZS',false,'11405',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20154')
+SELECT 'bsp_11405','zl_20154','bisyor',15000,'UZS',true,'11405',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20154')
 UNION ALL
-SELECT 'bsp_11402','zn_r4761','bisyor',28000,'UZS',false,'11402',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r4761')
+SELECT 'bsp_11402','zn_r4761','bisyor',28000,'UZS',true,'11402',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r4761')
 UNION ALL
 SELECT 'bsp_11401','zl_20852','bisyor',3000,'UZS',true,'11401',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20852')
 UNION ALL
@@ -6412,7 +6412,7 @@ SELECT 'bsp_11362','zl_16986','bisyor',14000,'UZS',true,'11362',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_11361','zl_10506','bisyor',20000,'UZS',true,'11361',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_10506')
 UNION ALL
-SELECT 'bsp_11360','zl_20653','bisyor',21000,'UZS',false,'11360',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20653')
+SELECT 'bsp_11360','zl_20653','bisyor',21000,'UZS',true,'11360',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20653')
 UNION ALL
 SELECT 'bsp_11358','zl_18709','bisyor',12000,'UZS',true,'11358',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_18709')
 UNION ALL
@@ -6434,15 +6434,15 @@ SELECT 'bsp_11337','zl_10207','bisyor',15000,'UZS',true,'11337',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_11334','zl_13065','bisyor',3000,'UZS',true,'11334',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_13065')
 UNION ALL
-SELECT 'bsp_11326','zn_r1311','bisyor',14000,'UZS',false,'11326',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1311')
+SELECT 'bsp_11326','zn_r1311','bisyor',14000,'UZS',true,'11326',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1311')
 UNION ALL
 SELECT 'bsp_11324','zl_22215','bisyor',14000,'UZS',true,'11324',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22215')
 UNION ALL
-SELECT 'bsp_11322','zn_r4678','bisyor',24000,'UZS',false,'11322',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r4678')
+SELECT 'bsp_11322','zn_r4678','bisyor',24000,'UZS',true,'11322',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r4678')
 UNION ALL
-SELECT 'bsp_11321','zn_r3324','bisyor',24000,'UZS',false,'11321',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3324')
+SELECT 'bsp_11321','zn_r3324','bisyor',24000,'UZS',true,'11321',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3324')
 UNION ALL
-SELECT 'bsp_11320','zn_r4686','bisyor',24000,'UZS',false,'11320',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r4686')
+SELECT 'bsp_11320','zn_r4686','bisyor',24000,'UZS',true,'11320',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r4686')
 UNION ALL
 SELECT 'bsp_11318','zl_10185','bisyor',17000,'UZS',true,'11318',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_10185')
 UNION ALL
@@ -6452,7 +6452,7 @@ SELECT 'bsp_11316','zl_22218','bisyor',44000,'UZS',true,'11316',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_11315','zl_10202','bisyor',43000,'UZS',true,'11315',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_10202')
 UNION ALL
-SELECT 'bsp_11311','zn_r4681','bisyor',35000,'UZS',false,'11311',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r4681')
+SELECT 'bsp_11311','zn_r4681','bisyor',35000,'UZS',true,'11311',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r4681')
 UNION ALL
 SELECT 'bsp_11310','zl_10201','bisyor',34000,'UZS',true,'11310',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_10201')
 UNION ALL
@@ -6492,9 +6492,9 @@ SELECT 'bsp_11283','zn_r1839','bisyor',49000,'UZS',true,'11283',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_11282','zl_13248','bisyor',25000,'UZS',true,'11282',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_13248')
 UNION ALL
-SELECT 'bsp_11280','zn_r5524','bisyor',50000,'UZS',false,'11280',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r5524')
+SELECT 'bsp_11280','zn_r5524','bisyor',50000,'UZS',true,'11280',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r5524')
 UNION ALL
-SELECT 'bsp_11279','zl_22989','bisyor',25000,'UZS',false,'11279',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22989')
+SELECT 'bsp_11279','zl_22989','bisyor',25000,'UZS',true,'11279',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22989')
 UNION ALL
 SELECT 'bsp_11269','zl_17190','bisyor',48000,'UZS',true,'11269',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_17190')
 UNION ALL
@@ -6574,17 +6574,17 @@ SELECT 'bsp_11178','zl_22507','bisyor',31000,'UZS',true,'11178',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_11176','zl_20627','bisyor',20000,'UZS',true,'11176',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20627')
 UNION ALL
-SELECT 'bsp_11175','zl_22506','bisyor',20000,'UZS',false,'11175',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22506')
+SELECT 'bsp_11175','zl_22506','bisyor',20000,'UZS',true,'11175',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22506')
 UNION ALL
 SELECT 'bsp_11174','zl_21132','bisyor',32000,'UZS',true,'11174',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21132')
 UNION ALL
-SELECT 'bsp_11173','zn_r1301','bisyor',39000,'UZS',false,'11173',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1301')
+SELECT 'bsp_11173','zn_r1301','bisyor',39000,'UZS',true,'11173',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1301')
 UNION ALL
 SELECT 'bsp_11172','zn_r1302','bisyor',27000,'UZS',true,'11172',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1302')
 UNION ALL
-SELECT 'bsp_11170','zl_22157','bisyor',31000,'UZS',false,'11170',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22157')
+SELECT 'bsp_11170','zl_22157','bisyor',31000,'UZS',true,'11170',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22157')
 UNION ALL
-SELECT 'bsp_11169','zn_r5168','bisyor',26000,'UZS',false,'11169',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r5168')
+SELECT 'bsp_11169','zn_r5168','bisyor',26000,'UZS',true,'11169',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r5168')
 UNION ALL
 SELECT 'bsp_11168','zl_22132','bisyor',39000,'UZS',true,'11168',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22132')
 UNION ALL
@@ -6596,9 +6596,9 @@ SELECT 'bsp_11164','zn_r4933','bisyor',20000,'UZS',true,'11164',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_11162','zn_r4511','bisyor',34000,'UZS',true,'11162',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r4511')
 UNION ALL
-SELECT 'bsp_11159','zn_r809','bisyor',36000,'UZS',false,'11159',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r809')
+SELECT 'bsp_11159','zn_r809','bisyor',36000,'UZS',true,'11159',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r809')
 UNION ALL
-SELECT 'bsp_11158','zn_r2903','bisyor',16000,'UZS',false,'11158',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2903')
+SELECT 'bsp_11158','zn_r2903','bisyor',16000,'UZS',true,'11158',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2903')
 UNION ALL
 SELECT 'bsp_11157','zl_10365','bisyor',13000,'UZS',true,'11157',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_10365')
 UNION ALL
@@ -6612,13 +6612,13 @@ SELECT 'bsp_11152','zl_10353','bisyor',15000,'UZS',true,'11152',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_11151','zl_11452','bisyor',42000,'UZS',true,'11151',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_11452')
 UNION ALL
-SELECT 'bsp_11149','zl_15606','bisyor',16000,'UZS',false,'11149',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_15606')
+SELECT 'bsp_11149','zl_15606','bisyor',16000,'UZS',true,'11149',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_15606')
 UNION ALL
-SELECT 'bsp_11142','zn_r1633','bisyor',46000,'UZS',false,'11142',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1633')
+SELECT 'bsp_11142','zn_r1633','bisyor',46000,'UZS',true,'11142',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1633')
 UNION ALL
 SELECT 'bsp_11140','zl_22119','bisyor',4000,'UZS',true,'11140',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22119')
 UNION ALL
-SELECT 'bsp_11138','zn_r5548','bisyor',90000,'UZS',false,'11138',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r5548')
+SELECT 'bsp_11138','zn_r5548','bisyor',90000,'UZS',true,'11138',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r5548')
 UNION ALL
 SELECT 'bsp_11134','zl_21142','bisyor',22000,'UZS',true,'11134',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21142')
 UNION ALL
@@ -6626,7 +6626,7 @@ SELECT 'bsp_11133','zl_10349','bisyor',11000,'UZS',true,'11133',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_11132','zl_15443','bisyor',11000,'UZS',true,'11132',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_15443')
 UNION ALL
-SELECT 'bsp_11129','zn_r6486','bisyor',11000,'UZS',false,'11129',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r6486')
+SELECT 'bsp_11129','zn_r6486','bisyor',11000,'UZS',true,'11129',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r6486')
 UNION ALL
 SELECT 'bsp_11127','zn_r6487','bisyor',11000,'UZS',true,'11127',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r6487')
 UNION ALL
@@ -6668,9 +6668,9 @@ SELECT 'bsp_11073','zn_r6269','bisyor',4000,'UZS',true,'11073',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_11067','zl_18785','bisyor',29000,'UZS',true,'11067',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_18785')
 UNION ALL
-SELECT 'bsp_11065','zn_r5940','bisyor',20000,'UZS',false,'11065',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r5940')
+SELECT 'bsp_11065','zn_r5940','bisyor',20000,'UZS',true,'11065',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r5940')
 UNION ALL
-SELECT 'bsp_11062','zn_r1539','bisyor',20000,'UZS',false,'11062',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1539')
+SELECT 'bsp_11062','zn_r1539','bisyor',20000,'UZS',true,'11062',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1539')
 UNION ALL
 SELECT 'bsp_11055','zn_r6970','bisyor',14000,'UZS',true,'11055',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r6970')
 UNION ALL
@@ -6682,7 +6682,7 @@ SELECT 'bsp_11039','zl_21114','bisyor',60000,'UZS',true,'11039',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_11038','zl_17409','bisyor',65000,'UZS',true,'11038',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_17409')
 UNION ALL
-SELECT 'bsp_11035','zl_20150','bisyor',127000,'UZS',false,'11035',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20150')
+SELECT 'bsp_11035','zl_20150','bisyor',127000,'UZS',true,'11035',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20150')
 UNION ALL
 SELECT 'bsp_11034','zl_21115','bisyor',125000,'UZS',true,'11034',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21115')
 UNION ALL
@@ -6700,11 +6700,11 @@ SELECT 'bsp_11023','zl_22806','bisyor',30000,'UZS',true,'11023',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_11020','zl_20139','bisyor',23000,'UZS',true,'11020',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20139')
 UNION ALL
-SELECT 'bsp_11019','zn_r3218','bisyor',36000,'UZS',false,'11019',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3218')
+SELECT 'bsp_11019','zn_r3218','bisyor',36000,'UZS',true,'11019',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3218')
 UNION ALL
 SELECT 'bsp_11014','zl_14018','bisyor',30000,'UZS',true,'11014',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_14018')
 UNION ALL
-SELECT 'bsp_11012','zn_r1194','bisyor',30000,'UZS',false,'11012',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1194')
+SELECT 'bsp_11012','zn_r1194','bisyor',30000,'UZS',true,'11012',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1194')
 UNION ALL
 SELECT 'bsp_11011','zn_r2109','bisyor',29000,'UZS',true,'11011',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2109')
 UNION ALL
@@ -6752,29 +6752,29 @@ SELECT 'bsp_10954','zn_r6014','bisyor',8000,'UZS',true,'10954',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_10951','zn_r6524','bisyor',28000,'UZS',true,'10951',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r6524')
 UNION ALL
-SELECT 'bsp_10950','zn_r2187','bisyor',23000,'UZS',false,'10950',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2187')
+SELECT 'bsp_10950','zn_r2187','bisyor',23000,'UZS',true,'10950',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2187')
 UNION ALL
-SELECT 'bsp_10948','zl_20615','bisyor',66000,'UZS',false,'10948',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20615')
+SELECT 'bsp_10948','zl_20615','bisyor',66000,'UZS',true,'10948',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20615')
 UNION ALL
-SELECT 'bsp_10947','zn_r4065','bisyor',35000,'UZS',false,'10947',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r4065')
+SELECT 'bsp_10947','zn_r4065','bisyor',35000,'UZS',true,'10947',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r4065')
 UNION ALL
-SELECT 'bsp_10943','zn_r1437','bisyor',33000,'UZS',false,'10943',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1437')
+SELECT 'bsp_10943','zn_r1437','bisyor',33000,'UZS',true,'10943',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1437')
 UNION ALL
 SELECT 'bsp_10942','zl_20898','bisyor',49000,'UZS',true,'10942',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20898')
 UNION ALL
-SELECT 'bsp_10941','zn_r3359','bisyor',31000,'UZS',false,'10941',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3359')
+SELECT 'bsp_10941','zn_r3359','bisyor',31000,'UZS',true,'10941',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3359')
 UNION ALL
 SELECT 'bsp_10939','zn_r2214','bisyor',88000,'UZS',true,'10939',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2214')
 UNION ALL
 SELECT 'bsp_10937','zl_20563','bisyor',118000,'UZS',true,'10937',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20563')
 UNION ALL
-SELECT 'bsp_10935','zn_r8052','bisyor',105000,'UZS',false,'10935',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r8052')
+SELECT 'bsp_10935','zn_r8052','bisyor',105000,'UZS',true,'10935',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r8052')
 UNION ALL
 SELECT 'bsp_10931','zl_21873','bisyor',70000,'UZS',true,'10931',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21873')
 UNION ALL
 SELECT 'bsp_10930','zl_21874','bisyor',45000,'UZS',true,'10930',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21874')
 UNION ALL
-SELECT 'bsp_10929','zn_r2202','bisyor',138000,'UZS',false,'10929',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2202')
+SELECT 'bsp_10929','zn_r2202','bisyor',138000,'UZS',true,'10929',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2202')
 UNION ALL
 SELECT 'bsp_10927','zn_r1969','bisyor',32000,'UZS',true,'10927',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1969')
 UNION ALL
@@ -6798,7 +6798,7 @@ SELECT 'bsp_10909','zl_11412','bisyor',6000,'UZS',true,'10909',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_10907','zl_22412','bisyor',9000,'UZS',true,'10907',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22412')
 UNION ALL
-SELECT 'bsp_10906','zl_21865','bisyor',15000,'UZS',false,'10906',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21865')
+SELECT 'bsp_10906','zl_21865','bisyor',15000,'UZS',true,'10906',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21865')
 UNION ALL
 SELECT 'bsp_10905','zl_15673','bisyor',18000,'UZS',true,'10905',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_15673')
 UNION ALL
@@ -6824,7 +6824,7 @@ SELECT 'bsp_10887','zl_11262','bisyor',13000,'UZS',true,'10887',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_10882','zl_11261','bisyor',20000,'UZS',true,'10882',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_11261')
 UNION ALL
-SELECT 'bsp_10881','zn_r3876','bisyor',6000,'UZS',false,'10881',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3876')
+SELECT 'bsp_10881','zn_r3876','bisyor',6000,'UZS',true,'10881',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3876')
 UNION ALL
 SELECT 'bsp_10875','zn_r6035','bisyor',27000,'UZS',true,'10875',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r6035')
 UNION ALL
@@ -6854,7 +6854,7 @@ SELECT 'bsp_10839','zl_13693','bisyor',17000,'UZS',true,'10839',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_10836','zl_13697','bisyor',20000,'UZS',true,'10836',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_13697')
 UNION ALL
-SELECT 'bsp_10835','zn_r6703','bisyor',20000,'UZS',false,'10835',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r6703')
+SELECT 'bsp_10835','zn_r6703','bisyor',20000,'UZS',true,'10835',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r6703')
 UNION ALL
 SELECT 'bsp_10834','zl_15534','bisyor',24000,'UZS',true,'10834',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_15534')
 UNION ALL
@@ -6884,7 +6884,7 @@ SELECT 'bsp_10817','zl_21724','bisyor',23000,'UZS',true,'10817',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_10816','zl_15306','bisyor',11000,'UZS',true,'10816',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_15306')
 UNION ALL
-SELECT 'bsp_10812','zn_r7860','bisyor',28000,'UZS',false,'10812',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r7860')
+SELECT 'bsp_10812','zn_r7860','bisyor',28000,'UZS',true,'10812',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r7860')
 UNION ALL
 SELECT 'bsp_10810','zl_22030','bisyor',7000,'UZS',true,'10810',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22030')
 UNION ALL
@@ -6932,7 +6932,7 @@ SELECT 'bsp_10756','zn_r4285','bisyor',4000,'UZS',true,'10756',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_10753','zl_20940','bisyor',3000,'UZS',true,'10753',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20940')
 UNION ALL
-SELECT 'bsp_10752','zl_20939','bisyor',3000,'UZS',false,'10752',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20939')
+SELECT 'bsp_10752','zl_20939','bisyor',3000,'UZS',true,'10752',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20939')
 UNION ALL
 SELECT 'bsp_10749','zl_20950','bisyor',3000,'UZS',true,'10749',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20950')
 UNION ALL
@@ -6948,7 +6948,7 @@ SELECT 'bsp_10742','zl_20942','bisyor',5000,'UZS',true,'10742',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_10737','zl_22111','bisyor',5000,'UZS',true,'10737',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22111')
 UNION ALL
-SELECT 'bsp_10735','zn_r7377','bisyor',30000,'UZS',false,'10735',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r7377')
+SELECT 'bsp_10735','zn_r7377','bisyor',30000,'UZS',true,'10735',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r7377')
 UNION ALL
 SELECT 'bsp_10733','zl_12862','bisyor',5000,'UZS',true,'10733',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_12862')
 UNION ALL
@@ -6978,7 +6978,7 @@ SELECT 'bsp_10713','zl_15884','bisyor',96000,'UZS',true,'10713',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_10712','zn_r7367','bisyor',96000,'UZS',true,'10712',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r7367')
 UNION ALL
-SELECT 'bsp_10711','zl_15886','bisyor',96000,'UZS',false,'10711',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_15886')
+SELECT 'bsp_10711','zl_15886','bisyor',96000,'UZS',true,'10711',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_15886')
 UNION ALL
 SELECT 'bsp_10707','zl_17398','bisyor',112000,'UZS',true,'10707',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_17398')
 UNION ALL
@@ -6998,7 +6998,7 @@ SELECT 'bsp_10697','zl_10278','bisyor',68000,'UZS',true,'10697',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_10696','zl_10289','bisyor',118000,'UZS',true,'10696',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_10289')
 UNION ALL
-SELECT 'bsp_10695','zl_15880','bisyor',118000,'UZS',false,'10695',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_15880')
+SELECT 'bsp_10695','zl_15880','bisyor',118000,'UZS',true,'10695',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_15880')
 UNION ALL
 SELECT 'bsp_10694','zl_15881','bisyor',118000,'UZS',true,'10694',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_15881')
 UNION ALL
@@ -7014,9 +7014,9 @@ SELECT 'bsp_10685','zn_r3273','bisyor',10000,'UZS',true,'10685',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_10681','zn_r4221','bisyor',6000,'UZS',true,'10681',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r4221')
 UNION ALL
-SELECT 'bsp_10678','zn_r6968','bisyor',26000,'UZS',false,'10678',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r6968')
+SELECT 'bsp_10678','zn_r6968','bisyor',26000,'UZS',true,'10678',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r6968')
 UNION ALL
-SELECT 'bsp_10673','zl_21979','bisyor',13000,'UZS',false,'10673',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21979')
+SELECT 'bsp_10673','zl_21979','bisyor',13000,'UZS',true,'10673',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21979')
 UNION ALL
 SELECT 'bsp_10670','zn_r3501','bisyor',19000,'UZS',true,'10670',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3501')
 UNION ALL
@@ -7072,7 +7072,7 @@ SELECT 'bsp_10599','zl_12002','bisyor',23000,'UZS',true,'10599',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_10596','zn_r4435','bisyor',26000,'UZS',true,'10596',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r4435')
 UNION ALL
-SELECT 'bsp_10594','zn_r526','bisyor',12000,'UZS',false,'10594',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r526')
+SELECT 'bsp_10594','zn_r526','bisyor',12000,'UZS',true,'10594',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r526')
 UNION ALL
 SELECT 'bsp_10592','zn_r5401','bisyor',23000,'UZS',true,'10592',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r5401')
 UNION ALL
@@ -7122,7 +7122,7 @@ SELECT 'bsp_10561','zl_18344','bisyor',125000,'UZS',true,'10561',NOW() WHERE EXI
 UNION ALL
 SELECT 'bsp_10560','zl_16936','bisyor',125000,'UZS',true,'10560',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_16936')
 UNION ALL
-SELECT 'bsp_10559','zl_10250','bisyor',125000,'UZS',false,'10559',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_10250')
+SELECT 'bsp_10559','zl_10250','bisyor',125000,'UZS',true,'10559',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_10250')
 UNION ALL
 SELECT 'bsp_10558','zl_10249','bisyor',128000,'UZS',true,'10558',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_10249')
 UNION ALL
@@ -7148,19 +7148,19 @@ SELECT 'bsp_10534','zl_13671','bisyor',26000,'UZS',true,'10534',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_10531','zl_13672','bisyor',14000,'UZS',true,'10531',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_13672')
 UNION ALL
-SELECT 'bsp_10528','zl_13307','bisyor',11000,'UZS',false,'10528',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_13307')
+SELECT 'bsp_10528','zl_13307','bisyor',11000,'UZS',true,'10528',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_13307')
 UNION ALL
 SELECT 'bsp_10526','zn_r2108','bisyor',44000,'UZS',true,'10526',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2108')
 UNION ALL
 SELECT 'bsp_10524','zn_r3965','bisyor',12000,'UZS',true,'10524',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3965')
 UNION ALL
-SELECT 'bsp_10519','zn_r2870','bisyor',32000,'UZS',false,'10519',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2870')
+SELECT 'bsp_10519','zn_r2870','bisyor',32000,'UZS',true,'10519',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2870')
 UNION ALL
 SELECT 'bsp_10515','zn_r506','bisyor',11000,'UZS',true,'10515',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r506')
 UNION ALL
 SELECT 'bsp_10510','zl_11683','bisyor',40000,'UZS',true,'10510',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_11683')
 UNION ALL
-SELECT 'bsp_10509','zn_r8026','bisyor',16000,'UZS',false,'10509',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r8026')
+SELECT 'bsp_10509','zn_r8026','bisyor',16000,'UZS',true,'10509',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r8026')
 UNION ALL
 SELECT 'bsp_10507','zn_r2530','bisyor',13000,'UZS',true,'10507',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2530')
 UNION ALL
@@ -7168,7 +7168,7 @@ SELECT 'bsp_10506','zn_r6107','bisyor',18000,'UZS',true,'10506',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_10504','zl_21356','bisyor',12000,'UZS',true,'10504',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21356')
 UNION ALL
-SELECT 'bsp_10503','zl_12835','bisyor',30000,'UZS',false,'10503',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_12835')
+SELECT 'bsp_10503','zl_12835','bisyor',30000,'UZS',true,'10503',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_12835')
 UNION ALL
 SELECT 'bsp_10501','zl_13326','bisyor',17000,'UZS',true,'10501',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_13326')
 UNION ALL
@@ -7182,7 +7182,7 @@ SELECT 'bsp_10490','zn_r4426','bisyor',11000,'UZS',true,'10490',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_10486','zl_11137','bisyor',10000,'UZS',true,'10486',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_11137')
 UNION ALL
-SELECT 'bsp_10483','zl_22058','bisyor',26000,'UZS',false,'10483',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22058')
+SELECT 'bsp_10483','zl_22058','bisyor',26000,'UZS',true,'10483',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22058')
 UNION ALL
 SELECT 'bsp_10481','zl_13318','bisyor',11000,'UZS',true,'10481',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_13318')
 UNION ALL
@@ -7196,15 +7196,15 @@ SELECT 'bsp_10472','zn_r7581','bisyor',55000,'UZS',true,'10472',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_10471','zl_11237','bisyor',7000,'UZS',true,'10471',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_11237')
 UNION ALL
-SELECT 'bsp_10470','zl_16709','bisyor',62000,'UZS',false,'10470',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_16709')
+SELECT 'bsp_10470','zl_16709','bisyor',62000,'UZS',true,'10470',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_16709')
 UNION ALL
-SELECT 'bsp_10468','zl_16708','bisyor',43000,'UZS',false,'10468',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_16708')
+SELECT 'bsp_10468','zl_16708','bisyor',43000,'UZS',true,'10468',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_16708')
 UNION ALL
-SELECT 'bsp_10466','zn_r2802','bisyor',17000,'UZS',false,'10466',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2802')
+SELECT 'bsp_10466','zn_r2802','bisyor',17000,'UZS',true,'10466',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2802')
 UNION ALL
 SELECT 'bsp_10462','zl_10914','bisyor',11000,'UZS',true,'10462',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_10914')
 UNION ALL
-SELECT 'bsp_10460','zn_r1169','bisyor',55000,'UZS',false,'10460',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1169')
+SELECT 'bsp_10460','zn_r1169','bisyor',55000,'UZS',true,'10460',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1169')
 UNION ALL
 SELECT 'bsp_10459','zl_12037','bisyor',66000,'UZS',true,'10459',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_12037')
 UNION ALL
@@ -7212,7 +7212,7 @@ SELECT 'bsp_10458','zl_10912','bisyor',10000,'UZS',true,'10458',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_10455','zl_21918','bisyor',8000,'UZS',true,'10455',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21918')
 UNION ALL
-SELECT 'bsp_10454','zn_r1679','bisyor',120000,'UZS',false,'10454',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1679')
+SELECT 'bsp_10454','zn_r1679','bisyor',120000,'UZS',true,'10454',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1679')
 UNION ALL
 SELECT 'bsp_10453','zl_21631','bisyor',6000,'UZS',true,'10453',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_21631')
 UNION ALL
@@ -7224,7 +7224,7 @@ SELECT 'bsp_10450','zl_13649','bisyor',63000,'UZS',true,'10450',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_10449','zl_20504','bisyor',45000,'UZS',true,'10449',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20504')
 UNION ALL
-SELECT 'bsp_10448','zl_13662','bisyor',132000,'UZS',false,'10448',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_13662')
+SELECT 'bsp_10448','zl_13662','bisyor',132000,'UZS',true,'10448',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_13662')
 UNION ALL
 SELECT 'bsp_10446','zl_13665','bisyor',110000,'UZS',true,'10446',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_13665')
 UNION ALL
@@ -7242,7 +7242,7 @@ SELECT 'bsp_10434','zn_r5461','bisyor',6000,'UZS',true,'10434',NOW() WHERE EXIST
 UNION ALL
 SELECT 'bsp_10433','zn_r4073','bisyor',19000,'UZS',true,'10433',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r4073')
 UNION ALL
-SELECT 'bsp_10431','zl_20565','bisyor',22000,'UZS',false,'10431',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20565')
+SELECT 'bsp_10431','zl_20565','bisyor',22000,'UZS',true,'10431',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_20565')
 UNION ALL
 SELECT 'bsp_10428','zl_11319','bisyor',10000,'UZS',true,'10428',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_11319')
 UNION ALL
@@ -7292,9 +7292,9 @@ SELECT 'bsp_10368','zn_r936','bisyor',9000,'UZS',true,'10368',NOW() WHERE EXISTS
 UNION ALL
 SELECT 'bsp_10367','zn_r3266','bisyor',12000,'UZS',true,'10367',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3266')
 UNION ALL
-SELECT 'bsp_10364','zn_r3238','bisyor',40000,'UZS',false,'10364',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3238')
+SELECT 'bsp_10364','zn_r3238','bisyor',40000,'UZS',true,'10364',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3238')
 UNION ALL
-SELECT 'bsp_10357','zn_r3651','bisyor',28000,'UZS',false,'10357',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3651')
+SELECT 'bsp_10357','zn_r3651','bisyor',28000,'UZS',true,'10357',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3651')
 UNION ALL
 SELECT 'bsp_10356','zn_r3396','bisyor',10000,'UZS',true,'10356',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3396')
 UNION ALL
@@ -7340,13 +7340,13 @@ SELECT 'bsp_10250','zl_12858','bisyor',22000,'UZS',true,'10250',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_10247','zl_17455','bisyor',21000,'UZS',true,'10247',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_17455')
 UNION ALL
-SELECT 'bsp_10245','zl_12178','bisyor',33000,'UZS',false,'10245',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_12178')
+SELECT 'bsp_10245','zl_12178','bisyor',33000,'UZS',true,'10245',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_12178')
 UNION ALL
 SELECT 'bsp_10221','zl_14009','bisyor',27000,'UZS',true,'10221',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_14009')
 UNION ALL
 SELECT 'bsp_10220','zn_r2301','bisyor',28000,'UZS',true,'10220',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r2301')
 UNION ALL
-SELECT 'bsp_10217','zl_11776','bisyor',33000,'UZS',false,'10217',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_11776')
+SELECT 'bsp_10217','zl_11776','bisyor',33000,'UZS',true,'10217',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_11776')
 UNION ALL
 SELECT 'bsp_10216','zn_r3457','bisyor',30000,'UZS',true,'10216',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r3457')
 UNION ALL
@@ -7356,15 +7356,15 @@ SELECT 'bsp_10211','zl_22571','bisyor',75000,'UZS',true,'10211',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_10210','zl_17308','bisyor',75000,'UZS',true,'10210',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_17308')
 UNION ALL
-SELECT 'bsp_10203','zn_r447','bisyor',173000,'UZS',false,'10203',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r447')
+SELECT 'bsp_10203','zn_r447','bisyor',173000,'UZS',true,'10203',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r447')
 UNION ALL
 SELECT 'bsp_10202','zl_19965','bisyor',260000,'UZS',true,'10202',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_19965')
 UNION ALL
-SELECT 'bsp_10201','zl_19967','bisyor',240000,'UZS',false,'10201',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_19967')
+SELECT 'bsp_10201','zl_19967','bisyor',240000,'UZS',true,'10201',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_19967')
 UNION ALL
 SELECT 'bsp_10197','zl_10468','bisyor',1000,'UZS',true,'10197',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_10468')
 UNION ALL
-SELECT 'bsp_10185','zn_r1547','bisyor',75000,'UZS',false,'10185',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1547')
+SELECT 'bsp_10185','zn_r1547','bisyor',75000,'UZS',true,'10185',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1547')
 UNION ALL
 SELECT 'bsp_10175','zn_r7736','bisyor',9000,'UZS',true,'10175',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r7736')
 UNION ALL
@@ -7378,11 +7378,11 @@ SELECT 'bsp_10153','zl_19963','bisyor',63000,'UZS',true,'10153',NOW() WHERE EXIS
 UNION ALL
 SELECT 'bsp_10152','zn_r7725','bisyor',110000,'UZS',true,'10152',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r7725')
 UNION ALL
-SELECT 'bsp_10151','zl_19949','bisyor',106000,'UZS',false,'10151',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_19949')
+SELECT 'bsp_10151','zl_19949','bisyor',106000,'UZS',true,'10151',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_19949')
 UNION ALL
-SELECT 'bsp_10150','zn_r1519','bisyor',75000,'UZS',false,'10150',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1519')
+SELECT 'bsp_10150','zn_r1519','bisyor',75000,'UZS',true,'10150',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zn_r1519')
 UNION ALL
-SELECT 'bsp_10140','zl_22107','bisyor',107000,'UZS',false,'10140',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22107')
+SELECT 'bsp_10140','zl_22107','bisyor',107000,'UZS',true,'10140',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_22107')
 UNION ALL
 SELECT 'bsp_10139','zl_15602','bisyor',8000,'UZS',true,'10139',NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = 'zl_15602')
 UNION ALL
