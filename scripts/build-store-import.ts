@@ -21,7 +21,11 @@
  * a section guessed from its name; fix it in the admin panel later.
  *
  * store.json: { id, name, brand, address, regionId, workingHoursStart,
- *               workingHoursEnd, lat, lng, idPrefix, featured: string[] }
+ *               workingHoursEnd, lat, lng, idPrefix, featured: string[],
+ *               ignoreStock?: boolean }
+ * ignoreStock: the store doesn't record goods received, so its stock column
+ * is mostly 0 even for goods on the shelf — every priced product is shown as
+ * in stock.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { buildSearchKey, guessProductCategory, type ProductCategoryId } from '../packages/shared/src/index.js';
@@ -56,6 +60,7 @@ interface StoreConfig {
   lng: number | null;
   idPrefix: string;
   featured: string[];
+  ignoreStock?: boolean;
 }
 
 /** The sorted file's detailed categories → the app's 8 sections. */
@@ -158,7 +163,7 @@ for (const r of byName.values()) {
     // Only an exact 0 (or an empty cell) means "none left". Negative stock is
     // a till bookkeeping artefact (sold more than was recorded as received),
     // so the item is on the shelf.
-    const inStock = r.stock != null && r.stock !== 0;
+    const inStock = store.ignoreStock || (r.stock != null && r.stock !== 0);
     prices.push(`(${q(`${store.idPrefix}p_${r.code}`)},${q(id)},${q(store.id)},${Math.round(r.price)},'UZS',${inStock},${q(r.code)},NOW())`);
   }
 }
@@ -168,7 +173,7 @@ for (const r of byName.values()) {
 const linkedPrices: string[] = [];
 for (const r of linked) {
   if (!r.price) continue;
-  const inStock = r.stock != null && r.stock !== 0;
+  const inStock = store.ignoreStock || (r.stock != null && r.stock !== 0);
   linkedPrices.push(
     `SELECT ${q(`${store.idPrefix}p_${r.code}`)},${q(r.linkTo!)},${q(store.id)},${Math.round(r.price)},'UZS',${inStock},${q(r.code)},NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = ${q(r.linkTo!)})`,
   );
