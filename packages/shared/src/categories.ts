@@ -1,3 +1,4 @@
+import { classifyProduct } from './importRules.js';
 export type ProductCategoryId =
   | 'MEVA_SABZAVOT'
   | 'SUT_TUXUM'
@@ -79,6 +80,8 @@ function normalize(text: string): string {
  * override the result; this is only the default.
  */
 export function guessProductCategory(name: string): ProductCategoryId {
+  const c = classifyProduct(name);
+  if (c?.section) return c.section;
   const n = normalize(name);
   for (const rule of RULES) {
     if (rule.keywords.some((k) => n.includes(normalize(k)))) return rule.category;

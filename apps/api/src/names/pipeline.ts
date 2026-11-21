@@ -1,7 +1,10 @@
 import { Prisma, type Product } from '@prisma/client';
 import {
   NAMES_VERSION,
+  BUILTIN_BRANDS,
   buildProductNameForms,
+  cleanProductName,
+  toUzbekLatin,
   buildSearchKey,
   compileDictionary,
   translateProductName,
@@ -63,6 +66,8 @@ export type NameFields = Pick<
 export interface NameContext {
   exceptions: ExceptionList;
   dict: CompiledDictionary;
+  /** Built-in brands plus the owner's, for tidying brand spellings. */
+  brands: BrandEntry[];
 }
 
 /** Search key from every name a product has. The Latin name comes first: it is the product's "own" name. */
@@ -112,15 +117,25 @@ export async function loadNameContext(): Promise<NameContext> {
     disabledBrands: brands.filter((b) => b.status === 'rejected').map((b) => b.latin),
     exceptions,
   });
-  return { exceptions, dict };
+  return { exceptions, dict, brands: [...BUILTIN_BRANDS, ...ownerBrands] };
 }
 
 /** All name columns for one product. Approving a product in the admin panel locks it, so approvals survive rebuilds. */
 export function computeNameFields(p: NameSource, ctx: NameContext): NameFields {
-  const forms = buildProductNameForms(p.name, ctx.exceptions);
-  const tr = translateProductName(p.name, ctx.dict);
+  // Store names are tidied first (extra prefixes, ALL CAPS, glued units,
+  // common misspellings, brand spellings); the store's text stays in nameOriginal.
+  const name = cleanProductName(p.name, ctx.brands);
+  const forms = buildProductNameForms(name, ctx.exceptions);
+  const tr = translateProductName(name, ctx.dict);
 
-  const nameLatin = p.nameLocked && p.nameLatin ? p.nameLatin : tr.uzLatin ?? forms.nameLatin;
+  // When the dictionary can't translate the whole name, the letter-by-letter
+  // form still gets the brand's own Latin spelling ("Хаггис" → Huggies, not Xaggis).
+  let fallbackLatin = forms.nameLatin;
+  if (tr.brand) {
+    const auto = toUzbekLatin(tr.brand.cyrillic, ctx.exceptions);
+    if (auto && auto !== tr.brand.latin) fallbackLatin = fallbackLatin.split(auto).join(tr.brand.latin);
+  }
+  const nameLatin = p.nameLocked && p.nameLatin ? p.nameLatin : tr.uzLatin ?? fallbackLatin;
   const nameCyrillic = p.nameLocked && p.nameCyrillic ? p.nameCyrillic : tr.uzCyrillic ?? forms.nameCyrillic;
   // A dictionary translation replaces an earlier automatic one; when the dictionary can't
   // make one yet, whatever was there (e.g. an AI translation) stays.
