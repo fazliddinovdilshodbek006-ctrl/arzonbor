@@ -56,6 +56,9 @@ model Store {
   // No POS polling is implemented yet — see src/pricing/priceSource.ts.
   priceSource        PriceSourceKind @default(MANUAL)
   posIp              String?
+  // Which columns of this store's product file hold the name, code, price,
+  // stock and unit (JSON, set once on the admin "Fayl yuklash" page).
+  importColumns      String?
   prices             Price[]
   createdAt          DateTime        @default(now())
 }
@@ -197,4 +200,24 @@ model CartItem {
   createdAt DateTime @default(now())
 
   @@unique([userId, productId])
+}
+
+/// One product folded into another because both were the same thing listed by
+/// two stores ("Pepsi 1,5 л" / "PEPSI 1.5L"). Keeps the removed product and
+/// which prices moved, so the admin can split them apart again.
+model ProductMerge {
+  id        String   @id @default(cuid())
+  fromId    String
+  intoId    String
+  fromName  String
+  intoName  String
+  /// equal / description / detail — how sure the match was (see packages/shared importRules.ts).
+  reason    String
+  /// The removed product row as JSON.
+  product   String
+  /// Comma-separated ids of the prices that moved.
+  priceIds  String
+  createdAt DateTime @default(now())
+
+  @@index([intoId])
 }

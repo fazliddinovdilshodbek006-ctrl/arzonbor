@@ -120,3 +120,68 @@ export interface DashboardStatsDto {
   weeklyPriceUpdates: number[];
   recentActivity: { text: string; minutesAgo: number }[];
 }
+
+// ── Store file import (admin "Fayl yuklash") ──
+
+/** One row of a store's product file, after the admin picked the columns. */
+export interface ImportRowDto {
+  code: string | null;
+  name: string;
+  price: number | null;
+  stock?: number | null;
+  /** The file's unit text ("Кг", "Штука", "kg"). */
+  unit?: string | null;
+  barcode?: string | null;
+}
+
+export interface ImportOptionsDto {
+  /** Add rows whose name doesn't say what the product is (default: no — they wait for the store). */
+  includeUnknown?: boolean;
+  /** Apply price changes bigger than 50% (default: no — likely a typo in the file). */
+  applySuspicious?: boolean;
+  /** Mark this store's products that are missing from the file as "rastada yo'q" (default: yes). */
+  markMissing?: boolean;
+}
+
+export interface ImportLineDto {
+  code: string | null;
+  name: string;
+  price: number | null;
+  /** Detailed category ("Shirinliklar", "O'yinchoqlar"). */
+  label?: string;
+  /** The catalogue product it updates or joins. */
+  productId?: string;
+  productName?: string;
+  oldPrice?: number;
+  /** Another store's price for the same product. */
+  otherPrice?: number;
+}
+
+export interface ImportPlanDto {
+  storeId: string;
+  rows: number;
+  /** Price changed for a product this store already has. */
+  updated: ImportLineDto[];
+  unchanged: number;
+  /** Price changes over 50% — held back unless applySuspicious. */
+  suspicious: ImportLineDto[];
+  /** New for this store, already in the catalogue from another store: compared on one card. */
+  linked: ImportLineDto[];
+  /** New products. */
+  created: ImportLineDto[];
+  /** Not groceries (toys, electronics, stationery, dishes): left out. */
+  excluded: ImportLineDto[];
+  /** The name doesn't say what it is: left out unless includeUnknown. */
+  unknown: ImportLineDto[];
+  /** This store's products missing from the file. */
+  missing: ImportLineDto[];
+  /** Rows without a price, or repeated codes. */
+  skipped: number;
+}
+
+export interface ImportResultDto {
+  updated: number;
+  linked: number;
+  created: number;
+  markedMissing: number;
+}

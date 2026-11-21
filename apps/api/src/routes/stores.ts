@@ -23,7 +23,7 @@ export async function registerStoreRoutes(app: FastifyInstance) {
       status: s.status,
       lat: s.lat,
       lng: s.lng,
-      ...(admin ? { priceSource: s.priceSource, posIp: s.posIp } : {}),
+      ...(admin ? { priceSource: s.priceSource, posIp: s.posIp, importColumns: s.importColumns } : {}),
     }));
   });
 

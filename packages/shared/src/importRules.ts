@@ -141,8 +141,11 @@ let brandIndex: Map<string, BrandForm> | null = null;
 let spellIndex: Map<string, [string, string]> | null = null;
 
 /** Brand spellings (importKey of each spelling → brand), built-in brand list included. */
+const brandIndexCache = new WeakMap<object, Map<string, BrandForm>>();
 function getBrandIndex(extra: Array<{ latin: string; cyrillic?: string; aliases?: string[] }> = []): Map<string, BrandForm> {
   if (!extra.length && brandIndex) return brandIndex;
+  const cached = extra.length ? brandIndexCache.get(extra) : undefined;
+  if (cached) return cached;
   const idx = new Map<string, BrandForm>();
   const add = (form: string, b: BrandForm) => {
     const k = importKey(form);
@@ -161,6 +164,7 @@ function getBrandIndex(extra: Array<{ latin: string; cyrillic?: string; aliases?
     (e.aliases ?? []).forEach((f) => add(f, b));
   }
   if (!extra.length) brandIndex = idx;
+  else brandIndexCache.set(extra, idx);
   return idx;
 }
 
@@ -345,6 +349,8 @@ export type MatchVerdict = 'same' | 'different' | 'price_differs';
 export interface MatchResult {
   productId: string;
   verdict: MatchVerdict;
+  /** Why "same": names equal after folding, only packaging/description words differ, or one name adds detail. */
+  reason?: 'equal' | 'description' | 'detail';
   /** Words only one of the two names has. */
   diff: string[];
   score: number;
@@ -387,7 +393,7 @@ export class MatchIndex {
   }
 
   /** `names`: the cleaned name and the store's original text; both are tried. */
-  find(names: string[], price?: number | null): MatchResult | null {
+  find(names: string[], price?: number | null, skip?: (productId: string) => boolean): MatchResult | null {
     let best: { rank: [number, number]; res: MatchResult } | null = null;
     for (const name of names) {
       const key = importKey(name);
@@ -398,7 +404,7 @@ export class MatchIndex {
       const cand = new Set<number>();
       for (const w of set) {
         for (const k of w.length >= 4 ? [w, `~${w.slice(0, 3)}`] : [w]) {
-          for (const i of this.byWord.get(k) ?? []) if (this.items[i].nums === nums) cand.add(i);
+          for (const i of this.byWord.get(k) ?? []) if (this.items[i].nums === nums && !skip?.(this.items[i].id)) cand.add(i);
         }
       }
       const scored = [...cand]
@@ -427,15 +433,18 @@ export class MatchIndex {
         const onlyDescription = diff.every((d) => DESCRIPTION.has(d));
         const sideDescription = (s: Set<string>) => [...s].every((d) => DESCRIPTION.has(d));
         let verdict: MatchVerdict;
+        let reason: MatchResult['reason'];
+        const extra = [...onlyA, ...onlyB].filter((d) => !DESCRIPTION.has(d));
         if (risky) verdict = 'different';
-        else if (!diff.length) verdict = pc40 === false ? 'price_differs' : 'same';
-        else if (onlyDescription) verdict = pc20 === false ? 'price_differs' : 'same';
+        else if (!diff.length) [verdict, reason] = pc40 === false ? ['price_differs', undefined] : ['same', 'equal'];
+        else if (onlyDescription) [verdict, reason] = pc20 === false ? ['price_differs', undefined] : ['same', 'description'];
         else if (onlyA.size && onlyB.size && !(sideDescription(onlyA) || sideDescription(onlyB))) verdict = 'different';
-        else if (common.length >= 2 && pc20) verdict = 'same';
+        // one name only adds detail: the extra words must be fewer than the shared ones, and the price close
+        else if (common.length >= 2 && extra.length < common.length && closePrice(price, item.prices, 0.15)) [verdict, reason] = ['same', 'detail'];
         else verdict = 'different';
         const rank: [number, number] = [verdict === 'same' ? 1 : 0, sr2 + sr];
         if (!best || rank[0] > best.rank[0] || (rank[0] === best.rank[0] && rank[1] > best.rank[1])) {
-          best = { rank, res: { productId: item.id, verdict, diff, score: Math.round(Math.max(sr, sr2)) } };
+          best = { rank, res: { productId: item.id, verdict, reason, diff, score: Math.round(Math.max(sr, sr2)) } };
         }
       }
     }

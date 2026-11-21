@@ -2,10 +2,16 @@
   "installCommand": "npm install",
   "buildCommand": "node scripts/vercel-build.mjs",
   "outputDirectory": "public",
-  "rewrites": [{ "source": "/(.*)", "destination": "/api" }],
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/api"
+    }
+  ],
   "functions": {
     "api/index.ts": {
-      "includeFiles": "node_modules/.prisma/client/**"
+      "includeFiles": "node_modules/.prisma/client/**",
+      "maxDuration": 60
     }
   }
 }
