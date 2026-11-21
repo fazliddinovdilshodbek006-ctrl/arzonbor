@@ -13,11 +13,18 @@
  * Usage:
  *   npx tsx scripts/build-store-import.ts <products.json> <store.json> <out/migration.sql>
  *
+ * A second branch of a chain shares many products with the first. Rows with
+ * "linkTo": "<existing product id>" add only this store's price to that
+ * product, so the app compares the two stores on one card. Rows with
+ * "skip": true (another row of the same product) are left out. A row whose
+ * category is "Aniqlanmagan …" (the store still has to say what it is) gets
+ * a section guessed from its name; fix it in the admin panel later.
+ *
  * store.json: { id, name, brand, address, regionId, workingHoursStart,
  *               workingHoursEnd, lat, lng, idPrefix, featured: string[] }
  */
 import { readFileSync, writeFileSync } from 'node:fs';
-import { buildSearchKey, type ProductCategoryId } from '../packages/shared/src/index.js';
+import { buildSearchKey, guessProductCategory, type ProductCategoryId } from '../packages/shared/src/index.js';
 
 interface Row {
   category: string;
@@ -33,6 +40,8 @@ interface Row {
   typeEn: string | null;
   nameCyr: string | null;
   keywords: string | null;
+  linkTo?: string;
+  skip?: boolean;
 }
 
 interface StoreConfig {
@@ -104,7 +113,13 @@ const store = JSON.parse(readFileSync(storePath, 'utf8')) as StoreConfig;
 // that is in stock with a price (largest stock wins).
 const score = (r: Row) => (r.price ? 1e9 : 0) + (r.stock ?? 0);
 const byName = new Map<string, Row>();
+const linked: Row[] = [];
 for (const r of rows) {
+  if (r.skip) continue;
+  if (r.linkTo) {
+    linked.push(r);
+    continue;
+  }
   const key = r.name.trim().toLowerCase();
   const prev = byName.get(key);
   if (!prev || score(r) > score(prev)) byName.set(key, r);
@@ -127,7 +142,7 @@ const products: string[] = [];
 const prices: string[] = [];
 let featuredCount = 0;
 for (const r of byName.values()) {
-  const category = CATEGORY_MAP[r.category];
+  const category = r.category.startsWith('Aniqlanmagan') ? guessProductCategory(r.name) : CATEGORY_MAP[r.category];
   if (!category) unknown.add(r.category);
   const id = `${store.idPrefix}_${r.code}`;
   const extraWords = [r.nameCyr, r.typeUz, r.typeUzCyr, r.typeRu, r.typeEn, r.keywords, r.original].filter(Boolean).join(' ').split(/\s+/);
@@ -148,6 +163,17 @@ for (const r of byName.values()) {
   }
 }
 
+// Same product already in the catalogue (first branch): price only. Guarded so
+// a product deleted meanwhile is skipped instead of failing the migration.
+const linkedPrices: string[] = [];
+for (const r of linked) {
+  if (!r.price) continue;
+  const inStock = r.stock != null && r.stock !== 0;
+  linkedPrices.push(
+    `SELECT ${q(`${store.idPrefix}p_${r.code}`)},${q(r.linkTo!)},${q(store.id)},${Math.round(r.price)},'UZS',${inStock},${q(r.code)},NOW() WHERE EXISTS (SELECT 1 FROM "Product" WHERE "id" = ${q(r.linkTo!)})`,
+  );
+}
+
 if (unknown.size) throw new Error(`Unmapped categories: ${[...unknown].join(', ')}`);
 
 const chunk = <T,>(list: T[], n: number) => Array.from({ length: Math.ceil(list.length / n) }, (_, i) => list.slice(i * n, i * n + n));
@@ -160,5 +186,10 @@ for (const part of chunk(prices, 500)) {
   lines.push(part.join(',\n') + ';', '');
 }
 
+for (const part of chunk(linkedPrices, 500)) {
+  lines.push(`INSERT INTO "Price" ("id","productId","storeId","amount","currency","inStock","externalCode","updatedAt")`);
+  lines.push(part.join('\nUNION ALL\n') + '\nON CONFLICT ("productId","storeId") DO NOTHING;', '');
+}
+
 writeFileSync(outPath, lines.join('\n'));
-console.log(`${byName.size} products, ${prices.length} prices, ${featuredCount}/${store.featured.length} featured matched`);
+console.log(`${byName.size} products, ${prices.length} prices, ${linkedPrices.length} prices on existing products, ${featuredCount}/${store.featured.length} featured matched`);
