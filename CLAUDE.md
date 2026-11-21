@@ -90,6 +90,10 @@ Both apps' UI text is in Uzbek (Latin script) — match that when adding user-fa
   `main` and is no longer the PR target.)
 - `main` is the production branch for all three Vercel projects
   (`arzonbor-api`, `arzonbor-miniapp`, `arzonbor-admin`).
+  `arzonbor-api` builds from the repo root (root `vercel.json`);
+  `arzonbor-miniapp` / `arzonbor-admin` must have Root Directory set to
+  `apps/miniapp` / `apps/admin` so they use their own `vercel.json` — if they
+  build from the root they pick up the API config and serve a bare "ok" page.
 - NEVER run `git push --force` or rewrite history on any shared branch.
 - If a migration (`prisma migrate dev`) is involved, commit the generated
   migration files together with the schema change in the same commit.
