@@ -221,3 +221,32 @@ model ProductMerge {
 
   @@index([intoId])
 }
+
+/// A store owner who sees their own stores in the partner panel (/hamkor).
+model Partner {
+  id           String   @id @default(cuid())
+  login        String   @unique
+  name         String
+  /// scrypt$<salt>$<hash>
+  passwordHash String
+  storeIds     String[]
+  createdAt    DateTime @default(now())
+}
+
+/// The owner's answer about one product in the partner panel.
+model PartnerNote {
+  id        String   @id @default(cuid())
+  partnerId String
+  /// pair / price / unclear / manual
+  problem   String
+  productId String
+  /// same / different / ok / wrong / comment
+  answer    String
+  otherId   String?
+  text      String?
+  /// Set when "same" merged the two products (undo from admin → Birlashtirishlar).
+  mergeId   String?
+  createdAt DateTime @default(now())
+
+  @@index([partnerId, productId])
+}

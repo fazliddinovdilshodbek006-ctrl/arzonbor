@@ -3,7 +3,8 @@ import { env } from '../env.js';
 
 export type JwtPayload =
   | { kind: 'user'; userId: string }
-  | { kind: 'admin'; email: string };
+  | { kind: 'admin'; email: string }
+  | { kind: 'partner'; partnerId: string };
 
 export function signToken(payload: JwtPayload): string {
   return jwt.sign(payload, env.jwtSecret, { expiresIn: '30d' });

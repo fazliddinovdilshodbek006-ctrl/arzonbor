@@ -10,6 +10,7 @@ import { NameReview } from './pages/NameReview.js';
 import { Dictionary } from './pages/Dictionary.js';
 import { Import } from './pages/Import.js';
 import { Merges } from './pages/Merges.js';
+import { PartnerPanel } from './partner/PartnerPanel.js';
 
 function ProtectedLayout({ children }: { children: React.ReactNode }) {
   const { isAuthenticated } = useAdminAuth();
@@ -26,6 +27,7 @@ function AppRoutes() {
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
+      <Route path="/hamkor" element={<PartnerPanel />} />
       <Route path="/" element={<ProtectedLayout><Dashboard /></ProtectedLayout>} />
       <Route path="/stores" element={<ProtectedLayout><Stores /></ProtectedLayout>} />
       <Route path="/catalog" element={<ProtectedLayout><Catalog /></ProtectedLayout>} />

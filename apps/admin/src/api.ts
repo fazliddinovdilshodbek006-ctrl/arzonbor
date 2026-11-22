@@ -67,7 +67,7 @@ export interface MergeDto {
   fromName: string;
   intoName: string;
   intoId: string;
-  reason: 'equal' | 'description' | 'detail';
+  reason: 'equal' | 'description' | 'detail' | 'partner';
   createdAt: string;
 }
 
