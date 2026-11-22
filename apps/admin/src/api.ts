@@ -33,6 +33,16 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return res.json() as Promise<T>;
 }
 
+export interface AdminProductRow extends ProductWithFromPriceDto {
+  prices: { storeId: string; amount: number; inStock: boolean }[];
+}
+
+export interface AdminProductPage {
+  total: number;
+  missingTranslations: number;
+  items: AdminProductRow[];
+}
+
 export interface AdminStoreDto {
   id: string;
   name: string;
@@ -147,7 +157,14 @@ export const api = {
   updateStore: (id: string, patch: Partial<{ lat: number | null; lng: number | null; phone: string | null }>) =>
     request<AdminStoreDto>(`/stores/${id}`, { method: 'PATCH', body: JSON.stringify(patch) }),
   getRegions: () => request<{ id: string; name: string; children: { id: string; name: string }[] }[]>('/regions'),
-  getProducts: () => request<ProductWithFromPriceDto[]>('/products'),
+  getProductPage: (params: { q?: string; category?: string; storeId?: string; missing?: boolean; skip?: number; take?: number }) => {
+    const qs = new URLSearchParams(
+      Object.entries(params)
+        .filter(([, v]) => v !== undefined && v !== '' && v !== false)
+        .map(([k, v]) => [k, v === true ? '1' : String(v)]),
+    );
+    return request<AdminProductPage>(`/products/admin-list?${qs}`);
+  },
   addProduct: (product: { name: string; unit: string; imageUrl?: string; isApproximate?: boolean; category?: ProductCategoryId }) =>
     request<ProductWithFromPriceDto>('/products', { method: 'POST', body: JSON.stringify(product) }),
   updateProductCategory: (id: string, category: ProductCategoryId) =>
