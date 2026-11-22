@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 
 // packages/shared's "main"/"types" point at TypeScript source so tsx/Vite
@@ -13,6 +13,22 @@ sharedPkg.types = './dist/index.d.ts';
 writeFileSync(sharedPkgPath, JSON.stringify(sharedPkg, null, 2) + '\n');
 
 const run = (cmd) => execSync(cmd, { stdio: 'inherit' });
+
+// The Mini App and admin Vercel projects should build from their own folders
+// (Root Directory apps/miniapp / apps/admin, with their own vercel.json). If
+// one of them is ever built from the repo root instead, it lands here — build
+// that app instead of the API, and never run database migrations from it.
+// Without this the site served a bare "ok" page (Nov 2026 outage).
+const host = `${process.env.VERCEL_PROJECT_PRODUCTION_URL ?? ''} ${process.env.VERCEL_URL ?? ''}`;
+const frontend = /\barzonbor-miniapp\b/.test(host) ? 'miniapp' : /\barzonbor-admin\b/.test(host) ? 'admin' : null;
+if (frontend) {
+  console.log(`Building apps/${frontend} (this is the ${frontend} project, not the API).`);
+  run('npm run build -w packages/shared');
+  run(`npm run build -w apps/${frontend}`);
+  rmSync('public', { recursive: true, force: true });
+  cpSync(`apps/${frontend}/dist`, 'public', { recursive: true });
+  process.exit(0);
+}
 
 run('npm run build -w packages/shared');
 run('npx prisma generate --schema apps/api/prisma/schema.prisma');
