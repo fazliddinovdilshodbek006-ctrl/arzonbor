@@ -5,6 +5,7 @@ const REASON: Record<MergeDto['reason'], string> = {
   equal: 'Nomi bir xil',
   description: "Faqat qadoq/ta'rif so'zi farqli",
   detail: "Bittasida qo'shimcha so'z bor",
+  partner: "Do'kon egasi tasdiqlagan (hamkor paneli)",
 };
 
 /**
