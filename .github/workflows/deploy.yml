@@ -7,9 +7,10 @@
 #                            (optional: without it only the mini app is published)
 name: Deploy
 
+# Turned off for this branch: main is the production branch and Vercel
+# publishes it on every merge. Deploying this branch overwrote main's code.
 on:
-  push:
-    branches: [feat/telegram-bot]
+  workflow_dispatch:
 
 concurrency:
   group: deploy
