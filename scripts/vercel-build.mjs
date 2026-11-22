@@ -38,10 +38,41 @@ function migrationDatabaseUrl() {
   }
 }
 
-execSync('npx prisma migrate deploy --schema apps/api/prisma/schema.prisma', {
-  stdio: 'inherit',
-  env: { ...process.env, DATABASE_URL: migrationDatabaseUrl() },
-});
+const migrateEnv = { ...process.env, DATABASE_URL: migrationDatabaseUrl() };
+const prisma = (args) => execSync(`npx prisma ${args} --schema apps/api/prisma/schema.prisma`, { encoding: 'utf8', env: migrateEnv, stdio: 'pipe' });
+
+// Preview builds (one per pull request) share the production database, so
+// running migrations there wrote unmerged changes into production. Only the
+// production build changes the database.
+if (process.env.VERCEL_ENV === 'preview') {
+  console.log('Preview build — database migrations skipped.');
+} else {
+  // Migrations that a preview build half-applied before the rule above existed.
+  // Each is written to be safe to run again, so a failed record is rolled back
+  // and the migration retried. (Never add a migration here that isn't.)
+  const SAFE_TO_RETRY = [
+    '20261122050000_store_import_columns',
+    '20261122050050_bisyor_stock_unreliable',
+    '20261122050100_product_merge',
+    '20261122050200_merge_store_duplicates',
+  ];
+  for (let attempt = 0; ; attempt++) {
+    try {
+      process.stdout.write(prisma('migrate deploy'));
+      break;
+    } catch (err) {
+      const out = `${err.stdout ?? ''}${err.stderr ?? ''}`;
+      process.stdout.write(out);
+      const failed = out.match(/The `([^`]+)` migration started at .* failed/)?.[1];
+      if (attempt < SAFE_TO_RETRY.length && failed && SAFE_TO_RETRY.includes(failed)) {
+        console.log(`Rolling back the failed record of ${failed} and retrying.`);
+        process.stdout.write(prisma(`migrate resolve --rolled-back ${failed}`));
+        continue;
+      }
+      throw err;
+    }
+  }
+}
 
 mkdirSync('public', { recursive: true });
 writeFileSync('public/index.html', 'ok\n');
