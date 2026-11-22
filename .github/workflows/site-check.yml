@@ -1,0 +1,22 @@
+name: Site check
+
+# Every 30 minutes (and by hand), open the live Mini App, admin and API and
+# make sure they show the real app. If one is down or shows the bare "ok"
+# page, this check fails and GitHub emails the repo owner.
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mini App
+        run: curl -fsS https://arzonbor-miniapp.vercel.app/ | grep -q 'id="root"'
+      - name: Mini App product photo
+        run: curl -fsS -o /dev/null https://arzonbor-miniapp.vercel.app/products/zl_22121.webp
+      - name: Admin
+        run: curl -fsS https://arzonbor-admin.vercel.app/ | grep -q 'id="root"'
+      - name: API
+        run: curl -fsS https://arzonbor-api.vercel.app/health | grep -q '"ok":true'
