@@ -18,5 +18,9 @@ jobs:
         run: curl -fsS -o /dev/null https://arzonbor-miniapp.vercel.app/products/zl_22121.webp
       - name: Admin
         run: curl -fsS https://arzonbor-admin.vercel.app/ | grep -q 'id="root"'
+      - name: Admin inner pages (catalog, partner panel)
+        run: |
+          curl -fsS https://arzonbor-admin.vercel.app/catalog | grep -q 'id="root"'
+          curl -fsS https://arzonbor-admin.vercel.app/hamkor | grep -q 'id="root"'
       - name: API
         run: curl -fsS https://arzonbor-api.vercel.app/health | grep -q '"ok":true'
