@@ -114,3 +114,9 @@ Ko'rib chiqish sahifasi (artifakt): https://claude.ai/artifact/R3eBpnpfjKWZJjAfT
 
 ## 2026-11-20
 - +186 karta (versiya 1795151894-e887): Maishiy 58, Yorma-don 79, Shirinlik 49. Tasdiqlangan 32 tuzatish hali PR'da emas (foydalanuvchi aytganda PR).
+
+## 2026-11-22: Zelen Neoclassic (zn_*, 5220 ta yangi)
+- q13.py: barcha zn uchun qidiruv, O'zbek onlayn do'konlari (.uz, Yandex Eda, Wolt) chiqarib tashlangan (yimg_strict.py).
+- top1.py -> varaqlar, proct.py -> kesish, finchunk.py. Kartalar chata3.js oxiriga (chata.js 11MB bo'lib ketgan).
+- 1-partiya: 134 karta (versiya 1795365539-275c).
+- OCHIQ SAVOL: avvalgi ~94 rasm O'zbek do'konlaridan (audit_shop.json, work papkasida) — foydalanuvchi javobi kutilmoqda.
