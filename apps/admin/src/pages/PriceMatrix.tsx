@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Upload } from 'lucide-react';
-import type { ProductWithFromPriceDto } from '@arzonbor/shared';
 import { api, type AdminStoreDto } from '../api.js';
+import { ProductFilterBar, ProductPagerNav, useProductPage } from '../components/ProductPager.js';
 
 type MatrixKey = `${string}:${string}`;
 
@@ -10,27 +10,32 @@ function key(productId: string, storeId: string): MatrixKey {
 }
 
 export function PriceMatrix() {
-  const [products, setProducts] = useState<ProductWithFromPriceDto[]>([]);
   const [stores, setStores] = useState<AdminStoreDto[]>([]);
+  const page = useProductPage(stores);
+  const products = page.items;
   const [matrix, setMatrix] = useState<Record<string, number | undefined>>({});
   const [dirty, setDirty] = useState<Set<string>>(new Set());
   const [saving, setSaving] = useState(false);
+  const [notice, setNotice] = useState('');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    Promise.all([api.getProducts(), api.getStores()]).then(async ([productList, storeList]) => {
-      setProducts(productList);
-      setStores(storeList);
-      const entries = await Promise.all(
-        productList.map(async (p) => [p.id, await api.getProductPrices(p.id)] as const),
-      );
-      const next: Record<string, number | undefined> = {};
-      for (const [productId, prices] of entries) {
-        for (const price of prices) next[key(productId, price.storeId)] = price.amount;
-      }
-      setMatrix(next);
-    });
+    api.getStores().then(setStores).catch(() => setStores([]));
   }, []);
+
+  // Prices come with each page; unsaved edits on other pages are kept.
+  useEffect(() => {
+    setMatrix((prev) => {
+      const next = { ...prev };
+      for (const p of products) {
+        for (const price of p.prices) {
+          const k = key(p.id, price.storeId);
+          if (!dirty.has(k)) next[k] = price.amount;
+        }
+      }
+      return next;
+    });
+  }, [products]);
 
   const cheapestByProduct: Record<string, number> = {};
   for (const p of products) {
@@ -68,9 +73,16 @@ export function PriceMatrix() {
         const [productId, storeId, amount] = line.split(',').map((s) => s.trim());
         return { productId, storeId, amount: Number(amount) };
       })
-      .filter((e) => e.productId && e.storeId && !Number.isNaN(e.amount) && products.some((p) => p.id === e.productId));
+      .filter((e) => e.productId && e.storeId && !Number.isNaN(e.amount));
     if (entries.length === 0) return;
-    await api.putPriceMatrix(entries);
+    setNotice('');
+    try {
+      await api.putPriceMatrix(entries);
+      setNotice(`${entries.length} ta narx yuklandi.`);
+    } catch (e) {
+      setNotice(`Yuklab bo'lmadi: ${e instanceof Error ? e.message : 'xato'} (fayldagi ID'larni tekshiring)`);
+      return;
+    }
     setMatrix((prev) => {
       const next = { ...prev };
       for (const e of entries) next[key(e.productId, e.storeId)] = e.amount;
@@ -107,7 +119,21 @@ export function PriceMatrix() {
         oling.
       </div>
 
-      <div className="card" style={{ padding: '6px 18px', overflow: 'auto' }}>
+      {notice && (
+        <div className="card" style={{ padding: 14, fontSize: 13, fontWeight: 700 }}>
+          {notice}
+        </div>
+      )}
+
+      <ProductFilterBar page={page} />
+
+      {page.error && (
+        <div className="card" style={{ padding: 14, fontSize: 13, fontWeight: 700, color: '#C0392B' }}>
+          Mahsulotlarni yuklab bo'lmadi: {page.error}
+        </div>
+      )}
+
+      <div className="card" style={{ padding: '6px 18px', overflow: 'auto', opacity: page.loading ? 0.6 : 1 }}>
         <table>
           <thead>
             <tr>
@@ -147,6 +173,7 @@ export function PriceMatrix() {
             ))}
           </tbody>
         </table>
+        <ProductPagerNav page={page} />
       </div>
     </div>
   );

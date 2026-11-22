@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { PRODUCT_CATEGORIES, productCategoryLabel, type ProductCategoryId, type ProductWithFromPriceDto } from '@arzonbor/shared';
-import { api } from '../api.js';
+import { PRODUCT_CATEGORIES, productCategoryLabel, type ProductCategoryId } from '@arzonbor/shared';
+import { api, type AdminStoreDto } from '../api.js';
+import { ProductFilterBar, ProductPagerNav, useProductPage } from '../components/ProductPager.js';
 
 /**
  * README marks Katalog as "not yet designed as a full screen" — only
@@ -34,18 +35,18 @@ function TranslationInput({
 }
 
 export function Catalog() {
-  const [products, setProducts] = useState<ProductWithFromPriceDto[]>([]);
+  const [stores, setStores] = useState<AdminStoreDto[]>([]);
+  const page = useProductPage(stores);
+  const { items: products, setItems: setProducts, total, missingTranslations, loading, error } = page;
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState({ name: '', unit: '', imageUrl: '', isApproximate: false, category: '' as ProductCategoryId | '' });
   const [backfilling, setBackfilling] = useState(false);
   const [backfillResult, setBackfillResult] = useState<{ total: number; translated: number; failed: number } | null>(null);
-  const missingTranslations = products.filter((p) => !p.nameRu || !p.nameEn).length;
+  const load = page.reload;
 
-  const load = () => {
-    api.getProducts().then(setProducts).catch(() => setProducts([]));
-  };
-
-  useEffect(load, []);
+  useEffect(() => {
+    api.getStores().then(setStores).catch(() => setStores([]));
+  }, []);
 
   const handleAdd = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -84,7 +85,7 @@ export function Catalog() {
     <div className="main-content">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <h1 style={{ fontSize: 20, fontWeight: 900, margin: 0 }}>
-          Katalog <span style={{ color: 'var(--color-muted)', fontWeight: 700, fontSize: 14 }}>· {products.length} ta</span>
+          Katalog <span style={{ color: 'var(--color-muted)', fontWeight: 700, fontSize: 14 }}>· {total.toLocaleString('uz-UZ')} ta</span>
         </h1>
         <div style={{ display: 'flex', gap: 10 }}>
           {missingTranslations > 0 && (
@@ -137,7 +138,15 @@ export function Catalog() {
         </form>
       )}
 
-      <div className="card" style={{ padding: '6px 18px', overflow: 'auto' }}>
+      <ProductFilterBar page={page} showMissing />
+
+      {error && (
+        <div className="card" style={{ padding: 14, fontSize: 13, fontWeight: 700, color: '#C0392B' }}>
+          Mahsulotlarni yuklab bo'lmadi: {error}
+        </div>
+      )}
+
+      <div className="card" style={{ padding: '6px 18px', overflow: 'auto', opacity: loading ? 0.6 : 1 }}>
         <table>
           <thead>
             <tr>
@@ -197,6 +206,10 @@ export function Catalog() {
             ))}
           </tbody>
         </table>
+        {!loading && products.length === 0 && !error && (
+          <div style={{ padding: 20, textAlign: 'center', fontSize: 13, color: 'var(--color-muted)' }}>Hech narsa topilmadi.</div>
+        )}
+        <ProductPagerNav page={page} />
       </div>
     </div>
   );

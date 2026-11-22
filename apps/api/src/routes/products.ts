@@ -139,6 +139,44 @@ export async function registerProductRoutes(app: FastifyInstance) {
     },
   );
 
+  // Admin Katalog / Narxlar: one page at a time, so the back-office stays fast
+  // however many stores and products there are.
+  app.get<{
+    Querystring: { q?: string; category?: string; storeId?: string; missing?: string; skip?: string; take?: string };
+  }>('/products/admin-list', async (req, reply) => {
+    if (!(await requireAdmin(req, reply))) return;
+    const { q, category, storeId, missing } = req.query;
+    if (category && !CATEGORY_IDS.has(category)) {
+      return reply.code(400).send({ error: 'Unknown category' });
+    }
+    const tokens = searchTokens(q ?? '');
+    const where = {
+      ...(category ? { category: category as ProductCategoryId } : {}),
+      ...(storeId ? { prices: { some: { storeId } } } : {}),
+      ...(missing ? { OR: [{ nameRu: null }, { nameEn: null }] } : {}),
+      ...(tokens.length ? { AND: tokens.map((t) => ({ searchKey: { contains: t } })) } : {}),
+    };
+    const [total, missingTranslations, products] = await Promise.all([
+      prisma.product.count({ where }),
+      prisma.product.count({ where: { OR: [{ nameRu: null }, { nameEn: null }] } }),
+      prisma.product.findMany({
+        where,
+        include: { prices: true },
+        orderBy: { name: 'asc' },
+        skip: Math.max(0, Number(req.query.skip) || 0),
+        take: Math.min(200, Math.max(1, Number(req.query.take) || 50)),
+      }),
+    ]);
+    return {
+      total,
+      missingTranslations,
+      items: products.map((p) => ({
+        ...toProductDto(p),
+        prices: p.prices.map((pr) => ({ storeId: pr.storeId, amount: pr.amount, inStock: pr.inStock })),
+      })),
+    };
+  });
+
   app.get('/products/category-counts', async () => {
     const rows = await prisma.product.groupBy({ by: ['category'], _count: { _all: true } });
     return Object.fromEntries(rows.map((r) => [r.category, r._count._all]));
