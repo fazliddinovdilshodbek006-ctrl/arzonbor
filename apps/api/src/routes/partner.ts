@@ -6,7 +6,7 @@ import { signToken } from '../auth/jwt.js';
 import { tokenPayload } from '../auth/middleware.js';
 import { clientIp } from '../auth/rateLimit.js';
 import { applyMerges } from '../import/dedupe.js';
-import { getAnalysis, type ProblemKind } from '../partner/analysis.js';
+import { forgetProducts, getAnalysis, type ProblemKind } from '../partner/analysis.js';
 
 /**
  * Store-owner panel (/hamkor in the admin app). A partner sees only their own
@@ -174,7 +174,7 @@ export async function registerPartnerRoutes(app: FastifyInstance) {
       const note = await prisma.partnerNote.create({
         data: { partnerId: partner.id, problem, productId, answer, otherId: otherId ?? null, text: text || null, mergeId },
       });
-      if (mergeId) await getAnalysis(partner.storeIds, true).catch(() => null);
+      if (mergeId) forgetProducts(partner.storeIds, [productId]);
       return note;
     },
   );
