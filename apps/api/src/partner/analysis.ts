@@ -310,13 +310,28 @@ export async function analyseStores(storeIds: string[]): Promise<Analysis> {
 }
 
 const cache = new Map<string, { at: number; data: Promise<Analysis> }>();
-/** Same answer for 10 minutes (the numbers only change when a price file is imported). */
+/** Same answer for 30 minutes (the numbers only change when a price file is imported). */
 export function getAnalysis(storeIds: string[], fresh = false): Promise<Analysis> {
   const key = storeIds.join(',');
   const hit = cache.get(key);
-  if (!fresh && hit && Date.now() - hit.at < 10 * 60_000) return hit.data;
+  if (!fresh && hit && Date.now() - hit.at < 30 * 60_000) return hit.data;
   const data = analyseStores(storeIds);
   cache.set(key, { at: Date.now(), data });
   data.catch(() => cache.delete(key));
   return data;
+}
+
+/**
+ * After the owner merged two products: drop problems about the removed one
+ * from the cached answer, instead of working everything out again (which
+ * made each "Ha" take seconds).
+ */
+export function forgetProducts(storeIds: string[], productIds: string[]) {
+  const hit = cache.get(storeIds.join(','));
+  if (!hit) return;
+  const gone = new Set(productIds);
+  hit.data = hit.data.then((a) => ({
+    ...a,
+    problems: a.problems.filter((p) => !gone.has(p.product.id) && !(p.candidate && gone.has(p.candidate.id))),
+  }));
 }
