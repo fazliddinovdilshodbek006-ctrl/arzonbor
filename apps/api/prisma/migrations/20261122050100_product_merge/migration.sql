@@ -1,4 +1,6 @@
-CREATE TABLE "ProductMerge" (
+-- IF NOT EXISTS: a preview build already created this table under an earlier
+-- migration name, so this must be safe to run again.
+CREATE TABLE IF NOT EXISTS "ProductMerge" (
     "id" TEXT NOT NULL,
     "fromId" TEXT NOT NULL,
     "intoId" TEXT NOT NULL,
@@ -10,4 +12,4 @@ CREATE TABLE "ProductMerge" (
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT "ProductMerge_pkey" PRIMARY KEY ("id")
 );
-CREATE INDEX "ProductMerge_intoId_idx" ON "ProductMerge"("intoId");
+CREATE INDEX IF NOT EXISTS "ProductMerge_intoId_idx" ON "ProductMerge"("intoId");

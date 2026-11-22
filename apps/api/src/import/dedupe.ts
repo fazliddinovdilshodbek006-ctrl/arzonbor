@@ -65,7 +65,7 @@ SELECT ${M}, a."id", b."id", a."name", b."name", ${lit(pair.reason)}, row_to_jso
   COALESCE((SELECT string_agg(pr."id", ',') FROM "Price" pr WHERE pr."productId" = a."id"), ''), NOW()
 FROM "Product" a, "Product" b
 WHERE a."id" = ${A} AND b."id" = ${B}
-  AND NOT EXISTS (SELECT 1 FROM "Price" x JOIN "Price" y ON x."storeId" = y."storeId" WHERE x."productId" = ${A} AND y."productId" = ${B});`,
+  AND NOT EXISTS (SELECT 1 FROM "Price" x JOIN "Price" y ON x."storeId" = y."storeId" WHERE x."productId" = ${A} AND y."productId" = ${B}) ON CONFLICT ("id") DO NOTHING;`,
     `UPDATE "Price" SET "productId" = ${B} WHERE "productId" = ${A} AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = ${M});`,
     `DELETE FROM "CartItem" c WHERE c."productId" = ${A} AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = ${M}) AND EXISTS (SELECT 1 FROM "CartItem" d WHERE d."userId" = c."userId" AND d."productId" = ${B});`,
     `UPDATE "CartItem" SET "productId" = ${B} WHERE "productId" = ${A} AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = ${M});`,
