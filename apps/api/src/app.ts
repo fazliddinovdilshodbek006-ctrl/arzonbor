@@ -9,6 +9,7 @@ import { registerAuthRoutes } from './routes/auth.js';
 import { registerStatsRoutes } from './routes/stats.js';
 import { registerTelegramRoutes } from './routes/telegram.js';
 import { registerDictionaryRoutes } from './routes/dictionary.js';
+import { registerImportRoutes } from './routes/import.js';
 import { registerRateLimit } from './auth/rateLimit.js';
 
 export async function buildApp() {
@@ -28,6 +29,7 @@ export async function buildApp() {
   await registerStatsRoutes(app);
   await registerTelegramRoutes(app);
   await registerDictionaryRoutes(app);
+  await registerImportRoutes(app);
 
   return app;
 }

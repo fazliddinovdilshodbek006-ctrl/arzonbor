@@ -1,3 +1,4 @@
+import { IMPORT_BRANDS } from './importData.js';
 /**
  * Built-in Russian ↔ Uzbek dictionary of grocery words and the built-in brand
  * list. The owner can add, change or switch off entries in the admin panel
@@ -721,4 +722,20 @@ const BRAND_ROWS: B[] = [
   ['Lurpak', 'Лурпак'], ['Kremlovskiy', 'Кремлёвский', ['Кремлевский']], ['Lazer', 'Лазер'],
 ];
 
-export const BUILTIN_BRANDS: BrandEntry[] = BRAND_ROWS.map(([latin, cyrillic, aliases]) => ({ latin, cyrillic, aliases }));
+const fromRows: BrandEntry[] = BRAND_ROWS.map(([latin, cyrillic, aliases]) => ({ latin, cyrillic, aliases }));
+
+// Brands collected while sorting store files (importData.ts). Names that are
+// also ordinary words ("Element", "Clear", "Flash") stay out: as a brand they
+// would never be translated.
+const COMMON_WORDS = new Set(['element', 'mars', 'clear', 'tide', 'mif', 'staff', 'aist', 'krot', 'bella', 'vim', 'nan', 'bic', 'flash',
+  'kent', 'saber', 'da da', 'bic', 'lacte', 'comfort', 'raptor', 'jovi', 'doren', 'mulatto', 'dizzy', "a'su", 't-su', 'big bon']);
+const known = new Set(fromRows.map((b) => b.latin.toLowerCase()));
+const fromImports: BrandEntry[] = IMPORT_BRANDS.flatMap(([latin, forms]) => {
+  if (known.has(latin.toLowerCase()) || COMMON_WORDS.has(latin.toLowerCase())) return [];
+  const cyr = forms.find((f) => /[а-яё]/i.test(f));
+  if (!cyr) return [];
+  const cap = (w: string) => w.replace(/(^|[\s-])(\p{L})/gu, (_m, a: string, b: string) => a + b.toUpperCase());
+  return [{ latin, cyrillic: cap(cyr), aliases: forms.filter((f) => f !== cyr) }];
+});
+
+export const BUILTIN_BRANDS: BrandEntry[] = [...fromRows, ...fromImports];

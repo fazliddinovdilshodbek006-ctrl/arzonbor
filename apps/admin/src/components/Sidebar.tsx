@@ -1,11 +1,13 @@
 import { NavLink } from 'react-router-dom';
-import { BarChart3, Store, LayoutGrid, ArrowLeftRight, Users, Languages, BookOpen } from 'lucide-react';
+import { BarChart3, Store, LayoutGrid, ArrowLeftRight, Users, Languages, BookOpen, Upload, Combine } from 'lucide-react';
 import { useAdminAuth } from '../state/AdminAuthContext.js';
 
 const LINKS = [
   { to: '/', label: 'Statistika', Icon: BarChart3, end: true },
   { to: '/stores', label: "Do'konlar", Icon: Store, end: false },
+  { to: '/import', label: 'Fayl yuklash', Icon: Upload, end: false },
   { to: '/catalog', label: 'Katalog', Icon: LayoutGrid, end: false },
+  { to: '/merges', label: 'Birlashtirilganlar', Icon: Combine, end: false },
   { to: '/prices', label: 'Narxlar', Icon: ArrowLeftRight, end: false },
   { to: '/names', label: 'Nomlarni tekshirish', Icon: Languages, end: false },
   { to: '/dictionary', label: "Lug'at va brendlar", Icon: BookOpen, end: false },

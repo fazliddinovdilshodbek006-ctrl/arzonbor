@@ -1,0 +1,282 @@
+import { useEffect, useMemo, useState } from 'react';
+import type { ImportLineDto, ImportOptionsDto, ImportPlanDto, ImportResultDto, ImportRowDto } from '@arzonbor/shared';
+import { api, type AdminStoreDto } from '../api.js';
+import { FIELDS, guessColumns, readSheet, toRows, unknownCsv, type Field, type SheetData } from '../importFile.js';
+
+const fmt = (n: number | null | undefined) => (n == null ? '—' : n.toLocaleString('ru-RU').replace(/,/g, ' '));
+
+type Tab = 'linked' | 'created' | 'updated' | 'suspicious' | 'unknown' | 'excluded' | 'missing';
+const TABS: Array<{ id: Tab; label: string; hint: string }> = [
+  { id: 'linked', label: "Boshqa do'kon bilan bog'landi", hint: "Bu mahsulot boshqa do'konda ham bor — ilovada bitta kartochkada solishtiriladi." },
+  { id: 'created', label: 'Yangi mahsulot', hint: "Katalogda yo'q — yangi mahsulot sifatida qo'shiladi." },
+  { id: 'updated', label: "Narxi o'zgardi", hint: "Bu do'konda bor mahsulotning narxi yangilanadi." },
+  { id: 'suspicious', label: 'Shubhali narx', hint: "Narx 50% dan ko'p o'zgargan — faylda xato bo'lishi mumkin. Belgilamasangiz, eski narx qoladi." },
+  { id: 'unknown', label: 'Nimaligi noaniq', hint: "Nomidan nima ekani bilinmaydi. Ro'yxatni do'konga yuborib so'rang." },
+  { id: 'excluded', label: 'Oziq-ovqat emas', hint: "O'yinchoq, elektronika, kanstovar, idish-tovoq — ilovaga qo'shilmaydi." },
+  { id: 'missing', label: "Faylda yo'q", hint: "Bu do'konda bor edi, yangi faylda yo'q — \"rastada yo'q\" deb belgilanadi." },
+];
+
+function Lines({ tab, lines }: { tab: Tab; lines: ImportLineDto[] }) {
+  const [limit, setLimit] = useState(200);
+  if (!lines.length) return <div style={{ color: 'var(--color-muted)', padding: 12 }}>Bo'sh</div>;
+  return (
+    <>
+      <table>
+        <thead>
+          <tr>
+            <th>Kod</th>
+            <th>Fayldagi nomi</th>
+            <th>Narx</th>
+            {tab === 'linked' && <th>Katalogdagi mahsulot</th>}
+            {tab === 'linked' && <th>Boshqa do'kon narxi</th>}
+            {(tab === 'updated' || tab === 'suspicious') && <th>Eski narx</th>}
+            {(tab === 'created' || tab === 'excluded') && <th>Bo'lim</th>}
+          </tr>
+        </thead>
+        <tbody>
+          {lines.slice(0, limit).map((l, i) => (
+            <tr key={`${l.code}-${i}`}>
+              <td style={{ color: 'var(--color-muted)' }}>{l.code ?? '—'}</td>
+              <td>{l.name}</td>
+              <td>{fmt(l.price)}</td>
+              {tab === 'linked' && <td>{l.productName}</td>}
+              {tab === 'linked' && <td>{fmt(l.otherPrice)}</td>}
+              {(tab === 'updated' || tab === 'suspicious') && <td>{fmt(l.oldPrice)}</td>}
+              {(tab === 'created' || tab === 'excluded') && <td>{l.label}</td>}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {lines.length > limit && (
+        <button className="btn-link" style={{ margin: 10 }} onClick={() => setLimit((n) => n + 500)}>
+          Yana ko'rsatish ({lines.length - limit} ta qoldi)
+        </button>
+      )}
+    </>
+  );
+}
+
+export function Import() {
+  const [stores, setStores] = useState<AdminStoreDto[]>([]);
+  const [storeId, setStoreId] = useState('');
+  const [file, setFile] = useState<File | null>(null);
+  const [sheet, setSheet] = useState<SheetData | null>(null);
+  const [cols, setCols] = useState<Partial<Record<Field, number>>>({});
+  const [options, setOptions] = useState<ImportOptionsDto>({ includeUnknown: false, applySuspicious: false, markMissing: true });
+  const [plan, setPlan] = useState<ImportPlanDto | null>(null);
+  const [result, setResult] = useState<ImportResultDto | null>(null);
+  const [tab, setTab] = useState<Tab>('linked');
+  const [busy, setBusy] = useState<'' | 'read' | 'preview' | 'apply'>('');
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    api.getStores().then(setStores).catch(() => setStores([]));
+  }, []);
+
+  const store = stores.find((s) => s.id === storeId);
+  const savedJson = store?.importColumns ?? null;
+  const saved = useMemo(() => {
+    try {
+      return savedJson ? (JSON.parse(savedJson) as Partial<Record<Field, string>>) : undefined;
+    } catch {
+      return undefined;
+    }
+  }, [savedJson]);
+
+  // Re-read when the file or the store changes (not when the saved columns
+  // change after an import — that would wipe the result).
+  useEffect(() => {
+    setPlan(null);
+    setResult(null);
+    setError('');
+    if (!file) return setSheet(null);
+    setBusy('read');
+    readSheet(file)
+      .then((s) => {
+        setSheet(s);
+        setCols(guessColumns(s.headers, saved));
+      })
+      .catch((e) => { console.error(e); setError("Faylni o'qib bo'lmadi. Excel (.xlsx) yoki CSV fayl tanlang."); })
+      .finally(() => setBusy(''));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [file, storeId]);
+
+  const rows: ImportRowDto[] = useMemo(() => (sheet ? toRows(sheet, cols) : []), [sheet, cols]);
+  const missingRequired = FIELDS.filter((f) => f.required && cols[f.id] == null);
+  const columnsByName = () =>
+    Object.fromEntries(Object.entries(cols).map(([f, i]) => [f, sheet!.headers[i as number]])) as Record<string, string>;
+
+  const preview = async () => {
+    setBusy('preview');
+    setError('');
+    setResult(null);
+    try {
+      const p = await api.importPreview(storeId, rows, options);
+      setPlan(p);
+      setTab(p.linked.length ? 'linked' : p.updated.length ? 'updated' : 'created');
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy('');
+    }
+  };
+
+  const apply = async () => {
+    setBusy('apply');
+    setError('');
+    try {
+      setResult(await api.importApply(storeId, rows, options, columnsByName()));
+      setPlan(null);
+      api.getStores().then(setStores).catch(() => {});
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy('');
+    }
+  };
+
+  const downloadUnknown = () => {
+    if (!plan) return;
+    const blob = new Blob(['﻿' + unknownCsv(plan.unknown)], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${store?.name ?? 'dokon'}_noaniq_mahsulotlar.csv`;
+    a.click();
+  };
+
+  const counts: Record<Tab, number> = plan
+    ? { linked: plan.linked.length, created: plan.created.length, updated: plan.updated.length, suspicious: plan.suspicious.length, unknown: plan.unknown.length, excluded: plan.excluded.length, missing: plan.missing.length }
+    : { linked: 0, created: 0, updated: 0, suspicious: 0, unknown: 0, excluded: 0, missing: 0 };
+
+  return (
+    <div className="main-content">
+      <h1 style={{ fontSize: 20, fontWeight: 900, margin: 0 }}>Fayl yuklash</h1>
+      <div style={{ color: 'var(--color-muted)', fontSize: 14, maxWidth: 760 }}>
+        Do'konning mahsulotlar faylini (Excel yoki CSV) yuklang. Nomlar o'zi tozalanadi, bo'limlarga ajratiladi va boshqa do'konlardagi bir
+        xil mahsulot bilan bog'lanadi. Avval nima o'zgarishini ko'rasiz, keyin tasdiqlaysiz. Qoldiq soniga qaralmaydi.
+      </div>
+
+      <div className="card" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+        <label style={{ display: 'grid', gap: 6, fontWeight: 800, fontSize: 13 }}>
+          1. Do'kon
+          <select className="input" value={storeId} onChange={(e) => setStoreId(e.target.value)}>
+            <option value="">Tanlang…</option>
+            {stores.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.name}
+              </option>
+            ))}
+          </select>
+          <span style={{ fontWeight: 600, color: 'var(--color-muted)' }}>Yangi do'kon bo'lsa, avval "Do'konlar" sahifasida qo'shing.</span>
+        </label>
+        <label style={{ display: 'grid', gap: 6, fontWeight: 800, fontSize: 13 }}>
+          2. Fayl
+          <input className="input" type="file" accept=".xlsx,.csv" disabled={!storeId} onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+          {sheet && (
+            <span style={{ fontWeight: 600, color: 'var(--color-muted)' }}>
+              {rows.length} ta mahsulot qatori topildi (sarlavha {sheet.headerRow + 1}-qatorda).
+            </span>
+          )}
+        </label>
+      </div>
+
+      {sheet && (
+        <div className="card" style={{ display: 'grid', gap: 10 }}>
+          <div style={{ fontWeight: 800, fontSize: 13 }}>
+            3. Ustunlar {saved ? "(bu do'kon uchun avvalgi tanlov eslab qolingan)" : '(o\'zi topildi — xato bo\'lsa, o\'zgartiring)'}
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
+            {FIELDS.map((f) => (
+              <label key={f.id} style={{ display: 'grid', gap: 4, fontSize: 13, fontWeight: 700 }}>
+                {f.label}
+                {f.required ? ' *' : ''}
+                <select
+                  className="input"
+                  value={cols[f.id] ?? ''}
+                  onChange={(e) => setCols({ ...cols, [f.id]: e.target.value === '' ? undefined : Number(e.target.value) })}
+                >
+                  <option value="">— yo'q —</option>
+                  {sheet.headers.map((h, i) => (
+                    <option key={i} value={i}>
+                      {h || `${i + 1}-ustun`}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ))}
+          </div>
+          {rows.length > 0 && (
+            <div style={{ fontSize: 13, color: 'var(--color-muted)' }}>
+              Namuna: {rows.slice(0, 3).map((r) => `${r.name} — ${fmt(r.price)}`).join(' · ')}
+            </div>
+          )}
+          <div style={{ display: 'flex', gap: 18, flexWrap: 'wrap', fontSize: 13, fontWeight: 700 }}>
+            <label>
+              <input type="checkbox" checked={!!options.markMissing} onChange={(e) => setOptions({ ...options, markMissing: e.target.checked })} /> Faylda yo'q
+              mahsulotlarni "rastada yo'q" qilish
+            </label>
+            <label>
+              <input type="checkbox" checked={!!options.includeUnknown} onChange={(e) => setOptions({ ...options, includeUnknown: e.target.checked })} />{' '}
+              Nimaligi noaniqlarni ham qo'shish
+            </label>
+            <label>
+              <input type="checkbox" checked={!!options.applySuspicious} onChange={(e) => setOptions({ ...options, applySuspicious: e.target.checked })} />{' '}
+              Shubhali narxlarni ham qo'llash
+            </label>
+          </div>
+          <button
+            className="btn btn-primary"
+            style={{ width: 'auto', justifySelf: 'start' }}
+            disabled={!!busy || missingRequired.length > 0 || rows.length === 0}
+            onClick={preview}
+          >
+            {busy === 'preview' ? 'Hisoblanmoqda… (bir necha soniya)' : '4. Nima o\'zgarishini ko\'rish'}
+          </button>
+          {missingRequired.length > 0 && (
+            <div style={{ color: 'var(--color-danger)', fontSize: 13 }}>Tanlang: {missingRequired.map((f) => f.label).join(', ')}</div>
+          )}
+        </div>
+      )}
+
+      {error && <div className="card" style={{ color: 'var(--color-danger)' }}>{error}</div>}
+
+      {result && (
+        <div className="card" style={{ fontSize: 15 }}>
+          <b>Tayyor.</b> {result.linked} ta mahsulot boshqa do'kon bilan bog'landi, {result.created} ta yangi qo'shildi, {result.updated} ta narx
+          yangilandi, {result.markedMissing} ta "rastada yo'q" bo'ldi. Ilovada darhol ko'rinadi.
+        </div>
+      )}
+
+      {plan && (
+        <div className="card" style={{ display: 'grid', gap: 12 }}>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            {TABS.map((t) => (
+              <button
+                key={t.id}
+                className={tab === t.id ? 'btn btn-primary' : 'btn btn-outline'}
+                style={{ width: 'auto', height: 34, padding: '0 12px', fontSize: 13 }}
+                onClick={() => setTab(t.id)}
+              >
+                {t.label}: {counts[t.id]}
+              </button>
+            ))}
+          </div>
+          <div style={{ fontSize: 13, color: 'var(--color-muted)' }}>
+            {TABS.find((t) => t.id === tab)!.hint} O'zgarmagan narxlar: {plan.unchanged}, o'tkazib yuborilgan qatorlar (narxsiz yoki takror): {plan.skipped}.
+          </div>
+          {tab === 'unknown' && plan.unknown.length > 0 && (
+            <button className="btn btn-outline" style={{ width: 'auto', justifySelf: 'start' }} onClick={downloadUnknown}>
+              Do'konga yuborish uchun ro'yxatni yuklab olish (CSV)
+            </button>
+          )}
+          <div style={{ maxHeight: 460, overflow: 'auto' }}>
+            <Lines key={tab} tab={tab} lines={plan[tab]} />
+          </div>
+          <button className="btn btn-primary" style={{ width: 'auto', justifySelf: 'start' }} disabled={!!busy} onClick={apply}>
+            {busy === 'apply' ? 'Yozilmoqda…' : '5. Tasdiqlash va ilovaga qo\'shish'}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}

@@ -1,4 +1,4 @@
-import type { BrandEntry, DashboardStatsDto, GlossaryEntry, ProductCategoryId, ProductWithFromPriceDto } from '@arzonbor/shared';
+import type { BrandEntry, DashboardStatsDto, ImportOptionsDto, ImportPlanDto, ImportResultDto, ImportRowDto, GlossaryEntry, ProductCategoryId, ProductWithFromPriceDto } from '@arzonbor/shared';
 
 const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:4000';
 const TOKEN_KEY = 'arzonbor_admin_token';
@@ -48,6 +48,17 @@ export interface AdminStoreDto {
   lng: number | null;
   priceSource: 'MANUAL' | 'POS';
   posIp: string | null;
+  /** JSON: the column headers chosen for this store's file. */
+  importColumns?: string | null;
+}
+
+export interface MergeDto {
+  id: string;
+  fromName: string;
+  intoName: string;
+  intoId: string;
+  reason: 'equal' | 'description' | 'detail';
+  createdAt: string;
 }
 
 export interface NameReviewItem {
@@ -110,6 +121,14 @@ export interface NameExceptionDto {
 }
 
 export const api = {
+  importPreview: (storeId: string, rows: ImportRowDto[], options: ImportOptionsDto) =>
+    request<ImportPlanDto>('/import/preview', { method: 'POST', body: JSON.stringify({ storeId, rows, options }) }),
+  importApply: (storeId: string, rows: ImportRowDto[], options: ImportOptionsDto, columns: Record<string, string>) =>
+    request<ImportResultDto>('/import/apply', { method: 'POST', body: JSON.stringify({ storeId, rows, options, columns }) }),
+  findDuplicates: () => request<{ pairs: Array<{ reason: string; from: { name: string }; into: { name: string } }> }>('/import/merge-duplicates', { method: 'POST', body: '{}' }),
+  mergeDuplicates: () => request<{ merged: number }>('/import/merge-duplicates', { method: 'POST', body: JSON.stringify({ apply: true }) }),
+  getMerges: () => request<MergeDto[]>('/import/merges'),
+  undoMerge: (id: string) => request<{ ok: true }>(`/import/merges/${id}/undo`, { method: 'POST', body: '{}' }),
   login: (email: string, password: string) =>
     request<{ token: string }>('/auth/admin', { method: 'POST', body: JSON.stringify({ email, password }) }),
   getDashboard: () => request<DashboardStatsDto>('/stats/dashboard'),
