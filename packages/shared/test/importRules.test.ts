@@ -1,0 +1,65 @@
+/**
+ * Store file import: name tidying, sections and finding the same product in
+ * another store's list. Made-up names in the style of real till exports.
+ * Run: npm test (from the repo root).
+ */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { MatchIndex, classifyProduct, cleanProductName, importKey } from '../src/importRules.js';
+
+test('importKey folds script and spelling', () => {
+  assert.equal(importKey('Сникерс'), importKey('Snickers'));
+  assert.equal(importKey("yog'"), importKey('ёғ'));
+  assert.equal(importKey('Qatiq'), importKey('Катик'));
+});
+
+test('cleanProductName tidies till names', () => {
+  assert.equal(cleanProductName('NA_Молоко сгущенное 1000гр'), 'Молоко сгущённое 1000 g');
+  assert.equal(cleanProductName('HARIBO ФРУКТОВЫЙ МАРМЕЛАД 80 Г'), 'Haribo фруктовый мармелад 80 g');
+  assert.equal(cleanProductName('Pistalet nabor'), 'Pistolet nabor');
+  assert.equal(cleanProductName('Горчитца'), 'Горчица');
+  assert.equal(cleanProductName('печенье - Ulker - Albeni 72г'), 'Печенье Ulker Albeni 72 g');
+  assert.equal(cleanProductName('Махеевь провансаль 630 г'), 'Махеевъ провансаль 630 g');
+});
+
+test('classifyProduct: sections and non-groceries', () => {
+  const sec = (n: string, kg = false) => classifyProduct(n, kg)?.section;
+  assert.equal(sec('Кефир Musaffo 1% 1000 g'), 'SUT_TUXUM');
+  assert.equal(sec('Coca-Cola 1,5 l'), 'ICHIMLIK');
+  assert.equal(sec('Shokolad Alpen Gold 90 g'), 'SHIRINLIK_GAZAK');
+  assert.equal(sec('Kolbasa doktorskaya'), 'GOSHT_KOLBASA');
+  assert.equal(sec('Olma qizil', true), 'MEVA_SABZAVOT');
+  assert.equal(sec('Persil kir yuvish kukuni 3 kg'), 'MAISHIY_KIMYO');
+  assert.equal(sec('Non baton'), 'NON');
+  for (const n of ['Velosiped bolalar', 'Kabel USB Type-C', 'Daftar 48 varaq', 'Lego 103']) {
+    assert.equal(classifyProduct(n)?.group, 'excluded', n);
+  }
+  assert.equal(classifyProduct('Buri'), null);
+});
+
+const catalogue = new MatchIndex([
+  { id: 'pepsi15', name: 'Pepsi, ПЭТ бутилка 1,5 L', prices: [9000] },
+  { id: 'gubka', name: 'Gupka', prices: [10000] },
+  { id: 'gubkadush', name: 'Gupka dush', prices: [12000] },
+  { id: 'huggies-boy', name: "Huggies o'g'il bolalar uchun 5, 15 dona", prices: [95000] },
+  { id: 'krember', name: 'Krember, шоколад таъмли ёғли қиём 300 г', prices: [14000] },
+  { id: 'vim5l', name: 'Vim gel 5 l', prices: [40000] },
+]);
+const same = (name: string, price: number) => {
+  const m = catalogue.find([name], price);
+  return m?.verdict === 'same' ? m.productId : null;
+};
+
+test('matching: same product written differently', () => {
+  assert.equal(same('PEPSI пэт бутилка 1.5л', 9500), 'pepsi15');
+  assert.equal(same('Pepsi 1500 ml', 9000), 'pepsi15');
+  assert.equal(same('Krember, шоколад таъмли ёғли қиём билан, металл пакет 300 г', 13000), 'krember');
+});
+
+test('matching: different size, purpose, gender or unit stays apart', () => {
+  assert.equal(same('Pepsi 1 L', 7000), null);
+  assert.equal(same('Gupka', 10000), 'gubka');
+  assert.equal(same('Gupka dush', 12000), 'gubkadush');
+  assert.equal(same("Huggies qiz bolalar uchun 5, 15 dona", 95000), null);
+  assert.equal(same('Vim gel 5 kg', 40000), null);
+});

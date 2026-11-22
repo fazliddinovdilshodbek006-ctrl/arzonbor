@@ -329,12 +329,38 @@ const numKey = (x: string) => {
   const s = x.replace(',', '.');
   return s.includes('.') ? s.replace(/0+$/, '').replace(/\.$/, '') : s;
 };
-/** Every number in the name (pack size, fat %, count) — they must all agree. */
-export function nameNumbers(key: string): string {
-  return [...new Set((key.match(/\d+(?:[.,]\d+)?/g) ?? []).map(numKey))].sort().join('|');
+const UNIT_BASE: Record<string, [string, number]> = {
+  g: ['m', 1], gr: ['m', 1], gram: ['m', 1], kg: ['m', 1000], mg: ['m', 0.001],
+  ml: ['v', 1], l: ['v', 1000], lt: ['v', 1000], litr: ['v', 1000],
+  dona: ['c', 1], sht: ['c', 1], ta: ['c', 1], tali: ['c', 1], li: ['c', 1],
+};
+const SIZE_TOKEN = /(\d+(?:[.,]\d+)?)\s*(kg|mg|gram|gr|g|ml|litr|lt|l|dona|sht|tali|ta|li)?(?![a-z])/g;
+
+/** Numbers in the name with their kind (m = weight, v = volume, c = count), in base units. */
+export function nameSizes(key: string): Array<{ v: string; c?: string }> {
+  const out = new Map<string, { v: string; c?: string }>();
+  for (const m of key.matchAll(SIZE_TOKEN)) {
+    const n = Number(m[1].replace(',', '.'));
+    const unit = m[2] ? UNIT_BASE[m[2]] : undefined;
+    const v = unit ? String(+(n * unit[1]).toFixed(3)) : numKey(m[1]);
+    const prev = out.get(v);
+    out.set(v, { v, c: prev?.c ?? unit?.[0] });
+  }
+  return [...out.values()].sort((a, b) => (a.v < b.v ? -1 : 1));
 }
+/**
+ * Pack size and every other number in the name (fat %, count): all must
+ * agree — "0,5 l" = "500 ml" = "500"; but "5 l" ≠ "5 kg".
+ */
+export function nameNumbers(key: string): string {
+  return nameSizes(key).map((x) => x.v).join('|');
+}
+function sizesAgree(a: Array<{ v: string; c?: string }>, b: Array<{ v: string; c?: string }>): boolean {
+  return a.length === b.length && a.every((x, i) => x.v === b[i].v && (!x.c || !b[i].c || x.c === b[i].c));
+}
+const GLUED_SIZE = /^[\d.,]+(kg|mg|gram|gr|g|ml|litr|lt|l|dona|sht|tali|ta|li)$/;
 export function nameWords(key: string): string[] {
-  return key.split(/[^a-z0-9%.]+/).filter((w) => w && !FILLER.has(w) && !/^[\d.,%]+$/.test(w));
+  return key.split(/[^a-z0-9%.]+/).filter((w) => w && !FILLER.has(w) && !/^[\d.,%]+$/.test(w) && !GLUED_SIZE.test(w));
 }
 
 export interface CatalogueItem {
@@ -371,7 +397,7 @@ const closePrice = (price: number | null | undefined, prices: number[], tol: num
  *    ("Gubka" vs "Gubka dush", "Huggies qiz" vs "Huggies o'g'il").
  */
 export class MatchIndex {
-  private items: Array<{ id: string; words: Set<string>; nums: string; prices: number[] }> = [];
+  private items: Array<{ id: string; words: Set<string>; nums: string; sizes: Array<{ v: string; c?: string }>; prices: number[] }> = [];
   private byWord = new Map<string, number[]>();
 
   constructor(catalogue: CatalogueItem[]) {
@@ -379,7 +405,8 @@ export class MatchIndex {
       const key = importKey(c.name);
       const words = new Set(nameWords(key));
       if (!words.size) continue;
-      const i = this.items.push({ id: c.id, words, nums: nameNumbers(key), prices: c.prices }) - 1;
+      const sizes = nameSizes(key);
+      const i = this.items.push({ id: c.id, words, nums: sizes.map((x) => x.v).join('|'), sizes, prices: c.prices }) - 1;
       for (const w of words) {
         if (DESCRIPTION.has(w) && words.size > 1) continue;
         // whole word, plus its first three letters so a misspelt word still finds it
@@ -400,11 +427,12 @@ export class MatchIndex {
       const words = nameWords(key);
       const set = new Set(words);
       if (!set.size) continue;
-      const nums = nameNumbers(key);
+      const sizes = nameSizes(key);
+      const nums = sizes.map((x) => x.v).join('|');
       const cand = new Set<number>();
       for (const w of set) {
         for (const k of w.length >= 4 ? [w, `~${w.slice(0, 3)}`] : [w]) {
-          for (const i of this.byWord.get(k) ?? []) if (this.items[i].nums === nums && !skip?.(this.items[i].id)) cand.add(i);
+          for (const i of this.byWord.get(k) ?? []) if (this.items[i].nums === nums && sizesAgree(sizes, this.items[i].sizes) && !skip?.(this.items[i].id)) cand.add(i);
         }
       }
       const scored = [...cand]

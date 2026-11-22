@@ -1,5 +1,8 @@
-# Publishes ArzonBor to Vercel automatically whenever a PR is merged into
-# feat/telegram-bot (or anything is pushed there), so no computer is needed.
+# Manual fallback for publishing ArzonBor to Vercel (Actions → Deploy → Run
+# workflow). Normal releases go through Vercel's own GitHub connection, which
+# publishes every merge into main. This used to run on every push to the old
+# feat/telegram-bot branch, so that branch and main took turns overwriting
+# the live app.
 #
 # Needs two repository secrets (GitHub → Settings → Secrets and variables → Actions):
 #   VERCEL_TOKEN           — a token from vercel.com/account/tokens
@@ -8,8 +11,7 @@
 name: Deploy
 
 on:
-  push:
-    branches: [feat/telegram-bot]
+  workflow_dispatch:
 
 concurrency:
   group: deploy
