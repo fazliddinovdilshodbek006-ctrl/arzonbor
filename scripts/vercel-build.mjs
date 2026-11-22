@@ -31,17 +31,9 @@ if (frontend) {
     console.error('Built page has no app in it — stopping so the live site stays as it is.');
     process.exit(1);
   }
-  // The root vercel.json sends every address that isn't a file to the API
-  // function, which doesn't exist in this project: /hamkor, /catalog … failed
-  // with FUNCTION_INVOCATION_FAILED. A ready-made Vercel output takes the place
-  // of vercel.json, so here every page address opens the app instead.
-  rmSync('.vercel/output', { recursive: true, force: true });
-  mkdirSync('.vercel/output', { recursive: true });
-  cpSync(`apps/${frontend}/dist`, '.vercel/output/static', { recursive: true });
-  writeFileSync(
-    '.vercel/output/config.json',
-    JSON.stringify({ version: 3, routes: [{ handle: 'filesystem' }, { src: '/(.*)', dest: '/index.html' }] }, null, 2),
-  );
+  // Page addresses (/hamkor, /catalog …) open the app: see the host rules at
+  // the top of the root vercel.json. Without them they went to the API
+  // function, which this project doesn't have (FUNCTION_INVOCATION_FAILED).
   process.exit(0);
 }
 
