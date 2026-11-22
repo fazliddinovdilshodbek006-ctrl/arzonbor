@@ -27,7 +27,23 @@ if (frontend) {
   run(`npm run build -w apps/${frontend}`);
   rmSync('public', { recursive: true, force: true });
   cpSync(`apps/${frontend}/dist`, 'public', { recursive: true });
+  if (!readFileSync('public/index.html', 'utf8').includes('id="root"')) {
+    console.error('Built page has no app in it — stopping so the live site stays as it is.');
+    process.exit(1);
+  }
   process.exit(0);
+}
+
+// Fail closed: on Vercel, only the arzonbor-api project may build the API.
+// Any other project that reaches this point is misconfigured — stop the build
+// so Vercel keeps the last working version live instead of publishing "ok".
+// If Vercel gives no project address at all, fall back on VITE_API_URL: only the
+// two frontends have it, the API project does not.
+const knownHost = host.trim() !== '';
+const notApi = knownHost ? !/\barzonbor-api\b/.test(host) : Boolean(process.env.VITE_API_URL);
+if (process.env.VERCEL && notApi) {
+  console.error(`This build is not for arzonbor-api (${host.trim() || 'unknown project'}). Stopping so the live site stays as it is.`);
+  process.exit(1);
 }
 
 run('npm run build -w packages/shared');
