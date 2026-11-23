@@ -120,3 +120,4 @@ Ko'rib chiqish sahifasi (artifakt): https://claude.ai/artifact/R3eBpnpfjKWZJjAfT
 - top1.py -> varaqlar, proct.py -> kesish, finchunk.py. Kartalar chata3.js oxiriga (chata.js 11MB bo'lib ketgan).
 - 1-partiya: 134 karta (versiya 1795365539-275c).
 - OCHIQ SAVOL: avvalgi ~94 rasm O'zbek do'konlaridan (audit_shop.json, work papkasida) — foydalanuvchi javobi kutilmoqda.
+- 2-partiya: +73 (versiya 1795406136-c754). Qidiruv q13b.json (zn ro'yxatining 2000+ qismi), natija q13b_res.json.
