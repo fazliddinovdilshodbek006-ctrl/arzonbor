@@ -303,3 +303,5 @@ Har biriga qisqa izoh kerak (nima ekani, brendi/ishlab chiqaruvchisi). Bo'limlar
 - Xitoy sovun qopcha (zl_21761) — «qopcha» nimani bildiradi: qopdagi kir sovun kukunimi yoki sovun qo'yadigan to'rcha?
 - Pompushka don (zl_22821) — pampushka (sarimsoq-ko'katli kichik bulochka) 1 dona deb tushundim; to'g'rimi?
 - Champion kfs 500 g (zn_r1094) — siz aytgan «Champion» (xot-dog/burger qadoqlovchi mahalliy brend) yoki KFC uslubidagi muzlatilgan mahsulot bo'lishi mumkin; internetda rasmi topilmadi
+- Atom (zl_21488) — katalogda Meva-sabzavotda, narxi 1000 so'm/dona; nima mahsulotligi noma'lum
+- 5 Yulduz (zl_21688) — Meva-sabzavotda, 52–56 ming so'm/dona; nima mahsulotligi noma'lum

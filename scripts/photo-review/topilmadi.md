@@ -923,6 +923,4 @@ Asosan mahalliy, tarozida (kg) sotiladigan yoki qadog'i internetda yo'q mahsulot
 - Qandil olma (zl_22156) — toza rasm topilmadi yoki nimaligi aniq emas
 
 ## Qayta ishlashdan (2026-11-23)
-- Mandarin uni (zl_13001) — «mandarin uni» deb qidirilganda un qadog'i chiqmadi (faqat xitoy tili kurslari)
-- Atom (zl_21488) — «Atom un» bo'yicha qadoq rasmi topilmadi
 - Gijda non (zl_22961) — bitta gijdaning oq fondagi toza rasmi topilmadi (faqat peshtaxtadagi to'p-to'p rasmlar)

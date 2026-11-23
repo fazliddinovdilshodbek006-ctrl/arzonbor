@@ -132,3 +132,14 @@ Ko'rib chiqish sahifasi (artifakt): https://claude.ai/artifact/R3eBpnpfjKWZJjAfT
   zn_r1852 Roshen Baton katalogi NON -> SHIRINLIK_GAZAK bo'lishi kerak (PR'da category UPDATE qo'shish).
 - Yangi kartalar chata4.js oxirida: zk_2026-11-23 (61, zakaz.ua aniq variant), rl_2026-11-23 (8, 4 tasi yozuv tahriri), zn_2026-11-23 (52, q13c qidiruvi).
   zakaz.ua: zrun.py (nom bo'yicha qidiruv, sarlavha bilan matn orqali moslash) — katta brendlar uchun eng samarali yo'l.
+
+## 2026-11-23 kechqurun: katalog aniqligi + Zelen asosiy
+- Foydalanuvchi: avval Zelen asosiy do'konini 100% ga yaqinlashtirish, boshqa do'konga o'tmaslik; kategoriyalar aniq bo'lsin.
+- category_fixes.json: 15 ta noto'g'ri katalog (Maggi bulyon ICHIMLIK->YORMA_DON, bananli yogurtlar ICHIMLIK->SUT_TUXUM,
+  Agusha sok ->ICHIMLIK, Chechil Jec ->SUT_TUXUM, lavash xamir ->NON, Musa lagman ->YORMA_DON, kartoshka fri ->MEVA_SABZAVOT,
+  quruq qaymoq ->ICHIMLIK, Roshen Baton zn_r1852 ->SHIRINLIK). PR'da UPDATE ... WHERE id AND category=eski. Sahifada chata4.js oxiridagi MV skript ko'chiradi.
+- zl_2026-11-23: +19 (brendsiz tarozi mahsulotlari: kunjut, zira, murch, zaytun x2, xalapeno, sut, tvorog x2, sushka, podushechka,
+  mayizli suxari, bulochka x2, mandarin uni (ziravor!); Nutrilak x3 (magnit.tj), Biscoff 200 g).
+- Zelen asosiyda qolgan ~1160 tasining asosiy qismi mahalliy brendlar (Rash Milk, Sadaf, Raduga, Sherbuloq, Salom, Lazzat...) va
+  noma'lum nomlar (284). Mahalliy brendlarning rasmi faqat O'zbek saytlarida — foydalanuvchi javobi kerak.
+- msz.py: magnit.tj + zakaz.ua dan nom bo'yicha qidiruv (msz_res.json). qs2.py: .uz domenlarini faqat ALLOW dagi brend nomi bo'lsa o'tkazadi.

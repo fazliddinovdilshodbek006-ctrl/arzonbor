@@ -16,6 +16,7 @@ for f in ['q13_res.json','q13b_res.json','q13c_res.json']:
   try: res.update(json.load(open(W+f)))
   except Exception: pass
 BAK=re.compile(r'(paxlava|pahlava|пахлава|napaleon|napoleon|наполеон|medovik|pirojn|пирожн|\btort\b|^прага, торт|^сникерс, торт|baraka (praga )?shirinlik)',re.I)
+FIX=json.load(open('/home/claude/tools/scripts/photo-review/category_fixes.json'))
 P=[]
 cnt={}
 for id_,name,cat,img,st in rows:
@@ -31,6 +32,7 @@ for id_,name,cat,img,st in rows:
       else: lc,rs='q','Hali qidirilmagan'
     else: lc,rs='q','Hali ro\'yxatga kiritilmagan'
   cnt[lc]=cnt.get(lc,0)+1
+  cat=FIX.get(id_,[None,cat])[1]
   P.append([id_,name,CATS.index(cat),mask,int(img),lc,rs])
 # compress reasons
 R=sorted(set(p[6] for p in P)); ri={r:i for i,r in enumerate(R)}
