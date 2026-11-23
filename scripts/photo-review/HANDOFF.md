@@ -122,3 +122,4 @@ Ko'rib chiqish sahifasi (artifakt): https://claude.ai/artifact/R3eBpnpfjKWZJjAfT
 - OCHIQ SAVOL: avvalgi ~94 rasm O'zbek do'konlaridan (audit_shop.json, work papkasida) — foydalanuvchi javobi kutilmoqda.
 - 2-partiya: +73 (versiya 1795406136-c754). Qidiruv q13b.json (zn ro'yxatining 2000+ qismi), natija q13b_res.json.
 - 3-partiya: +38 (versiya 1795407783-b6b8). Jami Neoclassic sahifada: 245.
+- 4-partiya: +79 (versiya 1795409480-1aef). Neoclassic qidiruvi tugadi; sahifada jami 324 karta (zn_2026-11-22/cards.json). PR hali ochilmagan — foydalanuvchi tasdig'i va O'zbek do'konlari savoliga javob kutilmoqda.
