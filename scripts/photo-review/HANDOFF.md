@@ -143,3 +143,9 @@ Ko'rib chiqish sahifasi (artifakt): https://claude.ai/artifact/R3eBpnpfjKWZJjAfT
 - Zelen asosiyda qolgan ~1160 tasining asosiy qismi mahalliy brendlar (Rash Milk, Sadaf, Raduga, Sherbuloq, Salom, Lazzat...) va
   noma'lum nomlar (284). Mahalliy brendlarning rasmi faqat O'zbek saytlarida — foydalanuvchi javobi kerak.
 - msz.py: magnit.tj + zakaz.ua dan nom bo'yicha qidiruv (msz_res.json). qs2.py: .uz domenlarini faqat ALLOW dagi brend nomi bo'lsa o'tkazadi.
+
+## 2026-11-23 15:45 — foydalanuvchi qarori: O'zbek do'konlari (Korzinka/Uzumdan tashqari) va brend saytlari RUXSAT
+- q14.py + yimg3.py: faqat korzinka/uzum va pinterest/insta/fb/tiktok bloklangan. Zelen asosiydagi 1161 ta rasmsiz qayta qidirildi (q14_res.json).
+- Natija: 386 ta varaqda ko'rildi, faqat ~20 tasi aniq mos (zl_2026-11-23b). Qidiruv natijalari asosan bannerlar, boshqa brend, boshqa ta'm.
+- Keyingi samarali yo'l: brend saytlarini to'g'ridan-to'g'ri o'qish (zarqand.uz, gugu.uz, milter.uz, krember.uz, exclusivetea.uz, ermak.uz)
+  va do'kon kataloglari (cdn.bigmart.uz, smart-market, barakamarket, tegen, dostavo4ka, yukber) — sayt ichidagi qidiruv orqali.
