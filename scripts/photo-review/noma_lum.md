@@ -298,3 +298,8 @@ Har biriga qisqa izoh kerak (nima ekani, brendi/ishlab chiqaruvchisi). Bo'limlar
 - Sanam\Slami (zl_19051) — nomidan nimaligi aniq emas
 - Yangilik shodlik mol (zl_14806) — nomidan nimaligi aniq emas
 - Lag'mon abduraxmon 300 g uygur (zl_14897) — nomidan nimaligi aniq emas
+
+## Qayta ishlashdan (2026-11-23)
+- Xitoy sovun qopcha (zl_21761) — «qopcha» nimani bildiradi: qopdagi kir sovun kukunimi yoki sovun qo'yadigan to'rcha?
+- Pompushka don (zl_22821) — pampushka (sarimsoq-ko'katli kichik bulochka) 1 dona deb tushundim; to'g'rimi?
+- Champion kfs 500 g (zn_r1094) — siz aytgan «Champion» (xot-dog/burger qadoqlovchi mahalliy brend) yoki KFC uslubidagi muzlatilgan mahsulot bo'lishi mumkin; internetda rasmi topilmadi

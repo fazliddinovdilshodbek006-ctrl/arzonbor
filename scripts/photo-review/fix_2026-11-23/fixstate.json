@@ -1,0 +1,46 @@
+{
+ "fixed": [
+  "zl_10097",
+  "zl_16289",
+  "zl_19983",
+  "zl_21211",
+  "zl_21526",
+  "zl_21527",
+  "zl_21747",
+  "zl_22336",
+  "zn_r1515",
+  "zn_r2539",
+  "zn_r2803",
+  "zn_r2811",
+  "zn_r2953",
+  "zn_r3972",
+  "zn_r4080",
+  "zn_r1852"
+ ],
+ "removed": [
+  "zl_13001",
+  "zl_21488",
+  "zl_21761",
+  "zl_22821",
+  "zl_22961",
+  "zn_r1094"
+ ],
+ "notes": {
+  "zl_19983": "Rasm tahrirlangan: qadoqdagi «3 kg» yozuvi «2,4 kg» ga o'zgartirildi.",
+  "zl_21211": "Faqat shishaning o'zi qoldirildi (qutisi olib tashlandi), 500 ml.",
+  "zl_22336": "Novasweet 1200 tabletka flakoni — bu aynan 72 g (650 tabletkalik 39 g bo'ladi).",
+  "zl_21526": "«Bulka» = buxanka (g'isht shaklidagi oq non).",
+  "zl_21527": "Bitta uy noni, likopchasiz.",
+  "zl_21747": "Rangli ip bilan o'ralgan, dastali xitoy supurgisi.",
+  "zn_r1852": "Ha, bu shokolad batonchigi. Katalogda xato bilan «Non» bo'limida turgan edi — sahifada «Shirinlik» ga o'tkazildi, botda ham PR bilan to'g'rilanadi.",
+  "zn_r2803": "Anor olib tashlandi, faqat banka.",
+  "zn_r2811": "Boshqa, cho'zilmagan rasm olindi (200 ml kichik banka).",
+  "zn_r4080": "Soya olib tashlandi, markazga qo'yildi.",
+  "zn_r1515": "Pepsi Zero shisha butilka, arabcha yozuvsiz.",
+  "zn_r3972": "Danone 100 g stakancha yogurt (oldingi rasm butilka edi)."
+ },
+ "move": {
+  "zn_r1852": "SHIRINLIK_GAZAK"
+ },
+ "t": 1795413605024
+}
