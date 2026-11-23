@@ -123,3 +123,12 @@ Ko'rib chiqish sahifasi (artifakt): https://claude.ai/artifact/R3eBpnpfjKWZJjAfT
 - 2-partiya: +73 (versiya 1795406136-c754). Qidiruv q13b.json (zn ro'yxatining 2000+ qismi), natija q13b_res.json.
 - 3-partiya: +38 (versiya 1795407783-b6b8). Jami Neoclassic sahifada: 245.
 - 4-partiya: +79 (versiya 1795409480-1aef). Neoclassic qidiruvi tugadi; sahifada jami 324 karta (zn_2026-11-22/cards.json). PR hali ochilmagan — foydalanuvchi tasdig'i va O'zbek do'konlari savoliga javob kutilmoqda.
+
+## 2026-11-23: Holat paneli + qayta ishlash + yangi partiya
+- Sahifaga «Rasm qo'yish holati» paneli (chatb.js oxirida: stats/build.py -> data.js + stats/panel.js). Ma'lumot botdagi bazadan:
+  migratsiyalar lokal Postgres'ga (/tmp/pg, port 5499) qo'llanib olinadi. Panel sahifadagi kartalar holatini (rv-is-ok/redo) o'zi o'qiydi.
+  Ro'yxat kodlari: m=topildi-mos emas, t=topilmadi, n=noma'lum, q=qidirilmagan, x=pishiriq. zn uchun m/t q13*_res dan avtomatik.
+- Qayta ishlash (22 ta): 16 tuzatildi (fix_2026-11-23/, fixa2.js oxiridagi 2-IIFE: M/R/N/MV, RV_FIXED), 6 tasi ro'yxatga.
+  zn_r1852 Roshen Baton katalogi NON -> SHIRINLIK_GAZAK bo'lishi kerak (PR'da category UPDATE qo'shish).
+- Yangi kartalar chata4.js oxirida: zk_2026-11-23 (61, zakaz.ua aniq variant), rl_2026-11-23 (8, 4 tasi yozuv tahriri), zn_2026-11-23 (52, q13c qidiruvi).
+  zakaz.ua: zrun.py (nom bo'yicha qidiruv, sarlavha bilan matn orqali moslash) — katta brendlar uchun eng samarali yo'l.
