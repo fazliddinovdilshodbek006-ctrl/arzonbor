@@ -924,3 +924,11 @@ Asosan mahalliy, tarozida (kg) sotiladigan yoki qadog'i internetda yo'q mahsulot
 
 ## Qayta ishlashdan (2026-11-23)
 - Gijda non (zl_22961) — bitta gijdaning oq fondagi toza rasmi topilmadi (faqat peshtaxtadagi to'p-to'p rasmlar)
+
+## Qayta ishlashdan (2026-11-23 kech)
+- Чай зеленый Oolong 8810 500 g (zl_10578) — Imperator Tea 8810 faqat reklama bannerida, toza qadoq rasmi yo'q; do'kondan surat kerak
+- Oolong tea 2318 1 kg (zl_10592) — 2318 brendli qadoq topilmadi; do'kondan surat kerak
+- Oolong tea 9371 1 kg (zl_10593) — faqat 500 g li quti rasmi bor; do'kondan surat kerak
+- Bulichka kg (zl_21308) — egasi: rasmini do'kondan olamiz
+- Olmali bulochka (zl_22684) — egasi: rasmini do'kondan olamiz
+- Babybel (zn_r7770), Kinder Schoko-Bons (zn_r8044), Coca-Cola 2,5 L (zn_r1635), Lindt 85% (zn_r1815) — rasm sifatsiz/noto'g'ri, toza rasm qidirilmoqda
