@@ -149,3 +149,28 @@ Ko'rib chiqish sahifasi (artifakt): https://claude.ai/artifact/R3eBpnpfjKWZJjAfT
 - Natija: 386 ta varaqda ko'rildi, faqat ~20 tasi aniq mos (zl_2026-11-23b). Qidiruv natijalari asosan bannerlar, boshqa brend, boshqa ta'm.
 - Keyingi samarali yo'l: brend saytlarini to'g'ridan-to'g'ri o'qish (zarqand.uz, gugu.uz, milter.uz, krember.uz, exclusivetea.uz, ermak.uz)
   va do'kon kataloglari (cdn.bigmart.uz, smart-market, barakamarket, tegen, dostavo4ka, yukber) — sayt ichidagi qidiruv orqali.
+
+## 2026-11-23 kech: Neoclassic g0–g7 va PR'lar — YANGI CHATGA O'TISH UCHUN
+Holat:
+- Sahifa: https://claude.ai/artifact/R3eBpnpfjKWZJjAfTZBArX (slug c2b9bb81-c106-464e-92f6-fbc37b72f34c, public:
+  publish_files'da shared_live="public", artifact_title "ArzonBor — 363 mahsulot rasm ko'rib chiqish"; oxirgi versiya 1795441284-c0f1).
+  Sahifa 512 fayl chegarasida — YANGI FAYL QO'SHIB BO'LMAYDI, kartalarni mavjud JS fayllar oxiriga qo'shish kerak.
+  chata4.js ~9.9MB (to'la). Yangi kartalar chata2.js oxiriga: joriy nusxasi state/chata2_current.js. Keyin chata5.js.
+- Bot: PR #64 xato bilan eski feat/telegram-bot ga merge qilindi; #65 orqali main ga ko'chirildi va foydalanuvchi merge qildi.
+  QOIDA: PR faqat base=main. O'zim merge qilmayman. Vercel tekshiruvi qizil bo'lsa — sababini topib, foydalanuvchiga aytaman.
+- Tasdiq kutayotgan (botda yo'q) kartalar: zn_2026-11-23c (95 ta, chata2.js oxirida). category_fixes.json da #64 dan keyin
+  qo'shilganlar: zn_r4016 (->MAISHIY_KIMYO), zn_r5411 Orzu osh tuzi 3kg (->YORMA_DON). Keyingi PR'ga kiritish.
+- Javobsiz savol: turkcha/ruscha/ukraincha yozuvli rasm (mahsulot o'sha bo'lsa) qoldirilsinmi?
+
+Neoclassic usuli (foydalanuvchiga yoqqan, ~250 ta/partiya):
+1. Lokal baza: Postgres 16 /tmp/pg port 5499 db ab (user pg). Bo'sh bazaga bot reposining main dagi
+   apps/api/prisma/migrations/*/migration.sql larini ketma-ket psql -f bilan qo'llash kifoya (mkcards.py va stats shu bazani o'qiydi).
+2. state/q15.json — Neoclassic'dagi 4803 ta rasmsiz mahsulot (Zelen asosiyda yo'qlari). state/q15_res.json — 3452 tasi qidirilgan.
+   Davomi: cd work; python3 q15.py q15.json q15_res.json (nohup, fon) — to'xtagan joyidan davom etadi. q15.py work papkasidan yimg3 import qiladi.
+3. python3 sheetg.py A B t2/gN -> varaqlar (har mahsulotga 3 nomzod) + t2/gN_items.json.
+   Ko'rib chiqilgan: 0–3202 (g0–g7). Keyingisi 3202 dan.
+4. Tanlov "i:j[:x0,y0,x1,y1]" -> t2/gN_pick.txt; python3 procr.py t2/gN_items.json t2/gN_pick.txt outX; python3 showout.py outX q15.json -> /tmp/outX_*.jpg.
+5. python3 mkcards.py outX <papka> "rad,indekslar" -> kartalar + webp; kategoriyani tekshirish (category_fixes.json ga qo'shish, mkcards qayta).
+6. Yangi id'larni ajratib mkjs.py bilan JS -> chata2 oxiriga qo'shib publish_files (patch).
+Tanlash qoidalari: ta'm/hajm/og'irlik/yog' foizi nomga mos; boshqa brend yoki multfilm/odam rasmi — rad; bitta rasm turli mahsulotga — yo'q;
+Korzinka/Uzum — yo'q; banner/reklamadan kesish mumkin.
