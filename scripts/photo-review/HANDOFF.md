@@ -196,3 +196,9 @@ Korzinka/Uzum — yo'q; banner/reklamadan kesish mumkin.
   Keyingisi: rank_order 2280 dan (hosil kamayib boradi, ~2-5%), alt_order 60 dan.
 - Papkalar: zn_2026-11-27b (643), zn_2026-11-27c (42), zn_2026-11-27d (17). category_fixes.json da jami 59 ta.
 - Lokal Postgres har turn oxirida to'xtaydi: rm /tmp/pg/.s.PGSQL.5499*; su pgu -c "pg_ctl ... start".
+
+## 2026-11-28: Chat C — Anora (an_*), chata2.js oxiri
+- Kartalar chata2.js oxirida (state/chata2_current.js = sahifadagi nusxa). chata6.js ga tegilmaydi (Chat A eski kartalari).
+- Navbat: an_work/an_q.json (5141 ta; paxlava/napoleon/tort chiqarilgan). Qidiruv aq.py (q15.py nusxasi) -> an_q_res.json, CLIP -> an_sc.json (r2/ rasmlari gitga kirmaydi).
+- mkb.sh NOM N: ko'rilmaganlardan eng yuqori ballilarini zs3 varaqqa chiqaradi (reviewed.json). Tanlovlar an_work/b*_pick.txt.
+- 1-partiya: an_2026-11-27/ 288 karta (versiya 1795806844-9b29). Rad: boshqa hajm/ta'm, Chat A rasmlari bilan takror (dup.py).
