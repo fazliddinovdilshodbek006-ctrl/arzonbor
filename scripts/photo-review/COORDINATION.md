@@ -59,3 +59,17 @@ Sahifa 7 MB+, butunlay qayta yuklash boshqa chatning ishini o'chirib yuboradi. S
   Chat B: SUT_TUXUM, GOSHT, NON, YORMA_DON da davom eting; SHIRINLIK_GAZAK ga tegmang.
 
 - Artifaktda fayl soni 512 ga yetdi: keyingi partiyalar uchun mavjud chata*.js faylini qayta yozish kerak (yangi fayl qo`shib bo`lmaydi).
+
+## 2026-11-27 23:20 — YANGI TAQSIMOT (Chat A = Neoclassic/Bisyor, Chat C = Anora)
+Sahifa 512 fayl chegarasida, yangi fayl qo'shib bo'lmaydi. Har chat FAQAT o'z JS faylining oxiriga yozadi:
+- **Chat A**: `chata5.js` (state/chata5_current.js). Mahsulotlar: Zelen Neoclassic qoldig'i (zn_*, rank_order 2280+, alt_order 60+) va Bisyor (bs_*).
+- **Chat C** (yangi chat): `chata6.js` (state/chata6_current.js). Mahsulotlar: Anora (an_*, 5214 ta, hammasi rasmsiz).
+- Boshqa chatning JS fayliga, id prefiksiga va papkalariga TEGMANG. index.html, fixa2.js, chata*.js (o'zinikidan boshqa) — tegilmaydi.
+- Nashr: publish_files(mode patch, files=[faqat o'z JS fayli]), base_version = get_artifact dagi joriy versiya,
+  shared_live="public", artifact_title = get_artifact dagi sarlavha. Konflikt bo'lsa — get_artifact, yangi versiya bilan qayta yuborish.
+  JS faylni sahifadan read_file(paths=[...]) bilan olib, sha256 ni o'z state nusxasi bilan solishtiring; farq bo'lsa sahifadagisi ustun.
+- Papkalar: Chat A — zn_YYYY-MM-DD*/ bs_YYYY-MM-DD*/; Chat C — an_YYYY-MM-DD*/. category_fixes.json ga ikkalasi ham faqat yangi qator qo'shadi
+  (push oldidan `git pull --rebase`; konfliktda ikkala tomondagi qatorlarni saqlang).
+- Takror rasm: dup.py hamma papkalardagi webp bilan solishtiradi — ishlatishdan oldin `git pull --rebase` qiling.
+- Git: ikkalasi ham feat/photo-review-tools; push oldidan pull --rebase; force push yo'q. HANDOFF.md ga faqat o'z bo'limini oxiriga qo'shing.
+- PR: faqat foydalanuvchi aytganda, base=main, o'zingiz merge qilmang.
