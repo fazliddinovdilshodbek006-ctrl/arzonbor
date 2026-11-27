@@ -186,3 +186,13 @@ Korzinka/Uzum — yo'q; banner/reklamadan kesish mumkin.
   (fix_2026-11-27/), chata2 oxiridagi IIFE DOMContentLoaded'da RV_FIXED (vaqt 1795787768122) beradi — fixa2'dan keyin ishlashi uchun.
 - Rad etilganlar (state/rej_2026-11-27.json): boshqa ta'm/hajm (Fairy olma, Olivez 450, Nestogen 700 g, President 200 g...), suv belgisi, buzilgan rasm.
 - Lokal baza: initdb'ni root emas foydalanuvchi bilan (useradd pgu), /tmp/pg/.s.PGSQL.5499.lock eski bo'lsa o'chirish.
+
+## 2026-11-27 kech: CLIP-tartib usuli (+702 karta, chata5.js)
+- Sahifa versiyasi 1795803111-5033. Yangi kartalar chata5.js oxirida (state/chata5_current.js ~19MB). chata2 to'la.
+- Usul: clipsc.py (open_clip ViT-B-32, CPU) har zn nomzodiga nom-rasm o'xshashligi ballini beradi (state/zn_sc.json),
+  rank_order.json — eng yuqori balldan pastga. zs3.py (3 nomzod) / zs1.py (faqat 1-nomzod, 40 ta/varaq) varaqlar.
+  dup.py — dHash bilan sahifadagi barcha rasmlarga solishtirish (<=5 farq = takror, ko'zda tekshirib olib tashlash).
+- Ko'rib chiqilgan: rank_order 0–2280 (r0–r3 to'liq, r4 0–79, s4 80–319, s5 0–399) + alt_order (yaxshi 2/3-nomzodlar) 0–59.
+  Keyingisi: rank_order 2280 dan (hosil kamayib boradi, ~2-5%), alt_order 60 dan.
+- Papkalar: zn_2026-11-27b (643), zn_2026-11-27c (42), zn_2026-11-27d (17). category_fixes.json da jami 59 ta.
+- Lokal Postgres har turn oxirida to'xtaydi: rm /tmp/pg/.s.PGSQL.5499*; su pgu -c "pg_ctl ... start".
