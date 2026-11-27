@@ -202,3 +202,8 @@ Korzinka/Uzum — yo'q; banner/reklamadan kesish mumkin.
 - Navbat: an_work/an_q.json (5141 ta; paxlava/napoleon/tort chiqarilgan). Qidiruv aq.py (q15.py nusxasi) -> an_q_res.json, CLIP -> an_sc.json (r2/ rasmlari gitga kirmaydi).
 - mkb.sh NOM N: ko'rilmaganlardan eng yuqori ballilarini zs3 varaqqa chiqaradi (reviewed.json). Tanlovlar an_work/b*_pick.txt.
 - 1-partiya: an_2026-11-27/ 288 karta (versiya 1795806844-9b29). Rad: boshqa hajm/ta'm, Chat A rasmlari bilan takror (dup.py).
+## 2026-11-28 00:20: Bisyor (Chat A)
+- bs_* 1998 ta qidirildi (state/bq.json, bq_res.json lokal work'da; CLIP: state/bs_sc.json, tartib state/bs_rank.json).
+- Ko'rilgan: bs_rank 0–800. Kartalar: bs_2026-11-28 (211), bs_2026-11-28b (183) — fixa2.js oxirida (state/fixa2_current.js).
+- Keyingisi: bs_rank 800 dan (zs3b.py bs_sc.json 800 400 t3/b2). Neoclassic qoldig'i (rank_order 2400+) hosilsiz — tugadi.
+- Konserva go'sht (tushonka) va baliq konservalari GOSHT_KOLBASA dan YORMA_DON ga (category_fixes.json).
