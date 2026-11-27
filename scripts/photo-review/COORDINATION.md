@@ -73,3 +73,10 @@ Sahifa 512 fayl chegarasida, yangi fayl qo'shib bo'lmaydi. Har chat FAQAT o'z JS
 - Takror rasm: dup.py hamma papkalardagi webp bilan solishtiradi — ishlatishdan oldin `git pull --rebase` qiling.
 - Git: ikkalasi ham feat/photo-review-tools; push oldidan pull --rebase; force push yo'q. HANDOFF.md ga faqat o'z bo'limini oxiriga qo'shing.
 - PR: faqat foydalanuvchi aytganda, base=main, o'zingiz merge qilmang.
+
+## 2026-11-27 23:50 — TUZATISH: Chat C chata6.js EMAS, chata2.js ga yozadi
+- chata6.js ichida Chat A ning eski kartalari bor (6,5 MB, bitta qator) — uni sahifadan o'qib bo'lmaydi, git'da nusxasi yo'q. chata6.js ga HECH KIM tegmaydi.
+- **Chat C**: `chata2.js` oxiriga yozadi. Aniq nusxasi git'da: `state/chata2_current.js` (sha256 b7aa8e6bdd9e0814…, sahifadagi bilan bir xil, 9,8 MB).
+  Chat C uni o'ziniki deb yangilab boradi (state/chata2_current.js ni o'zi push qiladi). Chat A endi chata2.js ga tegmaydi.
+  Nashrdan oldin: list_files dagi chata2.js sha256 = state/chata2_current.js sha256 ekanini tekshiring.
+- **Chat A**: faqat `chata5.js` (state/chata5_current.js).
