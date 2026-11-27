@@ -80,3 +80,8 @@ Sahifa 512 fayl chegarasida, yangi fayl qo'shib bo'lmaydi. Har chat FAQAT o'z JS
   Chat C uni o'ziniki deb yangilab boradi (state/chata2_current.js ni o'zi push qiladi). Chat A endi chata2.js ga tegmaydi.
   Nashrdan oldin: list_files dagi chata2.js sha256 = state/chata2_current.js sha256 ekanini tekshiring.
 - **Chat A**: faqat `chata5.js` (state/chata5_current.js).
+
+## 2026-11-28 00:15 — Chat A endi fixa2.js ga yozadi
+- chata5.js 19,2 MB (publish_files 20 MiB chegarasi) — TO'LA. Chat A yangi kartalarni `fixa2.js` oxiriga qo'shadi (state/fixa2_current.js).
+- Chat C — chata2.js (o'zgarishsiz). Hech kim chata5.js, chata6.js ga tegmaydi.
+- Chat C uchun ham: chata2.js ~20 MiB ga yetsa (hozir 9,8 MB), to'xtab foydalanuvchiga ayting — keyingi bo'sh fayl kelishib olinadi.
