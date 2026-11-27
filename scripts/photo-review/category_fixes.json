@@ -1,82 +1,154 @@
 {
- "zl_20664": [
-  "ICHIMLIK",
-  "YORMA_DON"
- ],
- "zl_20655": [
-  "ICHIMLIK",
-  "YORMA_DON"
- ],
- "zl_14387": [
-  "ICHIMLIK",
-  "SUT_TUXUM"
- ],
- "zl_14364": [
-  "ICHIMLIK",
-  "SUT_TUXUM"
- ],
- "zl_16502": [
-  "ICHIMLIK",
-  "SUT_TUXUM"
- ],
- "zl_22599": [
-  "YORMA_DON",
-  "ICHIMLIK"
- ],
- "zl_21638": [
-  "SHIRINLIK_GAZAK",
-  "SUT_TUXUM"
- ],
- "zl_15422": [
-  "GOSHT_KOLBASA",
-  "NON"
- ],
- "zl_21998": [
-  "GOSHT_KOLBASA",
-  "NON"
- ],
- "zn_r4109": [
-  "GOSHT_KOLBASA",
-  "NON"
- ],
- "zl_22306": [
-  "GOSHT_KOLBASA",
-  "YORMA_DON"
- ],
- "zl_22308": [
-  "GOSHT_KOLBASA",
-  "MEVA_SABZAVOT"
- ],
- "zl_19058": [
-  "YORMA_DON",
-  "ICHIMLIK"
- ],
- "zn_r1852": [
-  "NON",
-  "SHIRINLIK_GAZAK"
- ],
- "zl_14489": [
-  "GOSHT_KOLBASA",
-  "NON"
- ],
- "zn_r1300": [
-  "MEVA_SABZAVOT",
-  "YORMA_DON"
- ],
- "zn_r2701": [
-  "MEVA_SABZAVOT",
-  "SHIRINLIK_GAZAK"
- ],
- "zn_r3875": [
-  "MEVA_SABZAVOT",
-  "MAISHIY_KIMYO"
- ],
- "zn_r4016": [
-  "MEVA_SABZAVOT",
-  "MAISHIY_KIMYO"
- ],
- "zn_r5411": [
-  "GOSHT_KOLBASA",
-  "YORMA_DON"
- ]
+"zl_20664": [
+"ICHIMLIK",
+"YORMA_DON"
+],
+"zl_20655": [
+"ICHIMLIK",
+"YORMA_DON"
+],
+"zl_14387": [
+"ICHIMLIK",
+"SUT_TUXUM"
+],
+"zl_14364": [
+"ICHIMLIK",
+"SUT_TUXUM"
+],
+"zl_16502": [
+"ICHIMLIK",
+"SUT_TUXUM"
+],
+"zl_22599": [
+"YORMA_DON",
+"ICHIMLIK"
+],
+"zl_21638": [
+"SHIRINLIK_GAZAK",
+"SUT_TUXUM"
+],
+"zl_15422": [
+"GOSHT_KOLBASA",
+"NON"
+],
+"zl_21998": [
+"GOSHT_KOLBASA",
+"NON"
+],
+"zn_r4109": [
+"GOSHT_KOLBASA",
+"NON"
+],
+"zl_22306": [
+"GOSHT_KOLBASA",
+"YORMA_DON"
+],
+"zl_22308": [
+"GOSHT_KOLBASA",
+"MEVA_SABZAVOT"
+],
+"zl_19058": [
+"YORMA_DON",
+"ICHIMLIK"
+],
+"zn_r1852": [
+"NON",
+"SHIRINLIK_GAZAK"
+],
+"zl_14489": [
+"GOSHT_KOLBASA",
+"NON"
+],
+"zn_r1300": [
+"MEVA_SABZAVOT",
+"YORMA_DON"
+],
+"zn_r2701": [
+"MEVA_SABZAVOT",
+"SHIRINLIK_GAZAK"
+],
+"zn_r3875": [
+"MEVA_SABZAVOT",
+"MAISHIY_KIMYO"
+],
+"zn_r4016": [
+"MEVA_SABZAVOT",
+"MAISHIY_KIMYO"
+],
+"zn_r5411": [
+"GOSHT_KOLBASA",
+"YORMA_DON"
+],
+"zn_r6098": [
+"ICHIMLIK",
+"MAISHIY_KIMYO"
+],
+"zn_r6274": [
+"ICHIMLIK",
+"MAISHIY_KIMYO"
+],
+"zn_r1087": [
+"ICHIMLIK",
+"SHIRINLIK_GAZAK"
+],
+"zn_r1169": [
+"ICHIMLIK",
+"SHIRINLIK_GAZAK"
+],
+"zn_r1468": [
+"ICHIMLIK",
+"MAISHIY_KIMYO"
+],
+"zn_r1686": [
+"ICHIMLIK",
+"MAISHIY_KIMYO"
+],
+"zn_r793": [
+"ICHIMLIK",
+"YORMA_DON"
+],
+"zn_r2187": [
+"ICHIMLIK",
+"SHIRINLIK_GAZAK"
+],
+"zn_r6959": [
+"ICHIMLIK",
+"MAISHIY_KIMYO"
+],
+"zn_r2088": [
+"MAISHIY_KIMYO",
+"YORMA_DON"
+],
+"zn_r66": [
+"MEVA_SABZAVOT",
+"SHIRINLIK_GAZAK"
+],
+"zn_r1221": [
+"SHIRINLIK_GAZAK",
+"ICHIMLIK"
+],
+"zn_r2210": [
+"SHIRINLIK_GAZAK",
+"YORMA_DON"
+],
+"zn_r2287": [
+"SHIRINLIK_GAZAK",
+"MEVA_SABZAVOT"
+],
+"zn_r1012": [
+"YORMA_DON",
+"MAISHIY_KIMYO"
+],
+"zn_r1290": [
+"YORMA_DON",
+"MAISHIY_KIMYO"
+],
+"zn_r1772": [
+"YORMA_DON",
+"SUT_TUXUM"
+],
+"zn_r1589": [
+"YORMA_DON",
+"SHIRINLIK_GAZAK"
+]
 }

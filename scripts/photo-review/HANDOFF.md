@@ -174,3 +174,15 @@ Neoclassic usuli (foydalanuvchiga yoqqan, ~250 ta/partiya):
 6. Yangi id'larni ajratib mkjs.py bilan JS -> chata2 oxiriga qo'shib publish_files (patch).
 Tanlash qoidalari: ta'm/hajm/og'irlik/yog' foizi nomga mos; boshqa brend yoki multfilm/odam rasmi — rad; bitta rasm turli mahsulotga — yo'q;
 Korzinka/Uzum — yo'q; banner/reklamadan kesish mumkin.
+
+## 2026-11-27: Neoclassic q15 tugadi + Zelen asosiy + redo
+- Sahifa versiyasi 1795787788-9825. Hammasi chata2.js oxirida (state/chata2_current.js, ~9.8MB — endi TO'LA; keyingi kartalar chata5.js oxiriga).
+- zn_2026-11-27: +284 karta (q15 qidiruvi 4803/4803 tugadi; ko'rib chiqilgan: g8, g9, g10 va hits=0 bo'lganlar h0 0–524). Tanlovlar picks_2026-11-27/.
+- zl_2026-11-27: Zelen asosiy — state/zq.json (969 rasmsiz) qayta qidirildi (zq_res.json), 493 tasida nomzod bor, faqat 5 tasi aniq mos.
+  Qolganlari mahalliy brendlar (Rash Milk, Sadaf, Sherin, Zarqand...) — internetda rasmi yo'q, do'kondan olish kerak.
+- category_fixes.json: +18 (shampun/deo/idish yuvish ICHIMLIK dan -> MAISHIY_KIMYO, shokolad -> SHIRINLIK_GAZAK, shvabra/obruch -> MAISHIY_KIMYO,
+  puding -> SUT_TUXUM, uzum -> MEVA_SABZAVOT, konserva/tuzlama -> YORMA_DON). Kartalar to'g'ri bo'limga qo'yilgan; PR'da UPDATE kerak.
+- Redo: 48 tadan 44 tasi avval hal qilingan (R ro'yxati). Qolgan 4 tasi (zl_21647, zn_r3574, zn_r4583, zn_r5879) yangi rasm bilan
+  (fix_2026-11-27/), chata2 oxiridagi IIFE DOMContentLoaded'da RV_FIXED (vaqt 1795787768122) beradi — fixa2'dan keyin ishlashi uchun.
+- Rad etilganlar (state/rej_2026-11-27.json): boshqa ta'm/hajm (Fairy olma, Olivez 450, Nestogen 700 g, President 200 g...), suv belgisi, buzilgan rasm.
+- Lokal baza: initdb'ni root emas foydalanuvchi bilan (useradd pgu), /tmp/pg/.s.PGSQL.5499.lock eski bo'lsa o'chirish.
