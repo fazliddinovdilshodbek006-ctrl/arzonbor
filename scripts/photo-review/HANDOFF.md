@@ -207,6 +207,8 @@ Korzinka/Uzum — yo'q; banner/reklamadan kesish mumkin.
 - Ko'rilgan: bs_rank 0–800. Kartalar: bs_2026-11-28 (211), bs_2026-11-28b (183) — fixa2.js oxirida (state/fixa2_current.js).
 - Keyingisi: bs_rank 800 dan (zs3b.py bs_sc.json 800 400 t3/b2). Neoclassic qoldig'i (rank_order 2400+) hosilsiz — tugadi.
 - Konserva go'sht (tushonka) va baliq konservalari GOSHT_KOLBASA dan YORMA_DON ga (category_fixes.json).
+
+## 2026-11-28 00:20: Anora (Chat C) davomi
 - 2-partiya: jami 336 karta (versiya 1795807101-c9de). Chat C bloki chata2.js da asosiy nusxa (b7aa8e6b…, git 2c938d9) + "\n" + mkjs(an_2026-11-27/cards.json) — har nashrda butun blok qayta quriladi.
 - Ikkala do'konda bir xil mahsulot (Bisyor bs_*): an_23711 Colgate Optic White, an_20424 Persil Color — bs_ kartalari bilan bir xil rasm bo'lgani uchun olib tashlandi.
 - chata2.js ~17,2 MB; 20 MiB chegarasigacha ~3,5 MB qoldi. Ko'rib chiqilgan: CLIP tartibi bo'yicha 1100 ta (an_work/reviewed.json); hosil oxirida ~12%.
