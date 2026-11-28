@@ -226,3 +226,4 @@ Korzinka/Uzum — yo'q; banner/reklamadan kesish mumkin.
 - Ko'rilgan: bs_rank 0–1320 to'liq (zs3b), 1320–1520 (zs1b c3_00–04). Qolgan c3_05–14 (1520–1998) hosil juda past (~1-2/40).
 - 2026-11-28 08:15: Anora 3-partiya: an_2026-11-28/ 124 karta -> chata3.js oxirida (state/chata3_current.js; asosiy nusxa chatA/chata3.js 0c7bc618 + "\n" + mkjs(an_2026-11-28)). chata2.js Chat C uchun yopildi (17,2 MB, an_2026-11-27 bloki bilan). Qidiruv 5141/5141 tugadi; CLIP ~2700/5141, ko'rilgan rank 0–1500.
 - 2026-11-28 08:20: an_2026-11-28 195 karta (chata3.js, versiya 1795835811-2046). Ko'rilgan rank 0–1700. an_19902 (8008 choy) Bisyor bilan takror — olib tashlandi.
+- 2026-11-28 08:25: an_2026-11-28 223 karta (chata3.js ~12,5 MB, versiya 1795835910-4bca). Ko'rilgan rank 0–1800 (reviewed.json). CLIP ~3000/5141 — davom ettirish: cd /home/claude/anw; bash cliploop.sh (an_q_res.json, an_sc.json lokal, gitda yo'q).
