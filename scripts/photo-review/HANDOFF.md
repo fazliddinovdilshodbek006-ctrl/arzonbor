@@ -220,3 +220,7 @@ Korzinka/Uzum — yo'q; banner/reklamadan kesish mumkin.
 - Redo (Chat A): 8 tasi yangi rasm bilan (fix_2026-11-28/, fixa2.js oxirida RV_FIXED 1795834571712): zn_r2208, r2643, r2848, r3378, r6951, r7292, r7563, bs_20169.
 - zn_r1094 (Champion kfs), r1635 (Cola 2,5 L — faqat 1 L/multipak bor), r1815 (Lindt 85% — boshqa rasm yo'q), r7770, r8044 (katalogda yo'q) — sahifadan avvaldan olib tashlangan, PR'ga kirmaydi.
 - Fayl taqsimoti: Chat C chata2 → chata3.js; Chat A fixa2 → chata.js (COORDINATION.md).
+
+## 2026-11-28 08:10: Bisyor davomi (Chat A)
+- bs_2026-11-28c (141), bs_2026-11-28d (63) — fixa2.js oxirida (15,5 MB; ~4 MB joy qoldi, keyin chata.js).
+- Ko'rilgan: bs_rank 0–1320 to'liq (zs3b), 1320–1520 (zs1b c3_00–04). Qolgan c3_05–14 (1520–1998) hosil juda past (~1-2/40).
