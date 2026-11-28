@@ -214,3 +214,9 @@ Korzinka/Uzum — yo'q; banner/reklamadan kesish mumkin.
 - chata2.js ~17,2 MB; 20 MiB chegarasigacha ~3,5 MB qoldi. Ko'rib chiqilgan: CLIP tartibi bo'yicha 1100 ta (an_work/reviewed.json); hosil oxirida ~12%.
 
 - 2026-11-28: Anora redo 4 ta tuzatildi (an_17377, an_18018, an_21425, an_23837; chata2 oxirida RV_FIXED). PR #66 (main) birlashtirildi: 1814 rasm (an 332, bs 393, zn 1077, zl 12) + 89 kategoriya. Redo'dagi 17 ta va hujjatsiz 6 ta zn (r5014, r884, r7485, r1083, r8097, r1626) kirmadi.
+
+## 2026-11-28 08:00: Chat A redo + PR #66 dan keyin
+- PR #66 merge bo'ldi (bs 393 va boshqalar). Keyingi PR'ga faqat 2026-11-28 dan keyin tasdiqlangan yangi kartalar; apps/miniapp/public/products da bor rasmlarni qayta qo'shmaslik.
+- Redo (Chat A): 8 tasi yangi rasm bilan (fix_2026-11-28/, fixa2.js oxirida RV_FIXED 1795834571712): zn_r2208, r2643, r2848, r3378, r6951, r7292, r7563, bs_20169.
+- zn_r1094 (Champion kfs), r1635 (Cola 2,5 L — faqat 1 L/multipak bor), r1815 (Lindt 85% — boshqa rasm yo'q), r7770, r8044 (katalogda yo'q) — sahifadan avvaldan olib tashlangan, PR'ga kirmaydi.
+- Fayl taqsimoti: Chat C chata2 → chata3.js; Chat A fixa2 → chata.js (COORDINATION.md).
