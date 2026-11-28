@@ -85,3 +85,10 @@ Sahifa 512 fayl chegarasida, yangi fayl qo'shib bo'lmaydi. Har chat FAQAT o'z JS
 - chata5.js 19,2 MB (publish_files 20 MiB chegarasi) — TO'LA. Chat A yangi kartalarni `fixa2.js` oxiriga qo'shadi (state/fixa2_current.js).
 - Chat C — chata2.js (o'zgarishsiz). Hech kim chata5.js, chata6.js ga tegmaydi.
 - Chat C uchun ham: chata2.js ~20 MiB ga yetsa (hozir 9,8 MB), to'xtab foydalanuvchiga ayting — keyingi bo'sh fayl kelishib olinadi.
+
+## 2026-11-28 08:00 — Bo'sh joy taqsimoti (20 MiB chegarasi)
+- **Chat C**: chata2.js to'lgach → `chata3.js` (aniq nusxa git'da: chatA/chata3.js, sha256 0c7bc618097b…, 7,7 MB, ~600 karta sig'adi).
+  Undan nusxa olib state/chata3_current.js qilib ishlating.
+- **Chat A**: fixa2.js (10,9 MB) to'lgach → `chata.js` (chatA/chata.js, sha256 4fa5d9938031…, 11,3 MB).
+- chata4.js, chata5.js, chata6.js, chatb.js, index.html — hech kim tegmaydi (4/6 ning to'liq nusxasi yo'q, 5 to'la).
+- Bitta mahsulot ikkala do'konda bo'lsa (bs_ va an_ bir xil nom), ikkinchi chat o'sha rasmni qayta ishlatmaydi — dup.py shuni ushlaydi.
