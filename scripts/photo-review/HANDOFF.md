@@ -238,3 +238,4 @@ Korzinka/Uzum — yo'q; banner/reklamadan kesish mumkin.
 - Navbat: an_* rasmsiz, reviewed.json va sahifada yo'qlar — 3351 ta (/home/claude/work/dq.json, qidiruv q15.py -> dq_res.json, CLIP dn_sc.json; ko'rilganlar chatD/dn_reviewed.json).
 - an_2026-12-06: 76 karta -> chata3.js oxirida (versiya 1796580399-e180). Kategoriya: Nestle Sutim / Nesquik -> SUT_TUXUM.
 - 2026-12-06 23:15: an_2026-12-06b 86 karta (chata3.js 17,1 MB, versiya 1796580647-1309). chata3 ~20 MiB ga yaqin — ~100 karta sig'adi, keyin yangi fayl kelishilishi kerak.
+- 2026-12-07 04:05 (Chat B): an_2026-12-06c 9 karta (chata3.js 17,4 MB, versiya 1796598238-2536). Ko'rilgan: CLIP tartibida meni yarmimdan ~600 ta; oxirgi 200 talikda hosil ~5% — qolgan ~1000 tada mos rasm deyarli yo'q (mahalliy brendlar, noaniq nomlar).
