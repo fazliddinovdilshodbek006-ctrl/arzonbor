@@ -240,3 +240,4 @@ Korzinka/Uzum — yo'q; banner/reklamadan kesish mumkin.
 - 2026-12-06 23:15: an_2026-12-06b 86 karta (chata3.js 17,1 MB, versiya 1796580647-1309). chata3 ~20 MiB ga yaqin — ~100 karta sig'adi, keyin yangi fayl kelishilishi kerak.
 - 2026-12-07 04:05 (Chat B): an_2026-12-06c 9 karta (chata3.js 17,4 MB, versiya 1796598238-2536). Ko'rilgan: CLIP tartibida meni yarmimdan ~600 ta; oxirgi 200 talikda hosil ~5% — qolgan ~1000 tada mos rasm deyarli yo'q (mahalliy brendlar, noaniq nomlar).
 - 2026-12-07 04:20 (Chat B): yana 200 ta ko'rildi (e4) — 120 tadan 1 ta mos, u ham yuklanmadi. Meni yarmimda (an_ < 17064) internetdan topiladigan rasm tugadi; qolganlari mahalliy brend/noaniq nom — do'kondan suratga olish kerak.
+- 2026-12-07 04:25 (Chat B): 2-o'tish (CLIP tartibida 4–6-nomzodlar, t3/s2_items_all.json 0–200) -> an_2026-12-07 38 karta, chata3.js 18,1 MB (versiya 1796599298-e13d). chata3 deyarli to'la (~1,9 MB joy).
