@@ -243,3 +243,5 @@ Korzinka/Uzum — yo'q; banner/reklamadan kesish mumkin.
 - 2026-12-07 04:25 (Chat B): 2-o'tish (CLIP tartibida 4–6-nomzodlar, t3/s2_items_all.json 0–200) -> an_2026-12-07 38 karta, chata3.js 18,1 MB (versiya 1796599298-e13d). chata3 deyarli to'la (~1,9 MB joy).
 - 2026-12-07 04:30 (Chat B): yangi qidirilgan 105 ta (dq2) -> an_2026-12-07b 28 karta, chatb.js oxirida (1,26 MB, versiya 1796599549-8c43). Keyingisi: t3/s2_items_all.json 200 dan (2-o'tish).
 - 2026-12-07 04:35 (Chat B): 2-o'tish 200–260 -> an_2026-12-07c 7 karta (chatb.js, versiya 1796599689-5d6a). 2-o'tishda ham hosil nolga tushdi (260-o'rindan keyin 20 tadan 0). Chat B yarmi internetdan tugadi.
+
+- 2026-12-07 (Chat B): +167 Anora karta (an_2026-12-07d 85, e 63, f 19) — avval yuklangan-lekin-ko'Rilmagan nomzodlardan. chatb.js oxirida (sahifa versiyasi 1796601222-94f0). Kategoriya tuzatishlari +19 (atirlar->MAISHIY_KIMYO, Djinn->SHIRINLIK_GAZAK va b.).
