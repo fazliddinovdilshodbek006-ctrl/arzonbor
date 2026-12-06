@@ -228,3 +228,8 @@ Korzinka/Uzum — yo'q; banner/reklamadan kesish mumkin.
 - 2026-11-28 08:20: an_2026-11-28 195 karta (chata3.js, versiya 1795835811-2046). Ko'rilgan rank 0–1700. an_19902 (8008 choy) Bisyor bilan takror — olib tashlandi.
 - 2026-11-28 08:25: an_2026-11-28 223 karta (chata3.js ~12,5 MB, versiya 1795835910-4bca). Ko'rilgan rank 0–1800 (reviewed.json). CLIP ~3000/5141 — davom ettirish: cd /home/claude/anw; bash cliploop.sh (an_q_res.json, an_sc.json lokal, gitda yo'q).
 - 2026-11-28 08:30: Holat paneli v2 — 4 do'kon (Zelen, Neoclassic, Bisyor, Anora). stats/build4.py -> stats/data4.js (lokal baza, PR #66 migratsiyasi qo'llangan), stats/panel4.js. Ikkalasi chata3.js oxirida (an bloki ortidan); eski #holat panelini o'chirib o'rniga chizadi. Yangilash: python3 stats/build4.py "sana" va chata3 ni qayta yig'ish (base + an bloki + data4 + panel4).
+
+## 2026-12-06 22:50: Chat A (yangi) — Bisyor qoldig'i, fixa2.js
+- Bisyor bs_rank 1520+ dagi 381 ta rasmsiz qayta qidirildi (bs_work/bs_q.json), CLIP, 300 tasi ko'rildi (bs_work/reviewed.json). Hosil ~10%.
+- bs_2026-12-06/ 31 karta -> fixa2.js oxirida (16,1 MB, versiya 1796579351-5c2b). fixa2 to'lgach chata.js.
+- Bosh sahifa: PR #67 merge qilindi (Ommabop = qiziqish bo'yicha; rasmsiz 3 ta almashtirildi).
