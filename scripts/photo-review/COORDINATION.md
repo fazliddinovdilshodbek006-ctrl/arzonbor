@@ -109,3 +109,7 @@ Ko'rilmagan rasmsiz Anora: 3414 ta (an_work/reviewed.json da yo'q, kartasi yo'q)
 ## 2026-12-06 23:15 — Chat A
 - fixa2.js to'ldi (16 MB). Chat A endi chatA/chata.js oxiriga yozadi (state/chata_current.js = sahifadagi nusxa).
 - Anora A qismi (an_ ≥ 17064): +274 karta, papka anA_2026-12-06/. Kategoriya tuzatishlari category_fixes.json da.
+
+## 2026-12-07 04:10 — Chat A: index.html tozalandi
+- Eski sarlavha statistikasi (363 ta, pilot, kvota), "Topilmagan 8 ta" bo'limi va pastki yozuv olib tashlandi. Kategoriya soni endi sahifada jonli hisoblanadi.
+- index.html ni eski nusxadan qayta nashr qilmang. `.summary-bar` (yashirin) joyida qoldi — holat paneli shunga tayanadi.
