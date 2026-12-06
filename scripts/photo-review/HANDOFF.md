@@ -233,3 +233,7 @@ Korzinka/Uzum — yo'q; banner/reklamadan kesish mumkin.
 - Bisyor bs_rank 1520+ dagi 381 ta rasmsiz qayta qidirildi (bs_work/bs_q.json), CLIP, 300 tasi ko'rildi (bs_work/reviewed.json). Hosil ~10%.
 - bs_2026-12-06/ 31 karta -> fixa2.js oxirida (16,1 MB, versiya 1796579351-5c2b). fixa2 to'lgach chata.js.
 - Bosh sahifa: PR #67 merge qilindi (Ommabop = qiziqish bo'yicha; rasmsiz 3 ta almashtirildi).
+
+## 2026-12-06 23:10: Chat D — Anora qoldig'i
+- Navbat: an_* rasmsiz, reviewed.json va sahifada yo'qlar — 3351 ta (/home/claude/work/dq.json, qidiruv q15.py -> dq_res.json, CLIP dn_sc.json; ko'rilganlar chatD/dn_reviewed.json).
+- an_2026-12-06: 76 karta -> chata3.js oxirida (versiya 1796580399-e180). Kategoriya: Nestle Sutim / Nesquik -> SUT_TUXUM.
