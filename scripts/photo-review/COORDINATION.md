@@ -113,3 +113,4 @@ Ko'rilmagan rasmsiz Anora: 3414 ta (an_work/reviewed.json da yo'q, kartasi yo'q)
 ## 2026-12-07 04:10 — Chat A: index.html tozalandi
 - Eski sarlavha statistikasi (363 ta, pilot, kvota), "Topilmagan 8 ta" bo'limi va pastki yozuv olib tashlandi. Kategoriya soni endi sahifada jonli hisoblanadi.
 - index.html ni eski nusxadan qayta nashr qilmang. `.summary-bar` (yashirin) joyida qoldi — holat paneli shunga tayanadi.
+- 04:20: index.html endi faqat chatb.js ni oddiy <script> bilan yuklaydi. Qolgan fayllar (fixa2, chata, chata2..6) review-ui ichidagi LOAD_FILES ro'yxati orqali fonda birma-bir yuklanadi. YANGI fayl qo'shsangiz — LOAD_FILES ga qo'shing, <script> tegi emas.
