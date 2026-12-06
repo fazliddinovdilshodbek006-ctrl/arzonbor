@@ -114,3 +114,7 @@ Ko'rilmagan rasmsiz Anora: 3414 ta (an_work/reviewed.json da yo'q, kartasi yo'q)
 - Eski sarlavha statistikasi (363 ta, pilot, kvota), "Topilmagan 8 ta" bo'limi va pastki yozuv olib tashlandi. Kategoriya soni endi sahifada jonli hisoblanadi.
 - index.html ni eski nusxadan qayta nashr qilmang. `.summary-bar` (yashirin) joyida qoldi — holat paneli shunga tayanadi.
 - 04:20: index.html endi faqat chatb.js ni oddiy <script> bilan yuklaydi. Qolgan fayllar (fixa2, chata, chata2..6) review-ui ichidagi LOAD_FILES ro'yxati orqali fonda birma-bir yuklanadi. YANGI fayl qo'shsangiz — LOAD_FILES ga qo'shing, <script> tegi emas.
+
+## 2026-12-07 04:30 — Chat B: chata3.js to'ldi → chatb.js
+- Chat B endi `chatb.js` oxiriga yozadi (aniq nusxa: state/chatb_current.js, sha e66f167ec41a…, 0,6 MB). Chat A chatb.js ga tegmaydi.
+- chata3.js (18,1 MB) — Chat B uchun yopildi, boshqa hech kim tegmaydi.
