@@ -6,6 +6,7 @@ import { prisma } from '../db.js';
 import { isAdminRequest, requireAdmin } from '../auth/middleware.js';
 import { databasePriceSource } from '../pricing/priceSource.js';
 import { translateProductName } from '../ai/translateProductName.js';
+import { homeProductIds, recordInterest, type InterestSource } from '../popular.js';
 import { computeNameFields, loadNameContext, rebuildAllNames, refreshOutdatedNames } from '../names/pipeline.js';
 
 /** Shapes a product (with its prices loaded) for the apps. Only in-stock prices count. */
@@ -123,6 +124,13 @@ export async function registerProductRoutes(app: FastifyInstance) {
       if (category && !CATEGORY_IDS.has(category)) {
         return reply.code(400).send({ error: 'Unknown category' });
       }
+      // Home row: most looked-for products first, then the owner's picks.
+      if (featured && !category && !ids) {
+        const order = await homeProductIds();
+        const rows = await prisma.product.findMany({ where: { id: { in: order } }, include: { prices: true } });
+        const byId = new Map(rows.map((p) => [p.id, p]));
+        return order.flatMap((id) => (byId.has(id) ? [toProductDto(byId.get(id)!)] : []));
+      }
       const products = await prisma.product.findMany({
         where: {
           ...(featured ? { isFeatured: true } : {}),
@@ -212,6 +220,19 @@ export async function registerProductRoutes(app: FastifyInstance) {
     return pickAlternatives(self, pool, 30)
       .map(toProductDto)
       .sort((a, b) => Number(b.inStock) - Number(a.inStock));
+  });
+
+  // A shopper opened this product (from search, the cart, Home...). Counts
+  // toward the Home "Ommabop" row; nothing personal is stored.
+  app.post<{ Params: { id: string }; Body: { source?: string } }>('/products/:id/interest', async (req, reply) => {
+    const raw = req.body?.source;
+    const source: InterestSource = raw === 'search' || raw === 'cart' ? raw : 'open';
+    const auth = req.headers.authorization ?? '';
+    // Behind Vercel req.ip is the proxy, so use the shopper's own address.
+    const fwd = String(req.headers['x-forwarded-for'] ?? '').split(',')[0].trim();
+    const who = auth ? auth.slice(-24) : fwd || req.ip;
+    await recordInterest(req.params.id, source, who);
+    reply.code(204);
   });
 
   app.get<{ Params: { id: string } }>('/products/:id/prices', async (req) => {

@@ -54,6 +54,9 @@ export const api = {
   getProductsByIds: (ids: string[]) =>
     request<ProductWithFromPriceDto[]>(`/products?ids=${ids.map(encodeURIComponent).join(',')}`),
   searchProducts: (q: string) => request<ProductWithFromPriceDto[]>(`/products/search?q=${encodeURIComponent(q)}`),
+  /** Tells the server a shopper looked at this product (feeds the Home "popular" row). Never throws. */
+  trackInterest: (productId: string, source: 'search' | 'cart' | 'open') =>
+    request<void>(`/products/${encodeURIComponent(productId)}/interest`, { method: 'POST', body: JSON.stringify({ source }) }).catch(() => {}),
   getProductPrices: (productId: string) => request<ProductPriceDto[]>(`/products/${productId}/prices`),
   getCart: () => request<CartItemDto[]>('/cart'),
   addToCart: (productId: string, quantity = 1) =>
