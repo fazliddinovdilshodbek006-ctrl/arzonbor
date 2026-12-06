@@ -97,3 +97,10 @@ Sahifa 512 fayl chegarasida, yangi fayl qo'shib bo'lmaydi. Har chat FAQAT o'z JS
 - **Chat D**: Anora (an_*) — an_work/reviewed.json da YO'Q va sahifada kartasi yo'q bo'lganlar (Chat C to'xtagan joydan). Yozadigan fayli: `chata3.js` (state/chata3_current.js, sahifadagi sha 7259a64a…). Papkalar: an_2026-12-06*/.
 - **Chat A** (hozirgi): HANDOFF bo'yicha o'z ishi — Zelen/Neoclassic/Bisyor (zn_, zl_, bs_), fayli fixa2.js → chata.js. Anora (an_*) va chata3.js ga tegmaydi.
 - Ikkalasi ham dup.py dan oldin `git pull --rebase` qiladi, push oldidan ham. category_fixes.json ga faqat yangi qator.
+
+## 2026-12-06 22:55 — Anora ikkiga bo'lindi (foydalanuvchi qarori)
+Ko'rilmagan rasmsiz Anora: 3414 ta (an_work/reviewed.json da yo'q, kartasi yo'q). Raqami bo'yicha teng bo'lindi:
+- **Chat B** (oldin "Chat D" deb yozilgan): `an_` raqami **17064 dan kichik** (an_8 … an_17063, ~1707 ta). Fayli o'zgarmaydi: `chata3.js`. Papkalar an_2026-12-06*/ (yoki keyingi sanalar).
+- **Chat A**: `an_` raqami **17064 va undan katta** (an_17064 … an_24327, ~1707 ta). Fayli: `fixa2.js` → to'lgach `chata.js`. Papkalar anA_2026-12-06*/.
+- Chat B o'z yarmidan tashqaridagi an_ uchun karta qilgan bo'lsa — saqlansin, Chat A uni qayta qilmaydi (push qilingan papkalarni tekshiradi).
+- Qolgan qoidalar o'zgarmagan: dup.py va push oldidan `git pull --rebase`; category_fixes.json ga faqat yangi qator.
