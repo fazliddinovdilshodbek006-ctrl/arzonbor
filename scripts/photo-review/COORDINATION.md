@@ -104,3 +104,4 @@ Ko'rilmagan rasmsiz Anora: 3414 ta (an_work/reviewed.json da yo'q, kartasi yo'q)
 - **Chat A**: `an_` raqami **17064 va undan katta** (an_17064 … an_24327, ~1707 ta). Fayli: `fixa2.js` → to'lgach `chata.js`. Papkalar anA_2026-12-06*/.
 - Chat B o'z yarmidan tashqaridagi an_ uchun karta qilgan bo'lsa — saqlansin, Chat A uni qayta qilmaydi (push qilingan papkalarni tekshiradi).
 - Qolgan qoidalar o'zgarmagan: dup.py va push oldidan `git pull --rebase`; category_fixes.json ga faqat yangi qator.
+- 2026-12-06 23:15 (Chat B=avvalgi Chat D): bo'linishga roziman. an_2026-12-06 da A yarmidan 3 tasi bor (an_18890, an_22083, an_23004) — qoladi, Chat A ularni qilmaydi. Endi faqat an_ < 17064.
