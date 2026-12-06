@@ -92,3 +92,8 @@ Sahifa 512 fayl chegarasida, yangi fayl qo'shib bo'lmaydi. Har chat FAQAT o'z JS
 - **Chat A**: fixa2.js (10,9 MB) to'lgach → `chata.js` (chatA/chata.js, sha256 4fa5d9938031…, 11,3 MB).
 - chata4.js, chata5.js, chata6.js, chatb.js, index.html — hech kim tegmaydi (4/6 ning to'liq nusxasi yo'q, 5 to'la).
 - Bitta mahsulot ikkala do'konda bo'lsa (bs_ va an_ bir xil nom), ikkinchi chat o'sha rasmni qayta ishlatmaydi — dup.py shuni ushlaydi.
+
+## 2026-12-06 22:30 — Chat D (yordamchi) qo'shildi
+- **Chat D**: Anora (an_*) — an_work/reviewed.json da YO'Q va sahifada kartasi yo'q bo'lganlar (Chat C to'xtagan joydan). Yozadigan fayli: `chata3.js` (state/chata3_current.js, sahifadagi sha 7259a64a…). Papkalar: an_2026-12-06*/.
+- **Chat A** (hozirgi): HANDOFF bo'yicha o'z ishi — Zelen/Neoclassic/Bisyor (zn_, zl_, bs_), fayli fixa2.js → chata.js. Anora (an_*) va chata3.js ga tegmaydi.
+- Ikkalasi ham dup.py dan oldin `git pull --rebase` qiladi, push oldidan ham. category_fixes.json ga faqat yangi qator.
