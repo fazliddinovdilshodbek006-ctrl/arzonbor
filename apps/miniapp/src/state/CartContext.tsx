@@ -84,6 +84,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       return [...prev, { product, quantity: 1 }];
     });
     if (user) api.addToCart(product.id).catch(() => {});
+    if (!items.some((i) => i.product.id === product.id)) void api.trackInterest(product.id, 'cart');
   };
 
   const removeFromCart = (productId: string) => {

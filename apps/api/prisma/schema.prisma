@@ -77,7 +77,8 @@ model Product {
   // batch, as opposed to packaged branded goods with a fixed, exact price.
   isApproximate Boolean    @default(false)
   category      ProductCategory @default(YORMA_DON)
-  // Shown on the Home screen. Later this can be driven by search popularity.
+  // Owner's picks for the Home screen. Home shows the most-looked-at products
+  // first (ProductInterest) and fills the rest from these.
   isFeatured    Boolean    @default(false)
   // Lowercase Latin form of all names (Cyrillic transliterated, apostrophes
   // removed) so "yog'", "ёғ" and "YOG`" all match — see packages/shared/src/search.ts.
@@ -114,10 +115,27 @@ model Product {
   translationIssues String   @default("")
   prices        Price[]
   cartItems     CartItem[]
+  interest      ProductInterest[]
   createdAt     DateTime   @default(now())
 
   @@index([needsReview])
   @@index([namesVersion])
+}
+
+/// How much shoppers looked for a product, one row per product per day:
+/// opening it from search counts most, then adding it to the cart, then
+/// opening it anywhere else. Drives the Home screen's "Ommabop" row.
+model ProductInterest {
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  day       DateTime @db.Date
+  points    Int      @default(0)
+  opens     Int      @default(0)
+  searches  Int      @default(0)
+  carts     Int      @default(0)
+
+  @@id([productId, day])
+  @@index([day])
 }
 
 /// Russian ↔ Uzbek dictionary entries added or changed by the owner (on top of
