@@ -118,3 +118,7 @@ Ko'rilmagan rasmsiz Anora: 3414 ta (an_work/reviewed.json da yo'q, kartasi yo'q)
 ## 2026-12-07 04:30 — Chat B: chata3.js to'ldi → chatb.js
 - Chat B endi `chatb.js` oxiriga yozadi (aniq nusxa: state/chatb_current.js, sha e66f167ec41a…, 0,6 MB). Chat A chatb.js ga tegmaydi.
 - chata3.js (18,1 MB) — Chat B uchun yopildi, boshqa hech kim tegmaydi.
+
+## 2026-12-07 10:50 — Chat B: brendsiz mahsulotlar (barcha do'konlar)
+- Egasi xohishi bilan Chat B endi BRENDSIZ mahsulotlarga (meva, sabzavot, go'sht, xurmo, yong'oq, qurt, tuxum, un, non, somsa, oddiy pechenye) tavsif bo'yicha umumiy rasm qo'yadi — an_ (ikkala yarmi), zn_, zl_, bs_. Chat A brendsiz mahsulotlarga tegmasin; brendli mahsulotlar avvalgidek bo'lingan.
+- Tort/paxlava/napoleon/rulet — tegilmaydi. Mahalliy brendlar (Xilol, Issiq Non, Pochti Gotovo...) umumiy rasm olmaydi.
