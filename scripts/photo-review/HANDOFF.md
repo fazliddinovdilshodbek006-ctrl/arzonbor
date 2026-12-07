@@ -246,3 +246,4 @@ Korzinka/Uzum — yo'q; banner/reklamadan kesish mumkin.
 
 - 2026-12-07 (Chat B): +167 Anora karta (an_2026-12-07d 85, e 63, f 19) — avval yuklangan-lekin-ko'Rilmagan nomzodlardan. chatb.js oxirida (sahifa versiyasi 1796601222-94f0). Kategoriya tuzatishlari +19 (atirlar->MAISHIY_KIMYO, Djinn->SHIRINLIK_GAZAK va b.).
 - 2026-12-07 (Chat B): +22 karta an_2026-12-07g — 1339 ta brendli/noaniq mahsulot ruscha nom bilan qayta qidirildi (work/rq.json, rq_sc.json, rq_rank.json). Rank 0–160 ko'rildi, hosil ~20 ta/160 — pasaygan. Sahifa versiyasi 1796603204-413a.
+- 2026-12-07 10:30 (Chat B): +81 brendsiz karta an_2026-12-07h (meva, sabzavot, go'sht, xurmo, yong'oq, qurt, non, somsa) — tavsif bo'yicha umumiy rasm, har biri boshqa rasm (dHash tekshiruvi). Tort/paxlava/napoleon/rulet tegilmadi; mahalliy brendlar (Xilol, Issiq Non, Pochti Gotovo, Munis) umumiy rasm OLMAYDI. Sahifa 1796621417-4592.
