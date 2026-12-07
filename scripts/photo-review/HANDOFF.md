@@ -245,3 +245,4 @@ Korzinka/Uzum — yo'q; banner/reklamadan kesish mumkin.
 - 2026-12-07 04:35 (Chat B): 2-o'tish 200–260 -> an_2026-12-07c 7 karta (chatb.js, versiya 1796599689-5d6a). 2-o'tishda ham hosil nolga tushdi (260-o'rindan keyin 20 tadan 0). Chat B yarmi internetdan tugadi.
 
 - 2026-12-07 (Chat B): +167 Anora karta (an_2026-12-07d 85, e 63, f 19) — avval yuklangan-lekin-ko'Rilmagan nomzodlardan. chatb.js oxirida (sahifa versiyasi 1796601222-94f0). Kategoriya tuzatishlari +19 (atirlar->MAISHIY_KIMYO, Djinn->SHIRINLIK_GAZAK va b.).
+- 2026-12-07 (Chat B): +22 karta an_2026-12-07g — 1339 ta brendli/noaniq mahsulot ruscha nom bilan qayta qidirildi (work/rq.json, rq_sc.json, rq_rank.json). Rank 0–160 ko'rildi, hosil ~20 ta/160 — pasaygan. Sahifa versiyasi 1796603204-413a.
