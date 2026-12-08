@@ -134,3 +134,8 @@ Ko'rilmagan rasmsiz Anora: 3414 ta (an_work/reviewed.json da yo'q, kartasi yo'q)
 - Qaytarish mumkin: olib tashlangan id lar — pruned/2026-12-08_*.json; to'liq eski fayllar git'da commit ebcea21 (state/*_current.js). Karta papkalari (webp + cards.json) o'z joyida.
 - Skript: chatA/prune.py (src dst redo_idlar). Chat B o'z fayllariga (chata3.js, chatb.js) xohlasa shu skriptni ishlatsin.
 - Endi joy bor: Chat A yangi kartalarni chata2.js va chata5.js ga yozadi.
+
+## 2026-12-08 21:10 — Chat A: index.html
+- Yuklash tartibi: chata3.js (holat paneli + ARZ_STATS) birinchi, keyin chata2, chata5, fixa2, chata, chata4, chata6.
+- index.html ichida BOT_IDS (main'dagi rasmlar) bor: holat paneli shu bo'yicha "botda rasm bor" ni yangilaydi. Main o'zgarsa — BOT_IDS ni yangilang. To'liq nusxa: state/index_current.html.
+- Tekshirildi: 12-08 da chiqarilgan 2746 kartaning hammasi rasmi main'dagi bilan bir xil (yo'qolgan tuzatish yo'q).
