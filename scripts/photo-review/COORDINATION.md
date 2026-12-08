@@ -139,3 +139,4 @@ Ko'rilmagan rasmsiz Anora: 3414 ta (an_work/reviewed.json da yo'q, kartasi yo'q)
 - Yuklash tartibi: chata3.js (holat paneli + ARZ_STATS) birinchi, keyin chata2, chata5, fixa2, chata, chata4, chata6.
 - index.html ichida BOT_IDS (main'dagi rasmlar) bor: holat paneli shu bo'yicha "botda rasm bor" ni yangilaydi. Main o'zgarsa — BOT_IDS ni yangilang. To'liq nusxa: state/index_current.html.
 - Tekshirildi: 12-08 da chiqarilgan 2746 kartaning hammasi rasmi main'dagi bilan bir xil (yo'qolgan tuzatish yo'q).
+- 21:15: chatb.js endi <script> tegi bilan EMAS, LOAD_FILES orqali fonda yuklanadi (9,7 MB bo'lib qolgani uchun telefonda butun sahifani to'xtatib qo'yardi). Hech bir faylni <script> tegi bilan qo'shmang.
