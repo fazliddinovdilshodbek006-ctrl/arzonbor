@@ -127,3 +127,10 @@ Ko'rilmagan rasmsiz Anora: 3414 ta (an_work/reviewed.json da yo'q, kartasi yo'q)
 - Rasmsiz mahsulotni boshqa do'kondagi rasmli AYNAN shu mahsulot bilan (brend + hajm + ta'm) solishtirib, o'sha rasmni qo'ydim: +127 karta, papka mt_2026-12-08/ (kartada izoh: qaysi mahsulot rasmi).
 - chata.js to'ldi (20,1 MB). Chat A endi yana `fixa2.js` oxiriga yozadi (state/fixa2_current.js, 18,6 MB, ~1 MB joy qoldi). Sahifada 512 fayl chegarasi — yangi fayl qo'shib bo'lmaydi.
 - Brendsiz (meva, sabzavot, un, tuxum, non...) — Chat B. Chat A ularga tegmaydi.
+
+## 2026-12-08 12:45 — Chat A: botga o'tganlar sahifadan chiqarildi
+- Egasi qarori: main'da rasmi bor (botga o'tgan) kartalar sahifadan olib tashlandi, faqat "Qayta ishlash" belgilanganlari qoldi.
+- Chat A fayllari: chata.js 20,1→9,4 MB, fixa2.js 18,6→9,9 MB, chata2.js 17,2→0,2 MB, chata5.js 19,2→0,1 MB (jami 2746 karta chiqarildi).
+- Qaytarish mumkin: olib tashlangan id lar — pruned/2026-12-08_*.json; to'liq eski fayllar git'da commit ebcea21 (state/*_current.js). Karta papkalari (webp + cards.json) o'z joyida.
+- Skript: chatA/prune.py (src dst redo_idlar). Chat B o'z fayllariga (chata3.js, chatb.js) xohlasa shu skriptni ishlatsin.
+- Endi joy bor: Chat A yangi kartalarni chata2.js va chata5.js ga yozadi.
