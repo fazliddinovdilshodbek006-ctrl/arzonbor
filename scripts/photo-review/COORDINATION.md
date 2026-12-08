@@ -122,3 +122,8 @@ Ko'rilmagan rasmsiz Anora: 3414 ta (an_work/reviewed.json da yo'q, kartasi yo'q)
 ## 2026-12-07 10:50 — Chat B: brendsiz mahsulotlar (barcha do'konlar)
 - Egasi xohishi bilan Chat B endi BRENDSIZ mahsulotlarga (meva, sabzavot, go'sht, xurmo, yong'oq, qurt, tuxum, un, non, somsa, oddiy pechenye) tavsif bo'yicha umumiy rasm qo'yadi — an_ (ikkala yarmi), zn_, zl_, bs_. Chat A brendsiz mahsulotlarga tegmasin; brendli mahsulotlar avvalgidek bo'lingan.
 - Tort/paxlava/napoleon/rulet — tegilmaydi. Mahalliy brendlar (Xilol, Issiq Non, Pochti Gotovo...) umumiy rasm olmaydi.
+
+## 2026-12-08 12:40 — Chat A: bir xil mahsulot rasmi (1-variant)
+- Rasmsiz mahsulotni boshqa do'kondagi rasmli AYNAN shu mahsulot bilan (brend + hajm + ta'm) solishtirib, o'sha rasmni qo'ydim: +127 karta, papka mt_2026-12-08/ (kartada izoh: qaysi mahsulot rasmi).
+- chata.js to'ldi (20,1 MB). Chat A endi yana `fixa2.js` oxiriga yozadi (state/fixa2_current.js, 18,6 MB, ~1 MB joy qoldi). Sahifada 512 fayl chegarasi — yangi fayl qo'shib bo'lmaydi.
+- Brendsiz (meva, sabzavot, un, tuxum, non...) — Chat B. Chat A ularga tegmaydi.
