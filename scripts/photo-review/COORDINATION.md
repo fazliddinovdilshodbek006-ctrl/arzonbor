@@ -154,3 +154,4 @@ Ko'rilmagan rasmsiz Anora: 3414 ta (an_work/reviewed.json da yo'q, kartasi yo'q)
 - `chata3.js` da 797 ta rasm bor edi — sahifa tekshiruvdan o'tmay, ochilmay qoldi. Fayl ikkiga bo'lindi:
   birinchi yarmi `chata3.js` da (365 karta), ikkinchi yarmi `chata5.js` oxirida (437 karta). state/ dagi nusxalar yangilandi.
 - Bitta faylda ~450 tadan ko'p rasm bo'lmasin.
+- index.html oxiriga birlashgan kartalarni yashiradigan skript qo'shildi (live versiya state/index_current.html dan farq qiladi — tahrirdan oldin live faylni o'qing).
