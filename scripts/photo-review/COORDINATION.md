@@ -140,3 +140,12 @@ Ko'rilmagan rasmsiz Anora: 3414 ta (an_work/reviewed.json da yo'q, kartasi yo'q)
 - index.html ichida BOT_IDS (main'dagi rasmlar) bor: holat paneli shu bo'yicha "botda rasm bor" ni yangilaydi. Main o'zgarsa — BOT_IDS ni yangilang. To'liq nusxa: state/index_current.html.
 - Tekshirildi: 12-08 da chiqarilgan 2746 kartaning hammasi rasmi main'dagi bilan bir xil (yo'qolgan tuzatish yo'q).
 - 21:15: chatb.js endi <script> tegi bilan EMAS, LOAD_FILES orqali fonda yuklanadi (9,7 MB bo'lib qolgani uchun telefonda butun sahifani to'xtatib qo'yardi). Hech bir faylni <script> tegi bilan qo'shmang.
+
+
+## Birlashtirilgan mahsulotlar (2026-12-10, PR #68)
+- Do'konlar orasidagi bir xil mahsulotlar endi bitta kartochkaga birlashtiriladi (Fanta, Sprite, Coca-Cola va boshqalar).
+  `merged_ids.json` — {eski id: qo'shilgan id}. Yangi karta qilishdan oldin:
+  1. id `merged_ids.json` da bo'lsa — zanjir bo'ylab oxirgi id'ni oling. O'sha mahsulotda rasm bo'lsa, KARTA QILMANG.
+  2. Rasm yo'q bo'lsa — rasmni o'sha oxirgi id ga qo'ying (PR migratsiyasida ham shu id).
+  3. "Bir xil mahsulot: … rasmi" kartalari endi kerak emas: o'sha mahsulotlar birlashtirilgan.
+- Sahifada (index.html oxiri) 56 ta shunday karta yashiriladi, 17 tasiga "rasm X kartochkasiga qo'yiladi" izohi chiqadi.
