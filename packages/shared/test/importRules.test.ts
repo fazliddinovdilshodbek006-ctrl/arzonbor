@@ -63,3 +63,56 @@ test('matching: different size, purpose, gender or unit stays apart', () => {
   assert.equal(same("Huggies qiz bolalar uchun 5, 15 dona", 95000), null);
   assert.equal(same('Vim gel 5 kg', 40000), null);
 });
+
+const drinks = new MatchIndex([
+  { id: 'fanta05', name: 'Fanta 0,5 L', prices: [7000] },
+  { id: 'fanta-can05', name: 'FANTA, Orange алюминий банка 0,5 л', prices: [35000] },
+  { id: 'fanta-glass033', name: 'Fanta, шиша бутилка 0,33 L', prices: [35000] },
+  { id: 'fanta-lemon033', name: 'Fanta, Lemon 0,33 L', prices: [13000] },
+  { id: 'fanta-anor045', name: 'Fanta Anor алюминий банка 0,45 L', prices: [10000] },
+  { id: 'bliss-sok', name: 'Bliss SOK 1 L', prices: [14000] },
+  { id: 'malina', name: 'Malina', prices: [28000] },
+  { id: 'apelsin', name: 'Apelsin kg', prices: [20000] },
+]);
+const sameDrink = (name: string, price: number) => {
+  const m = drinks.find([name], price);
+  return m?.verdict === 'same' ? m.productId : null;
+};
+
+test('matching: flavour words in any language, and the brand default flavour', () => {
+  // plain Fanta is the orange one; orange = apelsin; "ширин", "Vitamin C" don't matter
+  assert.equal(sameDrink('Fanta, Fanta Orange Vitamin C ширин, ПЭТ бутилка 0,5 l', 7000), 'fanta05');
+  assert.equal(sameDrink('Fanta apelsin, C vitaminli, PET butilkada 0,5 L', 7000), 'fanta05');
+  assert.equal(sameDrink('Fanta limonli 0,33 l', 13000), 'fanta-lemon033');
+  assert.equal(sameDrink('Fanta anor, temir bankada 0,45 L', 10000), 'fanta-anor045');
+  // another flavour is another product
+  assert.equal(sameDrink('Fanta grape 0,5 l', 7000), null);
+  assert.equal(sameDrink('Fanta 0,33 l', 13000), null);
+});
+
+test('matching: plastic, glass and can of one drink are different products', () => {
+  assert.equal(sameDrink('Fanta temir banka 0,5 l', 35000), 'fanta-can05');
+  assert.equal(sameDrink('Fanta PET 0,5 l', 35000), null);
+  assert.equal(sameDrink('Fanta plastik 0,33 l', 35000), null);
+  assert.equal(sameDrink('Fanta shisha 0,33 l', 35000), 'fanta-glass033');
+});
+
+test('matching: tea is not juice, a flavoured biscuit is not the fruit', () => {
+  assert.equal(sameDrink('Bliss choy 1 L', 14000), null);
+  assert.equal(sameDrink('Malinali pechenye', 28000), null);
+  assert.equal(sameDrink('Apelsin', 20000), 'apelsin');
+});
+
+test('sections: non-drinks that used to land among drinks', () => {
+  const sec = (n: string) => classifyProduct(n)?.section;
+  assert.equal(sec('Hayat, восточный закат Hayat пэт флакон 400 ml'), 'MAISHIY_KIMYO');
+  assert.equal(sec('Romantika havo tozalagich, kapuchino 300 ml'), 'MAISHIY_KIMYO');
+  assert.equal(sec('Zolotoy kakao'), 'YORMA_DON');
+  assert.equal(sec('Какао порошок классик 80 g'), 'YORMA_DON');
+  assert.equal(sec('Pulpy evkaliptli saqich'), 'SHIRINLIK_GAZAK');
+  assert.equal(sec('Molli yogurt, multifrukt 285 g'), 'SUT_TUXUM');
+  assert.equal(sec('Slaboda масло 5 L'), 'YORMA_DON');
+  // still drinks
+  assert.equal(sec('Nesquik какао 420 g'), 'ICHIMLIK');
+  assert.equal(sec('Fanta, ичимлик, шиша идиш 0,25 L'), 'ICHIMLIK');
+});

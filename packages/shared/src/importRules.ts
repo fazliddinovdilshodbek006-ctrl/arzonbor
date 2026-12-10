@@ -21,6 +21,11 @@ import {
   PURPOSE_WORDS,
   SPELLING_FIXES,
   VARIANT_WORDS,
+  FLAVOR_SYNONYMS,
+  PACKAGE_WORDS,
+  BRAND_DEFAULT_FLAVOR,
+  PRODUCT_KIND_WORDS,
+  PRIORITY_RULES,
   type ImportGroup,
 } from './importData.js';
 
@@ -259,7 +264,7 @@ export function cleanProductName(
 
 // ───────────────────────── sections ─────────────────────────
 
-const RULES = IMPORT_RULES.map((r) => ({ ...r, rx: new RegExp(r.pattern) }));
+const RULES = [...PRIORITY_RULES, ...IMPORT_RULES].map((r) => ({ ...r, rx: new RegExp(r.pattern) }));
 const BRAND_RULES = BRAND_SECTIONS.map((b) => ({ ...b, rx: new RegExp(`(?<![a-z])${b.key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![a-z])`) }));
 const SIZE_RX = /\d+ ?(g|ml|l|gr)\b/;
 
@@ -294,9 +299,76 @@ export function classifyProduct(name: string, byWeight = false): ProductClass | 
 // ───────────────────────── matching ─────────────────────────
 
 const FILLER = new Set(FILLER_WORDS);
-const VARIANT = new Set(VARIANT_WORDS);
-const PURPOSE = new Set([...PURPOSE_WORDS, ...VARIANT_WORDS]);
+const VARIANT = new Set([...VARIANT_WORDS, ...Object.keys(FLAVOR_SYNONYMS).map(importKey)]);
+const PURPOSE = new Set([...PURPOSE_WORDS, ...VARIANT]);
 const DESCRIPTION = new Set(DESCRIPTION_WORDS);
+
+const FLAVOR_OF = new Map<string, string>();
+for (const [name, forms] of Object.entries(FLAVOR_SYNONYMS)) {
+  const canon = importKey(name);
+  FLAVOR_OF.set(canon, canon);
+  for (const f of forms) for (const w of importKey(f).split(' ')) if (w) FLAVOR_OF.set(w, canon);
+}
+const PACKAGE_OF = new Map<string, string>();
+const KIND_OF = new Map<string, string>();
+for (const [kind, forms] of Object.entries(PACKAGE_WORDS)) for (const f of forms) PACKAGE_OF.set(importKey(f), kind);
+const KIND = new Set<string>();
+for (const [name, forms] of Object.entries(PRODUCT_KIND_WORDS)) {
+  const canon = importKey(name);
+  KIND.add(canon);
+  KIND_OF.set(canon, canon);
+  for (const f of forms) for (const w of importKey(f).split(' ')) if (w) KIND_OF.set(w, canon);
+}
+const DEFAULT_FLAVOR = new Map(Object.entries(BRAND_DEFAULT_FLAVOR).map(([b, f]) => [importKey(b), importKey(f)]));
+
+/**
+ * Words of a name as matching sees them: flavour words in any language fold to
+ * one form ("orange" = "apelsin" = "апельсиновый"), the Uzbek "-da" ending on
+ * packaging words is dropped ("bankada" = "banka"), and the package kind is
+ * taken out as its own field — plastic bottle, glass, can, carton, bag or cup.
+ * Two different kinds make two products; a name that doesn't say the kind
+ * fits either (price decides). A name that names two kinds says nothing sure.
+ */
+export function matchParts(key: string): { words: string[]; pack: string | null } {
+  const kinds = new Set<string>();
+  if (/(^| )(j b|jb|z b|zb)( |$)/.test(key)) kinds.add('can');
+  const words: string[] = [];
+  // "0,5 л.zero": a word glued to the unit with a dot is still a word
+  for (const raw of nameWords(key.replace(/([a-z])\.(?=[a-z])/g, '$1 '))) {
+    let w = raw.replace(/\.+$/, '');
+    if (!w) continue;
+    if (w.length > 5 && w.endsWith('da') && (PACKAGE_OF.has(w.slice(0, -2)) || DESCRIPTION.has(w.slice(0, -2)))) w = w.slice(0, -2);
+    const kind = PACKAGE_OF.get(w);
+    if (kind) {
+      kinds.add(kind);
+      continue;
+    }
+    if (w === 'j' || w === 'z') continue;
+    words.push(FLAVOR_OF.get(w) ?? KIND_OF.get(w) ?? w);
+  }
+  return { words: [...new Set(words)], pack: kinds.size === 1 ? [...kinds][0] : null };
+}
+
+/**
+ * The flavour a brand has when the name doesn't say one: plain "Fanta 0,5" is
+ * the orange one, so "Fanta apelsin 0,5" is the same bottle. Only for brands
+ * whose plain product is one flavour.
+ */
+function dropDefaultFlavor(a: Set<string>, b: Set<string>): void {
+  const flavours = (s: Set<string>) => [...s].filter((w) => FLAVOR_OF.has(w));
+  const fa = flavours(a);
+  const fb = flavours(b);
+  if (fa.length && fb.length) return;
+  const [has, other] = fa.length ? [a, b] : [b, a];
+  const list = fa.length ? fa : fb;
+  if (list.length !== 1) return;
+  for (const brand of has) {
+    if (other.has(brand) && DEFAULT_FLAVOR.get(brand) === list[0]) {
+      has.delete(list[0]);
+      return;
+    }
+  }
+}
 
 function lcs(a: string, b: string): number {
   if (!a.length || !b.length) return 0;
@@ -397,16 +469,17 @@ const closePrice = (price: number | null | undefined, prices: number[], tol: num
  *    ("Gubka" vs "Gubka dush", "Huggies qiz" vs "Huggies o'g'il").
  */
 export class MatchIndex {
-  private items: Array<{ id: string; words: Set<string>; nums: string; sizes: Array<{ v: string; c?: string }>; prices: number[] }> = [];
+  private items: Array<{ id: string; words: Set<string>; pack: string | null; nums: string; sizes: Array<{ v: string; c?: string }>; prices: number[] }> = [];
   private byWord = new Map<string, number[]>();
 
   constructor(catalogue: CatalogueItem[]) {
     for (const c of catalogue) {
       const key = importKey(c.name);
-      const words = new Set(nameWords(key));
+      const parts = matchParts(key);
+      const words = new Set(parts.words);
       if (!words.size) continue;
       const sizes = nameSizes(key);
-      const i = this.items.push({ id: c.id, words, nums: sizes.map((x) => x.v).join('|'), sizes, prices: c.prices }) - 1;
+      const i = this.items.push({ id: c.id, words, pack: parts.pack, nums: sizes.map((x) => x.v).join('|'), sizes, prices: c.prices }) - 1;
       for (const w of words) {
         if (DESCRIPTION.has(w) && words.size > 1) continue;
         // whole word, plus its first three letters so a misspelt word still finds it
@@ -424,7 +497,8 @@ export class MatchIndex {
     let best: { rank: [number, number]; res: MatchResult } | null = null;
     for (const name of names) {
       const key = importKey(name);
-      const words = nameWords(key);
+      const parts = matchParts(key);
+      const words = parts.words;
       const set = new Set(words);
       if (!set.size) continue;
       const sizes = nameSizes(key);
@@ -442,19 +516,28 @@ export class MatchIndex {
         .slice(0, 6);
       for (const { i, set: sr } of scored) {
         const item = this.items[i];
-        const onlyA = new Set([...set].filter((w) => !item.words.has(w)));
-        const onlyB = new Set([...item.words].filter((w) => !set.has(w)));
+        const mine = new Set(set);
+        const theirs = new Set(item.words);
+        dropDefaultFlavor(mine, theirs);
+        const onlyA = new Set([...mine].filter((w) => !theirs.has(w)));
+        const onlyB = new Set([...theirs].filter((w) => !mine.has(w)));
+        // plastic bottle, glass and can are different products even with one name
+        const packClash = !!parts.pack && !!item.pack && parts.pack !== item.pack;
         // a misspelt word on one side cancels its pair on the other
+        const misspelt: string[] = [];
         for (const w of [...onlyA]) {
           const pair = [...onlyB].find((v) => similarity(w, v) >= 80);
           if (pair) {
             onlyA.delete(w);
             onlyB.delete(pair);
+            misspelt.push(w);
           }
         }
         const diff = [...onlyA, ...onlyB];
         const risky = diff.some((d) => PURPOSE.has(d) || [...PURPOSE].some((u) => u.length > 3 && similarity(d, u) >= 88));
         const common = [...set].filter((w) => item.words.has(w) && !DESCRIPTION.has(w));
+        // a flavour alone doesn't tie two names: "Malinali pechenye" is not "Malina"
+        const anchored = [...common, ...misspelt].some((w) => !FLAVOR_OF.has(w) && !DESCRIPTION.has(w));
         const sr2 = sortRatio(words, [...item.words]);
         const pc20 = closePrice(price, item.prices, 0.2);
         const pc40 = closePrice(price, item.prices, 0.4);
@@ -463,7 +546,9 @@ export class MatchIndex {
         let verdict: MatchVerdict;
         let reason: MatchResult['reason'];
         const extra = [...onlyA, ...onlyB].filter((d) => !DESCRIPTION.has(d));
-        if (risky) verdict = 'different';
+        // tea and juice of one brand: each name says what it is, and they differ
+        const typeClash = [...onlyA].some((w) => KIND.has(w)) && [...onlyB].some((w) => KIND.has(w));
+        if (risky || packClash || typeClash || (!anchored && diff.length)) verdict = 'different';
         else if (!diff.length) [verdict, reason] = pc40 === false ? ['price_differs', undefined] : ['same', 'equal'];
         else if (onlyDescription) [verdict, reason] = pc20 === false ? ['price_differs', undefined] : ['same', 'description'];
         else if (onlyA.size && onlyB.size && !(sideDescription(onlyA) || sideDescription(onlyB))) verdict = 'different';
