@@ -232,13 +232,104 @@ export const IMPORT_BRANDS: Array<[string, string[]]> = [["Coca-Cola", ["coca co
 export const SPELLING_FIXES: Array<[string, string, string]> = [["pistalet", "pistolet", "пистолет"], ["dinazavr", "dinozavr", "динозавр"], ["sokolat", "shokolad", "шоколад"], ["sokolad", "shokolad", "шоколад"], ["cokolate", "chocolate", "chocolate"], ["maonez", "mayonez", "майонез"], ["maoneza", "mayonez", "майонез"], ["mayonez", "mayonez", "майонез"], ["morojnoe", "morojenoe", "мороженое"], ["marojna", "morojenoe", "мороженое"], ["morojna", "morojenoe", "мороженое"], ["marojenoe", "morojenoe", "мороженое"], ["blaknot", "bloknot", "блокнот"], ["gorcitca", "gorchitsa", "горчица"], ["gorcica", "gorchitsa", "горчица"], ["ketcup", "ketchup", "кетчуп"], ["pecene", "pechenye", "печенье"], ["pecenya", "pechenye", "печенье"], ["pecenye", "pechenye", "печенье"], ["peceni", "pechenye", "печенье"], ["velosiped", "velosiped", "велосипед"], ["samalot", "samolyot", "самолёт"], ["samolot", "samolyot", "самолёт"], ["naturalniy", "naturalniy", "натуральный"], ["kogoz", "qog'oz", "қоғоз"], ["kelay", "kley", "клей"], ["stiraniya", "stiraniya", "стирания"], ["mosina", "moshina", "мошина"], ["masinka", "mashinka", "машинка"], ["semika", "semechka", "семечка"], ["semicka", "semechka", "семечка"], ["simcotka", "shimchotka", "шимчотка"], ["dasmol", "dazmol", "дазмол"], ["samalaot", "samolyot", "самолёт"], ["pasuda", "posuda", "посуда"], ["detiski", "detskiy", "детский"], ["detskiy", "detskiy", "детский"], ["oyincok", "o'yinchoq", "ўйинчоқ"], ["uencok", "o'yinchoq", "ўйинчоқ"], ["nausnik", "naushnik", "наушник"], ["navusni", "naushnik", "наушник"], ["nausni", "naushnik", "наушник"], ["zaprafka", "zapravka", "заправка"], ["britya", "britva", "бритва"], ["sgusenoe", "sgushchonnoe", "сгущённое"], ["tusonka", "tushonka", "тушонка"], ["cucvara", "chuchvara", "чучвара"], ["muzikalni", "muzikalniy", "музыкальный"], ["lazir", "lazer", "лазер"], ["pufak", "pufak", "пуфак"], ["strujkasi", "struzhkasi", "стружкаси"], ["orginal", "original", "оригинал"], ["kopenhacen", "Copenhagen", "Copenhagen"], ["copenhacen", "Copenhagen", "Copenhagen"]];
 
 /** Words that make two otherwise equal names different products (flavour, colour, gender, variant numbers). */
-export const VARIANT_WORDS: string[] = ["1", "2", "3", "4", "5", "6", "7", "8", "acik", "americano", "ananas", "anor", "apelsin", "apelsinoviy", "arabika", "asorti", "banan", "bananli", "brusnicnoe", "brusnika", "cernika", "devoka", "ekzotik", "espreso", "gilos", "golden", "grusa", "kapucino", "karamel", "kivi", "kiz", "kizil", "klubnika", "klukva", "kokos", "kora", "kulupnay", "kulupnayli", "late", "lavanda", "light", "limon", "limoniy", "limonli", "lite", "malcik", "malina", "mango", "mentol", "mohito", "moito", "myata", "nok", "ogil", "ok", "olca", "olcali", "olma", "olmali", "ongok", "orik", "persik", "roza", "saftoli", "saftolili", "sirin", "sliviocni", "sliviocniy", "smorodina", "sokolad", "sokoladli", "sor", "sutli", "svetliy", "temniy", "tropik", "tuzlangan", "tuzlanmagan", "tuzli", "tvorogli", "uzum", "vanil", "visnevi", "visnya", "yabloko", "yalpiz", "yasil", "zero"];
+export const VARIANT_WORDS: string[] = ["gold", "duo", "1", "2", "3", "4", "5", "6", "7", "8", "acik", "americano", "ananas", "anor", "apelsin", "apelsinoviy", "arabika", "asorti", "banan", "bananli", "brusnicnoe", "brusnika", "cernika", "devoka", "ekzotik", "espreso", "gilos", "golden", "grusa", "kapucino", "karamel", "kivi", "kiz", "kizil", "klubnika", "klukva", "kokos", "kora", "kulupnay", "kulupnayli", "late", "lavanda", "light", "limon", "limoniy", "limonli", "lite", "malcik", "malina", "mango", "mentol", "mohito", "moito", "myata", "nok", "ogil", "ok", "olca", "olcali", "olma", "olmali", "ongok", "orik", "persik", "roza", "saftoli", "saftolili", "sliviocni", "sliviocniy", "smorodina", "sokolad", "sokoladli", "sor", "sutli", "svetliy", "temniy", "tropik", "tuzlangan", "tuzlanmagan", "tuzli", "tvorogli", "uzum", "vanil", "visnevi", "visnya", "yabloko", "yalpiz", "yasil", "zero"];
 
 /** Words that change what a product is for (shower sponge vs sponge, kids vs adult). */
-export const PURPOSE_WORDS: string[] = ["aol", "avto", "baby", "balzam", "big", "bolalar", "dekaya", "dekiy", "dus", "dusa", "erkak", "gel", "idis", "jen", "jidkiy", "kapsula", "kata", "kicik", "kids", "kir", "kol", "kondicioner", "krem", "kuhnya", "kuruk", "mahi", "maksi", "masina", "men", "mini", "muj", "nam", "obuv", "orta", "oshona", "oyna", "parasok", "pol", "porosok", "posuda", "poyabzal", "ruk", "salfetka", "sampun", "smal", "soc", "sovun", "sprey", "suyuk", "tabletka", "tana", "tis", "uk", "vana", "vanaga", "vomen", "yuz"];
+export const PURPOSE_WORDS: string[] = ["aol", "kizlar", "ogil", "ogilar", "devocek", "malcikov", "jenskiy", "jenskoy", "jenskaya", "mujskoy", "mujskiy", "mujskaya", "erkaklar", "avto", "baby", "balzam", "big", "bolalar", "dekaya", "dekiy", "dus", "dusa", "erkak", "gel", "idis", "jen", "jidkiy", "kapsula", "kata", "kicik", "kids", "kir", "kol", "kondicioner", "krem", "kuhnya", "kuruk", "mahi", "maksi", "masina", "men", "mini", "muj", "nam", "obuv", "orta", "oshona", "oyna", "parasok", "pol", "porosok", "posuda", "poyabzal", "ruk", "salfetka", "sampun", "smal", "soc", "sovun", "sprey", "suyuk", "tabletka", "tana", "tis", "uk", "vana", "vanaga", "vomen", "yuz"];
 
 /** Packaging and description words that don't change the product. */
-export const DESCRIPTION_WORDS: string[] = ["aluminiy", "alyumin", "alyuminiy", "banka", "butilka", "cay", "cistyasci", "clasic", "coy", "dlya", "dona", "energetik", "flakon", "gazlangan", "gazlanmagan", "icimlik", "karton", "katik", "kefir", "ketcup", "kg", "kgli", "klasik", "kofe", "konfet", "kuti", "li", "maonez", "metal", "moloko", "morojenoe", "moyusci", "napitok", "nev", "ogurt", "original", "pak", "paket", "pasta", "pecene", "pet", "pislok", "plastik", "plastmasa", "plombir", "polietilen", "polipropilen", "salfetki", "sarbat", "sir", "smetana", "sok", "sokolad", "sredstvo", "st", "stakan", "sut", "suv", "tali", "tami", "tamli", "tetra", "tovar", "vafli", "vlajnie", "vlajniy", "zubnaya"];
+export const DESCRIPTION_WORDS: string[] = ["icimliklar", "tarkibli", "mineral", "sirin", "vitamin", "vitaminli", "c", "aluminiy", "alyumin", "alyuminiy", "banka", "butilka", "cay", "cistyasci", "clasic", "coy", "dlya", "dona", "energetik", "flakon", "gazlangan", "gazlanmagan", "icimlik", "karton", "katik", "kefir", "ketcup", "kg", "kgli", "klasik", "kofe", "konfet", "kuti", "li", "maonez", "metal", "moloko", "morojenoe", "moyusci", "napitok", "nev", "ogurt", "original", "pak", "paket", "pasta", "pecene", "pet", "pislok", "plastik", "plastmasa", "plombir", "polietilen", "polipropilen", "salfetki", "sarbat", "sir", "smetana", "sok", "sokolad", "sredstvo", "st", "stakan", "sut", "suv", "tali", "tami", "tamli", "tetra", "tovar", "vafli", "vlajnie", "vlajniy", "zubnaya"];
 
 /** Words ignored when comparing names. */
 export const FILLER_WORDS: string[] = ["b", "bilan", "dlya", "dona", "g", "gr", "i", "j", "kg", "l", "li", "lik", "ml", "na", "s", "sht", "tali", "ucun", "v", "va"];
+
+/**
+ * Flavour words in Uzbek, Russian and English that mean the same flavour:
+ * [one form, other spellings]. Two names with the same flavour in different
+ * words are one product; different flavours are different products.
+ */
+export const FLAVOR_SYNONYMS: Record<string, string[]> = {
+  apelsin: ["orange", "апельсин", "apelsinli", "апельсинли", "апельсиновый", "апельсиновая", "apelsinoviy", "оранж"],
+  limon: ["lemon", "лимон", "limonli", "лимонли", "лимонный", "лимонная", "limoniy"],
+  uzum: ["grape", "узум", "uzumli", "узумли", "виноград", "виноградный", "виноградная", "vinograd"],
+  anor: ["pomegranate", "анор", "anorli", "анорли", "гранат", "гранатовый", "гранатовая"],
+  saftoli: ["peach", "персик", "persik", "персиковый", "персиковая", "шафтоли", "saftolili", "шафтолили"],
+  kulupnay: ["strawberry", "клубника", "klubnika", "клубничный", "клубничная", "қулупнай", "kulupnayli", "қулупнайли", "земляника"],
+  olma: ["apple", "олма", "olmali", "олмали", "яблоко", "yabloko", "яблочный", "яблочная"],
+  nok: ["pear", "нок", "nokli", "нокли", "груша", "grusha", "грушевый", "грушевая"],
+  dyushes: ["дюшес", "duchess", "dushes"],
+  olcha: ["cherry", "олча", "olchali", "олчали", "вишня", "vishnya", "вишневый", "вишнёвый", "вишневая"],
+  gilos: ["гилос", "черешня", "chereshnya", "gilosli"],
+  malina: ["raspberry", "малина", "малиновый", "малиновая", "malinali"],
+  mango: ["манго", "mangoli"],
+  ananas: ["pineapple", "ананас", "ananasli", "ананасовый", "ананасовая"],
+  banan: ["banana", "банан", "bananli", "бананли", "банановый", "банановая"],
+  kokos: ["coconut", "кокос", "kokosli", "кокосовый", "кокосовая"],
+  kivi: ["kiwi", "киви"],
+  tarvuz: ["watermelon", "тарвуз", "арбуз", "arbuz", "арбузный"],
+  qovun: ["melon", "қовун", "дыня", "dynya", "дынный"],
+  vanil: ["vanilla", "ваниль", "vanilli", "ванилли", "ванильный", "ванильная"],
+  yalpiz: ["mint", "мята", "myata", "ялпиз", "yalpizli", "мятный"],
+  karamel: ["caramel", "карамель", "karamelli", "карамельный"],
+  laym: ["lime", "лайм"],
+  kok: ["ko'k", "кўк", "green", "зелёный", "зеленый", "zeleniy"],
+  kora: ["қора", "black", "черный", "чёрный", "cerniy"],
+  orik: ["apricot", "ўрик", "урик", "o'rik", "o'rikli", "ўрикли", "урикли", "абрикос", "абрикосовый", "абрикосовая"],
+  zero: ["shakarsiz", "шакарсиз", "diet", "sugarfree"],
+};
+
+/**
+ * Package kinds. A plastic bottle, a glass bottle and a can of the same drink
+ * are different products. "Banka" and "butilka" alone don't say the kind
+ * (a jar can be glass, a bottle plastic or glass), so they are not here.
+ */
+export const PACKAGE_WORDS: Record<string, string[]> = {
+  pet: ["pet", "пэт", "пет", "plastik", "пластик", "plastmassa", "пластмасса", "пластиковая", "пластиковой"],
+  glass: ["shisha", "шиша", "shishali", "шишали", "стекло", "стеклянная", "стеклянной", "steklo", "glass"],
+  can: ["aluminiy", "алюминий", "alyuminiy", "alyumin", "алюминиевая", "temir", "темир", "tunuka", "тунука", "tunka", "тунка", "жестяная", "can"],
+  carton: ["tetra", "тетра", "tetrapak", "тетрапак"],
+};
+
+/** The flavour a brand's plain product has ("Fanta" = orange). */
+export const BRAND_DEFAULT_FLAVOR: Record<string, string> = {
+  fanta: "apelsin",
+  mirinda: "apelsin",
+};
+
+/**
+ * What the product is, when a brand sells several kinds in one size ("Bliss"
+ * juice and "Bliss" tea). These words alone don't separate two names, but two
+ * different ones do. [one form, other spellings]
+ */
+export const PRODUCT_KIND_WORDS: Record<string, string[]> = {
+  choy: ["чой", "чай", "cay", "coy", "tea"],
+  sok: ["сок", "sharbat", "шарбат", "sharbati", "шарбати", "sharbatlari", "шарбатлари", "sharbatli", "шарбатли", "juice", "nektar", "нектар"],
+  suv: ["сув", "вода", "voda", "water"],
+  kofe: ["кофе", "qahva", "қаҳва", "coffee"],
+  sut: ["сут", "молоко", "moloko", "milk"],
+  kefir: ["кефир"],
+  qatiq: ["қатиқ", "katik"],
+  smetana: ["сметана"],
+  yogurt: ["йогурт", "ogurt", "йўгурт"],
+};
+
+/**
+ * Checked first, before IMPORT_RULES: products whose name says plainly what
+ * they are, but which the general rules used to put among drinks (a cocoa
+ * powder, an air freshener in a "PET flakon", a thermos, cooking oil in a
+ * bottle). Patterns run on importKey() of the name.
+ */
+export const PRIORITY_RULES: ImportRule[] = [
+  { label: "Maishiy kimyo", group: "household", section: "MAISHIY_KIMYO", pattern: "(?<![a-z])(idis yuvis|oyna tozala|havo tozala|osvejitel)" },
+  { label: "Gigiyena", group: "household", section: "MAISHIY_KIMYO", pattern: "(?<![a-z])(sampun|sovun|tis pasta|atir\\b|dezodorant|comilis|okartiruv|soclar|teri ucun|iki kavatli|pet flakon)" },
+  { label: "Sut mahsulotlari", group: "food", section: "SUT_TUXUM", pattern: "^(?!.*mogu)(?:.*(?<![a-z]))(ogurt|ermigurt|alpenland|suhie slivk|slivki suh|kuruk krem|sutim sut)" },
+  { label: "Shirinliklar", group: "food", section: "SHIRINLIK_GAZAK", pattern: "(?<![a-z])(sakic|popkorn|poncik|vafli|vafel|marmelad|pecene|pecenye|cukie|rosen\\b|skitles|muzkaymok|kruasan|biskrem|lindt|duplo|krendel|sokoladna\\S* pasta|pista\\b)" },
+  { label: "Non mahsulotlari", group: "food", section: "NON", pattern: "(?<![a-z])(bulocka)" },
+  { label: "Baliq va dengiz mahsulotlari", group: "food", section: "GOSHT_KOLBASA", pattern: "(?<![a-z])(sprot)" },
+  { label: "O'simlik yog'i", group: "food", section: "YORMA_DON", pattern: "(?<![a-z])(osimlik yog|pahta yog|kungaboar|olio\\b|rafinir|dezodor|maslo\\b)" },
+  { label: "Sous va mayonez", group: "food", section: "YORMA_DON", pattern: "(?<![a-z])(sous\\b|sousi\\b|sirka|uksus)" },
+  { label: "Konservalar", group: "food", section: "YORMA_DON", pattern: "(?<![a-z])(tomat|pomidor|bodring|juhori|marinad|sampinon|kozikorin|veseka)" },
+  { label: "Yorma, un va makaron", group: "food", section: "YORMA_DON", pattern: "(?<![a-z])(tayor nonusta|tayyor nonusta|sarcalar|soda,? kukun)" },
+  { label: "Ichimliklar", group: "food", section: "ICHIMLIK", pattern: "(?<![a-z])(icimlik|napitok|gazlangan|limonad)" },
+  { label: "Kakao kukuni", group: "food", section: "YORMA_DON", pattern: "^(?!.*(nesk|hrutk|tez eri))(.*(?<![a-z])(kakao poros|kakao kukun)|[a-z ]*kakao( [0-9.,]+ g)?$)" },
+];
