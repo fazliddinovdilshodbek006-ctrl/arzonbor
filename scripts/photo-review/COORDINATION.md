@@ -149,3 +149,8 @@ Ko'rilmagan rasmsiz Anora: 3414 ta (an_work/reviewed.json da yo'q, kartasi yo'q)
   2. Rasm yo'q bo'lsa — rasmni o'sha oxirgi id ga qo'ying (PR migratsiyasida ham shu id).
   3. "Bir xil mahsulot: … rasmi" kartalari endi kerak emas: o'sha mahsulotlar birlashtirilgan.
 - Sahifada (index.html oxiri) 56 ta shunday karta yashiriladi, 17 tasiga "rasm X kartochkasiga qo'yiladi" izohi chiqadi.
+
+## Sahifa ochilmay qolgani (2026-12-10)
+- `chata3.js` da 797 ta rasm bor edi — sahifa tekshiruvdan o'tmay, ochilmay qoldi. Fayl ikkiga bo'lindi:
+  birinchi yarmi `chata3.js` da (365 karta), ikkinchi yarmi `chata5.js` oxirida (437 karta). state/ dagi nusxalar yangilandi.
+- Bitta faylda ~450 tadan ko'p rasm bo'lmasin.
