@@ -116,3 +116,12 @@ test('sections: non-drinks that used to land among drinks', () => {
   assert.equal(sec('Nesquik какао 420 g'), 'ICHIMLIK');
   assert.equal(sec('Fanta, ичимлик, шиша идиш 0,25 L'), 'ICHIMLIK');
 });
+
+test('matching: white onion is not green onion, caffeine-free is not plain', () => {
+  const idx = new MatchIndex([
+    { id: 'kok', name: "Ko'k piyoz", prices: [20000] },
+    { id: 'zero', name: 'Coca-Cola Zero 0,33 L', prices: [8000] },
+  ]);
+  assert.notEqual(idx.find(['Piyoz oq kg'], 20000)?.verdict, 'same');
+  assert.notEqual(idx.find(['Coca-Cola Zero Caffeine алюминий банка 0,33 l'], 8000)?.verdict, 'same');
+});

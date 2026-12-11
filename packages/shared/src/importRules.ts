@@ -526,7 +526,8 @@ export class MatchIndex {
         // a misspelt word on one side cancels its pair on the other
         const misspelt: string[] = [];
         for (const w of [...onlyA]) {
-          const pair = [...onlyB].find((v) => similarity(w, v) >= 80);
+          // two different flavours or colours are never a misspelling of each other ("ok" white, "kok" green)
+          const pair = [...onlyB].find((v) => similarity(w, v) >= 80 && !(FLAVOR_OF.has(w) && FLAVOR_OF.has(v)));
           if (pair) {
             onlyA.delete(w);
             onlyB.delete(pair);
