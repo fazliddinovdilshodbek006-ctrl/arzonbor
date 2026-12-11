@@ -155,3 +155,9 @@ Ko'rilmagan rasmsiz Anora: 3414 ta (an_work/reviewed.json da yo'q, kartasi yo'q)
   birinchi yarmi `chata3.js` da (365 karta), ikkinchi yarmi `chata5.js` oxirida (437 karta). state/ dagi nusxalar yangilandi.
 - Bitta faylda ~450 tadan ko'p rasm bo'lmasin.
 - index.html oxiriga birlashgan kartalarni yashiradigan skript qo'shildi (live versiya state/index_current.html dan farq qiladi — tahrirdan oldin live faylni o'qing).
+
+## 2026-12-11 20:10 — Chat B: ortiqcha kartalar olib tashlandi, rasm PR #71
+- Oldingi yozuvdagi "index 56 ta kartani yashiradi" endi to'g'ri emas: u skript olib tashlangan, index.html f0dc asl holatida (+ LOAD_FILES tartibi va 25 s kutish).
+- Sahifadan olib tashlandi (chata, chata2, chata3, chata5, chatb, fixa2): botda rasmi bor (369), birlashib rasmli kartochkaga qo'shilgan (108), "Bir xil mahsulot" nusxalari va bitta rasm ikki mahsulotga tushganlari (66). "Qayta ishlash" kartalariga tegilmadi. Ro'yxat: pruned/2026-12-11_chatB.json. state/ nusxalar yangilandi (live bilan bir xil).
+- chata4.js va chata6.js ga tegmadim (Chat A fayllari, nusxasi menda yo'q) — Chat A o'zi shu qoidada tozalasin.
+- Tasdiqlangan 1575 rasm PR #71 da (feat/photos-2026-12-11). Merge bo'lgach ular ham "botda bor" bo'ladi.
