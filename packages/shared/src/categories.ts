@@ -7,7 +7,11 @@ export type ProductCategoryId =
   | 'ICHIMLIK'
   | 'MAISHIY_KIMYO'
   | 'GOSHT_KOLBASA'
-  | 'SHIRINLIK_GAZAK';
+  | 'SHIRINLIK_GAZAK'
+  | 'GIGIYENA'
+  | 'BOLALAR'
+  | 'UY_BUYUMLARI'
+  | 'HAYVONLAR';
 
 export interface ProductCategory {
   id: ProductCategoryId;
@@ -20,9 +24,13 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
   { id: 'NON', label: { uz: 'Non mahsulotlari', ru: 'Хлебобулочные изделия', en: 'Bakery' } },
   { id: 'YORMA_DON', label: { uz: 'Yormalar va don', ru: 'Крупы и бакалея', en: 'Grains & staples' } },
   { id: 'ICHIMLIK', label: { uz: 'Ichimliklar', ru: 'Напитки', en: 'Beverages' } },
-  { id: 'MAISHIY_KIMYO', label: { uz: "Ro'zg'or va gigiyena", ru: 'Хозтовары и гигиена', en: 'Household & hygiene' } },
+  { id: 'MAISHIY_KIMYO', label: { uz: 'Maishiy kimyo va tozalash', ru: 'Бытовая химия и уборка', en: 'Cleaning & laundry' } },
   { id: 'GOSHT_KOLBASA', label: { uz: "Go'sht va kolbasa mahsulotlari", ru: 'Мясо и колбасы', en: 'Meat & deli' } },
   { id: 'SHIRINLIK_GAZAK', label: { uz: 'Shirinlik va gazaklar', ru: 'Сладости и снеки', en: 'Sweets & snacks' } },
+  { id: 'GIGIYENA', label: { uz: "Gigiyena va go'zallik", ru: 'Гигиена и красота', en: 'Hygiene & beauty' } },
+  { id: 'BOLALAR', label: { uz: 'Bolalar mahsulotlari', ru: 'Детские товары', en: 'Baby & kids' } },
+  { id: 'UY_BUYUMLARI', label: { uz: "Uy-ro'zg'or buyumlari", ru: 'Товары для дома', en: 'Home goods' } },
+  { id: 'HAYVONLAR', label: { uz: 'Hayvonlar uchun', ru: 'Для животных', en: 'Pet supplies' } },
 ];
 
 export function productCategoryLabel(id: ProductCategoryId, lang: 'uz' | 'ru' | 'en' = 'uz'): string {
@@ -46,8 +54,12 @@ const RULES: { category: ProductCategoryId; keywords: string[] }[] = [
   { category: 'NON', keywords: ['non', 'bulka', 'lavash', 'somsa'] },
   { category: 'ICHIMLIK', keywords: ['suv', 'ichimlik', 'choy', 'kofe', 'sok', 'sharbat', 'limonad', 'kvas'] },
   {
+    category: 'GIGIYENA',
+    keywords: ['sovun', 'shampun', 'salfetka', 'gigiena', 'tish pasta', 'dezodorant'],
+  },
+  {
     category: 'MAISHIY_KIMYO',
-    keywords: ['kir yuvish', 'idish yuvish', 'sovun', 'shampun', 'tozalagich', 'salfetka', 'gigiena', 'kimyo'],
+    keywords: ['kir yuvish', 'idish yuvish', 'tozalagich', 'kimyo'],
   },
   {
     category: 'SHIRINLIK_GAZAK',
