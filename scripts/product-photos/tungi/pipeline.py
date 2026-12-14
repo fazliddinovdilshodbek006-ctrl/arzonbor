@@ -325,7 +325,9 @@ def run_process(job):
         if not line:
             continue
         p = line.split()
-        picks.append((p[0], int(p[1]), p[2] if len(p) > 2 else None, 'cut' in p[3:]))
+        rest = p[2:]
+        crop = next((t for t in rest if ',' in t), None)
+        picks.append((p[0], int(p[1]), crop, 'cut' in rest))
     done, failed = [], []
     for z, j, crop, force_cut in picks:
         try:
