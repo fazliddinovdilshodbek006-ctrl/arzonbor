@@ -273,9 +273,20 @@ def rembg_cut(im):
 
 
 def white_cut(im, thr=242):
-    """Photo already on white: alpha from 'not white', softened — no rembg needed."""
+    """Photo already on white: remove only the white that touches the border,
+    so white parts of the pack itself stay."""
+    from PIL import ImageDraw as _D
     g = im.convert('L')
-    a = g.point(lambda v: 255 if v < thr else 0).filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.GaussianBlur(0.8))
+    m = g.point(lambda v: 255 if v >= thr else 0)
+    W, H = m.size
+    px = m.load()
+    pts = [(x, 0) for x in range(0, W, 7)] + [(x, H - 1) for x in range(0, W, 7)] + \
+          [(0, y) for y in range(0, H, 7)] + [(W - 1, y) for y in range(0, H, 7)]
+    for pt in pts:
+        if px[pt] == 255:
+            _D.floodfill(m, pt, 128)
+    a = m.point(lambda v: 0 if v == 128 else 255)
+    a = a.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(0.8))
     return im, a
 
 
@@ -307,7 +318,9 @@ def run_process(job):
     data = json.load(open(os.path.join(bdir, 'cands.json')))
     cands = data['cands']
     picks = []
-    for line in open(os.path.join(bdir, 'picks.txt'), encoding='utf8'):
+    pname = job.get('picks', 'picks.txt')
+    tag = '' if pname == 'picks.txt' else '_' + pname.split('.')[0]
+    for line in open(os.path.join(bdir, pname), encoding='utf8'):
         line = line.split('#')[0].strip()
         if not line:
             continue
@@ -353,8 +366,8 @@ def run_process(job):
             x, y = (k % 6) * 210, (k // 6) * 230
             sheet.paste(Image.open(os.path.join(out, it['id'] + '.webp')).resize((200, 200)), (x + 5, y + 5))
             d.text((x + 6, y + 208), it['id'], fill=(0, 0, 0), font=f)
-        sheet.save(os.path.join(bdir, f'done_{s // 24 + 1:02d}.jpg'), quality=82)
-    json.dump({'done': done, 'failed': failed}, open(os.path.join(bdir, 'done.json'), 'w'),
+        sheet.save(os.path.join(bdir, f'done{tag}_{s // 24 + 1:02d}.jpg'), quality=82)
+    json.dump({'done': done, 'failed': failed}, open(os.path.join(bdir, f'done{tag}.json'), 'w'),
               ensure_ascii=False, indent=0)
     print('process done', len(done), 'failed', failed, flush=True)
 
