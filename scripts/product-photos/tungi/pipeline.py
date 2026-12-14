@@ -31,6 +31,8 @@ from concurrent.futures import ThreadPoolExecutor
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+Image.MAX_IMAGE_PIXELS = 40_000_000   # huge pictures starve the small runner
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
       '(KHTML, like Gecko) Chrome/131.0 Safari/537.36')
@@ -58,11 +60,16 @@ def fetch(url, binary=False, timeout=20, headers=None):
 
 
 STATS = {'yandex': 0, 'yandex_captcha': 0, 'bing': 0, 'errors': 0}
+T0 = time.time()
+BUDGET = 25 * 60          # stop starting new products after this many seconds
 
 
 def yandex(q, n=12):
+    # Yandex usually shows a captcha to cloud machines: stop asking after 3
+    if STATS['yandex_captcha'] >= 3 and STATS['yandex'] == 0:
+        return []
     try:
-        h = fetch('https://yandex.ru/images/search?text=' + urllib.parse.quote(q))
+        h = fetch('https://yandex.ru/images/search?text=' + urllib.parse.quote(q), timeout=10)
     except Exception:
         STATS['errors'] += 1
         return []
@@ -91,7 +98,7 @@ def bing(q, n=12):
     url = ('https://www.bing.com/images/async?q=' + urllib.parse.quote(q) +
            '&first=0&count=35&mmasync=1&setlang=ru')
     try:
-        h = fetch(url)
+        h = fetch(url, timeout=12)
     except Exception:
         STATS['errors'] += 1
         return []
@@ -125,25 +132,31 @@ def download(u, dst):
         except Exception:
             pass
     try:
-        b = fetch(u, binary=True, timeout=15)
+        b = fetch(u, binary=True, timeout=8)
         im = Image.open(io.BytesIO(b))
-        im.load()
-        if min(im.size) < 250:
+        if min(im.size) < 250 or im.size[0] * im.size[1] > 40_000_000:
             return None
+        im.draft('RGB', (1400, 1400))
+        im.load()
+        orig = im.size
+        if max(im.size) > 1400:
+            im.thumbnail((1400, 1400), Image.LANCZOS)
         if im.mode in ('RGBA', 'LA', 'P'):
             im = im.convert('RGBA')
             bg = Image.new('RGBA', im.size, 'white')
             bg.alpha_composite(im)
             im = bg
         im = im.convert('RGB')
-        im.save(dst, 'JPEG', quality=92)
-        return im.size
+        im.save(dst, 'JPEG', quality=90)
+        return orig
     except Exception:
         return None
 
 
 def search_one(item, cdir):
     z = item['id']
+    if time.time() - T0 > BUDGET:
+        return z, None
     queries = item['queries']
     keys = norm_words(item.get('brand') or '')
     found, seen = [], set()
@@ -165,9 +178,11 @@ def search_one(item, cdir):
         time.sleep(0.5)
     found.sort(key=lambda c: -c['score'])
     picks = []
-    for c in found[:14]:
-        f = os.path.join(cdir, hashlib.md5(c['img'].encode()).hexdigest()[:12] + '.jpg')
-        size = download(c['img'], f)
+    top = found[:12]
+    files = [os.path.join(cdir, hashlib.md5(c['img'].encode()).hexdigest()[:12] + '.jpg') for c in top]
+    with ThreadPoolExecutor(3) as ex:
+        sizes = list(ex.map(download, [c['img'] for c in top], files))
+    for c, f, size in zip(top, files, sizes):
         if not size:
             continue
         c['file'] = os.path.basename(f)
@@ -224,14 +239,18 @@ def run_search(job):
     cdir = os.path.join('/tmp', 'tungi_cands')
     os.makedirs(bdir, exist_ok=True)
     os.makedirs(cdir, exist_ok=True)
-    cands = {}
-    with ThreadPoolExecutor(6) as ex:
+    cands, not_reached = {}, []
+    with ThreadPoolExecutor(5) as ex:
         for z, picks in ex.map(lambda it: search_one(it, cdir), items):
-            cands[z] = picks
+            if picks is None:
+                not_reached.append(z)
+            else:
+                cands[z] = picks
     shown = [it for it in items if cands.get(it['id'])]
     n = draw_sheets(shown, cands, cdir, bdir)
     json.dump({'job': job, 'stats': STATS, 'cands': cands,
-               'no_candidates': [it['id'] for it in items if not cands.get(it['id'])]},
+               'no_candidates': [it['id'] for it in items if it['id'] in cands and not cands[it['id']]],
+               'not_reached': not_reached},
               open(os.path.join(bdir, 'cands.json'), 'w'), ensure_ascii=False, indent=0)
     print('search done', job['batch'], len(items), 'with candidates', len(shown), 'sheets', n, STATS, flush=True)
 
