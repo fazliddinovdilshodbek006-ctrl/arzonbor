@@ -43,7 +43,7 @@ export const IMPORT_RULES: ImportRule[] = [
  {
   "label": "Gigiyena",
   "group": "household",
-  "section": "MAISHIY_KIMYO",
+  "section": "GIGIYENA",
   "pattern": "(?<![a-z])(hvoya|dla van|sol dla|dlya van)"
  },
  {
@@ -321,8 +321,8 @@ export const PRODUCT_KIND_WORDS: Record<string, string[]> = {
  * bottle). Patterns run on importKey() of the name.
  */
 export const PRIORITY_RULES: ImportRule[] = [
-  { label: "Maishiy kimyo", group: "household", section: "MAISHIY_KIMYO", pattern: "(?<![a-z])(idis yuvis|oyna tozala|havo tozala|osvejitel)" },
-  { label: "Gigiyena", group: "household", section: "MAISHIY_KIMYO", pattern: "(?<![a-z])(sampun|sovun|tis pasta|atir\\b|dezodorant|comilis|okartiruv|soclar|teri ucun|iki kavatli|pet flakon)" },
+  { label: "Maishiy kimyo", group: "household", section: "MAISHIY_KIMYO", pattern: "(?<![a-z])(idis yuvis|oyna tozala|havo tozala|osvejitel|iki kavatli|pet flakon)" },
+  { label: "Gigiyena", group: "household", section: "GIGIYENA", pattern: "(?<![a-z])(sampun|sovun|tis pasta|atir\\b|dezodorant|comilis|okartiruv|soclar|teri ucun)" },
   { label: "Sut mahsulotlari", group: "food", section: "SUT_TUXUM", pattern: "^(?!.*mogu)(?:.*(?<![a-z]))(ogurt|ermigurt|alpenland|suhie slivk|slivki suh|kuruk krem|sutim sut)" },
   { label: "Shirinliklar", group: "food", section: "SHIRINLIK_GAZAK", pattern: "(?<![a-z])(sakic|popkorn|poncik|vafli|vafel|marmelad|pecene|pecenye|cukie|rosen\\b|skitles|muzkaymok|kruasan|biskrem|lindt|duplo|krendel|sokoladna\\S* pasta|pista\\b)" },
   { label: "Non mahsulotlari", group: "food", section: "NON", pattern: "(?<![a-z])(bulocka)" },
