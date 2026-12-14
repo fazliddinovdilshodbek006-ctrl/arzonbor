@@ -1,0 +1,4 @@
+# Bir xil mahsulot, turli do'konlarda: chap tomondagi rasmni o'ng tomondagisiga ham ulash mumkin (alohida rasm yasalmadi)
+# rasmli_id  ulanadigan_id  izoh
+bs_10895 zl_21734 Chortoq SUV 0.5
+bs_13151 zl_22761 Sadaf Sut Ayron 1 L plastik idish (zl_21885 "plastik chelak 1 L" ham shu bo'lishi mumkin, tekshiring)
