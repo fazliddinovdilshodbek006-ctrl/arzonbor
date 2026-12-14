@@ -290,6 +290,16 @@ def white_cut(im, thr=242):
     return im, a
 
 
+def keep_cut(im, thr=245):
+    """White pack on white photo: keep the whole picture, only trim the
+    white margins, so nothing of the pack is erased."""
+    g = im.convert('L').point(lambda v: 255 if v < thr else 0)
+    bb = g.getbbox() or (0, 0, im.width, im.height)
+    a = Image.new('L', im.size, 0)
+    a.paste(255, bb)
+    return im, a
+
+
 def on_white(rgb, a, fill=0.83):
     bb = a.point(lambda v: 255 if v > 30 else 0).getbbox()
     if not bb:
@@ -327,7 +337,7 @@ def run_process(job):
         p = line.split()
         rest = p[2:]
         crop = next((t for t in rest if ',' in t), None)
-        picks.append((p[0], int(p[1]), crop, 'cut' in rest))
+        picks.append((p[0], int(p[1]), crop, 'keep' if 'keep' in rest else ('cut' in rest)))
     done, failed = [], []
     for z, j, crop, force_cut in picks:
         try:
@@ -344,7 +354,9 @@ def run_process(job):
                 x0, y0, x1, y1 = map(float, crop.split(','))
                 W, H = im.size
                 im = im.crop((int(x0 * W), int(y0 * H), int(x1 * W), int(y1 * H)))
-            if border_white(im) > 0.96 and not force_cut:
+            if force_cut == 'keep':
+                rgb, a = keep_cut(im)
+            elif border_white(im) > 0.96 and not force_cut:
                 rgb, a = white_cut(im)
             else:
                 rgb, a = rembg_cut(im)
