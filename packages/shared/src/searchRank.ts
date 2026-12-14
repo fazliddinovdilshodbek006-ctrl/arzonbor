@@ -22,6 +22,8 @@ export interface RankSource {
   nameCyrillic?: string | null;
   nameRu?: string | null;
   nameEn?: string | null;
+  /** The brand ('Coca-Cola'): a search for a word in it ('cola') finds that brand's products as main matches. */
+  brand?: string | null;
   searchExtra: string;
 }
 
@@ -129,7 +131,11 @@ export function rankByType<T extends RankSource>(products: T[], tokens: string[]
   const out = new Map<T, 0 | 1 | 2>();
   for (const [p, s] of types) {
     const share = shares.get(p)!;
-    out.set(p, s.size === 0 ? 1 : isMain(share) ? 2 : share > 0 ? 1 : 0);
+    // "cola" is in the brand "Coca-Cola" itself, so it is not among the product's type words
+    // (own-name words are removed from them) — yet a Coca-Cola is exactly what was searched for.
+    const brandWords = wordsOf(p.brand);
+    const brandHit = brandWords.some((w) => [...direct].some((q) => w === q));
+    out.set(p, brandHit ? 2 : s.size === 0 ? 1 : isMain(share) ? 2 : share > 0 ? 1 : 0);
   }
   return out;
 }

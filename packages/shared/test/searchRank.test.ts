@@ -63,3 +63,14 @@ test('"go\'sht": meat first, chuchvara and kolbasa after', () => {
   assert.ok(at(0).includes("Chuchvara go'sht 500 g"));
   assert.ok(at(0).includes("Kolbasa Doktorskaya go'shtli"));
 });
+
+test('"cola": the Coca-Cola brand is a main match, like other colas', () => {
+  const cokes = [
+    { name: 'Coca-Cola, ПЭТ бутилка 2 L', brand: 'Coca-Cola', searchExtra: 'кока-кола, пэт бутилка 2 л kola кола cola coca-cola' },
+    { name: 'Pepsi 330 ml', brand: 'Pepsi', searchExtra: 'kola pepsi 330ml' },
+    { name: 'Krafers kola pechenye', brand: null, searchExtra: 'краферс pechenye печенье cookies' },
+  ];
+  const r = rankByType(cokes, searchTokens('cola'));
+  assert.equal(r.get(cokes[0]), 2);
+  assert.equal(r.get(cokes[1]), 2);
+});
