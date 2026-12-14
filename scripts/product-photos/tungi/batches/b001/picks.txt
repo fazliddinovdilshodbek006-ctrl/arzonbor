@@ -1,0 +1,15 @@
+# b001: chosen candidate per product (index on sheet). Only exact product matches.
+an_10849 1
+an_11257 1
+an_11372 0
+an_11695 0
+an_11724 0
+an_11745 2
+an_11786 3
+an_12085 0
+an_12349 0
+an_13947 0
+an_14184 1
+an_14430 2
+an_15414 2
+an_15416 0
