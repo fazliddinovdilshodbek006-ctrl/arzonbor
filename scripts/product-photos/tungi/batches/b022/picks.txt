@@ -1,5 +1,5 @@
 an_19876 0
-an_20002 0
+# removed: an_20002 (white pack erased by cut) an_20002 0
 an_20910 4
 an_21499 5
 an_21630 0 cut
@@ -7,7 +7,7 @@ an_21650 3
 an_22068 0 cut
 an_22087 1
 an_23201 2
-an_23260 0
+# removed: an_23260 (pack erased by cut) an_23260 0
 an_23657 2
 an_23681 2
 an_24223 5
