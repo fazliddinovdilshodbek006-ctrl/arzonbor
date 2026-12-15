@@ -1,0 +1,20 @@
+bs_20874 0
+bs_21189 1
+zl_11298 0
+zn_r1111 5
+zn_r1634 1
+zn_r3046 3
+zn_r3055 4
+zn_r4012 2
+zn_r4631 2
+zn_r6657 2
+# skipped: zn_r6670 (Royal life is not Richard)
+zn_r7255 5
+zn_r7256 2
+zn_r7264 3
+zn_r860 4
+an_22037 0
+bs_12119 3
+bs_12132 3
+bs_12133 3
+bs_20527 5
