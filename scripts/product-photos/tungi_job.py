@@ -1,1 +1,1 @@
-JOB = {"mode": "both", "jobs": [{"mode": "process", "batch": "b009", "picks": "picks_redo.txt"}, {"mode": "process", "batch": "b011"}, {"mode": "search", "batch": "b013", "start": 2640, "end": 2880}]}
+JOB = {"mode": "both", "jobs": [{"mode": "process", "batch": "b010", "picks": "picks_redo.txt"}, {"mode": "process", "batch": "b012"}, {"mode": "search", "batch": "b014", "start": 2880, "end": 3120}]}
