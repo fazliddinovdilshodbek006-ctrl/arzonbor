@@ -1,0 +1,5 @@
+# b006 redo: white packs lost in cut
+zn_r908 0 keep
+an_19968 0 keep
+an_20065 2 keep
+bs_10711 0 keep
