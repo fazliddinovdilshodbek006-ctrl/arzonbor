@@ -1,0 +1,23 @@
+zn_r600 1
+zn_r6021 0
+zn_r6038 2 keep
+zn_r6111 0 keep
+zn_r6137 3
+zn_r6138 2
+zn_r6197 0 cut
+zn_r6198 3 keep
+zn_r6200 2
+zn_r6226 0 cut
+zn_r6227 0 cut
+zn_r6228 0 cut
+zn_r6231 1
+zn_r6242 0
+zn_r6265 2
+zn_r732 2 keep
+zn_r736 5
+zn_r866 4 keep
+an_10844 0
+an_17382 1
+an_23566 0
+zn_r2847 0
+an_10948 2
