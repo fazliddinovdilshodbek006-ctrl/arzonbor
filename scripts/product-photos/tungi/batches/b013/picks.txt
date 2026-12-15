@@ -1,20 +1,20 @@
 bs_20764 1
-bs_20922 3
+# removed: bs_20922 (banner, logo or badge)
 bs_21397 1
-bs_21591 4
+# removed: bs_21591 (banner, logo or badge)
 bs_21632 2
 zl_15645 5
 zl_20362 2
 zl_22314 1
 zl_22453 0
 zl_22578 1
-zn_r1118 3
+# removed: zn_r1118 (banner, logo or badge)
 zn_r1593 0
 zn_r1643 1
 zn_r1918 1
 zn_r2050 0
 zn_r2213 2
-zn_r2306 2
+# removed: zn_r2306 (banner, logo or badge)
 zn_r2402 2
 zn_r2422 0
 zn_r2472 0
