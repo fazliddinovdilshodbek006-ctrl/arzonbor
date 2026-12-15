@@ -2,7 +2,7 @@ import { MatchIndex } from '@arzonbor/shared';
 import { prisma } from '../db.js';
 
 export interface MergePair {
-  reason: 'equal' | 'description' | 'detail' | 'partner';
+  reason: 'equal' | 'description' | 'detail' | 'main' | 'partner';
   /** Removed: its prices move to `into`. */
   from: { id: string; name: string; stores: string[] };
   into: { id: string; name: string; stores: string[] };

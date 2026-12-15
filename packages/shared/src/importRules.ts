@@ -11,6 +11,7 @@
  *
  * The rules themselves are in importData.ts.
  */
+import { UZ_WORDS } from './uzWords.js';
 import type { ProductCategoryId } from './categories.js';
 import {
   BRAND_SECTIONS,
@@ -144,6 +145,7 @@ interface BrandForm {
 }
 let brandIndex: Map<string, BrandForm> | null = null;
 let spellIndex: Map<string, [string, string]> | null = null;
+const UZ_WORD_MAP = new Map(UZ_WORDS.map(([k, v]) => [k, v]));
 
 /** Brand spellings (importKey of each spelling → brand), built-in brand list included. */
 const brandIndexCache = new WeakMap<object, Map<string, BrandForm>>();
@@ -241,6 +243,10 @@ export function cleanProductName(
           hit = { n: 1, rep: (CYR.test(w) && b.cyrillic ? b.cyrillic : b.latin) + w.slice(-sfx.length) };
           break;
         }
+      }
+      if (!hit && CYR.test(w)) {
+        const uz = UZ_WORD_MAP.get(w.toLowerCase().replace(/ё/g, 'е'));
+        if (uz) hit = { n: 1, rep: matchCase(w, uz) };
       }
       const fix = sIdx.get(k);
       if (!hit && fix) {
@@ -448,7 +454,7 @@ export interface MatchResult {
   productId: string;
   verdict: MatchVerdict;
   /** Why "same": names equal after folding, only packaging/description words differ, or one name adds detail. */
-  reason?: 'equal' | 'description' | 'detail';
+  reason?: 'equal' | 'description' | 'detail' | 'main';
   /** Words only one of the two names has. */
   diff: string[];
   score: number;
@@ -473,21 +479,24 @@ export class MatchIndex {
   private byWord = new Map<string, number[]>();
 
   constructor(catalogue: CatalogueItem[]) {
-    for (const c of catalogue) {
-      const key = importKey(c.name);
-      const parts = matchParts(key);
-      const words = new Set(parts.words);
-      if (!words.size) continue;
-      const sizes = nameSizes(key);
-      const i = this.items.push({ id: c.id, words, pack: parts.pack, nums: sizes.map((x) => x.v).join('|'), sizes, prices: c.prices }) - 1;
-      for (const w of words) {
-        if (DESCRIPTION.has(w) && words.size > 1) continue;
-        // whole word, plus its first three letters so a misspelt word still finds it
-        for (const k of w.length >= 4 ? [w, `~${w.slice(0, 3)}`] : [w]) {
-          const list = this.byWord.get(k);
-          if (list) list.push(i);
-          else this.byWord.set(k, [i]);
-        }
+    for (const c of catalogue) this.add(c);
+  }
+
+  /** Adds one product (e.g. a new one from the file being read, so repeats in the file join it). */
+  add(c: CatalogueItem): void {
+    const key = importKey(c.name);
+    const parts = matchParts(key);
+    const words = new Set(parts.words);
+    if (!words.size) return;
+    const sizes = nameSizes(key);
+    const i = this.items.push({ id: c.id, words, pack: parts.pack, nums: sizes.map((x) => x.v).join('|'), sizes, prices: c.prices }) - 1;
+    for (const w of words) {
+      if (DESCRIPTION.has(w) && words.size > 1) continue;
+      // whole word, plus its first three letters so a misspelt word still finds it
+      for (const k of w.length >= 4 ? [w, `~${w.slice(0, 3)}`] : [w]) {
+        const list = this.byWord.get(k);
+        if (list) list.push(i);
+        else this.byWord.set(k, [i]);
       }
     }
   }
@@ -555,6 +564,8 @@ export class MatchIndex {
         else if (onlyA.size && onlyB.size && !(sideDescription(onlyA) || sideDescription(onlyB))) verdict = 'different';
         // one name only adds detail: the extra words must be fewer than the shared ones, and the price close
         else if (common.length >= 2 && extra.length < common.length && closePrice(price, item.prices, 0.15)) [verdict, reason] = ['same', 'detail'];
+        // main part agrees, nothing but extra words on one side, no flavour/purpose clash, price within 10%
+        else if (!(onlyA.size && onlyB.size) && common.length >= 1 && anchored && closePrice(price, item.prices, 0.1) === true) [verdict, reason] = ['same', 'main'];
         else verdict = 'different';
         const rank: [number, number] = [verdict === 'same' ? 1 : 0, sr2 + sr];
         if (!best || rank[0] > best.rank[0] || (rank[0] === best.rank[0] && rank[1] > best.rank[1])) {

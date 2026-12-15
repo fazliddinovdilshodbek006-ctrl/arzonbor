@@ -136,7 +136,12 @@ export async function planImport(storeId: string, input: ImportRowDto[], opts: I
       dto.skipped += 1;
       continue;
     }
-    if (match && match.verdict === 'same' && !joined.has(match.productId)) {
+    if (match && match.verdict === 'same' && (joined.has(match.productId) || match.productId.startsWith('new:'))) {
+      // another row of this file is already the same product (written in other words)
+      dto.skipped += 1;
+      continue;
+    }
+    if (match && match.verdict === 'same') {
       joined.add(match.productId);
       dto.linked.push({ code, name, price, label: cls?.label, productId: match.productId, productName: catalogueName.get(match.productId), otherPrice: otherPrice.get(match.productId) });
       plan.linkPrices.push({ productId: match.productId, amount: price, code });
@@ -148,6 +153,7 @@ export async function planImport(storeId: string, input: ImportRowDto[], opts: I
       if (!opts.includeUnknown) continue;
     } else dto.created.push({ code, name, price, label: cls.label });
     const category = cls?.section ?? guessProductCategory(clean);
+    index.add({ id: `new:${plan.newProducts.length}`, name: clean, prices: [price] });
     plan.newProducts.push({
       id: `p_${randomUUID().replace(/-/g, '').slice(0, 20)}`,
       name: clean,
