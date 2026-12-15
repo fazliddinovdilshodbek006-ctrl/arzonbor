@@ -1,0 +1,40 @@
+zn_r117 3 cut
+zn_r1484 5 cut
+zn_r1984 2 cut
+zn_r1989 0 cut
+zn_r2310 0 cut
+zn_r2441 0
+zn_r2649 0
+zn_r2650 1
+zn_r268 4
+zn_r2687 0 cut
+zn_r2776 1
+zn_r2778 2
+zn_r2851 0
+zn_r2853 1 cut
+zn_r2943 2
+zn_r2957 0
+zn_r3187 0
+zn_r3274 1 cut
+zn_r3463 0
+zn_r3555 1
+zn_r3564 5
+zn_r3578 4
+zn_r3760 1
+zn_r3764 4
+zn_r3772 4
+zn_r3913 0 cut
+zn_r3943 4
+zn_r4156 1
+zn_r4219 0 cut
+zn_r45 0
+zn_r4537 0 cut
+zn_r4669 3
+zn_r4722 1
+zn_r5223 0
+zn_r5230 0
+zn_r566 0
+zn_r5930 0 cut
+zn_r5941 4
+zn_r5951 1 cut
+zn_r5952 0
