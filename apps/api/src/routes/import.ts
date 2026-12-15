@@ -2,10 +2,11 @@ import type { FastifyInstance } from 'fastify';
 import type { ImportOptionsDto, ImportRowDto } from '@arzonbor/shared';
 import { requireAdmin } from '../auth/middleware.js';
 import { prisma } from '../db.js';
-import { applyImport, planImport } from '../import/plan.js';
+import { SafetyStop, applyImport, planImport } from '../import/plan.js';
 import { applyMerges, findMerges, undoMerge } from '../import/dedupe.js';
 
-type Body = { storeId: string; rows: ImportRowDto[]; options?: ImportOptionsDto; columns?: Record<string, string> };
+/** `columns`: the store's column choice to remember (SavedMapping from priceFile.ts; the old {field: header} shape is still accepted). */
+type Body = { storeId: string; rows: ImportRowDto[]; options?: ImportOptionsDto; columns?: Record<string, unknown> };
 
 /** Store files (a few thousand rows) are bigger than Fastify's 1 MB default. */
 const BODY_LIMIT = 15 * 1024 * 1024;
@@ -28,14 +29,23 @@ export async function registerImportRoutes(app: FastifyInstance) {
     return plan.dto;
   });
 
-  // Writes it. The column choice is remembered for this store's next file.
+  // Writes it — only when every safety blocker of the preview was ticked
+  // (options.confirm); otherwise 409 with the open blockers. The column choice
+  // and the row count are remembered for this store's next file.
   app.post<{ Body: Body }>('/import/apply', { bodyLimit: BODY_LIMIT }, async (req, reply) => {
     if (!(await requireAdmin(req, reply))) return;
     const err = check(req.body);
     if (err) return reply.code(400).send({ error: err });
-    const result = await applyImport(req.body.storeId, req.body.rows, req.body.options ?? {});
+    let result;
+    try {
+      result = await applyImport(req.body.storeId, req.body.rows, req.body.options ?? {});
+    } catch (e) {
+      if (e instanceof SafetyStop) return reply.code(409).send({ error: e.message, safety: e.issues });
+      throw e;
+    }
     if (req.body.columns) {
-      await prisma.store.update({ where: { id: req.body.storeId }, data: { importColumns: JSON.stringify(req.body.columns) } });
+      const columns = (req.body.columns as { v?: number }).v === 2 ? { ...req.body.columns, lastRows: req.body.rows.length } : req.body.columns;
+      await prisma.store.update({ where: { id: req.body.storeId }, data: { importColumns: JSON.stringify(columns) } });
     }
     return result;
   });

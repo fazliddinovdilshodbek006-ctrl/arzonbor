@@ -1,7 +1,7 @@
 import type { FastifyInstance } from 'fastify';
 import type { Price, Product } from '@prisma/client';
 import { PRODUCT_CATEGORIES, type ProductCategoryId } from '@arzonbor/shared';
-import { correctToken, guessProductCategory, pickAlternatives, rankByType, scoreSearchMatch, searchTokens, shouldHidePrefixOnlyMatches } from '@arzonbor/shared';
+import { correctToken, guessProductCategory, pickAlternatives, rankByType, scoreSearchMatch, searchTokens, shouldHidePrefixOnlyMatches, shownPriceDrop } from '@arzonbor/shared';
 import { prisma } from '../db.js';
 import { isAdminRequest, requireAdmin } from '../auth/middleware.js';
 import { databasePriceSource } from '../pricing/priceSource.js';
@@ -28,6 +28,8 @@ function toProductDto(product: Product & { prices: Price[] }) {
     currency: inStock[0]?.currency ?? 'UZS',
     storeCount: inStock.length,
     inStock: inStock.length > 0,
+    // "Arzonladi" when the cheapest in-stock price is a recent real drop
+    priceDrop: inStock[0] ? shownPriceDrop(inStock[0]) : null,
   };
 }
 
@@ -252,6 +254,7 @@ export async function registerProductRoutes(app: FastifyInstance) {
         currency: row.currency,
         inStock: row.inStock,
         updatedAt: row.updatedAt.toISOString(),
+        priceDrop: shownPriceDrop(row),
       }))
       .sort((a, b) => a.amount - b.amount);
   });
