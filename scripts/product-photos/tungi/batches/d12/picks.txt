@@ -1,0 +1,13 @@
+zn_r1361 4 keep
+zn_r6173 1 keep
+zn_r7585 2 keep
+zn_r7361 0 keep
+zl_21170 1 keep
+an_19200 5 keep
+zn_r2568 0 keep
+zn_r4030 2 keep
+zl_16336 0 keep
+bs_11285 0 keep
+bs_12743 5 keep
+zn_r2642 5 keep
+zn_r6148 0 keep
