@@ -3,7 +3,7 @@ import { useLanguage } from '../i18n/LanguageContext.js';
 import { formatSum } from '../i18n/format.js';
 
 interface PriceLabelProps {
-  product: Pick<ProductWithFromPriceDto, 'fromPrice' | 'inStock' | 'unit'>;
+  product: Pick<ProductWithFromPriceDto, 'fromPrice' | 'inStock' | 'unit' | 'priceDrop'>;
   /** Font size of the number itself; the words around it are smaller. */
   size?: number;
 }
@@ -35,6 +35,11 @@ export function PriceLabel({ product, size = 18 }: PriceLabelProps) {
       {before && <span style={{ fontSize: small, fontWeight: 700 }}>{before}</span>}
       <span style={{ fontSize: size, fontWeight: 900, letterSpacing: -0.2 }}>{at >= 0 ? sum : full}</span>
       {after && <span style={{ fontSize: small, fontWeight: 700 }}>{after}</span>}
+      {product.priceDrop && (
+        <span className="price-drop-badge" style={{ marginLeft: 6, verticalAlign: 'middle' }}>
+          {t.common.priceDropBadge}
+        </span>
+      )}
     </div>
   );
 }

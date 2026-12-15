@@ -20,6 +20,8 @@ const uz = {
     photoNote: "Rasm namuna uchun. Do'kondagi qadoq biroz farq qilishi mumkin",
     photosFootnote: "Rasmlar namuna uchun. Qadoqli mahsulot do'konda biroz boshqacha ko'rinishi, meva-sabzavot va go'shtning esa ko'rinishi va sifati narxiga ta'sir qilishi mumkin",
     approximateBadge: 'Taxminiy',
+    priceDropBadge: 'Arzonladi',
+    priceDropWas: (sum: string) => `${sum} so'm edi`,
   },
   tabs: {
     home: 'Asosiy',
@@ -275,6 +277,8 @@ const ru: Copy = {
     photoNote: 'Фото для примера. Упаковка в магазине может немного отличаться',
     photosFootnote: 'Фото для примера. Упаковка в магазине может немного отличаться, а у овощей, фруктов и мяса внешний вид и качество могут влиять на цену',
     approximateBadge: 'Примерно',
+    priceDropBadge: 'Подешевело',
+    priceDropWas: (sum: string) => `было ${sum} сум`,
   },
   tabs: {
     home: 'Главная',
@@ -528,6 +532,8 @@ const en: Copy = {
     photoNote: 'Photo is a sample. The pack in store may look slightly different',
     photosFootnote: 'Photos are samples. Packs in store may look slightly different; for fruit, vegetables and meat, look and quality may affect the price',
     approximateBadge: 'Approx.',
+    priceDropBadge: 'Price drop',
+    priceDropWas: (sum: string) => `was ${sum} so'm`,
   },
   tabs: {
     home: 'Home',

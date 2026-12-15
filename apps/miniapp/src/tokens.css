@@ -807,3 +807,16 @@ button {
   overflow: hidden;
   overflow-wrap: anywhere;
 }
+
+/* "Arzonladi": a real price drop (see packages/shared/src/priceDrop.ts) */
+.price-drop-badge {
+  flex: none;
+  display: inline-block;
+  background: var(--color-primary-tint);
+  color: var(--color-primary);
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-size: 10px;
+  font-weight: 900;
+  white-space: nowrap;
+}
