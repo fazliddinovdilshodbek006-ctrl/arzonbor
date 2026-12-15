@@ -233,8 +233,8 @@ def draw_sheets(items, cands, cdir, bdir, prefix='sheet'):
 
 
 def run_search(job):
-    queue = json.load(open(os.path.join(HERE, 'queue.json')))
-    items = queue[job['start']:job['end']]
+    queue = json.load(open(os.path.join(HERE, job.get('queue', 'queue.json'))))
+    items = queue[job.get('start', 0):job.get('end', len(queue))]
     bdir = os.path.join(HERE, 'batches', job['batch'])
     cdir = os.path.join('/tmp', 'tungi_cands')
     os.makedirs(bdir, exist_ok=True)

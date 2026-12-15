@@ -1,0 +1,6305 @@
+[
+{
+"id": "an_10531",
+"name": "Вода минеральная BORJOMI лечебно-столовая газированная 1 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Вода минеральная BORJOMI лечебно-столовая газированная 1 л",
+"Вода минеральная BORJOMI лечебно-столовая газированная 1 л упаковка"
+],
+"brand": "Вода",
+"prio": 5
+},
+{
+"id": "an_10841",
+"name": "Nescafe GOLD богатый и ароматны 40 г",
+"cat": "ICHIMLIK",
+"queries": [
+"Nescafe GOLD богатый и ароматны 40 г",
+"Nescafe GOLD богатый и ароматны 40 г упаковка"
+],
+"brand": "Nescafe",
+"prio": 5
+},
+{
+"id": "an_14528",
+"name": "SHISHALI Coca-cola+fanta 250ml uzb",
+"cat": "ICHIMLIK",
+"queries": [
+"SHISHALI Coca-cola+fanta 250ml uzb",
+"SHISHALI Coca-cola+fanta 250ml uzb упаковка"
+],
+"brand": "SHISHALI",
+"prio": 5
+},
+{
+"id": "an_17639",
+"name": "New cos 1500ml",
+"cat": "ICHIMLIK",
+"queries": [
+"New cos 1500ml",
+"New cos 1500ml упаковка"
+],
+"brand": "New",
+"prio": 5
+},
+{
+"id": "an_17653",
+"name": "New coss siniy 1500ml",
+"cat": "ICHIMLIK",
+"queries": [
+"New coss siniy 1500ml",
+"New coss siniy 1500ml упаковка"
+],
+"brand": "New",
+"prio": 5
+},
+{
+"id": "an_17747",
+"name": "Алкоголсиз ичимликлар (газланган ва газланмаган) Red hall Анор алюминий банка 0.3 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Алкоголсиз ичимликлар (газланган ва газланмаган) Red hall Анор алюминий банка 0.3 л",
+"Алкоголсиз ичимликлар (газланган ва газланмаган) Red hall Анор алюминий банка 0.3 л упаковка"
+],
+"brand": "Алкоголсиз",
+"prio": 5
+},
+{
+"id": "an_17860",
+"name": "Алкоголсиз ичимликлар (газланган ва газланмаган) Черноголовка манголи қулупнай таъмли пэт бутилка 1,5 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Алкоголсиз ичимликлар (газланган ва газланмаган) Черноголовка манголи қулупнай таъмли пэт бутилка 1,5 л",
+"Алкоголсиз ичимликлар (газланган ва газланмаган) Черноголовка манголи қулупнай таъмли пэт бутилка 1,5 л упаковка"
+],
+"brand": "Алкоголсиз",
+"prio": 5
+},
+{
+"id": "an_18849",
+"name": "Черноголовка қора, шафтоли таъмли пэт бутилка 1 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Черноголовка қора, шафтоли таъмли пэт бутилка 1 л",
+"Черноголовка қора, шафтоли таъмли пэт бутилка 1 л упаковка"
+],
+"brand": "Черноголовка",
+"prio": 5
+},
+{
+"id": "an_19247",
+"name": "Nestle Pure Life, пэт бутилка 1 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Nestle Pure Life, пэт бутилка 1 л",
+"Nestle Pure Life, пэт бутилка 1 л упаковка"
+],
+"brand": "Nestle",
+"prio": 5
+},
+{
+"id": "an_19481",
+"name": "Nescafe, Chilled Hazelnut пэт бутылка 0.22 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Nescafe, Chilled Hazelnut пэт бутылка 0.22 л",
+"Nescafe, Chilled Hazelnut пэт бутылка 0.22 л упаковка"
+],
+"brand": "Nescafe",
+"prio": 5
+},
+{
+"id": "an_21787",
+"name": "FANTA, Orange алюминий банка 0,5 л",
+"cat": "ICHIMLIK",
+"queries": [
+"FANTA, Orange алюминий банка 0,5 л",
+"FANTA, Orange алюминий банка 0,5 л упаковка"
+],
+"brand": "FANTA",
+"prio": 5
+},
+{
+"id": "an_22236",
+"name": "MONSTER ENERGY ZERO 500 ml",
+"cat": "ICHIMLIK",
+"queries": [
+"MONSTER ENERGY ZERO 500 ml",
+"MONSTER ENERGY ZERO 500 ml упаковка"
+],
+"brand": "MONSTER",
+"prio": 5
+},
+{
+"id": "an_22375",
+"name": "Barbican Cola 240 ml",
+"cat": "ICHIMLIK",
+"queries": [
+"Barbican Cola 240 ml",
+"Barbican Cola 240 ml упаковка"
+],
+"brand": "Barbican",
+"prio": 5
+},
+{
+"id": "an_22811",
+"name": "Ahmad Tea 250gr",
+"cat": "ICHIMLIK",
+"queries": [
+"Ahmad Tea 250gr",
+"Ahmad Tea 250gr упаковка"
+],
+"brand": "Ahmad",
+"prio": 5
+},
+{
+"id": "an_22974",
+"name": "BORJOMI, ГРУЗИЯ ЛИМОНАДИ НОК шиша бутилка 0.5 л",
+"cat": "ICHIMLIK",
+"queries": [
+"BORJOMI, ГРУЗИЯ ЛИМОНАДИ НОК шиша бутилка 0.5 л",
+"BORJOMI, ГРУЗИЯ ЛИМОНАДИ НОК шиша бутилка 0.5 л упаковка"
+],
+"brand": "BORJOMI",
+"prio": 5
+},
+{
+"id": "an_23505",
+"name": "Jeltiy domik 5l",
+"cat": "ICHIMLIK",
+"queries": [
+"JELTIY DOMIK 5L",
+"JELTIY DOMIK 5L упаковка"
+],
+"brand": "JELTIY",
+"prio": 5
+},
+{
+"id": "an_23838",
+"name": "Clear VA Тозалик энергияси 400мл ПЭТ флакон",
+"cat": "ICHIMLIK",
+"queries": [
+"Clear VA Тозалик энергияси 400мл ПЭТ флакон",
+"Clear VA Тозалик энергияси 400мл ПЭТ флакон упаковка"
+],
+"brand": "Clear",
+"prio": 5
+},
+{
+"id": "an_24112",
+"name": "JACOBS GOLD Carmel пакетик 130 г",
+"cat": "ICHIMLIK",
+"queries": [
+"JACOBS GOLD Carmel пакетик 130 г",
+"JACOBS GOLD Carmel пакетик 130 г упаковка"
+],
+"brand": "JACOBS",
+"prio": 5
+},
+{
+"id": "bs_10473",
+"name": "Nestle Fruita Vitals, Шафтолили алюминий банка 0,25 l",
+"cat": "ICHIMLIK",
+"queries": [
+"NESTLE FRUITA VITALS, Шафтолили алюминий банка 0.25 л",
+"Nestle Fruita Vitals, Шафтолили алюминий банка 0,25 l"
+],
+"brand": "NESTLE",
+"prio": 5
+},
+{
+"id": "bs_10751",
+"name": "Кофе Jacobs пакет 3в1 13,5 g",
+"cat": "ICHIMLIK",
+"queries": [
+"Кофе Jacobs пакет 3в1 13,5г",
+"Кофе Jacobs пакет 3в1 13,5 g"
+],
+"brand": "Кофе",
+"prio": 5
+},
+{
+"id": "bs_11814",
+"name": "Nescafe, Clas кофнатраст гр пакет 12х34 g й19",
+"cat": "ICHIMLIK",
+"queries": [
+"Nescafe, Clas кофнатраст гр пакет 12х34г й19",
+"Nescafe, Clas кофнатраст гр пакет 12х34 g й19"
+],
+"brand": "Nescafe",
+"prio": 5
+},
+{
+"id": "bs_12142",
+"name": "Nescafe, Gold 2 g",
+"cat": "ICHIMLIK",
+"queries": [
+"Nescafe, Gold 2г",
+"Nescafe, Gold 2 g"
+],
+"brand": "Nescafe",
+"prio": 5
+},
+{
+"id": "bs_12147",
+"name": "Nescafe ice kofe 3/1 11 g",
+"cat": "ICHIMLIK",
+"queries": [
+"Nescafe ice kofe 3/1 11gr",
+"Nescafe ice kofe 3/1 11 g"
+],
+"brand": "Nescafe",
+"prio": 5
+},
+{
+"id": "bs_12631",
+"name": "Lipton, алкоголсиз газланмаган совуқ кўк шафтоли чой ичимлиги ПЭТ бутилка 1 l",
+"cat": "ICHIMLIK",
+"queries": [
+"Lipton, алкоголсиз газланмаган совуқ кўк шафтоли чой ичимлиги ПЭТ бутилка 1 л",
+"Lipton, алкоголсиз газланмаган совуқ кўк шафтоли чой ичимлиги ПЭТ бутилка 1 l"
+],
+"brand": "Lipton",
+"prio": 5
+},
+{
+"id": "bs_13755",
+"name": "Чай конверт в пакет. Ahmad Tea, 10 dona",
+"cat": "ICHIMLIK",
+"queries": [
+"Чай конверт в пакет. Ахмад, 10шт",
+"Чай конверт в пакет. Ahmad Tea, 10"
+],
+"brand": "Чай",
+"prio": 5
+},
+{
+"id": "bs_20226",
+"name": "Nescafe choco latte and vanilla 14,5 g",
+"cat": "ICHIMLIK",
+"queries": [
+"Nescafe choco latte and vanilla 14.5gr",
+"Nescafe choco latte and vanilla 14,5 g"
+],
+"brand": "Nescafe",
+"prio": 5
+},
+{
+"id": "bs_21652",
+"name": "Nescafe 300 g",
+"cat": "ICHIMLIK",
+"queries": [
+"Nescafe 300гр",
+"Nescafe 300 g"
+],
+"brand": "Nescafe",
+"prio": 5
+},
+{
+"id": "zl_10840",
+"name": "Черноголовка 1,5 L",
+"cat": "ICHIMLIK",
+"queries": [
+"Черноголовка 1,5 L",
+"Черноголовка 1,5 L упаковка"
+],
+"brand": "Черноголовка",
+"prio": 5
+},
+{
+"id": "zl_10844",
+"name": "Черноголовка 2 L",
+"cat": "ICHIMLIK",
+"queries": [
+"Черноголовка 2 L",
+"Черноголовка 2 L упаковка"
+],
+"brand": "Черноголовка",
+"prio": 5
+},
+{
+"id": "zl_14413",
+"name": "Черноголовка Шиша 0,5 L",
+"cat": "ICHIMLIK",
+"queries": [
+"Черноголовка Шиша 0,5 L",
+"Черноголовка Шиша 0,5 L упаковка"
+],
+"brand": "Черноголовка",
+"prio": 5
+},
+{
+"id": "zl_15498",
+"name": "Черноголовка 1 L",
+"cat": "ICHIMLIK",
+"queries": [
+"Черноголовка 1 L",
+"Черноголовка 1 L упаковка"
+],
+"brand": "Черноголовка",
+"prio": 5
+},
+{
+"id": "zl_16413",
+"name": "Flash Up Energy, алюминий банка 0,33 L",
+"cat": "ICHIMLIK",
+"queries": [
+"Flash Up Energy, алюминий банка 0,33 L",
+"Flash Up Energy, алюминий банка 0,33 L упаковка"
+],
+"brand": "Flash",
+"prio": 5
+},
+{
+"id": "zl_20948",
+"name": "Jacobs monarch gold 18 g",
+"cat": "ICHIMLIK",
+"queries": [
+"Jacobs monarch gold 18 g",
+"Jacobs monarch gold 18 g упаковка"
+],
+"brand": "Jacobs",
+"prio": 5
+},
+{
+"id": "zl_20950",
+"name": "Кофе однораз. 3в1 Jacobs лесн.орех, 15 g",
+"cat": "ICHIMLIK",
+"queries": [
+"Кофе однораз. 3в1 Jacobs лесн.орех, 15 g",
+"Кофе однораз. 3в1 Jacobs лесн.орех, 15 g упаковка"
+],
+"brand": "Кофе",
+"prio": 5
+},
+{
+"id": "zn_r1178",
+"name": "AQUA MARIN 300G",
+"cat": "ICHIMLIK",
+"queries": [
+"AQUA MARIN 300G",
+"AQUA MARIN 300G упаковка"
+],
+"brand": "AQUA",
+"prio": 5
+},
+{
+"id": "zn_r1201",
+"name": "Черноголовка, хурмо таъмли Кола пэт бутилка 2 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Черноголовка, хурмо таъмли Кола пэт бутилка 2 л",
+"Черноголовка, хурмо таъмли Кола пэт бутилка 2 л упаковка"
+],
+"brand": "Черноголовка",
+"prio": 5
+},
+{
+"id": "zn_r2348",
+"name": "Jacobs latte 3в1 13,5г. 24/",
+"cat": "ICHIMLIK",
+"queries": [
+"Jacobs latte 3в1 13,5г. 24/",
+"Jacobs latte 3в1 13,5г. 24/ упаковка"
+],
+"brand": "Jacobs",
+"prio": 5
+},
+{
+"id": "zn_r2374",
+"name": "BORJOMI, ГРУЗИЯ ЛИМОНАДИ МАНДАРИН шиша бутилка 0.5 л",
+"cat": "ICHIMLIK",
+"queries": [
+"BORJOMI, ГРУЗИЯ ЛИМОНАДИ МАНДАРИН шиша бутилка 0.5 л",
+"BORJOMI, ГРУЗИЯ ЛИМОНАДИ МАНДАРИН шиша бутилка 0.5 л упаковка"
+],
+"brand": "BORJOMI",
+"prio": 5
+},
+{
+"id": "zn_r2627",
+"name": "Кофе однораз. 3в1 Якобс лесн.орех, 15гр",
+"cat": "ICHIMLIK",
+"queries": [
+"Кофе однораз. 3в1 Якобс лесн.орех, 15гр",
+"Кофе однораз. 3в1 Якобс лесн.орех, 15гр упаковка"
+],
+"brand": "Кофе",
+"prio": 5
+},
+{
+"id": "zn_r2750",
+"name": "Черноголовка, ялпизли лайм таъмли кола пэт бутилка 1,5 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Черноголовка, ялпизли лайм таъмли кола пэт бутилка 1,5 л",
+"Черноголовка, ялпизли лайм таъмли кола пэт бутилка 1,5 л упаковка"
+],
+"brand": "Черноголовка",
+"prio": 5
+},
+{
+"id": "zn_r2817",
+"name": "Lavazza Assorti алюминий банка 0,25 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Lavazza Assorti алюминий банка 0,25 л",
+"Lavazza Assorti алюминий банка 0,25 л упаковка"
+],
+"brand": "Lavazza",
+"prio": 5
+},
+{
+"id": "zn_r3707",
+"name": "Нурафшан, СТЗ Черноголовка пэт бутилка 0,5 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Нурафшан, СТЗ Черноголовка пэт бутилка 0,5 л",
+"Нурафшан, СТЗ Черноголовка пэт бутилка 0,5 л упаковка"
+],
+"brand": "Нурафшан",
+"prio": 5
+},
+{
+"id": "zn_r3708",
+"name": "Нурафшан, СТЗ Черноголовка пэт бутилка 1 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Нурафшан, СТЗ Черноголовка пэт бутилка 1 л",
+"Нурафшан, СТЗ Черноголовка пэт бутилка 1 л упаковка"
+],
+"brand": "Нурафшан",
+"prio": 5
+},
+{
+"id": "zn_r3902",
+"name": "Черноголовка, Анор таъми билан пэт бутилка 1 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Черноголовка, Анор таъми билан пэт бутилка 1 л",
+"Черноголовка, Анор таъми билан пэт бутилка 1 л упаковка"
+],
+"brand": "Черноголовка",
+"prio": 5
+},
+{
+"id": "zn_r391",
+"name": "Jacobs Latte mild 13.1g",
+"cat": "ICHIMLIK",
+"queries": [
+"Jacobs Latte mild 13.1g",
+"Jacobs Latte mild 13.1g упаковка"
+],
+"brand": "Jacobs",
+"prio": 5
+},
+{
+"id": "zn_r4081",
+"name": "M&m's, Шоколадли 0.35 л",
+"cat": "ICHIMLIK",
+"queries": [
+"M&m's, Шоколадли 0.35 л",
+"M&m's, Шоколадли 0.35 л упаковка"
+],
+"brand": "m's",
+"prio": 5
+},
+{
+"id": "zn_r416",
+"name": "Черноголовка лимон пунши таъмли пэт бутилка 2 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Черноголовка лимон пунши таъмли пэт бутилка 2 л",
+"Черноголовка лимон пунши таъмли пэт бутилка 2 л упаковка"
+],
+"brand": "Черноголовка",
+"prio": 5
+},
+{
+"id": "zn_r417",
+"name": "Черноголовка манголи қулупнай таъмли пэт бутилка 2 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Черноголовка манголи қулупнай таъмли пэт бутилка 2 л",
+"Черноголовка манголи қулупнай таъмли пэт бутилка 2 л упаковка"
+],
+"brand": "Черноголовка",
+"prio": 5
+},
+{
+"id": "zn_r4244",
+"name": "NESTLE KOFE KORYSKI 2 GR",
+"cat": "ICHIMLIK",
+"queries": [
+"NESTLE KOFE KORYSKI 2 GR",
+"NESTLE KOFE KORYSKI 2 GR упаковка"
+],
+"brand": "NESTLE",
+"prio": 5
+},
+{
+"id": "zn_r4298",
+"name": "Черноголовка, Лайм-Лимон таъми пэт бутилка 2 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Черноголовка, Лайм-Лимон таъми пэт бутилка 2 л",
+"Черноголовка, Лайм-Лимон таъми пэт бутилка 2 л упаковка"
+],
+"brand": "Черноголовка",
+"prio": 5
+},
+{
+"id": "zn_r5364",
+"name": "Черноголовка, 0,33 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Черноголовка, 0,33 л",
+"Черноголовка, 0,33 л упаковка"
+],
+"brand": "Черноголовка",
+"prio": 5
+},
+{
+"id": "zn_r5376",
+"name": "Черноголовка, 1,5 л buratino",
+"cat": "ICHIMLIK",
+"queries": [
+"Черноголовка, 1,5 л buratino",
+"Черноголовка, 1,5 л buratino упаковка"
+],
+"brand": "Черноголовка",
+"prio": 5
+},
+{
+"id": "zn_r5378",
+"name": "Черноголовка, 1,5 л dyushes",
+"cat": "ICHIMLIK",
+"queries": [
+"Черноголовка, 1,5 л dyushes",
+"Черноголовка, 1,5 л dyushes упаковка"
+],
+"brand": "Черноголовка",
+"prio": 5
+},
+{
+"id": "zn_r5379",
+"name": "Черноголовка, 1,5 л krushon",
+"cat": "ICHIMLIK",
+"queries": [
+"Черноголовка, 1,5 л krushon",
+"Черноголовка, 1,5 л krushon упаковка"
+],
+"brand": "Черноголовка",
+"prio": 5
+},
+{
+"id": "zn_r5489",
+"name": "Lipton бутилка 0,5 л SHAFTOLI kuk",
+"cat": "ICHIMLIK",
+"queries": [
+"Lipton бутилка 0,5 л SHAFTOLI kuk",
+"Lipton бутилка 0,5 л SHAFTOLI kuk упаковка"
+],
+"brand": "Lipton",
+"prio": 5
+},
+{
+"id": "zn_r55",
+"name": "Nescafe Gold paket 160gr",
+"cat": "ICHIMLIK",
+"queries": [
+"Nescafe Gold paket 160gr",
+"Nescafe Gold paket 160gr упаковка"
+],
+"brand": "Nescafe",
+"prio": 5
+},
+{
+"id": "zn_r5502",
+"name": "Adrenaline 0,449 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Adrenaline 0,449 л",
+"Adrenaline 0,449 л упаковка"
+],
+"brand": "Adrenaline",
+"prio": 5
+},
+{
+"id": "zn_r5761",
+"name": "SABER, COLA 1 л",
+"cat": "ICHIMLIK",
+"queries": [
+"SABER, COLA 1 л",
+"SABER, COLA 1 л упаковка"
+],
+"brand": "SABER",
+"prio": 5
+},
+{
+"id": "zn_r5793",
+"name": "Ессентуки, 0,45 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Ессентуки, 0,45 л",
+"Ессентуки, 0,45 л упаковка"
+],
+"brand": "Ессентуки",
+"prio": 5
+},
+{
+"id": "zn_r6748",
+"name": "Maccoffee, 100 гр т/б",
+"cat": "ICHIMLIK",
+"queries": [
+"Maccoffee, 100 гр т/б",
+"Maccoffee, 100 гр т/б упаковка"
+],
+"brand": "Maccoffee",
+"prio": 5
+},
+{
+"id": "zn_r7465",
+"name": "Nescafe cappuccino 18г",
+"cat": "ICHIMLIK",
+"queries": [
+"Nescafe cappuccino 18г",
+"Nescafe cappuccino 18г упаковка"
+],
+"brand": "Nescafe",
+"prio": 5
+},
+{
+"id": "zn_r7466",
+"name": "Nescafe, пакетчада latte 18г",
+"cat": "ICHIMLIK",
+"queries": [
+"Nescafe, пакетчада latte 18г",
+"Nescafe, пакетчада latte 18г упаковка"
+],
+"brand": "Nescafe",
+"prio": 5
+},
+{
+"id": "zn_r8077",
+"name": "MONSTER 150ml",
+"cat": "ICHIMLIK",
+"queries": [
+"MONSTER 150ml",
+"MONSTER 150ml упаковка"
+],
+"brand": "MONSTER",
+"prio": 5
+},
+{
+"id": "zn_r910",
+"name": "JACOBS 3in1 gold 18g",
+"cat": "ICHIMLIK",
+"queries": [
+"JACOBS 3in1 gold 18g",
+"JACOBS 3in1 gold 18g упаковка"
+],
+"brand": "JACOBS",
+"prio": 5
+},
+{
+"id": "zn_r938",
+"name": "Алкоголсиз ичимликлар (газланган ва газланмаган) COCA-COLA Schweppes Tonic алюминий банка 0,25 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Алкоголсиз ичимликлар (газланган ва газланмаган) COCA-COLA Schweppes Tonic алюминий банка 0,25 л",
+"Алкоголсиз ичимликлар (газланган ва газланмаган) COCA-COLA Schweppes Tonic алюминий банка 0,25 л упаковка"
+],
+"brand": "Алкоголсиз",
+"prio": 5
+},
+{
+"id": "an_15411",
+"name": "Panda Milky yogurt 290g",
+"cat": "SUT_TUXUM",
+"queries": [
+"Panda Milky yogurt 290g",
+"Panda Milky yogurt 290g упаковка"
+],
+"brand": "Panda",
+"prio": 5
+},
+{
+"id": "an_17106",
+"name": "hochland 230 gr",
+"cat": "SUT_TUXUM",
+"queries": [
+"hochland 230 gr",
+"hochland 230 gr упаковка"
+],
+"brand": "hochland",
+"prio": 5
+},
+{
+"id": "an_19021",
+"name": "Активиа, қулупнай ертут 270г",
+"cat": "SUT_TUXUM",
+"queries": [
+"Активиа, қулупнай ертут 270г",
+"Активиа, қулупнай ертут 270г упаковка"
+],
+"brand": "Активиа",
+"prio": 5
+},
+{
+"id": "an_19065",
+"name": "Pure milky самаркана сыр со вкусом топленого молока 240 г",
+"cat": "SUT_TUXUM",
+"queries": [
+"PURE MILKY САМАРКАНА СЫР СО ВКУСОМ ТОПЛЕНОГО МОЛОКА 240 Г",
+"PURE MILKY САМАРКАНА СЫР СО ВКУСОМ ТОПЛЕНОГО МОЛОКА 240 Г упаковка"
+],
+"brand": "PURE",
+"prio": 5
+},
+{
+"id": "an_20130",
+"name": "ЧУДО МОЛОЧНЫЙ КОКТЕЙЛЬ МИКС 200гр",
+"cat": "SUT_TUXUM",
+"queries": [
+"ЧУДО МОЛОЧНЫЙ КОКТЕЙЛЬ МИКС 200гр",
+"ЧУДО МОЛОЧНЫЙ КОКТЕЙЛЬ МИКС 200гр упаковка"
+],
+"brand": "ЧУДО",
+"prio": 5
+},
+{
+"id": "an_20611",
+"name": "Простоквашино, 15%180г",
+"cat": "SUT_TUXUM",
+"queries": [
+"Простоквашино, 15%180г",
+"Простоквашино, 15%180г упаковка"
+],
+"brand": "Простоквашино",
+"prio": 5
+},
+{
+"id": "an_20612",
+"name": "Простоквашино, ёғлилиги 20%, 200 г",
+"cat": "SUT_TUXUM",
+"queries": [
+"Простоквашино, ёғлилиги 20%, 200 г",
+"Простоквашино, ёғлилиги 20%, 200 г упаковка"
+],
+"brand": "Простоквашино",
+"prio": 5
+},
+{
+"id": "an_22433",
+"name": "Pure Milky сырок со вкусом какао 40г",
+"cat": "SUT_TUXUM",
+"queries": [
+"Pure Milky сырок со вкусом какао 40г",
+"Pure Milky сырок со вкусом какао 40г упаковка"
+],
+"brand": "Pure",
+"prio": 5
+},
+{
+"id": "bs_10835",
+"name": "Lactel \"локо моко\" молочный коктейль шоколадный 1 l",
+"cat": "SUT_TUXUM",
+"queries": [
+"Lactel \"локо моко\" молочный коктейль шоколадный 1л",
+"Lactel \"локо моко\" молочный коктейль шоколадный 1 l"
+],
+"brand": "Lactel",
+"prio": 5
+},
+{
+"id": "bs_13462",
+"name": "Nestle, қулубнай таъмли коктейл ёғлилиги 1,8% Tetra Brick Aseptic 200 ml",
+"cat": "SUT_TUXUM",
+"queries": [
+"Nestle, қулубнай таъмли коктейл ёғлилиги 1,8% Tetra Brick Aseptic 200 мл",
+"Nestle, қулубнай таъмли коктейл ёғлилиги 1,8% Tetra Brick Aseptic 200 ml"
+],
+"brand": "Nestle",
+"prio": 5
+},
+{
+"id": "zl_17119",
+"name": "Lactel, гилос 1,5% 110 g",
+"cat": "SUT_TUXUM",
+"queries": [
+"Lactel, гилос 1,5% 110 g",
+"Lactel, гилос 1,5% 110 g упаковка"
+],
+"brand": "Lactel",
+"prio": 5
+},
+{
+"id": "zl_22634",
+"name": "Lactel yogurt 110 g",
+"cat": "SUT_TUXUM",
+"queries": [
+"Lactel yogurt 110 g",
+"Lactel yogurt 110 g упаковка"
+],
+"brand": "Lactel",
+"prio": 5
+},
+{
+"id": "zn_r2531",
+"name": "Йогурт питьевой Активиа, 670гр",
+"cat": "SUT_TUXUM",
+"queries": [
+"Йогурт питьевой Активиа, 670гр",
+"Йогурт питьевой Активиа, 670гр упаковка"
+],
+"brand": "Йогурт",
+"prio": 5
+},
+{
+"id": "zn_r3148",
+"name": "Hochland, қаймоқли 50г",
+"cat": "SUT_TUXUM",
+"queries": [
+"Hochland, қаймоқли 50г",
+"Hochland, қаймоқли 50г упаковка"
+],
+"brand": "Hochland",
+"prio": 5
+},
+{
+"id": "zn_r3158",
+"name": "чудо чудное 250г",
+"cat": "SUT_TUXUM",
+"queries": [
+"чудо чудное 250г",
+"чудо чудное 250г упаковка"
+],
+"brand": "чудо",
+"prio": 5
+},
+{
+"id": "zn_r3951",
+"name": "Lactel Живой Йогурт гранат 280мл",
+"cat": "SUT_TUXUM",
+"queries": [
+"Lactel Живой Йогурт гранат 280мл",
+"Lactel Живой Йогурт гранат 280мл упаковка"
+],
+"brand": "Lactel",
+"prio": 5
+},
+{
+"id": "zn_r3953",
+"name": "Питьевой йогурт lactel ЧЕРНОСЛИВ 280гр",
+"cat": "SUT_TUXUM",
+"queries": [
+"Питьевой йогурт lactel ЧЕРНОСЛИВ 280гр",
+"Питьевой йогурт lactel ЧЕРНОСЛИВ 280гр упаковка"
+],
+"brand": "Питьевой",
+"prio": 5
+},
+{
+"id": "zn_r3974",
+"name": "Растишка, сутли қулупнай таъми билан 210 мл",
+"cat": "SUT_TUXUM",
+"queries": [
+"Растишка, сутли қулупнай таъми билан 210 мл",
+"Растишка, сутли қулупнай таъми билан 210 мл упаковка"
+],
+"brand": "Растишка",
+"prio": 5
+},
+{
+"id": "zn_r4236",
+"name": "Lactel коктейль локо моко со вкусом печенья 200мл",
+"cat": "SUT_TUXUM",
+"queries": [
+"Lactel коктейль локо моко со вкусом печенья 200мл",
+"Lactel коктейль локо моко со вкусом печенья 200мл упаковка"
+],
+"brand": "Lactel",
+"prio": 5
+},
+{
+"id": "zn_r4779",
+"name": "LACTEL, шафтоли ва ваниль таъми билан 1% 280г",
+"cat": "SUT_TUXUM",
+"queries": [
+"LACTEL, шафтоли ва ваниль таъми билан 1% 280г",
+"LACTEL, шафтоли ва ваниль таъми билан 1% 280г упаковка"
+],
+"brand": "LACTEL",
+"prio": 5
+},
+{
+"id": "zn_r4780",
+"name": "LACTEL, нок таъми билан 1% 280 гр",
+"cat": "SUT_TUXUM",
+"queries": [
+"LACTEL, нок таъми билан 1% 280 гр",
+"LACTEL, нок таъми билан 1% 280 гр упаковка"
+],
+"brand": "LACTEL",
+"prio": 5
+},
+{
+"id": "zn_r4782",
+"name": "Lactel творожок клубника ёгурт 110 г",
+"cat": "SUT_TUXUM",
+"queries": [
+"Lactel творожок клубника ёгурт 110 г",
+"Lactel творожок клубника ёгурт 110 г упаковка"
+],
+"brand": "Lactel",
+"prio": 5
+},
+{
+"id": "zn_r4783",
+"name": "PRESIDENT, 5% 200 гр",
+"cat": "SUT_TUXUM",
+"queries": [
+"PRESIDENT, 5% 200 гр",
+"PRESIDENT, 5% 200 гр упаковка"
+],
+"brand": "PRESIDENT",
+"prio": 5
+},
+{
+"id": "zn_r6516",
+"name": "500 гр ( Doreen Milky )",
+"cat": "SUT_TUXUM",
+"queries": [
+"500 гр ( Doreen Milky )",
+"500 гр ( Doreen Milky ) упаковка"
+],
+"brand": "Doreen",
+"prio": 5
+},
+{
+"id": "zn_r6702",
+"name": "Lactel печенья 1л",
+"cat": "SUT_TUXUM",
+"queries": [
+"Lactel печенья 1л",
+"Lactel печенья 1л упаковка"
+],
+"brand": "Lactel",
+"prio": 5
+},
+{
+"id": "zn_r6703",
+"name": "Lactel шоколадный 1л",
+"cat": "SUT_TUXUM",
+"queries": [
+"Lactel шоколадный 1л",
+"Lactel шоколадный 1л упаковка"
+],
+"brand": "Lactel",
+"prio": 5
+},
+{
+"id": "zn_r6704",
+"name": "Lactel тутти фрутти 1л",
+"cat": "SUT_TUXUM",
+"queries": [
+"Lactel тутти фрутти 1л",
+"Lactel тутти фрутти 1л упаковка"
+],
+"brand": "Lactel",
+"prio": 5
+},
+{
+"id": "zn_r6717",
+"name": "PRESIDENT, 150г",
+"cat": "SUT_TUXUM",
+"queries": [
+"PRESIDENT, 150г",
+"PRESIDENT, 150г упаковка"
+],
+"brand": "PRESIDENT",
+"prio": 5
+},
+{
+"id": "an_14540",
+"name": "AQUA MARIN.900gr",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"AQUA MARIN .900gr",
+"AQUA MARIN.900gr"
+],
+"brand": "AQUA",
+"prio": 4
+},
+{
+"id": "an_15832",
+"name": "Aqua Marin truba 300gr",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Aqua Marin truba 300gr",
+"Aqua Marin truba 300gr упаковка"
+],
+"brand": "Aqua",
+"prio": 4
+},
+{
+"id": "an_15966",
+"name": "Head & shoulders shampoo 135ml",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"HEAD & SHOULDERS SHAMPOO 135ML",
+"HEAD & SHOULDERS SHAMPOO 135ML упаковка"
+],
+"brand": "HEAD",
+"prio": 4
+},
+{
+"id": "an_16843",
+"name": "PANTENE 650 gr",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"PANTENE 650 gr",
+"PANTENE 650 gr упаковка"
+],
+"brand": "PANTENE",
+"prio": 4
+},
+{
+"id": "an_17651",
+"name": "New coss kareyskiy gel 3000ml",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"New coss kareyskiy gel 3000ml",
+"New coss kareyskiy gel 3000ml упаковка"
+],
+"brand": "New",
+"prio": 4
+},
+{
+"id": "an_17652",
+"name": "New coss kareyskiy gel siniy 3000ml",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"New coss kareyskiy gel siniy 3000ml",
+"New coss kareyskiy gel siniy 3000ml упаковка"
+],
+"brand": "New",
+"prio": 4
+},
+{
+"id": "an_18410",
+"name": "SPLAT Паста зубная детская со фтором 35мл/45гр",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"SPLAT Паста зубная детская со фтором 35мл/45гр",
+"SPLAT Паста зубная детская со фтором 35мл/45гр упаковка"
+],
+"brand": "SPLAT",
+"prio": 4
+},
+{
+"id": "an_18837",
+"name": "New Bek Best Cleaner олма ифорли, пэт флакон 140 г",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"New Bek Best Cleaner олма ифорли, пэт флакон 140 г",
+"New Bek Best Cleaner олма ифорли, пэт флакон 140 г упаковка"
+],
+"brand": "New",
+"prio": 4
+},
+{
+"id": "an_19231",
+"name": "Шампунь Pantene Турция 350мл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Шампунь Pantene Турция 350мл",
+"Шампунь Pantene Турция 350мл упаковка"
+],
+"brand": "Шампунь",
+"prio": 4
+},
+{
+"id": "an_19271",
+"name": "Чист. ср-во Domestos 750мл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Чист. ср-во Domestos 750мл",
+"Чист. ср-во Domestos 750мл упаковка"
+],
+"brand": "Чист",
+"prio": 4
+},
+{
+"id": "an_19909",
+"name": "Влажные салфетки Elma baby lux 60шт",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Влажные салфетки Elma baby lux 60шт",
+"Влажные салфетки Elma baby lux 60шт упаковка"
+],
+"brand": "Влажные",
+"prio": 4
+},
+{
+"id": "an_20282",
+"name": "Head&Shoulders До 72ч Защиты отПерхоти 400мл Шампунь для Волос",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Head&Shoulders До 72ч Защиты отПерхоти 400мл Шампунь для Волос",
+"Head&Shoulders До 72ч Защиты отПерхоти 400мл Шампунь для Волос упаковка"
+],
+"brand": "Head",
+"prio": 4
+},
+{
+"id": "an_20378",
+"name": "Pantene Шампунь 350ml",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Pantene Шампунь 350ml",
+"Pantene Шампунь 350ml упаковка"
+],
+"brand": "Pantene",
+"prio": 4
+},
+{
+"id": "an_20424",
+"name": "Persil color deep clean plus эффект сохранения цвета 1.5кг",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Persil color deep clean plus эффект сохранения цвета 1.5кг",
+"Persil color deep clean plus эффект сохранения цвета 1.5кг упаковка"
+],
+"brand": "Persil",
+"prio": 4
+},
+{
+"id": "an_20532",
+"name": "New Bek Best Cleaner, олма ифорли, пэт флакон 240 г",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"New Bek Best Cleaner, олма ифорли, пэт флакон 240 г",
+"New Bek Best Cleaner, олма ифорли, пэт флакон 240 г упаковка"
+],
+"brand": "New",
+"prio": 4
+},
+{
+"id": "an_20674",
+"name": "Nivea Body lation 250ml",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Nivea Body lation 250ml",
+"Nivea Body lation 250ml упаковка"
+],
+"brand": "Nivea",
+"prio": 4
+},
+{
+"id": "an_20921",
+"name": "Стиральный порошок ARIEL АКВА ПУДРА АВТОМАТ 1,5кг",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Стиральный порошок ARIEL АКВА ПУДРА АВТОМАТ 1,5кг",
+"Стиральный порошок ARIEL АКВА ПУДРА АВТОМАТ 1,5кг упаковка"
+],
+"brand": "Стиральный",
+"prio": 4
+},
+{
+"id": "an_21268",
+"name": "Persil Power Gel Color vernel 3,9л",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Persil Power Gel Color vernel 3,9л",
+"Persil Power Gel Color vernel 3,9л упаковка"
+],
+"brand": "Persil",
+"prio": 4
+},
+{
+"id": "an_21368",
+"name": "Зуб/паста Колгейт ассорт 100мл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Зуб/паста Колгейт ассорт 100мл",
+"Зуб/паста Колгейт ассорт 100мл упаковка"
+],
+"brand": "Зуб",
+"prio": 4
+},
+{
+"id": "an_21708",
+"name": "Pantene 320 ml",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Pantene 320 ml",
+"Pantene 320 ml упаковка"
+],
+"brand": "Pantene",
+"prio": 4
+},
+{
+"id": "an_21713",
+"name": "dove 330ml",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"dove 330ml",
+"dove 330ml упаковка"
+],
+"brand": "dove",
+"prio": 4
+},
+{
+"id": "an_21745",
+"name": "Head&shoulders шампун против перхоти питательный уход 400мл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Head&shoulders шампун против перхоти питательный уход 400мл",
+"Head&shoulders шампун против перхоти питательный уход 400мл упаковка"
+],
+"brand": "Head",
+"prio": 4
+},
+{
+"id": "an_21949",
+"name": "Clear, Vita Abe қазғоққа қарши эркаклар учун 400мл ПЭТ флакон",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Clear, Vita Abe қазғоққа қарши эркаклар учун 400мл ПЭТ флакон",
+"Clear, Vita Abe қазғоққа қарши эркаклар учун 400мл ПЭТ флакон упаковка"
+],
+"brand": "Clear",
+"prio": 4
+},
+{
+"id": "an_21951",
+"name": "clear men русъ 400мл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"clear men русъ 400мл",
+"clear men русъ 400мл упаковка"
+],
+"brand": "clear",
+"prio": 4
+},
+{
+"id": "an_22002",
+"name": "Pantene, Pro-V қалин ва мустаҳкам 400 мл ПЭТ флакон",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Pantene, Pro-V қалин ва мустаҳкам 400 мл ПЭТ флакон",
+"Pantene, Pro-V қалин ва мустаҳкам 400 мл ПЭТ флакон упаковка"
+],
+"brand": "Pantene",
+"prio": 4
+},
+{
+"id": "an_22007",
+"name": "Head&shoulders цитрусовая свежесть для жирных волос шампунь против перхоти 1000ml",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Head&shoulders цитрусовая свежесть для жирных волос шампунь против перхоти 1000ml",
+"Head&shoulders цитрусовая свежесть для жирных волос шампунь против перхоти 1000ml упаковка"
+],
+"brand": "Head",
+"prio": 4
+},
+{
+"id": "an_22011",
+"name": "Persil ver nel power gel 1.69l",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Persil ver nel power gel 1.69l",
+"Persil ver nel power gel 1.69l упаковка"
+],
+"brand": "Persil",
+"prio": 4
+},
+{
+"id": "an_22091",
+"name": "Colgate new value pack 146 gr",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Colgate new value pack 146 gr",
+"Colgate new value pack 146 gr упаковка"
+],
+"brand": "Colgate",
+"prio": 4
+},
+{
+"id": "an_22294",
+"name": "Средство для мытья посуды Fairy Турецкий 650мл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Средство для мытья посуды Fairy Турецкий 650мл",
+"Средство для мытья посуды Fairy Турецкий 650мл упаковка"
+],
+"brand": "Средство",
+"prio": 4
+},
+{
+"id": "an_22382",
+"name": "ANORHON QANDOLATLARI, Kit-kat шоколадли Полипропилен пакет 80 гр",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"ANORHON QANDOLATLARI, Kit-kat шоколадли Полипропилен пакет 80 гр",
+"ANORHON QANDOLATLARI, Kit-kat шоколадли Полипропилен пакет 80 гр упаковка"
+],
+"brand": "ANORHON",
+"prio": 4
+},
+{
+"id": "an_23368",
+"name": "Oral-B complete 7 зубная паста 75мл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Oral-B complete 7 зубная паста 75мл",
+"Oral-B complete 7 зубная паста 75мл упаковка"
+],
+"brand": "Oral",
+"prio": 4
+},
+{
+"id": "an_23440",
+"name": "Colgate, уч карра таъсир, тезкор оқартириш, туба 100 мл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Colgate, уч карра таъсир, тезкор оқартириш, туба 100 мл",
+"Colgate, уч карра таъсир, тезкор оқартириш, туба 100 мл упаковка"
+],
+"brand": "Colgate",
+"prio": 4
+},
+{
+"id": "an_23450",
+"name": "Nivea men антиперспирант 150ml",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"NIVEA MEN АНТИПЕРСПИРАНТ 150ML",
+"NIVEA MEN АНТИПЕРСПИРАНТ 150ML упаковка"
+],
+"brand": "NIVEA",
+"prio": 4
+},
+{
+"id": "an_23561",
+"name": "Palmolive 90 gr",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Palmolive 90 gr",
+"Palmolive 90 gr упаковка"
+],
+"brand": "Palmolive",
+"prio": 4
+},
+{
+"id": "an_23835",
+"name": "Clear шампунь 380ml",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"CLEAR ШАМПУНЬ 380ML",
+"CLEAR ШАМПУНЬ 380ML упаковка"
+],
+"brand": "CLEAR",
+"prio": 4
+},
+{
+"id": "an_23917",
+"name": "Шампунь Nivea anti danddruff 250ml",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Шампунь Nivea anti danddruff 250ml",
+"Шампунь Nivea anti danddruff 250ml упаковка"
+],
+"brand": "Шампунь",
+"prio": 4
+},
+{
+"id": "an_24156",
+"name": "Для стиральных машин Calgon 15шт",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Для стиральных машин Calgon 15шт",
+"Для стиральных машин Calgon 15шт упаковка"
+],
+"brand": "Для",
+"prio": 4
+},
+{
+"id": "an_24283",
+"name": "Persil eron 4.1L",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Persil eron 4.1L",
+"Persil eron 4.1L упаковка"
+],
+"brand": "Persil",
+"prio": 4
+},
+{
+"id": "bs_10158",
+"name": "Гель для стирки Persil Dubai 1 kg",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Гель для стирки Persil Dubai 1кг",
+"Гель для стирки Persil Dubai 1 kg"
+],
+"brand": "Гель",
+"prio": 4
+},
+{
+"id": "bs_10187",
+"name": "Persil гель концентрат 2,47 l",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"PERSIL ГЕЛЬ КОНЦЕНТРАТ 2,47 Л",
+"Persil гель концентрат 2,47 l"
+],
+"brand": "PERSIL",
+"prio": 4
+},
+{
+"id": "bs_10592",
+"name": "Colgate, Max White, туба 50 ml",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Colgate, Max White, туба 50мл",
+"Colgate, Max White, туба 50 ml"
+],
+"brand": "Colgate",
+"prio": 4
+},
+{
+"id": "bs_10674",
+"name": "Гель для душа olivia red giant 300 ml",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"гель для душа - olivia - red giant 300ml",
+"Гель для душа olivia red giant 300 ml"
+],
+"brand": "гель",
+"prio": 4
+},
+{
+"id": "bs_11013",
+"name": "Антиперспирант L'Oreal Men Expert 150 ml",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Антиперспирант L'oreal Men Expert 150мл",
+"Антиперспирант L'Oreal Men Expert 150 ml"
+],
+"brand": "Антиперспирант",
+"prio": 4
+},
+{
+"id": "bs_11669",
+"name": "Garnier, Color Sensation 4.15 Олийжаноб опал, Туба 110 ml",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Garnier, COLOR SENSATION 4.15 Олийжаноб опал, Туба 110МЛ",
+"Garnier, Color Sensation 4.15 Олийжаноб опал, Туба 110 ml"
+],
+"brand": "Garnier",
+"prio": 4
+},
+{
+"id": "bs_13630",
+"name": "Fairy лосьон 500 ml",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"FAIRY ЛОСЬОН 500ML",
+"Fairy лосьон 500 ml"
+],
+"brand": "FAIRY",
+"prio": 4
+},
+{
+"id": "bs_13835",
+"name": "Head & Shoulders shampoo 170 ml",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"HEAD&SHOULDERS SHAMPOO 170 ML",
+"Head & Shoulders shampoo 170 ml"
+],
+"brand": "HEAD",
+"prio": 4
+},
+{
+"id": "bs_13881",
+"name": "Ariel, color&style, пакет 6 kg",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"ARIEL, color&style, пакет 6кг",
+"Ariel, color&style, пакет 6 kg"
+],
+"brand": "ARIEL",
+"prio": 4
+},
+{
+"id": "bs_20012",
+"name": "Persil жидкий гель порошок 1690 ml роза",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"PERSIL жидкий гель порошок 1690мл роза",
+"Persil жидкий гель порошок 1690 ml роза"
+],
+"brand": "PERSIL",
+"prio": 4
+},
+{
+"id": "bs_20826",
+"name": "Fairy 450 ml",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Fairy 450ml",
+"Fairy 450 ml"
+],
+"brand": "Fairy",
+"prio": 4
+},
+{
+"id": "bs_20986",
+"name": "Persil Gel Dlya Stirka 3,9 ml",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Persil Gel Dlya Stirka 3.9ML",
+"Persil Gel Dlya Stirka 3,9 ml"
+],
+"brand": "Persil",
+"prio": 4
+},
+{
+"id": "bs_21011",
+"name": "Colgate Total Pro Whitening 125 ml",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Colgate Total Pro Whitening 125мл",
+"Colgate Total Pro Whitening 125 ml"
+],
+"brand": "Colgate",
+"prio": 4
+},
+{
+"id": "bs_21694",
+"name": "Шампунь Head & Shoulders Anti Dandruff180 ml",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Шампунь Head & Shoulders Anti Dandruff180мл",
+"Шампунь Head & Shoulders Anti Dandruff180 ml"
+],
+"brand": "Шампунь",
+"prio": 4
+},
+{
+"id": "bs_21870",
+"name": "Persil 2,145 l",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Persil 2.145л",
+"Persil 2,145 l"
+],
+"brand": "Persil",
+"prio": 4
+},
+{
+"id": "zl_11864",
+"name": "Domestos свежесть белого мыла густой гель 750 ml",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Domestos свежесть белого мыла густой гель 750 ml",
+"Domestos свежесть белого мыла густой гель 750 ml упаковка"
+],
+"brand": "Domestos",
+"prio": 4
+},
+{
+"id": "zl_19707",
+"name": "New Bek Best Cleaner пэт флакон 500 g",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"New Bek Best Cleaner пэт флакон 500 g",
+"New Bek Best Cleaner пэт флакон 500 g упаковка"
+],
+"brand": "New",
+"prio": 4
+},
+{
+"id": "zn_r1061",
+"name": "ELSEVE MASKA EKSTRAORDINARNOE100ML",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"ELSEVE MASKA EKSTRAORDINARNOE100ML",
+"ELSEVE MASKA EKSTRAORDINARNOE100ML упаковка"
+],
+"brand": "ELSEVE",
+"prio": 4
+},
+{
+"id": "zn_r1337",
+"name": "Clear Men shanpun 580ml",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Clear Men shanpun 580ml",
+"Clear Men shanpun 580ml упаковка"
+],
+"brand": "Clear",
+"prio": 4
+},
+{
+"id": "zn_r1340",
+"name": "LOREAL ELSEVE МАСКА УХОД 300МЛ",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"LOREAL ELSEVE МАСКА УХОД 300МЛ",
+"LOREAL ELSEVE МАСКА УХОД 300МЛ упаковка"
+],
+"brand": "LOREAL",
+"prio": 4
+},
+{
+"id": "zn_r1682",
+"name": "Крот,чистые трубы ЗОЛОТОЙ 90гр ALFA DOM NEW",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Крот,чистые трубы ЗОЛОТОЙ 90гр ALFA DOM NEW",
+"Крот,чистые трубы ЗОЛОТОЙ 90гр ALFA DOM NEW упаковка"
+],
+"brand": "Крот",
+"prio": 4
+},
+{
+"id": "zn_r1762",
+"name": "Garnier , Годжи доимий ранг бўялган ёки очартирилган сочлар учун, 200 мл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Garnier , Годжи доимий ранг бўялган ёки очартирилган сочлар учун, 200 мл",
+"Garnier , Годжи доимий ранг бўялган ёки очартирилган сочлар учун, 200 мл упаковка"
+],
+"brand": "Garnier",
+"prio": 4
+},
+{
+"id": "zn_r1970",
+"name": "Persil гель для белого и светнлого белья 1л",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Persil гель для белого и светнлого белья 1л",
+"Persil гель для белого и светнлого белья 1л упаковка"
+],
+"brand": "Persil",
+"prio": 4
+},
+{
+"id": "zn_r2110",
+"name": "Антиперспирант Deonica женский Невидимый Clear Aqua 200мл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Антиперспирант Deonica женский Невидимый Clear Aqua 200мл",
+"Антиперспирант Deonica женский Невидимый Clear Aqua 200мл упаковка"
+],
+"brand": "Антиперспирант",
+"prio": 4
+},
+{
+"id": "zn_r2454",
+"name": "NIVEA, Намлантирувчи, \"Ҳимоя ва парвариш\" 100мл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"NIVEA, Намлантирувчи, \"Ҳимоя ва парвариш\" 100мл",
+"NIVEA, Намлантирувчи, \"Ҳимоя ва парвариш\" 100мл упаковка"
+],
+"brand": "NIVEA",
+"prio": 4
+},
+{
+"id": "zn_r2663",
+"name": "NIVEA, эркаклар 50мл фл учун қора оқ учун қўшимча кўринмас ҳимоя сум",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"NIVEA, эркаклар 50мл фл учун қора оқ учун қўшимча кўринмас ҳимоя сум",
+"NIVEA, эркаклар 50мл фл учун қора оқ учун қўшимча кўринмас ҳимоя сум упаковка"
+],
+"brand": "NIVEA",
+"prio": 4
+},
+{
+"id": "zn_r3116",
+"name": "Влажные детские салфетки ELMA Baby lux 100шт",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Влажные детские салфетки ELMA Baby lux 100шт",
+"Влажные детские салфетки ELMA Baby lux 100шт упаковка"
+],
+"brand": "Влажные",
+"prio": 4
+},
+{
+"id": "zn_r3208",
+"name": "Спрей NIVEA для женщин жемчужная красота premium 150мл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Спрей NIVEA для женщин жемчужная красота premium 150мл",
+"Спрей NIVEA для женщин жемчужная красота premium 150мл упаковка"
+],
+"brand": "Спрей",
+"prio": 4
+},
+{
+"id": "zn_r3580",
+"name": "Nivea крем для рук Пчелиный воск 75мл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Nivea крем для рук Пчелиный воск 75мл",
+"Nivea крем для рук Пчелиный воск 75мл упаковка"
+],
+"brand": "Nivea",
+"prio": 4
+},
+{
+"id": "zn_r3874",
+"name": "Palmolive арома настроение мыло 150гр",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Palmolive арома настроение мыло 150гр",
+"Palmolive арома настроение мыло 150гр упаковка"
+],
+"brand": "Palmolive",
+"prio": 4
+},
+{
+"id": "zn_r3933",
+"name": "Отбеливатель Aqua Magic 350gr",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Отбеливатель Aqua Magic 350gr",
+"Отбеливатель Aqua Magic 350gr упаковка"
+],
+"brand": "Отбеливатель",
+"prio": 4
+},
+{
+"id": "zn_r4098",
+"name": "NIVEA, 150мл а/й аёллар учун қора оқ учун силлиқ ипак кўринмас ҳимоя",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"NIVEA, 150мл а/й аёллар учун қора оқ учун силлиқ ипак кўринмас ҳимоя",
+"NIVEA, 150мл а/й аёллар учун қора оқ учун силлиқ ипак кўринмас ҳимоя упаковка"
+],
+"brand": "NIVEA",
+"prio": 4
+},
+{
+"id": "zn_r4099",
+"name": "NIVEA, Садаф аёллар 150мл учун гўзаллик/а й",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"NIVEA, Садаф аёллар 150мл учун гўзаллик/а й",
+"NIVEA, Садаф аёллар 150мл учун гўзаллик/а й упаковка"
+],
+"brand": "NIVEA",
+"prio": 4
+},
+{
+"id": "zn_r4101",
+"name": "NIVEA, эркаклар учун қора оқ учун Power кўринмас ҳимоя 150мл а / Й",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"NIVEA, эркаклар учун қора оқ учун Power кўринмас ҳимоя 150мл а / Й",
+"NIVEA, эркаклар учун қора оқ учун Power кўринмас ҳимоя 150мл а / Й упаковка"
+],
+"brand": "NIVEA",
+"prio": 4
+},
+{
+"id": "zn_r4432",
+"name": "Splat Зубная паста Восстановление Плюс 100г",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Splat Зубная паста Восстановление Плюс 100г",
+"Splat Зубная паста Восстановление Плюс 100г упаковка"
+],
+"brand": "Splat",
+"prio": 4
+},
+{
+"id": "zn_r4444",
+"name": "шампунь - Clear Vita Abe - с экстрактом кактуса 400ml",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"шампунь - Clear Vita Abe - с экстрактом кактуса 400ml",
+"шампунь - Clear Vita Abe - с экстрактом кактуса 400ml упаковка"
+],
+"brand": "шампунь",
+"prio": 4
+},
+{
+"id": "zn_r4753",
+"name": "OLD SPICE ГЕЛЕВЫЙ ДЕЗЕДОРАНТ WOLFTHORN 50МЛ",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"OLD SPICE ГЕЛЕВЫЙ ДЕЗЕДОРАНТ WOLFTHORN 50МЛ",
+"OLD SPICE ГЕЛЕВЫЙ ДЕЗЕДОРАНТ WOLFTHORN 50МЛ упаковка"
+],
+"brand": "OLD",
+"prio": 4
+},
+{
+"id": "zn_r508",
+"name": "SPLAT 100g",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"SPLAT 100g",
+"SPLAT 100g упаковка"
+],
+"brand": "SPLAT",
+"prio": 4
+},
+{
+"id": "zn_r511",
+"name": "Зубная щетка Colgate тройное действие средняя 1 шт",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Зубная щетка Colgate тройное действие средняя 1",
+"Зубная щетка Colgate тройное действие средняя 1 упаковка"
+],
+"brand": "Зубная",
+"prio": 4
+},
+{
+"id": "zn_r515",
+"name": "Палмолив шампунь 200г",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Палмолив шампунь 200г",
+"Палмолив шампунь 200г упаковка"
+],
+"brand": "Палмолив",
+"prio": 4
+},
+{
+"id": "zn_r5396",
+"name": "Colgate, 50 мл qlubnika",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Colgate, 50 мл qlubnika",
+"Colgate, 50 мл qlubnika упаковка"
+],
+"brand": "Colgate",
+"prio": 4
+},
+{
+"id": "zn_r5406",
+"name": "Colgate 100 мл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Colgate 100 мл",
+"Colgate 100 мл упаковка"
+],
+"brand": "Colgate",
+"prio": 4
+},
+{
+"id": "zn_r5432",
+"name": "Nivea 50 мл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Nivea 50 мл",
+"Nivea 50 мл упаковка"
+],
+"brand": "Nivea",
+"prio": 4
+},
+{
+"id": "zn_r6023",
+"name": "Губки Super Lux 3шт",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Губки Super Lux 3шт",
+"Губки Super Lux 3шт упаковка"
+],
+"brand": "Губки",
+"prio": 4
+},
+{
+"id": "zn_r6041",
+"name": "Крем депилятор ульранежн. Белла жардин, 75мл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Крем депилятор ульранежн. Белла жардин, 75мл",
+"Крем депилятор ульранежн. Белла жардин, 75мл упаковка"
+],
+"brand": "Крем",
+"prio": 4
+},
+{
+"id": "zn_r6043",
+"name": "Крем депилятор ульранежн. Белла жардин, 125мл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Крем депилятор ульранежн. Белла жардин, 125мл",
+"Крем депилятор ульранежн. Белла жардин, 125мл упаковка"
+],
+"brand": "Крем",
+"prio": 4
+},
+{
+"id": "zn_r6109",
+"name": "Присыпка детская Johnson's blossoms 75гр + 25гр",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Присыпка детская Johnson's blossoms 75гр + 25гр",
+"Присыпка детская Johnson's blossoms 75гр + 25гр упаковка"
+],
+"brand": "Присыпка",
+"prio": 4
+},
+{
+"id": "zn_r6110",
+"name": "Присыпка детская Johnson's 50 г - lochin.uz",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Присыпка детская Johnson's 50 г - lochin.uz",
+"Присыпка детская Johnson's 50 г - lochin.uz упаковка"
+],
+"brand": "Присыпка",
+"prio": 4
+},
+{
+"id": "zn_r6149",
+"name": "Fairy Чистота И Свежесть с Запахом Яблока Универсальный гель 1л Гель для Мытьё Посуды",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Fairy Чистота И Свежесть с Запахом Яблока Универсальный гель 1л Гель для Мытьё Посуды",
+"Fairy Чистота И Свежесть с Запахом Яблока Универсальный гель 1л Гель для Мытьё Посуды упаковка"
+],
+"brand": "Fairy",
+"prio": 4
+},
+{
+"id": "zn_r6181",
+"name": "TIDE 450г",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"TIDE 450г",
+"TIDE 450г упаковка"
+],
+"brand": "TIDE",
+"prio": 4
+},
+{
+"id": "zn_r6222",
+"name": "Крем для рук софт Белла жардин, 125гр",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Крем для рук софт Белла жардин, 125гр",
+"Крем для рук софт Белла жардин, 125гр упаковка"
+],
+"brand": "Крем",
+"prio": 4
+},
+{
+"id": "zn_r709",
+"name": "Vanish 5 карра яхши тозалайди, 450 мл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Vanish 5 карра яхши тозалайди, 450 мл",
+"Vanish 5 карра яхши тозалайди, 450 мл упаковка"
+],
+"brand": "Vanish",
+"prio": 4
+},
+{
+"id": "zn_r7533",
+"name": "Dove instantly.mois.skin body wash 500ml",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Dove instantly.mois.skin body wash 500ml",
+"Dove instantly.mois.skin body wash 500ml упаковка"
+],
+"brand": "Dove",
+"prio": 4
+},
+{
+"id": "zn_r7536",
+"name": "Garnier , Fructis бодринг софлиги 250мл ПЭТ флакон",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Garnier , Fructis бодринг софлиги 250мл ПЭТ флакон",
+"Garnier , Fructis бодринг софлиги 250мл ПЭТ флакон упаковка"
+],
+"brand": "Garnier",
+"prio": 4
+},
+{
+"id": "zn_r7541",
+"name": "Garnier , Fructis 250мл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Garnier , Fructis 250мл",
+"Garnier , Fructis 250мл упаковка"
+],
+"brand": "Garnier",
+"prio": 4
+},
+{
+"id": "zn_r7544",
+"name": "Garnier , Fructis 400мл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Garnier , Fructis 400мл",
+"Garnier , Fructis 400мл упаковка"
+],
+"brand": "Garnier",
+"prio": 4
+},
+{
+"id": "zn_r7547",
+"name": "Garnier Fructis алоэ+сила гиалурона увлажняющий шампунь 400мл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Garnier Fructis алоэ+сила гиалурона увлажняющий шампунь 400мл",
+"Garnier Fructis алоэ+сила гиалурона увлажняющий шампунь 400мл упаковка"
+],
+"brand": "Garnier",
+"prio": 4
+},
+{
+"id": "zn_r7553",
+"name": "Шампунь Head & Shoulders 1000мл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Шампунь Head & Shoulders 1000мл",
+"Шампунь Head & Shoulders 1000мл упаковка"
+],
+"brand": "Шампунь",
+"prio": 4
+},
+{
+"id": "zn_r7561",
+"name": "Clear Men против перхоти волос эвкалипт180 мл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Clear Men против перхоти волос эвкалипт180 мл",
+"Clear Men против перхоти волос эвкалипт180 мл упаковка"
+],
+"brand": "Clear",
+"prio": 4
+},
+{
+"id": "zn_r7562",
+"name": "Clear \"Ежедневное очищение и свежесть\" 380 мл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Clear \"Ежедневное очищение и свежесть\" 380 мл",
+"Clear \"Ежедневное очищение и свежесть\" 380 мл упаковка"
+],
+"brand": "Clear",
+"prio": 4
+},
+{
+"id": "zn_r7608",
+"name": "ELSEVE, орзу узунлиги, 200 мл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"ELSEVE, орзу узунлиги, 200 мл",
+"ELSEVE, орзу узунлиги, 200 мл упаковка"
+],
+"brand": "ELSEVE",
+"prio": 4
+},
+{
+"id": "zn_r7618",
+"name": "Nivea, Душ учун гель-парвариш \"Софлик ва ғамхўрлик\" 250мл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Nivea, Душ учун гель-парвариш \"Софлик ва ғамхўрлик\" 250мл",
+"Nivea, Душ учун гель-парвариш \"Софлик ва ғамхўрлик\" 250мл упаковка"
+],
+"brand": "Nivea",
+"prio": 4
+},
+{
+"id": "zn_r7620",
+"name": "Nivea, Душ учун гель-парвариш \"Карамболь креми\" 250мл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Nivea, Душ учун гель-парвариш \"Карамболь креми\" 250мл",
+"Nivea, Душ учун гель-парвариш \"Карамболь креми\" 250мл упаковка"
+],
+"brand": "Nivea",
+"prio": 4
+},
+{
+"id": "zn_r7633",
+"name": "NIVEA, эркаклар учун Ultra/а й 150мл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"NIVEA, эркаклар учун Ultra/а й 150мл",
+"NIVEA, эркаклар учун Ultra/а й 150мл упаковка"
+],
+"brand": "NIVEA",
+"prio": 4
+},
+{
+"id": "zn_r7634",
+"name": "NIVEA, эркаклар а/150мл учун янги зарбасини й",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"NIVEA, эркаклар а/150мл учун янги зарбасини й",
+"NIVEA, эркаклар а/150мл учун янги зарбасини й упаковка"
+],
+"brand": "NIVEA",
+"prio": 4
+},
+{
+"id": "zn_r7638",
+"name": "NIVEA, Аёллар учун тетиклаштирадиган энергия/а й 150мл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"NIVEA, Аёллар учун тетиклаштирадиган энергия/а й 150мл",
+"NIVEA, Аёллар учун тетиклаштирадиган энергия/а й 150мл упаковка"
+],
+"brand": "NIVEA",
+"prio": 4
+},
+{
+"id": "zn_r7641",
+"name": "NIVEA, 150мл а/й аёллар учун қора оқ учун қўшимча кўринмас ҳимоя",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"NIVEA, 150мл а/й аёллар учун қора оқ учун қўшимча кўринмас ҳимоя",
+"NIVEA, 150мл а/й аёллар учун қора оқ учун қўшимча кўринмас ҳимоя упаковка"
+],
+"brand": "NIVEA",
+"prio": 4
+},
+{
+"id": "zn_r7652",
+"name": "Rexona Муж Спрей дезодорант для подмышки 200мл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Rexona Муж Спрей дезодорант для подмышки 200мл",
+"Rexona Муж Спрей дезодорант для подмышки 200мл упаковка"
+],
+"brand": "Rexona",
+"prio": 4
+},
+{
+"id": "zn_r7654",
+"name": "Dove 150ml",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Dove 150ml",
+"Dove 150ml упаковка"
+],
+"brand": "Dove",
+"prio": 4
+},
+{
+"id": "zn_r7669",
+"name": "Old Spice Astronaut 150мл Спрей Дезодорант",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Old Spice Astronaut 150мл Спрей Дезодорант",
+"Old Spice Astronaut 150мл Спрей Дезодорант упаковка"
+],
+"brand": "Old",
+"prio": 4
+},
+{
+"id": "zn_r7674",
+"name": "NIVEA, Аёллар 50мл фл учун қора оқ учун силлиқ Ипак кўринмас ҳимоя сум",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"NIVEA, Аёллар 50мл фл учун қора оқ учун силлиқ Ипак кўринмас ҳимоя сум",
+"NIVEA, Аёллар 50мл фл учун қора оқ учун силлиқ Ипак кўринмас ҳимоя сум упаковка"
+],
+"brand": "NIVEA",
+"prio": 4
+},
+{
+"id": "zn_r7691",
+"name": "Дезодорант Рексона стик мужс. Адванс, 40гр",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Дезодорант Рексона стик мужс. Адванс, 40гр",
+"Дезодорант Рексона стик мужс. Адванс, 40гр упаковка"
+],
+"brand": "Дезодорант",
+"prio": 4
+},
+{
+"id": "zn_r7694",
+"name": "Rexona дезодорант гелевый жен. 40 мл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Rexona дезодорант гелевый жен. 40 мл",
+"Rexona дезодорант гелевый жен. 40 мл упаковка"
+],
+"brand": "Rexona",
+"prio": 4
+},
+{
+"id": "zn_r871",
+"name": "Зубная щетка Колгейт Классик Extra density1шт",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Зубная щетка Колгейт Классик Extra density1шт",
+"Зубная щетка Колгейт Классик Extra density1шт упаковка"
+],
+"brand": "Зубная",
+"prio": 4
+},
+{
+"id": "an_10117",
+"name": "Яйцо шоколадное Kinder Сюрприз с игрушкой The Happos Family 20гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Яйцо шоколадное Kinder Сюрприз с игрушкой The Happos Family 20гр",
+"Яйцо шоколадное Kinder Сюрприз с игрушкой The Happos Family 20гр упаковка"
+],
+"brand": "Яйцо",
+"prio": 4
+},
+{
+"id": "an_14032",
+"name": "ROSHEN конфеты фруктовый 1кг",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"ROSHEN конфеты фруктовый 1кг",
+"ROSHEN конфеты фруктовый 1кг упаковка"
+],
+"brand": "ROSHEN",
+"prio": 4
+},
+{
+"id": "an_14242",
+"name": "Жевательная резинка Orbit Mixed Fruit 22гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Жевательная резинка Orbit Mixed Fruit 22гр",
+"Жевательная резинка Orbit Mixed Fruit 22гр упаковка"
+],
+"brand": "Жевательная",
+"prio": 4
+},
+{
+"id": "an_16106",
+"name": "LAYS HOT CHILI 100gr",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"LAYS HOT CHILI 100gr",
+"LAYS HOT CHILI 100gr упаковка"
+],
+"brand": "LAYS",
+"prio": 4
+},
+{
+"id": "an_16649",
+"name": "Orbit Irish 67gr",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Orbit Irish 67gr",
+"Orbit Irish 67gr упаковка"
+],
+"brand": "Orbit",
+"prio": 4
+},
+{
+"id": "an_16652",
+"name": "Oreo 303 gr",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Oreo 303 gr",
+"Oreo 303 gr упаковка"
+],
+"brand": "Oreo",
+"prio": 4
+},
+{
+"id": "an_17109",
+"name": "milka 200 175 gr li",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"milka 200 175 gr li",
+"milka 200 175 gr li упаковка"
+],
+"brand": "milka",
+"prio": 4
+},
+{
+"id": "an_17272",
+"name": "Twix Ramazon Muborak 505g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Twix Ramazon Muborak 505g",
+"Twix Ramazon Muborak 505g упаковка"
+],
+"brand": "Twix",
+"prio": 4
+},
+{
+"id": "an_18486",
+"name": "Шоколадная паста Nutella 450гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Шоколадная паста Nutella 450гр",
+"Шоколадная паста Nutella 450гр упаковка"
+],
+"brand": "Шоколадная",
+"prio": 4
+},
+{
+"id": "an_18817",
+"name": "M&M's friends 331g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"M&M's friends 331g",
+"M&M's friends 331g упаковка"
+],
+"brand": "M's",
+"prio": 4
+},
+{
+"id": "an_19474",
+"name": "Oreo mini 10g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Oreo mini 10g",
+"Oreo mini 10g упаковка"
+],
+"brand": "Oreo",
+"prio": 4
+},
+{
+"id": "an_19978",
+"name": "Twix, Сутли шоколад билан қопланган карамелли печенье 58г",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Twix, Сутли шоколад билан қопланган карамелли печенье 58г",
+"Twix, Сутли шоколад билан қопланган карамелли печенье 58г упаковка"
+],
+"brand": "Twix",
+"prio": 4
+},
+{
+"id": "an_20297",
+"name": "Mentos pure chew gum 15.5gr assorti",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"MENTOS PURE CHEW GUM 15.5GR ASSORTI",
+"MENTOS PURE CHEW GUM 15.5GR ASSORTI упаковка"
+],
+"brand": "MENTOS",
+"prio": 4
+},
+{
+"id": "an_20301",
+"name": "SABER, COLA пэт бутилка 1.5 л",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"SABER, COLA пэт бутилка 1.5 л",
+"SABER, COLA пэт бутилка 1.5 л упаковка"
+],
+"brand": "SABER",
+"prio": 4
+},
+{
+"id": "an_20722",
+"name": "Totli pech oreo arpali 220 gr",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"TOTLI PECH OREO ARPALI 220 GR",
+"TOTLI PECH OREO ARPALI 220 GR упаковка"
+],
+"brand": "TOTLI",
+"prio": 4
+},
+{
+"id": "an_21118",
+"name": "Mentos, майин ялпиз 15,5г",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Mentos, майин ялпиз 15,5г",
+"Mentos, майин ялпиз 15,5г упаковка"
+],
+"brand": "Mentos",
+"prio": 4
+},
+{
+"id": "an_21158",
+"name": "Milka, сутли начинкали сутли шоколад 110 г",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Milka, сутли начинкали сутли шоколад 110 г",
+"Milka, сутли начинкали сутли шоколад 110 г упаковка"
+],
+"brand": "Milka",
+"prio": 4
+},
+{
+"id": "an_22060",
+"name": "Шоколадная плитка Alpen Gold молочный пористый 80гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Шоколадная плитка Alpen Gold молочный пористый 80гр",
+"Шоколадная плитка Alpen Gold молочный пористый 80гр упаковка"
+],
+"brand": "Шоколадная",
+"prio": 4
+},
+{
+"id": "an_22114",
+"name": "Twix, қаймоқли 40 гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Twix, қаймоқли 40 гр",
+"Twix, қаймоқли 40 гр упаковка"
+],
+"brand": "Twix",
+"prio": 4
+},
+{
+"id": "an_22241",
+"name": "Киндер little street 15гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"КИНДЕР LITTLE STREET 15ГР",
+"КИНДЕР LITTLE STREET 15ГР упаковка"
+],
+"brand": "КИНДЕР",
+"prio": 4
+},
+{
+"id": "an_23085",
+"name": "Печенье OREO c какао и начинкой с ванильным вкусом 12х228гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Печенье OREO c какао и начинкой с ванильным вкусом 12х228гр",
+"Печенье OREO c какао и начинкой с ванильным вкусом 12х228гр упаковка"
+],
+"brand": "Печенье",
+"prio": 4
+},
+{
+"id": "bs_10005",
+"name": "Skittles 100 g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"skittles 100g",
+"Skittles 100 g"
+],
+"brand": "skittles",
+"prio": 4
+},
+{
+"id": "bs_10007",
+"name": "Skittles 85 g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Скиттлес 85gr",
+"Skittles 85 g"
+],
+"brand": "Скиттлес",
+"prio": 4
+},
+{
+"id": "bs_10008",
+"name": "M&M's шоколод 90 g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"M&Ms шоколод 90 gr",
+"M&M's шоколод 90 g"
+],
+"brand": "шоколод",
+"prio": 4
+},
+{
+"id": "bs_10075",
+"name": "Lay's 37 g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"LEYS 37G",
+"Lay's 37 g"
+],
+"brand": "LEYS",
+"prio": 4
+},
+{
+"id": "bs_10390",
+"name": "Roshen plitka 80 g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Roshen plitka 80гр",
+"Roshen plitka 80 g"
+],
+"brand": "Roshen",
+"prio": 4
+},
+{
+"id": "bs_11616",
+"name": "Milky Way/Twix/Bounty Crispy 22 g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Milky Way/Twix/Bounty Crispy 22g",
+"Milky Way/Twix/Bounty Crispy 22 g"
+],
+"brand": "Milky",
+"prio": 4
+},
+{
+"id": "bs_20016",
+"name": "Cece Kinder 90 g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Cece kinder 90gr",
+"Cece Kinder 90 g"
+],
+"brand": "Cece",
+"prio": 4
+},
+{
+"id": "bs_20282",
+"name": "Lay's Maxx пицца 4 сыра 100 g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Lays Maxx пицца 4 сыра 100гр",
+"Lay's Maxx пицца 4 сыра 100 g"
+],
+"brand": "Lays",
+"prio": 4
+},
+{
+"id": "bs_21508",
+"name": "Oreo mini chocolate 100 g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Oreo mini chocolate 100g",
+"Oreo mini chocolate 100 g"
+],
+"brand": "Oreo",
+"prio": 4
+},
+{
+"id": "bs_21885",
+"name": "Chupa Chups икки ҳисса мева аралашмаси 16,8 g кнврт",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Chupa Chups икки ҳисса мева аралашмаси 16.8 г кнврт",
+"Chupa Chups икки ҳисса мева аралашмаси 16,8 g кнврт"
+],
+"brand": "Chupa",
+"prio": 4
+},
+{
+"id": "bs_21997",
+"name": "Mentos 30 g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Mentos 30 gr",
+"Mentos 30 g"
+],
+"brand": "Mentos",
+"prio": 4
+},
+{
+"id": "zl_10809",
+"name": "Lay's 70 g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Lay's 70 g",
+"Lay's 70 g упаковка"
+],
+"brand": "Lay's",
+"prio": 4
+},
+{
+"id": "zl_17992",
+"name": "Bucheron milky mindal 100 g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Bucheron milky mindal 100 g",
+"Bucheron milky mindal 100 g упаковка"
+],
+"brand": "Bucheron",
+"prio": 4
+},
+{
+"id": "zl_20985",
+"name": "Kinder & Go Podarok 174 g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Kinder & Go Podarok 174 g",
+"Kinder & Go Podarok 174 g упаковка"
+],
+"brand": "Kinder",
+"prio": 4
+},
+{
+"id": "zl_22080",
+"name": "Chupa Chups пахта 11 g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Chupa Chups пахта 11 g",
+"Chupa Chups пахта 11 g упаковка"
+],
+"brand": "Chupa",
+"prio": 4
+},
+{
+"id": "zn_r1116",
+"name": "Toblerone Gold 200g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Toblerone Gold 200g",
+"Toblerone Gold 200g упаковка"
+],
+"brand": "Toblerone",
+"prio": 4
+},
+{
+"id": "zn_r1437",
+"name": "Milka, шоколад билан тўлдирилган 175 гр.",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Milka, шоколад билан тўлдирилган 175 гр",
+"Milka, шоколад билан тўлдирилган 175 гр упаковка"
+],
+"brand": "Milka",
+"prio": 4
+},
+{
+"id": "zn_r1575",
+"name": "Конфеты Merci Finest Selection Черный шоколад 250 г",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Конфеты Merci Finest Selection Черный шоколад 250 г",
+"Конфеты Merci Finest Selection Черный шоколад 250 г упаковка"
+],
+"brand": "Конфеты",
+"prio": 4
+},
+{
+"id": "zn_r1658",
+"name": "Milka and Oreo lomtik 29gr",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Milka and Oreo lomtik 29gr",
+"Milka and Oreo lomtik 29gr упаковка"
+],
+"brand": "Milka",
+"prio": 4
+},
+{
+"id": "zn_r1799",
+"name": "MENTOS BACHOK GUMA DO ZUCIA 60G ASSORTI",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"MENTOS BACHOK GUMA DO ZUCIA 60G ASSORTI",
+"MENTOS BACHOK GUMA DO ZUCIA 60G ASSORTI упаковка"
+],
+"brand": "MENTOS",
+"prio": 4
+},
+{
+"id": "zn_r1801",
+"name": "SHOKALAD KINDER STICK 150G",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"SHOKALAD KINDER STICK 150G",
+"SHOKALAD KINDER STICK 150G упаковка"
+],
+"brand": "SHOKALAD",
+"prio": 4
+},
+{
+"id": "zn_r2042",
+"name": "Nestle Milo Original Dari Tin Ke Stik Pek 28gr",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Nestle Milo Original Dari Tin Ke Stik Pek 28gr",
+"Nestle Milo Original Dari Tin Ke Stik Pek 28gr упаковка"
+],
+"brand": "Nestle",
+"prio": 4
+},
+{
+"id": "zn_r2167",
+"name": "Шоколадный батончик Milka Oreo original 37гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Шоколадный батончик Milka Oreo original 37гр",
+"Шоколадный батончик Milka Oreo original 37гр упаковка"
+],
+"brand": "Шоколадный",
+"prio": 4
+},
+{
+"id": "zn_r2171",
+"name": "Milka dumaloq 197g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Milka dumaloq 197g",
+"Milka dumaloq 197g упаковка"
+],
+"brand": "Milka",
+"prio": 4
+},
+{
+"id": "zn_r3095",
+"name": "Шоколад молочный Аленка Фундук 60гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Шоколад молочный Аленка Фундук 60гр",
+"Шоколад молочный Аленка Фундук 60гр упаковка"
+],
+"brand": "Шоколад",
+"prio": 4
+},
+{
+"id": "zn_r3650",
+"name": "Nestle Gold selection 196 gr",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Nestle Gold selection 196 gr",
+"Nestle Gold selection 196 gr упаковка"
+],
+"brand": "Nestle",
+"prio": 4
+},
+{
+"id": "zn_r3973",
+"name": "Растишка, мевали леденец 210 гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Растишка, мевали леденец 210 гр",
+"Растишка, мевали леденец 210 гр упаковка"
+],
+"brand": "Растишка",
+"prio": 4
+},
+{
+"id": "zn_r4150",
+"name": "Oreo эскимо мороженое 56г",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Oreo эскимо мороженое 56г",
+"Oreo эскимо мороженое 56г упаковка"
+],
+"brand": "Oreo",
+"prio": 4
+},
+{
+"id": "zn_r4469",
+"name": "Печенье Twix 153gr",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Печенье Twix 153gr",
+"Печенье Twix 153gr упаковка"
+],
+"brand": "Печенье",
+"prio": 4
+},
+{
+"id": "zn_r5256",
+"name": "VAZIRA BIZNES, пломбир простоквашино 215 г.",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"VAZIRA BIZNES, пломбир простоквашино 215 г",
+"VAZIRA BIZNES, пломбир простоквашино 215 г упаковка"
+],
+"brand": "VAZIRA",
+"prio": 4
+},
+{
+"id": "zn_r7270",
+"name": "Nestle гипоаллерген 200г",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Nestle гипоаллерген 200г",
+"Nestle гипоаллерген 200г упаковка"
+],
+"brand": "Nestle",
+"prio": 4
+},
+{
+"id": "zn_r7430",
+"name": "Nestle 82гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Nestle 82гр",
+"Nestle 82гр упаковка"
+],
+"brand": "Nestle",
+"prio": 4
+},
+{
+"id": "zn_r7434",
+"name": "Nestle, ғовакли, 75 гр.",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Nestle, ғовакли, 75 гр",
+"Nestle, ғовакли, 75 гр упаковка"
+],
+"brand": "Nestle",
+"prio": 4
+},
+{
+"id": "zn_r7436",
+"name": "Nestle, ўрмон ёнғоғи, 82 гр.",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Nestle, ўрмон ёнғоғи, 82 гр",
+"Nestle, ўрмон ёнғоғи, 82 гр упаковка"
+],
+"brand": "Nestle",
+"prio": 4
+},
+{
+"id": "zn_r7438",
+"name": "Nestle, бодом, 82 гр.",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Nestle, бодом, 82 гр",
+"Nestle, бодом, 82 гр упаковка"
+],
+"brand": "Nestle",
+"prio": 4
+},
+{
+"id": "zn_r755",
+"name": "LAYS 105г/g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"LAYS 105г/g",
+"LAYS 105г/g упаковка"
+],
+"brand": "LAYS",
+"prio": 4
+},
+{
+"id": "zn_r7738",
+"name": "Milky Way/Twix/Bounty Crispy 22g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Milky Way/Twix/Bounty Crispy 22g",
+"Milky Way/Twix/Bounty Crispy 22g упаковка"
+],
+"brand": "Milky",
+"prio": 4
+},
+{
+"id": "zn_r7753",
+"name": "Драже skittles в сахарной глазури 38г",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Драже skittles в сахарной глазури 38г",
+"Драже skittles в сахарной глазури 38г упаковка"
+],
+"brand": "Драже",
+"prio": 4
+},
+{
+"id": "zn_r7966",
+"name": "Lolli POP RED 50g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Lolli POP RED 50g",
+"Lolli POP RED 50g упаковка"
+],
+"brand": "Lolli",
+"prio": 4
+},
+{
+"id": "zn_r7974",
+"name": "Батончик Kinder Bueno 129г",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Батончик Kinder Bueno 129г",
+"Батончик Kinder Bueno 129г упаковка"
+],
+"brand": "Батончик",
+"prio": 4
+},
+{
+"id": "zn_r8012",
+"name": "NESTLE DAMAK 30gr",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"NESTLE DAMAK 30gr",
+"NESTLE DAMAK 30gr упаковка"
+],
+"brand": "NESTLE",
+"prio": 4
+},
+{
+"id": "zn_r8017",
+"name": "M&M's Araxis 165gr",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"M&M's Araxis 165gr",
+"M&M's Araxis 165gr упаковка"
+],
+"brand": "M's",
+"prio": 4
+},
+{
+"id": "zn_r8018",
+"name": "M&M's Crispy 165gr",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"M&M's Crispy 165gr",
+"M&M's Crispy 165gr упаковка"
+],
+"brand": "M's",
+"prio": 4
+},
+{
+"id": "zn_r8022",
+"name": "Mentos Strawberry 30шт",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Mentos Strawberry 30шт",
+"Mentos Strawberry 30шт упаковка"
+],
+"brand": "Mentos",
+"prio": 4
+},
+{
+"id": "zn_r8034",
+"name": "FERRERO ROCHER 90 GR",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"FERRERO ROCHER 90 GR",
+"FERRERO ROCHER 90 GR упаковка"
+],
+"brand": "FERRERO",
+"prio": 4
+},
+{
+"id": "zn_r8037",
+"name": "Бабаевский темный 200гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Бабаевский темный 200гр",
+"Бабаевский темный 200гр упаковка"
+],
+"brand": "Бабаевский",
+"prio": 4
+},
+{
+"id": "zn_r8102",
+"name": "Аленка фундук 165.г",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Аленка фундук 165.г",
+"Аленка фундук 165.г упаковка"
+],
+"brand": "Аленка",
+"prio": 4
+},
+{
+"id": "zn_r8111",
+"name": "Lindt 150g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Lindt 150g",
+"Lindt 150g упаковка"
+],
+"brand": "Lindt",
+"prio": 4
+},
+{
+"id": "zn_r8114",
+"name": "SNICKERS 220 GR",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"SNICKERS 220 GR",
+"SNICKERS 220 GR упаковка"
+],
+"brand": "SNICKERS",
+"prio": 4
+},
+{
+"id": "zn_r8143",
+"name": "Chupa Chups 29 гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Chupa Chups 29 гр",
+"Chupa Chups 29 гр упаковка"
+],
+"brand": "Chupa",
+"prio": 4
+},
+{
+"id": "zn_r8161",
+"name": "Oreo 264гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Oreo 264гр",
+"Oreo 264гр упаковка"
+],
+"brand": "Oreo",
+"prio": 4
+},
+{
+"id": "zn_r8166",
+"name": "OREO 8ШТ",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"OREO 8ШТ",
+"OREO 8ШТ упаковка"
+],
+"brand": "OREO",
+"prio": 4
+},
+{
+"id": "zn_r8186",
+"name": "Milka Choc&Choc150гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Milka Choc&Choc150гр",
+"Milka Choc&Choc150гр упаковка"
+],
+"brand": "Milka",
+"prio": 4
+},
+{
+"id": "zn_r8201",
+"name": "Pringles 40 г",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Pringles 40 г",
+"Pringles 40 г упаковка"
+],
+"brand": "Pringles",
+"prio": 4
+},
+{
+"id": "zn_r856",
+"name": "SKITTLES МИНИ 15г",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"SKITTLES МИНИ 15г",
+"SKITTLES МИНИ 15г упаковка"
+],
+"brand": "SKITTLES",
+"prio": 4
+},
+{
+"id": "zn_r929",
+"name": "печенье - Milka - choco grain 126г",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"печенье - Milka - choco grain 126г",
+"печенье - Milka - choco grain 126г упаковка"
+],
+"brand": "печенье",
+"prio": 4
+},
+{
+"id": "zn_r941",
+"name": "Конфеты Ассорти Merci/Мерси \"Storck/Шторк\" 675г",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Конфеты Ассорти Merci/Мерси \"Storck/Шторк\" 675г",
+"Конфеты Ассорти Merci/Мерси \"Storck/Шторк\" 675г упаковка"
+],
+"brand": "Конфеты",
+"prio": 4
+},
+{
+"id": "an_10875",
+"name": "Сухая молочная смесь Nestogen 3 18м+ 300 гр",
+"cat": "YORMA_DON",
+"queries": [
+"Сухая молочная смесь Nestogen 3 18м+ 300 гр",
+"Сухая молочная смесь Nestogen 3 18м+ 300 гр упаковка"
+],
+"brand": "Сухая",
+"prio": 4
+},
+{
+"id": "an_11199",
+"name": "С/м Смесь Беллакт 0-6 300гр",
+"cat": "YORMA_DON",
+"queries": [
+"С/м Смесь Беллакт 0-6 300гр",
+"С/м Смесь Беллакт 0-6 300гр упаковка"
+],
+"brand": "Смесь",
+"prio": 4
+},
+{
+"id": "an_14979",
+"name": "Maggi бульон 54 gr",
+"cat": "YORMA_DON",
+"queries": [
+"Maggi бульон 54 gr",
+"Maggi бульон 54 gr упаковка"
+],
+"brand": "Maggi",
+"prio": 4
+},
+{
+"id": "an_18178",
+"name": "Беллакт смесь для питания детей 600гр 0-6 6-12 12+",
+"cat": "YORMA_DON",
+"queries": [
+"Беллакт смесь для питания детей 600гр 0-6 6-12 12+",
+"Беллакт смесь для питания детей 600гр 0-6 6-12 12+ упаковка"
+],
+"brand": "Беллакт",
+"prio": 4
+},
+{
+"id": "an_19612",
+"name": "Картофельный крахмал Magic spice 50gr",
+"cat": "YORMA_DON",
+"queries": [
+"Картофельный крахмал Magic spice 50gr",
+"Картофельный крахмал Magic spice 50gr упаковка"
+],
+"brand": "Картофельный",
+"prio": 4
+},
+{
+"id": "an_20379",
+"name": "Приправа Магги универсальная 170гр",
+"cat": "YORMA_DON",
+"queries": [
+"Приправа Магги универсальная 170гр",
+"Приправа Магги универсальная 170гр упаковка"
+],
+"brand": "Приправа",
+"prio": 4
+},
+{
+"id": "an_20554",
+"name": "Heinz, мазали сўли ёрмаси мевалар билан 5 ойликдан бошлаб 200г",
+"cat": "YORMA_DON",
+"queries": [
+"Heinz, мазали сўли ёрмаси мевалар билан 5 ойликдан бошлаб 200г",
+"Heinz, мазали сўли ёрмаси мевалар билан 5 ойликдан бошлаб 200г упаковка"
+],
+"brand": "Heinz",
+"prio": 4
+},
+{
+"id": "an_22838",
+"name": "Сухая смесь Hipp Organic Combiotic 1/2/3/4 300гр",
+"cat": "YORMA_DON",
+"queries": [
+"Сухая смесь Hipp Organic Combiotic 1/2/3/4 300гр",
+"Сухая смесь Hipp Organic Combiotic 1/2/3/4 300гр упаковка"
+],
+"brand": "Сухая",
+"prio": 4
+},
+{
+"id": "an_22839",
+"name": "Hipp, Organic Combiotic +10м, 300 гр",
+"cat": "YORMA_DON",
+"queries": [
+"Hipp, Organic Combiotic +10м, 300 гр",
+"Hipp, Organic Combiotic +10м, 300 гр упаковка"
+],
+"brand": "Hipp",
+"prio": 4
+},
+{
+"id": "an_23250",
+"name": "Сухая смесь БелЛакт Гипоаллергенная 1+/2+ 300гр",
+"cat": "YORMA_DON",
+"queries": [
+"Сухая смесь БелЛакт Гипоаллергенная 1+/2+ 300гр",
+"Сухая смесь БелЛакт Гипоаллергенная 1+/2+ 300гр упаковка"
+],
+"brand": "Сухая",
+"prio": 4
+},
+{
+"id": "an_23793",
+"name": "Makfa - Spagetti Yaichnie/ Grechnevaya/ Shpinatnaya/ Tomatnie/ Tselnozernovie 450-500gr",
+"cat": "YORMA_DON",
+"queries": [
+"Makfa - Spagetti Yaichnie/ Grechnevaya/ Shpinatnaya/ Tomatnie/ Tselnozernovie 450-500gr",
+"Makfa - Spagetti Yaichnie/ Grechnevaya/ Shpinatnaya/ Tomatnie/ Tselnozernovie 450-500gr упаковка"
+],
+"brand": "Makfa",
+"prio": 4
+},
+{
+"id": "an_24277",
+"name": "Nestle Nestogen 3 300 гр",
+"cat": "YORMA_DON",
+"queries": [
+"Nestle Nestogen 3 300 гр",
+"Nestle Nestogen 3 300 гр упаковка"
+],
+"brand": "Nestle",
+"prio": 4
+},
+{
+"id": "bs_10567",
+"name": "NAN каша детский 1*2= 600 g",
+"cat": "YORMA_DON",
+"queries": [
+"НАН каша детиски 1*2= 600 г",
+"NAN каша детский 1*2= 600 g"
+],
+"brand": "НАН",
+"prio": 4
+},
+{
+"id": "bs_11359",
+"name": "Maggi soeviy sous mix 300 ml",
+"cat": "YORMA_DON",
+"queries": [
+"MAGGI SOEVIY SOUS MIX 300 ML",
+"MAGGI SOEVIY SOUS MIX 300 ML упаковка"
+],
+"brand": "MAGGI",
+"prio": 4
+},
+{
+"id": "zl_10140",
+"name": "Maggi, 20 dona",
+"cat": "YORMA_DON",
+"queries": [
+"Maggi, 20",
+"Maggi, 20 упаковка"
+],
+"brand": "Maggi",
+"prio": 4
+},
+{
+"id": "zl_10258",
+"name": "Смесь молочная Nan Opti Pro 2 2x600 g",
+"cat": "YORMA_DON",
+"queries": [
+"Смесь молочная Nan Opti Pro 2 2x600 g",
+"Смесь молочная Nan Opti Pro 2 2x600 g упаковка"
+],
+"brand": "Смесь",
+"prio": 4
+},
+{
+"id": "zl_10259",
+"name": "NAN 3 Opti pro Смесь молочная с 12 мес 1200 g",
+"cat": "YORMA_DON",
+"queries": [
+"NAN 3 Opti pro Смесь молочная с 12 мес 1200 g",
+"NAN 3 Opti pro Смесь молочная с 12 мес 1200 g упаковка"
+],
+"brand": "NAN",
+"prio": 4
+},
+{
+"id": "zl_10261",
+"name": "Nestogen Premium 2 Молоч. Сухой Напиток 300 g",
+"cat": "YORMA_DON",
+"queries": [
+"Nestogen Premium 2 Молоч. Сухой Напиток 300 g",
+"Nestogen Premium 2 Молоч. Сухой Напиток 300 g упаковка"
+],
+"brand": "Nestogen",
+"prio": 4
+},
+{
+"id": "zl_10265",
+"name": "Nestogen Premium 2 Молоч. Сухой Напиток 600 g",
+"cat": "YORMA_DON",
+"queries": [
+"Nestogen Premium 2 Молоч. Сухой Напиток 600 g",
+"Nestogen Premium 2 Молоч. Сухой Напиток 600 g упаковка"
+],
+"brand": "Nestogen",
+"prio": 4
+},
+{
+"id": "zl_10269",
+"name": "Молочный напиток Nestogen 4мес. Premium 900 g",
+"cat": "YORMA_DON",
+"queries": [
+"Молочный напиток Nestogen 4мес. Premium 900 g",
+"Молочный напиток Nestogen 4мес. Premium 900 g упаковка"
+],
+"brand": "Молочный",
+"prio": 4
+},
+{
+"id": "zl_10422",
+"name": "Makfa, Сули ёрмаси 700 g қути",
+"cat": "YORMA_DON",
+"queries": [
+"Makfa, Сули ёрмаси 700 g қути",
+"Makfa, Сули ёрмаси 700 g қути упаковка"
+],
+"brand": "Makfa",
+"prio": 4
+},
+{
+"id": "zl_11426",
+"name": "Макароны Makfa спагетти 585 g",
+"cat": "YORMA_DON",
+"queries": [
+"Макароны Makfa спагетти 585 g",
+"Макароны Makfa спагетти 585 g упаковка"
+],
+"brand": "Макароны",
+"prio": 4
+},
+{
+"id": "zl_15585",
+"name": "NAN 4 Optipro Смесь молочная с 18 мес 1200 g",
+"cat": "YORMA_DON",
+"queries": [
+"NAN 4 Optipro Смесь молочная с 18 мес 1200 g",
+"NAN 4 Optipro Смесь молочная с 18 мес 1200 g упаковка"
+],
+"brand": "NAN",
+"prio": 4
+},
+{
+"id": "zl_20658",
+"name": "Maggi Приправа Универсальная 70 g",
+"cat": "YORMA_DON",
+"queries": [
+"Maggi Приправа Универсальная 70 g",
+"Maggi Приправа Универсальная 70 g упаковка"
+],
+"brand": "Maggi",
+"prio": 4
+},
+{
+"id": "zl_20664",
+"name": "Maggi қуруқ сувли товуқ гўшти учун қалампир билан 34 g",
+"cat": "YORMA_DON",
+"queries": [
+"Maggi қуруқ сувли товуқ гўшти учун қалампир билан 34 g",
+"Maggi қуруқ сувли товуқ гўшти учун қалампир билан 34 g упаковка"
+],
+"brand": "Maggi",
+"prio": 4
+},
+{
+"id": "zn_r1693",
+"name": "Abi Spice funchoza 20g",
+"cat": "YORMA_DON",
+"queries": [
+"Abi Spice funchoza 20g",
+"Abi Spice funchoza 20g упаковка"
+],
+"brand": "Abi",
+"prio": 4
+},
+{
+"id": "zn_r2584",
+"name": "NAN 1050 g (4)",
+"cat": "YORMA_DON",
+"queries": [
+"NAN 1050 g (4)",
+"NAN 1050 g (4) упаковка"
+],
+"brand": "NAN",
+"prio": 4
+},
+{
+"id": "zn_r2793",
+"name": "Maggi 70гр spetsii",
+"cat": "YORMA_DON",
+"queries": [
+"Maggi 70гр spetsii",
+"Maggi 70гр spetsii упаковка"
+],
+"brand": "Maggi",
+"prio": 4
+},
+{
+"id": "zn_r2796",
+"name": "ФрутоНяня, нок-гиппоал 4 ойдан+ м/у 90г",
+"cat": "YORMA_DON",
+"queries": [
+"ФрутоНяня, нок-гиппоал 4 ойдан+ м/у 90г",
+"ФрутоНяня, нок-гиппоал 4 ойдан+ м/у 90г упаковка"
+],
+"brand": "ФрутоНяня",
+"prio": 4
+},
+{
+"id": "zn_r3303",
+"name": "Пюре фруктовое Агуша с 6 мес ябл. мал. шип дой-пак 90гр",
+"cat": "YORMA_DON",
+"queries": [
+"Пюре фруктовое Агуша с 6 мес ябл. мал. шип дой-пак 90гр",
+"Пюре фруктовое Агуша с 6 мес ябл. мал. шип дой-пак 90гр упаковка"
+],
+"brand": "Пюре",
+"prio": 4
+},
+{
+"id": "zn_r3769",
+"name": "ФрутоНяня, олма-манго 90г",
+"cat": "YORMA_DON",
+"queries": [
+"ФрутоНяня, олма-манго 90г",
+"ФрутоНяня, олма-манго 90г упаковка"
+],
+"brand": "ФрутоНяня",
+"prio": 4
+},
+{
+"id": "zn_r3870",
+"name": "Каша ФрутоНяня мультизлаковая яблоко банан земленика с 6м+ 200гр",
+"cat": "YORMA_DON",
+"queries": [
+"Каша ФрутоНяня мультизлаковая яблоко банан земленика с 6м+ 200гр",
+"Каша ФрутоНяня мультизлаковая яблоко банан земленика с 6м+ 200гр упаковка"
+],
+"brand": "Каша",
+"prio": 4
+},
+{
+"id": "zn_r4089",
+"name": "Maggi бульон приправа 20гр",
+"cat": "YORMA_DON",
+"queries": [
+"Maggi бульон приправа 20гр",
+"Maggi бульон приправа 20гр упаковка"
+],
+"brand": "Maggi",
+"prio": 4
+},
+{
+"id": "zn_r4161",
+"name": "детское питание Heinz пюре нежная грушка 80гр",
+"cat": "YORMA_DON",
+"queries": [
+"детское питание Heinz пюре нежная грушка 80гр",
+"детское питание Heinz пюре нежная грушка 80гр упаковка"
+],
+"brand": "детское",
+"prio": 4
+},
+{
+"id": "zn_r4193",
+"name": "Nestogen №4 premium 300g",
+"cat": "YORMA_DON",
+"queries": [
+"Nestogen №4 premium 300g",
+"Nestogen №4 premium 300g упаковка"
+],
+"brand": "Nestogen",
+"prio": 4
+},
+{
+"id": "zn_r5569",
+"name": "Беллакт пять злаков, 250гр",
+"cat": "YORMA_DON",
+"queries": [
+"Беллакт пять злаков, 250гр",
+"Беллакт пять злаков, 250гр упаковка"
+],
+"brand": "Беллакт",
+"prio": 4
+},
+{
+"id": "zn_r638",
+"name": "Maggi по домашнему с курицей 20гр",
+"cat": "YORMA_DON",
+"queries": [
+"Maggi по домашнему с курицей 20гр",
+"Maggi по домашнему с курицей 20гр упаковка"
+],
+"brand": "Maggi",
+"prio": 4
+},
+{
+"id": "zn_r6471",
+"name": "Makfa, 400г",
+"cat": "YORMA_DON",
+"queries": [
+"Makfa, 400г",
+"Makfa, 400г упаковка"
+],
+"brand": "Makfa",
+"prio": 4
+},
+{
+"id": "zn_r7296",
+"name": "Nestogen Premium 2 300гр",
+"cat": "YORMA_DON",
+"queries": [
+"Nestogen Premium 2 300гр",
+"Nestogen Premium 2 300гр упаковка"
+],
+"brand": "Nestogen",
+"prio": 4
+},
+{
+"id": "zn_r7298",
+"name": "Makfa Ракушечки 250 г",
+"cat": "YORMA_DON",
+"queries": [
+"Makfa Ракушечки 250 г",
+"Makfa Ракушечки 250 г упаковка"
+],
+"brand": "Makfa",
+"prio": 4
+},
+{
+"id": "zn_r7300",
+"name": "Makfa lapsha dlin Гнезда 450г",
+"cat": "YORMA_DON",
+"queries": [
+"Makfa lapsha dlin Гнезда 450г",
+"Makfa lapsha dlin Гнезда 450г упаковка"
+],
+"brand": "Makfa",
+"prio": 4
+},
+{
+"id": "zn_r7316",
+"name": "Пюре фруктовое Агуша яблоко банан с 6 мес дой-пак 90гр",
+"cat": "YORMA_DON",
+"queries": [
+"Пюре фруктовое Агуша яблоко банан с 6 мес дой-пак 90гр",
+"Пюре фруктовое Агуша яблоко банан с 6 мес дой-пак 90гр упаковка"
+],
+"brand": "Пюре",
+"prio": 4
+},
+{
+"id": "zn_r7319",
+"name": "Пюре фруктовое Агуша с 6 мес тык. перс. бан дой-пак 90гр",
+"cat": "YORMA_DON",
+"queries": [
+"Пюре фруктовое Агуша с 6 мес тык. перс. бан дой-пак 90гр",
+"Пюре фруктовое Агуша с 6 мес тык. перс. бан дой-пак 90гр упаковка"
+],
+"brand": "Пюре",
+"prio": 4
+},
+{
+"id": "zn_r7417",
+"name": "Магги 170гр",
+"cat": "YORMA_DON",
+"queries": [
+"Магги 170гр",
+"Магги 170гр упаковка"
+],
+"brand": "Магги",
+"prio": 4
+},
+{
+"id": "zn_r8036",
+"name": "Аленка Крекер соленый 85гр",
+"cat": "YORMA_DON",
+"queries": [
+"Аленка Крекер соленый 85гр",
+"Аленка Крекер соленый 85гр упаковка"
+],
+"brand": "Аленка",
+"prio": 4
+},
+{
+"id": "zn_r823",
+"name": "Barilla Fettucce n208 400g",
+"cat": "YORMA_DON",
+"queries": [
+"Barilla Fettucce n208 400g",
+"Barilla Fettucce n208 400g упаковка"
+],
+"brand": "Barilla",
+"prio": 4
+},
+{
+"id": "an_11689",
+"name": "кола фанта банка 05",
+"cat": "ICHIMLIK",
+"queries": [
+"кола фанта банка 05",
+"кола фанта банка 05 упаковка"
+],
+"brand": "кола",
+"prio": 3
+},
+{
+"id": "an_16948",
+"name": "Pepsi 1.750",
+"cat": "ICHIMLIK",
+"queries": [
+"Pepsi 1.750",
+"Pepsi 1.750 упаковка"
+],
+"brand": "Pepsi",
+"prio": 3
+},
+{
+"id": "an_17096",
+"name": "Carte noir kofe stakan",
+"cat": "ICHIMLIK",
+"queries": [
+"Carte noir kofe stakan",
+"Carte noir kofe stakan упаковка"
+],
+"brand": "Carte",
+"prio": 3
+},
+{
+"id": "an_18369",
+"name": "Monster 0.5",
+"cat": "ICHIMLIK",
+"queries": [
+"Monster 0.5",
+"Monster 0.5 упаковка"
+],
+"brand": "Monster",
+"prio": 3
+},
+{
+"id": "an_18496",
+"name": "kola fanta shokalad",
+"cat": "ICHIMLIK",
+"queries": [
+"kola fanta shokalad",
+"kola fanta shokalad упаковка"
+],
+"brand": "kola",
+"prio": 3
+},
+{
+"id": "an_18721",
+"name": "Кофе американо классик jardin",
+"cat": "ICHIMLIK",
+"queries": [
+"Кофе американо классик jardin",
+"Кофе американо классик jardin упаковка"
+],
+"brand": "Кофе",
+"prio": 3
+},
+{
+"id": "an_18815",
+"name": "ORO Premium Kofe LAVAZZA",
+"cat": "ICHIMLIK",
+"queries": [
+"ORO Premium Kofe LAVAZZA",
+"ORO Premium Kofe LAVAZZA упаковка"
+],
+"brand": "ORO",
+"prio": 3
+},
+{
+"id": "an_21604",
+"name": "nescafe ise multipack",
+"cat": "ICHIMLIK",
+"queries": [
+"nescafe ise multipack",
+"nescafe ise multipack упаковка"
+],
+"brand": "nescafe",
+"prio": 3
+},
+{
+"id": "bs_10337",
+"name": "Кубаночка Cola Orange",
+"cat": "ICHIMLIK",
+"queries": [
+"Кубаночка Cola Orange",
+"Кубаночка Cola Orange упаковка"
+],
+"brand": "Кубаночка",
+"prio": 3
+},
+{
+"id": "bs_10385",
+"name": "Cola Fanta",
+"cat": "ICHIMLIK",
+"queries": [
+"Cola - Fanta",
+"Cola Fanta"
+],
+"brand": "Cola",
+"prio": 3
+},
+{
+"id": "bs_10437",
+"name": "Ahmad Tea choy donali",
+"cat": "ICHIMLIK",
+"queries": [
+"Ahmad choy donali",
+"Ahmad Tea choy donali"
+],
+"brand": "Ahmad",
+"prio": 3
+},
+{
+"id": "bs_11509",
+"name": "Flash boomba kindeer",
+"cat": "ICHIMLIK",
+"queries": [
+"FLASH BOOMBA KINDEER",
+"FLASH BOOMBA KINDEER упаковка"
+],
+"brand": "FLASH",
+"prio": 3
+},
+{
+"id": "bs_13423",
+"name": "Aqua fresh",
+"cat": "ICHIMLIK",
+"queries": [
+"aqua fresh",
+"aqua fresh упаковка"
+],
+"brand": "aqua",
+"prio": 3
+},
+{
+"id": "bs_20220",
+"name": "Kola Fanta Sprite",
+"cat": "ICHIMLIK",
+"queries": [
+"Kola Fanta sprite",
+"Kola Fanta sprite упаковка"
+],
+"brand": "Kola",
+"prio": 3
+},
+{
+"id": "zl_20898",
+"name": "Oreo suv",
+"cat": "ICHIMLIK",
+"queries": [
+"Oreo suv",
+"Oreo suv упаковка"
+],
+"brand": "Oreo",
+"prio": 3
+},
+{
+"id": "zn_r1718",
+"name": "APELSIN FANTA",
+"cat": "ICHIMLIK",
+"queries": [
+"APELSIN FANTA",
+"APELSIN FANTA упаковка"
+],
+"brand": "APELSIN",
+"prio": 3
+},
+{
+"id": "zn_r2818",
+"name": "Cola zero americano",
+"cat": "ICHIMLIK",
+"queries": [
+"Cola zero americano",
+"Cola zero americano упаковка"
+],
+"brand": "Cola",
+"prio": 3
+},
+{
+"id": "zn_r316",
+"name": "pepsi tirmiz",
+"cat": "ICHIMLIK",
+"queries": [
+"pepsi tirmiz",
+"pepsi tirmiz упаковка"
+],
+"brand": "pepsi",
+"prio": 3
+},
+{
+"id": "zn_r4239",
+"name": "Tess, Daiquiri breeze кўк цейлон чой 20 пак қути",
+"cat": "ICHIMLIK",
+"queries": [
+"Tess, Daiquiri breeze кўк цейлон чой 20 пак қути",
+"Tess, Daiquiri breeze кўк цейлон чой 20 пак қути упаковка"
+],
+"brand": "Tess",
+"prio": 3
+},
+{
+"id": "zn_r6573",
+"name": "Tess, Lyme кўк цейлон чой 25 пак қути",
+"cat": "ICHIMLIK",
+"queries": [
+"Tess, Lyme кўк цейлон чой 25 пак қути",
+"Tess, Lyme кўк цейлон чой 25 пак қути упаковка"
+],
+"brand": "Tess",
+"prio": 3
+},
+{
+"id": "zn_r735",
+"name": "Monster OQ",
+"cat": "ICHIMLIK",
+"queries": [
+"Monster OQ",
+"Monster OQ упаковка"
+],
+"brand": "Monster",
+"prio": 3
+},
+{
+"id": "an_12871",
+"name": "Nestle сутим 6%",
+"cat": "SUT_TUXUM",
+"queries": [
+"Nestle сутим 6%",
+"Nestle сутим 6% упаковка"
+],
+"brand": "Nestle",
+"prio": 3
+},
+{
+"id": "an_20316",
+"name": "Danone, ичимлик 90 грдан 4 дона",
+"cat": "SUT_TUXUM",
+"queries": [
+"Danone, ичимлик 90 грдан 4 дона",
+"Danone, ичимлик 90 грдан 4 дона упаковка"
+],
+"brand": "Danone",
+"prio": 3
+},
+{
+"id": "an_21532",
+"name": "Hochland chiz",
+"cat": "SUT_TUXUM",
+"queries": [
+"Hochland chiz",
+"Hochland chiz упаковка"
+],
+"brand": "Hochland",
+"prio": 3
+},
+{
+"id": "bs_20972",
+"name": "Panda Milky Yogurt Malina",
+"cat": "SUT_TUXUM",
+"queries": [
+"Panda Milky Yogurt Malina",
+"Panda Milky Yogurt Malina упаковка"
+],
+"brand": "Panda",
+"prio": 3
+},
+{
+"id": "bs_21879",
+"name": "Lactel 3.2% bez laktoza",
+"cat": "SUT_TUXUM",
+"queries": [
+"Lactel 3.2% bez laktoza",
+"Lactel 3.2% bez laktoza упаковка"
+],
+"brand": "Lactel",
+"prio": 3
+},
+{
+"id": "zn_r2619",
+"name": "молочные продукты - Pure milky - QATIQ",
+"cat": "SUT_TUXUM",
+"queries": [
+"молочные продукты - Pure milky - QATIQ",
+"молочные продукты - Pure milky - QATIQ упаковка"
+],
+"brand": "молочные",
+"prio": 3
+},
+{
+"id": "bs_10475",
+"name": "Mirinda",
+"cat": "ICHIMLIK",
+"queries": [
+"Mirinda",
+"Mirinda упаковка"
+],
+"brand": "Mirinda",
+"prio": 2
+},
+{
+"id": "bs_10517",
+"name": "Cola",
+"cat": "ICHIMLIK",
+"queries": [
+"Cola",
+"Cola упаковка"
+],
+"brand": "Cola",
+"prio": 2
+},
+{
+"id": "bs_20339",
+"name": "Monster",
+"cat": "ICHIMLIK",
+"queries": [
+"Monster",
+"Monster упаковка"
+],
+"brand": "Monster",
+"prio": 2
+},
+{
+"id": "an_14992",
+"name": "Yoyoki pampers 3 (40)",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"YOYOKI PAMPERS 3 (40)",
+"YOYOKI PAMPERS 3 (40) упаковка"
+],
+"brand": "YOYOKI",
+"prio": 2
+},
+{
+"id": "an_15228",
+"name": "Baby qoy pampers 3 (70)",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"BABY QOY PAMPERS 3 (70)",
+"BABY QOY PAMPERS 3 (70) упаковка"
+],
+"brand": "BABY",
+"prio": 2
+},
+{
+"id": "an_15255",
+"name": "Baby qoy pampers 5 (52)",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"BABY QOY PAMPERS 5 (52)",
+"BABY QOY PAMPERS 5 (52) упаковка"
+],
+"brand": "BABY",
+"prio": 2
+},
+{
+"id": "an_15766",
+"name": "Dove Men",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Dove Men",
+"Dove Men упаковка"
+],
+"brand": "Dove",
+"prio": 2
+},
+{
+"id": "an_16712",
+"name": "Nivea stic",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Nivea stic",
+"Nivea stic упаковка"
+],
+"brand": "Nivea",
+"prio": 2
+},
+{
+"id": "an_16714",
+"name": "Old spice dezdront",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Old spice dezdront",
+"Old spice dezdront упаковка"
+],
+"brand": "Old",
+"prio": 2
+},
+{
+"id": "an_16738",
+"name": "rexona gezodarant",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"rexona gezodarant",
+"rexona gezodarant упаковка"
+],
+"brand": "rexona",
+"prio": 2
+},
+{
+"id": "an_17660",
+"name": "Aqua Marin otberevitel",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Aqua Marin otberevitel",
+"Aqua Marin otberevitel упаковка"
+],
+"brand": "Aqua",
+"prio": 2
+},
+{
+"id": "an_17787",
+"name": "Kerasys new mineral Т=туалетное мыло",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Kerasys new mineral Т=туалетное мыло",
+"Kerasys new mineral Т=туалетное мыло упаковка"
+],
+"brand": "Kerasys",
+"prio": 2
+},
+{
+"id": "an_17916",
+"name": "Тиш чўткаси Splat Professional sensitive medium 1 дона",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Тиш чўткаси Splat Professional sensitive medium 1 дона",
+"Тиш чўткаси Splat Professional sensitive medium 1 дона упаковка"
+],
+"brand": "Тиш",
+"prio": 2
+},
+{
+"id": "an_18095",
+"name": "Biomed splat",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Biomed splat",
+"Biomed splat упаковка"
+],
+"brand": "Biomed",
+"prio": 2
+},
+{
+"id": "an_18149",
+"name": "Ariel mini 10",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Ariel mini 10",
+"Ariel mini 10 упаковка"
+],
+"brand": "Ariel",
+"prio": 2
+},
+{
+"id": "an_19121",
+"name": "Huggies, ўғил болалар учун Ultra comfort 5 giga 64дона пл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Huggies, ўғил болалар учун Ultra comfort 5 giga 64дона пл",
+"Huggies, ўғил болалар учун Ultra comfort 5 giga 64дона пл упаковка"
+],
+"brand": "Huggies",
+"prio": 2
+},
+{
+"id": "an_19122",
+"name": "Huggies, ўғил болалар учун Ultra comfort 4 giga 80дона пл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Huggies, ўғил болалар учун Ultra comfort 4 giga 80дона пл",
+"Huggies, ўғил болалар учун Ultra comfort 4 giga 80дона пл упаковка"
+],
+"brand": "Huggies",
+"prio": 2
+},
+{
+"id": "an_19772",
+"name": "Pampers \"Baoby baby\" 3 lik (70 ta)",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Pampers \"Baoby baby\" 3 lik (70 ta)",
+"Pampers \"Baoby baby\" 3 lik (70 ta) упаковка"
+],
+"brand": "Pampers",
+"prio": 2
+},
+{
+"id": "an_19773",
+"name": "Baby qoy pampers 4 (60)",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"BABY QOY PAMPERS 4 (60)",
+"BABY QOY PAMPERS 4 (60) упаковка"
+],
+"brand": "BABY",
+"prio": 2
+},
+{
+"id": "an_19789",
+"name": "Памперс катталар L",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Памперс катталар L",
+"Памперс катталар L упаковка"
+],
+"brand": "Памперс",
+"prio": 2
+},
+{
+"id": "an_19828",
+"name": "Yoyoki pampers (27) 6",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"YOYOKI PAMPERS (27) 6",
+"YOYOKI PAMPERS (27) 6 упаковка"
+],
+"brand": "YOYOKI",
+"prio": 2
+},
+{
+"id": "an_20550",
+"name": "МОННО памперс 3лик",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"МОННО памперс 3лик",
+"МОННО памперс 3лик упаковка"
+],
+"brand": "МОННО",
+"prio": 2
+},
+{
+"id": "an_21105",
+"name": "Huggies, ўғил болалар учун Ultra comfort 3 giga 94дона пл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Huggies, ўғил болалар учун Ultra comfort 3 giga 94дона пл",
+"Huggies, ўғил болалар учун Ultra comfort 3 giga 94дона пл упаковка"
+],
+"brand": "Huggies",
+"prio": 2
+},
+{
+"id": "an_21465",
+"name": "Gillette, бир марталик устара 2 2 дона",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Gillette, бир марталик устара 2 2 дона",
+"Gillette, бир марталик устара 2 2 дона упаковка"
+],
+"brand": "Gillette",
+"prio": 2
+},
+{
+"id": "an_21746",
+"name": "Aqua Marin oteblivitel",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Aqua Marin oteblivitel",
+"Aqua Marin oteblivitel упаковка"
+],
+"brand": "Aqua",
+"prio": 2
+},
+{
+"id": "an_22100",
+"name": "Splat, Professional WHITENING Hard, 1 дона",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Splat, Professional WHITENING Hard, 1 дона",
+"Splat, Professional WHITENING Hard, 1 дона упаковка"
+],
+"brand": "Splat",
+"prio": 2
+},
+{
+"id": "an_22191",
+"name": "Nivea гель для душа женский",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Nivea гель для душа женский",
+"Nivea гель для душа женский упаковка"
+],
+"brand": "Nivea",
+"prio": 2
+},
+{
+"id": "an_22193",
+"name": "nivea женский гель душ",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"nivea женский гель душ",
+"nivea женский гель душ упаковка"
+],
+"brand": "nivea",
+"prio": 2
+},
+{
+"id": "an_22521",
+"name": "Belle Jardin Shower Gel",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Belle Jardin Shower Gel",
+"Belle Jardin Shower Gel упаковка"
+],
+"brand": "Belle",
+"prio": 2
+},
+{
+"id": "an_23224",
+"name": "Colgate макс блеск древ.уголь зуб.щёт",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Colgate макс блеск древ.уголь зуб.щёт",
+"Colgate макс блеск древ.уголь зуб.щёт упаковка"
+],
+"brand": "Colgate",
+"prio": 2
+},
+{
+"id": "an_23553",
+"name": "Clear Clear women Kepeğe Karşı Etkili Şampuan",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Clear Clear women Kepeğe Karşı Etkili Şampuan",
+"Clear Clear women Kepeğe Karşı Etkili Şampuan упаковка"
+],
+"brand": "Clear",
+"prio": 2
+},
+{
+"id": "an_23839",
+"name": "Dove nourishing oil care",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"DOVE NOURISHING OIL CARE",
+"DOVE NOURISHING OIL CARE упаковка"
+],
+"brand": "DOVE",
+"prio": 2
+},
+{
+"id": "an_23876",
+"name": "Head shoulders 190",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Head shoulders 190",
+"Head shoulders 190 упаковка"
+],
+"brand": "Head",
+"prio": 2
+},
+{
+"id": "an_23976",
+"name": "Huggies lipuchkali 3li",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"HUGGIES LIPUCHKALI 3LI",
+"HUGGIES LIPUCHKALI 3LI упаковка"
+],
+"brand": "HUGGIES",
+"prio": 2
+},
+{
+"id": "an_23977",
+"name": "Huggies lipuchkali 4li",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"HUGGIES LIPUCHKALI 4LI",
+"HUGGIES LIPUCHKALI 4LI упаковка"
+],
+"brand": "HUGGIES",
+"prio": 2
+},
+{
+"id": "an_23978",
+"name": "Huggies lipuchkali 5li",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"HUGGIES LIPUCHKALI 5LI",
+"HUGGIES LIPUCHKALI 5LI упаковка"
+],
+"brand": "HUGGIES",
+"prio": 2
+},
+{
+"id": "an_23979",
+"name": "Kotex 5\\16",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"KOTEX 5\\16",
+"KOTEX 5\\16 упаковка"
+],
+"brand": "KOTEX",
+"prio": 2
+},
+{
+"id": "bs_10190",
+"name": "Persil 3+1 assorti",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Persil 3+1 assorti",
+"Persil 3+1 assorti упаковка"
+],
+"brand": "Persil",
+"prio": 2
+},
+{
+"id": "bs_10598",
+"name": "Splat, Juicy",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Splat, Juicy",
+"Splat, Juicy упаковка"
+],
+"brand": "Splat",
+"prio": 2
+},
+{
+"id": "bs_10601",
+"name": "Splat zubnaya shotka",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"SPLAT ZUBNAYA SHOTKA",
+"SPLAT ZUBNAYA SHOTKA упаковка"
+],
+"brand": "SPLAT",
+"prio": 2
+},
+{
+"id": "bs_10610",
+"name": "Colgate, Max White 3+1 dona",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Colgate, Max White 3+1 дона",
+"Colgate, Max White 3+1"
+],
+"brand": "Colgate",
+"prio": 2
+},
+{
+"id": "bs_11171",
+"name": "Huggies vlajniy",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"huggies vlajniy",
+"huggies vlajniy упаковка"
+],
+"brand": "huggies",
+"prio": 2
+},
+{
+"id": "bs_20069",
+"name": "Аёллар учун санитария ёстиқчалари (шу жумладан эркаклар учун) Kotex ҳар кунлик Deo superslim 2 56 dona қути",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Аёллар учун санитария ёстиқчалари (шу жумладан эркаклар учун) Kotex ҳар кунлик Deo superslim 2 56дона қути",
+"Аёллар учун санитария ёстиқчалари (шу жумладан эркаклар учун) Kotex ҳар кунлик Deo superslim 2 56 қути"
+],
+"brand": "Аёллар",
+"prio": 2
+},
+{
+"id": "bs_20253",
+"name": "Pampers Smart Baby 1 /1штука",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Памперс Smart Baby 1 /1штука",
+"Pampers Smart Baby 1 /1штука"
+],
+"brand": "Памперс",
+"prio": 2
+},
+{
+"id": "bs_20414",
+"name": "Gillette uchi",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Gillette uchi",
+"Gillette uchi упаковка"
+],
+"brand": "Gillette",
+"prio": 2
+},
+{
+"id": "bs_20622",
+"name": "Clear Shampun 400(Mujiski)",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Clear Shampun 400(Mujiski)",
+"Clear Shampun 400(Mujiski) упаковка"
+],
+"brand": "Clear",
+"prio": 2
+},
+{
+"id": "bs_20633",
+"name": "Splat Professional sensitive medium 1 dona",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Splat Professional sensitive medium 1 дона",
+"Splat Professional sensitive medium 1"
+],
+"brand": "Splat",
+"prio": 2
+},
+{
+"id": "bs_20880",
+"name": "Colgate ЗЩ gentle clean sens",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Colgate ЗЩ gentle clean sens",
+"Colgate ЗЩ gentle clean sens упаковка"
+],
+"brand": "Colgate",
+"prio": 2
+},
+{
+"id": "bs_21470",
+"name": "Дафна Бабу Pampers 1лик",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"ДАФНА БАБУ паперс 1лик",
+"Дафна Бабу Pampers 1лик"
+],
+"brand": "ДАФНА",
+"prio": 2
+},
+{
+"id": "zl_15862",
+"name": "Gizlife katta pampers",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Gizlife katta pampers",
+"Gizlife katta pampers упаковка"
+],
+"brand": "Gizlife",
+"prio": 2
+},
+{
+"id": "zl_17221",
+"name": "Bambi 4 li pampers qoy",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Bambi 4 li pampers qoy",
+"Bambi 4 li pampers qoy упаковка"
+],
+"brand": "Bambi",
+"prio": 2
+},
+{
+"id": "zl_17222",
+"name": "Bambi 5 li pampers qoy",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Bambi 5 li pampers qoy",
+"Bambi 5 li pampers qoy упаковка"
+],
+"brand": "Bambi",
+"prio": 2
+},
+{
+"id": "zl_21745",
+"name": "Bambi 3 li pampers qoy",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Bambi 3 li pampers qoy",
+"Bambi 3 li pampers qoy упаковка"
+],
+"brand": "Bambi",
+"prio": 2
+},
+{
+"id": "zn_r1036",
+"name": "Тиш чўткаси Splat Professional sensitive",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Тиш чўткаси Splat Professional sensitive",
+"Тиш чўткаси Splat Professional sensitive упаковка"
+],
+"brand": "Тиш",
+"prio": 2
+},
+{
+"id": "zn_r1042",
+"name": "Splat stars srednyya zsh",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Splat stars srednyya zsh",
+"Splat stars srednyya zsh упаковка"
+],
+"brand": "Splat",
+"prio": 2
+},
+{
+"id": "zn_r1269",
+"name": "Pantene Balzam conditsione",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Pantene Balzam conditsione",
+"Pantene Balzam conditsione упаковка"
+],
+"brand": "Pantene",
+"prio": 2
+},
+{
+"id": "zn_r1532",
+"name": "NIVEA pamada",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"NIVEA pamada",
+"NIVEA pamada упаковка"
+],
+"brand": "NIVEA",
+"prio": 2
+},
+{
+"id": "zn_r3226",
+"name": "Крем-мыло Dove",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Крем-мыло Dove",
+"Крем-мыло Dove упаковка"
+],
+"brand": "Крем",
+"prio": 2
+},
+{
+"id": "zn_r3967",
+"name": "today tomorrow always the moment for him",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"today tomorrow always the moment for him",
+"today tomorrow always the moment for him упаковка"
+],
+"brand": "today",
+"prio": 2
+},
+{
+"id": "zn_r462",
+"name": "tide and ariel 1.8",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"tide and ariel 1.8",
+"tide and ariel 1.8 упаковка"
+],
+"brand": "tide",
+"prio": 2
+},
+{
+"id": "zn_r5388",
+"name": "Colgate, detsky",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Colgate, detsky",
+"Colgate, detsky упаковка"
+],
+"brand": "Colgate",
+"prio": 2
+},
+{
+"id": "zn_r5390",
+"name": "Colgate, 360° ZUBNOY CHUTKA",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Colgate, 360° ZUBNOY CHUTKA",
+"Colgate, 360° ZUBNOY CHUTKA упаковка"
+],
+"brand": "Colgate",
+"prio": 2
+},
+{
+"id": "zn_r5437",
+"name": "nivea men",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"nivea men",
+"nivea men упаковка"
+],
+"brand": "nivea",
+"prio": 2
+},
+{
+"id": "zn_r575",
+"name": "Ariel Kapsula 10Tali",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Ariel Kapsula 10Tali",
+"Ariel Kapsula 10Tali упаковка"
+],
+"brand": "Ariel",
+"prio": 2
+},
+{
+"id": "zn_r599",
+"name": "Tala Lux Kandisaner",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Tala Lux Kandisaner",
+"Tala Lux Kandisaner упаковка"
+],
+"brand": "Tala",
+"prio": 2
+},
+{
+"id": "zn_r6119",
+"name": "Щётка обувная жёлтая ECONOM NEW BRUSHUZ 0376062",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Щётка обувная жёлтая ECONOM NEW BRUSHUZ 0376062",
+"Щётка обувная жёлтая ECONOM NEW BRUSHUZ 0376062 упаковка"
+],
+"brand": "Щётка",
+"prio": 2
+},
+{
+"id": "zn_r6233",
+"name": "Gillette, соқол олиш устараси учун тиғ 8 дона",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Gillette, соқол олиш устараси учун тиғ 8 дона",
+"Gillette, соқол олиш устараси учун тиғ 8 дона упаковка"
+],
+"brand": "Gillette",
+"prio": 2
+},
+{
+"id": "zn_r6854",
+"name": "Kotex ekonomiya 18",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Kotex ekonomiya 18",
+"Kotex ekonomiya 18 упаковка"
+],
+"brand": "Kotex",
+"prio": 2
+},
+{
+"id": "zn_r6855",
+"name": "Kotex, Аёллар учун Ultra soft super 5 16 дона пл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Kotex, Аёллар учун Ultra soft super 5 16 дона пл",
+"Kotex, Аёллар учун Ultra soft super 5 16 дона пл упаковка"
+],
+"brand": "Kotex",
+"prio": 2
+},
+{
+"id": "zn_r6858",
+"name": "Kotex, Аёллар учун Ultra net normal 4 20 дона пл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Kotex, Аёллар учун Ultra net normal 4 20 дона пл",
+"Kotex, Аёллар учун Ultra net normal 4 20 дона пл упаковка"
+],
+"brand": "Kotex",
+"prio": 2
+},
+{
+"id": "zn_r6864",
+"name": "Kotex, Аёллар учун Ultra net super 4 8 дона пл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Kotex, Аёллар учун Ultra net super 4 8 дона пл",
+"Kotex, Аёллар учун Ultra net super 4 8 дона пл упаковка"
+],
+"brand": "Kotex",
+"prio": 2
+},
+{
+"id": "zn_r6865",
+"name": "Kotex, Аёллар учун Ultra soft super 5 8 дона пл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Kotex, Аёллар учун Ultra soft super 5 8 дона пл",
+"Kotex, Аёллар учун Ultra soft super 5 8 дона пл упаковка"
+],
+"brand": "Kotex",
+"prio": 2
+},
+{
+"id": "zn_r6866",
+"name": "Kotex, Аёллар учун Ultra net normal 4 10 дона пл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Kotex, Аёллар учун Ultra net normal 4 10 дона пл",
+"Kotex, Аёллар учун Ultra net normal 4 10 дона пл упаковка"
+],
+"brand": "Kotex",
+"prio": 2
+},
+{
+"id": "zn_r6870",
+"name": "Huggies, қиз болалар учун Ultra comfort 5 conv 15дона пл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Huggies, қиз болалар учун Ultra comfort 5 conv 15дона пл",
+"Huggies, қиз болалар учун Ultra comfort 5 conv 15дона пл упаковка"
+],
+"brand": "Huggies",
+"prio": 2
+},
+{
+"id": "zn_r6875",
+"name": "Huggies, қиз болалар учун Ultra comfort 4 giga 80дона пл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Huggies, қиз болалар учун Ultra comfort 4 giga 80дона пл",
+"Huggies, қиз болалар учун Ultra comfort 4 giga 80дона пл упаковка"
+],
+"brand": "Huggies",
+"prio": 2
+},
+{
+"id": "zn_r6876",
+"name": "Huggies, ўғил болалар учун Ultra comfort 5 giga 64дона пл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Huggies, ўғил болалар учун Ultra comfort 5 giga 64дона пл",
+"Huggies, ўғил болалар учун Ultra comfort 5 giga 64дона пл упаковка"
+],
+"brand": "Huggies",
+"prio": 2
+},
+{
+"id": "zn_r6877",
+"name": "Huggies, ўғил болалар учун Ultra comfort 4 giga 80дона пл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Huggies, ўғил болалар учун Ultra comfort 4 giga 80дона пл",
+"Huggies, ўғил болалар учун Ultra comfort 4 giga 80дона пл упаковка"
+],
+"brand": "Huggies",
+"prio": 2
+},
+{
+"id": "zn_r6879",
+"name": "Huggies, қиз болалар учун Ultra comfort 3 giga 94дона пл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Huggies, қиз болалар учун Ultra comfort 3 giga 94дона пл",
+"Huggies, қиз болалар учун Ultra comfort 3 giga 94дона пл упаковка"
+],
+"brand": "Huggies",
+"prio": 2
+},
+{
+"id": "zn_r7611",
+"name": "Nivea Гель для душа \"ARCTIC ENERGY\" 3 В 1для тела и",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Nivea Гель для душа \"ARCTIC ENERGY\" 3 В 1для тела и",
+"Nivea Гель для душа \"ARCTIC ENERGY\" 3 В 1для тела и упаковка"
+],
+"brand": "Nivea",
+"prio": 2
+},
+{
+"id": "zn_r7623",
+"name": "Nivea shampoo colum 250ml4005900917",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Nivea shampoo colum 250ml4005900917",
+"Nivea shampoo colum 250ml4005900917 упаковка"
+],
+"brand": "Nivea",
+"prio": 2
+},
+{
+"id": "zn_r7662",
+"name": "old spice stick",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"old spice stick",
+"old spice stick упаковка"
+],
+"brand": "old",
+"prio": 2
+},
+{
+"id": "zn_r7681",
+"name": "dove женский dark marks антиперсперант",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"dove женский dark marks антиперсперант",
+"dove женский dark marks антиперсперант упаковка"
+],
+"brand": "dove",
+"prio": 2
+},
+{
+"id": "zn_r7695",
+"name": "rexona men женский invisable pure антиперсперант",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"rexona men женский invisable pure антиперсперант",
+"rexona men женский invisable pure антиперсперант упаковка"
+],
+"brand": "rexona",
+"prio": 2
+},
+{
+"id": "zn_r4387",
+"name": "Makfa Хлебцы Ржаные 60г",
+"cat": "NON",
+"queries": [
+"Makfa Хлебцы Ржаные 60г",
+"Makfa Хлебцы Ржаные 60г упаковка"
+],
+"brand": "Makfa",
+"prio": 2
+},
+{
+"id": "zn_r4389",
+"name": "Makfa Хлебцы Бородинские 60г",
+"cat": "NON",
+"queries": [
+"Makfa Хлебцы Бородинские 60г",
+"Makfa Хлебцы Бородинские 60г упаковка"
+],
+"brand": "Makfa",
+"prio": 2
+},
+{
+"id": "an_10154",
+"name": "Roshen chuppi loli po",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"ROSHEN CHUPPI LOLI PO",
+"ROSHEN CHUPPI LOLI PO упаковка"
+],
+"brand": "ROSHEN",
+"prio": 2
+},
+{
+"id": "an_15217",
+"name": "Milka katta",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"MILKA KATTA",
+"MILKA KATTA упаковка"
+],
+"brand": "MILKA",
+"prio": 2
+},
+{
+"id": "an_16126",
+"name": "Sladkiy domik",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Sladkiy domik",
+"Sladkiy domik упаковка"
+],
+"brand": "Sladkiy",
+"prio": 2
+},
+{
+"id": "an_16633",
+"name": "Ritter sport",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"RITTER SPORT",
+"RITTER SPORT упаковка"
+],
+"brand": "RITTER",
+"prio": 2
+},
+{
+"id": "an_16642",
+"name": "Milka domik",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"MILKA DOMIK",
+"MILKA DOMIK упаковка"
+],
+"brand": "MILKA",
+"prio": 2
+},
+{
+"id": "an_16645",
+"name": "Milka kinder",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Milka kinder",
+"Milka kinder упаковка"
+],
+"brand": "Milka",
+"prio": 2
+},
+{
+"id": "an_16646",
+"name": "Milka kinder kic",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Milka kinder kic",
+"Milka kinder kic упаковка"
+],
+"brand": "Milka",
+"prio": 2
+},
+{
+"id": "an_16650",
+"name": "Milka oreo O",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Milka oreo O",
+"Milka oreo O упаковка"
+],
+"brand": "Milka",
+"prio": 2
+},
+{
+"id": "an_16666",
+"name": "milka qopcha",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"milka qopcha",
+"milka qopcha упаковка"
+],
+"brand": "milka",
+"prio": 2
+},
+{
+"id": "an_16667",
+"name": "BOUNTY 5 tali",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"BOUNTY 5 tali",
+"BOUNTY 5 tali упаковка"
+],
+"brand": "BOUNTY",
+"prio": 2
+},
+{
+"id": "an_16934",
+"name": "Tornado kinder",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Tornado kinder",
+"Tornado kinder упаковка"
+],
+"brand": "Tornado",
+"prio": 2
+},
+{
+"id": "an_17015",
+"name": "Kinder kichik",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Kinder kichik",
+"Kinder kichik упаковка"
+],
+"brand": "Kinder",
+"prio": 2
+},
+{
+"id": "an_17459",
+"name": "Gizza oreo pech",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Gizza oreo pech",
+"Gizza oreo pech упаковка"
+],
+"brand": "Gizza",
+"prio": 2
+},
+{
+"id": "an_17689",
+"name": "ferrero rocher 4ta",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"ferrero rocher 4ta",
+"ferrero rocher 4ta упаковка"
+],
+"brand": "ferrero",
+"prio": 2
+},
+{
+"id": "an_18529",
+"name": "Dino egg kinder",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Dino egg kinder",
+"Dino egg kinder упаковка"
+],
+"brand": "Dino",
+"prio": 2
+},
+{
+"id": "an_18571",
+"name": "Киндер АРБУЗ",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Киндер АРБУЗ",
+"Киндер АРБУЗ упаковка"
+],
+"brand": "Киндер",
+"prio": 2
+},
+{
+"id": "an_18878",
+"name": "Киндер Apple",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Киндер Apple",
+"Киндер Apple упаковка"
+],
+"brand": "Киндер",
+"prio": 2
+},
+{
+"id": "an_19013",
+"name": "Kinder kra kra",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"KINDER KRA KRA",
+"KINDER KRA KRA упаковка"
+],
+"brand": "KINDER",
+"prio": 2
+},
+{
+"id": "an_19928",
+"name": "Яйце киндер зоопарк",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Яйце киндер зоопарк",
+"Яйце киндер зоопарк упаковка"
+],
+"brand": "Яйце",
+"prio": 2
+},
+{
+"id": "an_20258",
+"name": "\"Kinder\" magic surprise",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"\"Kinder\" magic surprise",
+"\"Kinder\" magic surprise упаковка"
+],
+"brand": "Kinder",
+"prio": 2
+},
+{
+"id": "an_20995",
+"name": "вега йевропа сникерс боунтй",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"вега йевропа сникерс боунтй",
+"вега йевропа сникерс боунтй упаковка"
+],
+"brand": "вега",
+"prio": 2
+},
+{
+"id": "an_22138",
+"name": "Kinder surpris kotta",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"KINDER SURPRIS KOTTA",
+"KINDER SURPRIS KOTTA упаковка"
+],
+"brand": "KINDER",
+"prio": 2
+},
+{
+"id": "an_22708",
+"name": "Vil Pop chupa chups",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Vil Pop chupa chups",
+"Vil Pop chupa chups упаковка"
+],
+"brand": "Vil",
+"prio": 2
+},
+{
+"id": "an_22723",
+"name": "Milka молочный шоколад",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Milka молочный шоколад",
+"Milka молочный шоколад упаковка"
+],
+"brand": "Milka",
+"prio": 2
+},
+{
+"id": "an_23018",
+"name": "chupa chups unicorn",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"chupa chups unicorn",
+"chupa chups unicorn упаковка"
+],
+"brand": "chupa",
+"prio": 2
+},
+{
+"id": "an_23355",
+"name": "Roshen konfet unter drem",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"ROSHEN KONFET UNTER DREM",
+"ROSHEN KONFET UNTER DREM упаковка"
+],
+"brand": "ROSHEN",
+"prio": 2
+},
+{
+"id": "an_23431",
+"name": "Pop chupa chups marshmellow",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"POP CHUPA CHUPS MARSHMELLOW",
+"POP CHUPA CHUPS MARSHMELLOW упаковка"
+],
+"brand": "POP",
+"prio": 2
+},
+{
+"id": "an_23547",
+"name": "Roshen Ferrero Konus",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Roshen Ferrero Konus",
+"Roshen Ferrero Konus упаковка"
+],
+"brand": "Roshen",
+"prio": 2
+},
+{
+"id": "bs_10079",
+"name": "Lay's 20g4690388050825",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"LEYS 20G4690388050825",
+"Lay's 20g4690388050825"
+],
+"brand": "LEYS",
+"prio": 2
+},
+{
+"id": "bs_10080",
+"name": "Lay's max",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"LEYS MAX",
+"Lay's max"
+],
+"brand": "LEYS",
+"prio": 2
+},
+{
+"id": "bs_10331",
+"name": "Alpen Gold Max Fun",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Alpen Gold Max Fun",
+"Alpen Gold Max Fun упаковка"
+],
+"brand": "Alpen",
+"prio": 2
+},
+{
+"id": "bs_10339",
+"name": "KitKat plitka",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"kitkat plitka",
+"kitkat plitka упаковка"
+],
+"brand": "kitkat",
+"prio": 2
+},
+{
+"id": "bs_10353",
+"name": "Nestle plitka",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Nestle plitka",
+"Nestle plitka упаковка"
+],
+"brand": "Nestle",
+"prio": 2
+},
+{
+"id": "bs_10391",
+"name": "Milka Plitka",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Milka Plitka",
+"Milka Plitka упаковка"
+],
+"brand": "Milka",
+"prio": 2
+},
+{
+"id": "bs_10769",
+"name": "Candy gold Chupa Chups",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Candy gold chupachups",
+"Candy gold Chupa Chups"
+],
+"brand": "Candy",
+"prio": 2
+},
+{
+"id": "bs_10787",
+"name": "Chupa Chups той бокс",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"чупа чупс той бокс",
+"Chupa Chups той бокс"
+],
+"brand": "чупа",
+"prio": 2
+},
+{
+"id": "bs_10934",
+"name": "Milka podarichni",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"milka podarichni",
+"milka podarichni упаковка"
+],
+"brand": "milka",
+"prio": 2
+},
+{
+"id": "bs_12308",
+"name": "Roshen Slivki vafli",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Roshen Slivki vafli",
+"Roshen Slivki vafli упаковка"
+],
+"brand": "Roshen",
+"prio": 2
+},
+{
+"id": "bs_12361",
+"name": "Roshen Kaplya/kofe",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Roshen Kaplya/kofe",
+"Roshen Kaplya/kofe упаковка"
+],
+"brand": "Roshen",
+"prio": 2
+},
+{
+"id": "bs_12363",
+"name": "Roshen Kapri",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Roshen Kapri",
+"Roshen Kapri упаковка"
+],
+"brand": "Roshen",
+"prio": 2
+},
+{
+"id": "bs_12368",
+"name": "Roshen Xulva",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Roshen Xulva",
+"Roshen Xulva упаковка"
+],
+"brand": "Roshen",
+"prio": 2
+},
+{
+"id": "bs_12371",
+"name": "Roshen MinkiBini",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Roshen MinkiBini",
+"Roshen MinkiBini упаковка"
+],
+"brand": "Roshen",
+"prio": 2
+},
+{
+"id": "bs_12377",
+"name": "Roshen krazy beeAri",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Roshen krazy beeAri",
+"Roshen krazy beeAri упаковка"
+],
+"brand": "Roshen",
+"prio": 2
+},
+{
+"id": "bs_13897",
+"name": "KitKat Chokolat",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Kit Kat Chokolat",
+"KitKat Chokolat"
+],
+"brand": "Kit",
+"prio": 2
+},
+{
+"id": "bs_13934",
+"name": "Atlas Oreo",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"ATLAS OREO",
+"ATLAS OREO упаковка"
+],
+"brand": "ATLAS",
+"prio": 2
+},
+{
+"id": "bs_20193",
+"name": "Kinder arzon",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Kinder arzon",
+"Kinder arzon упаковка"
+],
+"brand": "Kinder",
+"prio": 2
+},
+{
+"id": "bs_20476",
+"name": "Jasmin Raffaello",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Jasmin rafaello",
+"Jasmin Raffaello"
+],
+"brand": "Jasmin",
+"prio": 2
+},
+{
+"id": "bs_20628",
+"name": "Milka маххх",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Милка маххх",
+"Milka маххх"
+],
+"brand": "Милка",
+"prio": 2
+},
+{
+"id": "bs_20629",
+"name": "Milka ехтра",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Милка ехтра",
+"Milka ехтра"
+],
+"brand": "Милка",
+"prio": 2
+},
+{
+"id": "bs_20789",
+"name": "Boss baby Kinder игрушки",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Boss baby киндер игрушки",
+"Boss baby Kinder игрушки"
+],
+"brand": "Boss",
+"prio": 2
+},
+{
+"id": "bs_20860",
+"name": "Zi Zi Kinder сюрприз",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Zi Zi киндер сюрприз",
+"Zi Zi Kinder сюрприз"
+],
+"brand": "киндер",
+"prio": 2
+},
+{
+"id": "bs_21546",
+"name": "Sensations cookies Milka",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Sensations cookies milka",
+"Sensations cookies milka упаковка"
+],
+"brand": "Sensations",
+"prio": 2
+},
+{
+"id": "zl_13281",
+"name": "Chupa novvot",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Chupa novvot",
+"Chupa novvot упаковка"
+],
+"brand": "Chupa",
+"prio": 2
+},
+{
+"id": "zl_20405",
+"name": "Kinder chups korona",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Kinder chups korona",
+"Kinder chups korona упаковка"
+],
+"brand": "Kinder",
+"prio": 2
+},
+{
+"id": "zl_20923",
+"name": "Roshen Chups",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Roshen Chups",
+"Roshen Chups упаковка"
+],
+"brand": "Roshen",
+"prio": 2
+},
+{
+"id": "zl_21378",
+"name": "Benazir snickers",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Benazir snickers",
+"Benazir snickers упаковка"
+],
+"brand": "Benazir",
+"prio": 2
+},
+{
+"id": "zl_21380",
+"name": "Benazir chokko snickers",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Benazir chokko snickers",
+"Benazir chokko snickers упаковка"
+],
+"brand": "Benazir",
+"prio": 2
+},
+{
+"id": "zl_21559",
+"name": "Chupa chups aziz",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Chupa chups aziz",
+"Chupa chups aziz упаковка"
+],
+"brand": "Chupa",
+"prio": 2
+},
+{
+"id": "zl_21651",
+"name": "Panda Kinder",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Panda Kinder",
+"Panda Kinder упаковка"
+],
+"brand": "Panda",
+"prio": 2
+},
+{
+"id": "zl_22232",
+"name": "Kiki Kinder",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Kiki Kinder",
+"Kiki Kinder упаковка"
+],
+"brand": "Kiki",
+"prio": 2
+},
+{
+"id": "zl_22343",
+"name": "M&M's uzum gulos",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"M&M's uzum gulos",
+"M&M's uzum gulos упаковка"
+],
+"brand": "M's",
+"prio": 2
+},
+{
+"id": "zn_r1348",
+"name": "Twix RAMAZON",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Twix RAMAZON",
+"Twix RAMAZON упаковка"
+],
+"brand": "Twix",
+"prio": 2
+},
+{
+"id": "zn_r1366",
+"name": "Roshen Picnik",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Roshen Picnik",
+"Roshen Picnik упаковка"
+],
+"brand": "Roshen",
+"prio": 2
+},
+{
+"id": "zn_r212",
+"name": "ORBIT IDISH QIMAT",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"ORBIT IDISH QIMAT",
+"ORBIT IDISH QIMAT упаковка"
+],
+"brand": "ORBIT",
+"prio": 2
+},
+{
+"id": "zn_r2153",
+"name": "Bounty qopcha",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Bounty qopcha",
+"Bounty qopcha упаковка"
+],
+"brand": "Bounty",
+"prio": 2
+},
+{
+"id": "zn_r2168",
+"name": "Milka mini padarka",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Milka mini padarka",
+"Milka mini padarka упаковка"
+],
+"brand": "Milka",
+"prio": 2
+},
+{
+"id": "zn_r2169",
+"name": "Milka myaxki",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Milka myaxki",
+"Milka myaxki упаковка"
+],
+"brand": "Milka",
+"prio": 2
+},
+{
+"id": "zn_r2172",
+"name": "TOBLERONE padarka",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"TOBLERONE padarka",
+"TOBLERONE padarka упаковка"
+],
+"brand": "TOBLERONE",
+"prio": 2
+},
+{
+"id": "zn_r2197",
+"name": "Milka qorbobo kicik",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Milka qorbobo kicik",
+"Milka qorbobo kicik упаковка"
+],
+"brand": "Milka",
+"prio": 2
+},
+{
+"id": "zn_r2198",
+"name": "Milka qorbobo katta",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Milka qorbobo katta",
+"Milka qorbobo katta упаковка"
+],
+"brand": "Milka",
+"prio": 2
+},
+{
+"id": "zn_r2209",
+"name": "Orbit idishli",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Orbit idishli",
+"Orbit idishli упаковка"
+],
+"brand": "Orbit",
+"prio": 2
+},
+{
+"id": "zn_r2279",
+"name": "Nestle shokolad",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Nestle shokolad",
+"Nestle shokolad упаковка"
+],
+"brand": "Nestle",
+"prio": 2
+},
+{
+"id": "zn_r3057",
+"name": "MENTOS LYCHEE",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"MENTOS LYCHEE",
+"MENTOS LYCHEE упаковка"
+],
+"brand": "MENTOS",
+"prio": 2
+},
+{
+"id": "zn_r3083",
+"name": "OREO PAY",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"OREO PAY",
+"OREO PAY упаковка"
+],
+"brand": "OREO",
+"prio": 2
+},
+{
+"id": "zn_r3293",
+"name": "mentos mini",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"mentos mini",
+"mentos mini упаковка"
+],
+"brand": "mentos",
+"prio": 2
+},
+{
+"id": "zn_r3888",
+"name": "ATLAS PLOMBIR ESKIMO OREO",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"ATLAS PLOMBIR ESKIMO OREO",
+"ATLAS PLOMBIR ESKIMO OREO упаковка"
+],
+"brand": "ATLAS",
+"prio": 2
+},
+{
+"id": "zn_r4695",
+"name": "oreo totli",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"oreo totli",
+"oreo totli упаковка"
+],
+"brand": "oreo",
+"prio": 2
+},
+{
+"id": "zn_r4736",
+"name": "ferrero donali",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"ferrero donali",
+"ferrero donali упаковка"
+],
+"brand": "ferrero",
+"prio": 2
+},
+{
+"id": "zn_r5187",
+"name": "ICE GOLD PANCAKE PLOMBIR OREO",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"ICE GOLD PANCAKE PLOMBIR OREO",
+"ICE GOLD PANCAKE PLOMBIR OREO упаковка"
+],
+"brand": "ICE",
+"prio": 2
+},
+{
+"id": "zn_r682",
+"name": "mentos tiktak",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"mentos tiktak",
+"mentos tiktak упаковка"
+],
+"brand": "mentos",
+"prio": 2
+},
+{
+"id": "zn_r725",
+"name": "Kinder Tris",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Kinder Tris",
+"Kinder Tris упаковка"
+],
+"brand": "Kinder",
+"prio": 2
+},
+{
+"id": "zn_r7272",
+"name": "Nestle шагайкa NOK BANAN",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Nestle шагайкa NOK BANAN",
+"Nestle шагайкa NOK BANAN упаковка"
+],
+"brand": "Nestle",
+"prio": 2
+},
+{
+"id": "zn_r7757",
+"name": "ORBIT DONALI",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"ORBIT DONALI",
+"ORBIT DONALI упаковка"
+],
+"brand": "ORBIT",
+"prio": 2
+},
+{
+"id": "zn_r8023",
+"name": "kinder plitka 4tali",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"kinder plitka 4tali",
+"kinder plitka 4tali упаковка"
+],
+"brand": "kinder",
+"prio": 2
+},
+{
+"id": "zn_r2613",
+"name": "Pure Milky, кефир ёғлилиги 1,0% 3,2%, пластик бутилка 0,92 кг",
+"cat": "SUT_TUXUM",
+"queries": [
+"Pure Milky, кефир ёғлилиги 1,0% 3,2%, пластик бутилка 0,92 кг",
+"Pure Milky, кефир ёғлилиги 1,0% 3,2%, пластик бутилка 0,92 кг упаковка"
+],
+"brand": "Pure",
+"prio": 2
+},
+{
+"id": "zn_r2614",
+"name": "Pure Milky, кефир ёғлилиги 1,0% 1%, пластик бутилка 0,92 кг",
+"cat": "SUT_TUXUM",
+"queries": [
+"Pure Milky, кефир ёғлилиги 1,0% 1%, пластик бутилка 0,92 кг",
+"Pure Milky, кефир ёғлилиги 1,0% 1%, пластик бутилка 0,92 кг упаковка"
+],
+"brand": "Pure",
+"prio": 2
+},
+{
+"id": "zn_r2615",
+"name": "Pure Milky, кефир ёғлилиги 1,0% 3,2%, пластик бутилка 0,48 кг",
+"cat": "SUT_TUXUM",
+"queries": [
+"Pure Milky, кефир ёғлилиги 1,0% 3,2%, пластик бутилка 0,48 кг",
+"Pure Milky, кефир ёғлилиги 1,0% 3,2%, пластик бутилка 0,48 кг упаковка"
+],
+"brand": "Pure",
+"prio": 2
+},
+{
+"id": "zn_r2616",
+"name": "Pure Milky, кефир ёғлилиги 1,0% 2,5%, пластик бутилка 0,48 кг",
+"cat": "SUT_TUXUM",
+"queries": [
+"Pure Milky, кефир ёғлилиги 1,0% 2,5%, пластик бутилка 0,48 кг",
+"Pure Milky, кефир ёғлилиги 1,0% 2,5%, пластик бутилка 0,48 кг упаковка"
+],
+"brand": "Pure",
+"prio": 2
+},
+{
+"id": "zn_r2618",
+"name": "Pure Milky, кефир ёғлилиги 1,0% 1%, пластик бутилка 0,48 кг",
+"cat": "SUT_TUXUM",
+"queries": [
+"Pure Milky, кефир ёғлилиги 1,0% 1%, пластик бутилка 0,48 кг",
+"Pure Milky, кефир ёғлилиги 1,0% 1%, пластик бутилка 0,48 кг упаковка"
+],
+"brand": "Pure",
+"prio": 2
+},
+{
+"id": "an_15257",
+"name": "LUX NUT bodom",
+"cat": "YORMA_DON",
+"queries": [
+"LUX NUT bodom",
+"LUX NUT bodom упаковка"
+],
+"brand": "LUX",
+"prio": 2
+},
+{
+"id": "an_15258",
+"name": "LUX NUT ananas",
+"cat": "YORMA_DON",
+"queries": [
+"LUX NUT ananas",
+"LUX NUT ananas упаковка"
+],
+"brand": "LUX",
+"prio": 2
+},
+{
+"id": "an_20381",
+"name": "Maggi, 10 дона",
+"cat": "YORMA_DON",
+"queries": [
+"Maggi, 10 дона",
+"Maggi, 10 дона упаковка"
+],
+"brand": "Maggi",
+"prio": 2
+},
+{
+"id": "zl_20612",
+"name": "Nan troynoy komcort",
+"cat": "YORMA_DON",
+"queries": [
+"Nan troynoy komcort",
+"Nan troynoy komcort упаковка"
+],
+"brand": "Nan",
+"prio": 2
+},
+{
+"id": "zn_r3985",
+"name": "Storm kubanochka cola & orange",
+"cat": "YORMA_DON",
+"queries": [
+"Storm kubanochka cola & orange",
+"Storm kubanochka cola & orange упаковка"
+],
+"brand": "Storm",
+"prio": 2
+},
+{
+"id": "zn_r7321",
+"name": "АГУША 4с месяцев груша фруктовое пюре",
+"cat": "YORMA_DON",
+"queries": [
+"АГУША 4с месяцев груша фруктовое пюре",
+"АГУША 4с месяцев груша фруктовое пюре упаковка"
+],
+"brand": "АГУША",
+"prio": 2
+},
+{
+"id": "zn_r922",
+"name": "Зираворлар (барча турлари) Maggi 20 дона",
+"cat": "YORMA_DON",
+"queries": [
+"Зираворлар (барча турлари) Maggi 20 дона",
+"Зираворлар (барча турлари) Maggi 20 дона упаковка"
+],
+"brand": "Зираворлар",
+"prio": 2
+},
+{
+"id": "an_12461",
+"name": "ARIEL/KAREISKI\\persil/lam/kalgon/bimax/kapsula",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"ARIEL/KAREISKI\\persil/lam/kalgon/bimax/kapsula",
+"ARIEL/KAREISKI\\persil/lam/kalgon/bimax/kapsula упаковка"
+],
+"brand": "ARIEL",
+"prio": 1
+},
+{
+"id": "an_16069",
+"name": "Persil",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"PERSIL",
+"PERSIL упаковка"
+],
+"brand": "PERSIL",
+"prio": 1
+},
+{
+"id": "an_16245",
+"name": "palmolive",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"palmolive",
+"palmolive упаковка"
+],
+"brand": "palmolive",
+"prio": 1
+},
+{
+"id": "an_16739",
+"name": "domestos",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"domestos",
+"domestos упаковка"
+],
+"brand": "domestos",
+"prio": 1
+},
+{
+"id": "an_18838",
+"name": "New Bek Best Cleaner олма ифорли, пэт флакон 1 кг",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"New Bek Best Cleaner олма ифорли, пэт флакон 1 кг",
+"New Bek Best Cleaner олма ифорли, пэт флакон 1 кг упаковка"
+],
+"brand": "New",
+"prio": 1
+},
+{
+"id": "an_19124",
+"name": "Подгузники-трусики Huggies для девочкам 5 (12-17 кг) 48шт",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Подгузники-трусики Huggies для девочкам 5 (12-17 кг) 48шт",
+"Подгузники-трусики Huggies для девочкам 5 (12-17 кг) 48шт упаковка"
+],
+"brand": "Подгузники",
+"prio": 1
+},
+{
+"id": "an_21707",
+"name": "Persil, vernel дан тозалик эксперти, пакет 3 кг",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Persil, vernel дан тозалик эксперти, пакет 3 кг",
+"Persil, vernel дан тозалик эксперти, пакет 3 кг упаковка"
+],
+"brand": "Persil",
+"prio": 1
+},
+{
+"id": "an_21783",
+"name": "kotex",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"kotex",
+"kotex упаковка"
+],
+"brand": "kotex",
+"prio": 1
+},
+{
+"id": "an_23026",
+"name": "Ariel 2.5 kg",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Ariel 2.5 kg",
+"Ariel 2.5 kg упаковка"
+],
+"brand": "Ariel",
+"prio": 1
+},
+{
+"id": "bs_13557",
+"name": "Colgate",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Colgate",
+"Colgate упаковка"
+],
+"brand": "Colgate",
+"prio": 1
+},
+{
+"id": "bs_13814",
+"name": "Fairy",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Фейри",
+"Fairy"
+],
+"brand": "Фейри",
+"prio": 1
+},
+{
+"id": "bs_21464",
+"name": "Garnier",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Garnier",
+"Garnier упаковка"
+],
+"brand": "Garnier",
+"prio": 1
+},
+{
+"id": "zl_21174",
+"name": "Гель для стирки Persil Dubai 2,7 kg",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Гель для стирки Persil Dubai 2,7 kg",
+"Гель для стирки Persil Dubai 2,7 kg упаковка"
+],
+"brand": "Гель",
+"prio": 1
+},
+{
+"id": "zn_r5433",
+"name": "NIVEA",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"NIVEA",
+"NIVEA упаковка"
+],
+"brand": "NIVEA",
+"prio": 1
+},
+{
+"id": "an_18555",
+"name": "Sladok New 0.5 kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Sladok New 0.5 kg",
+"Sladok New 0.5 kg упаковка"
+],
+"brand": "Sladok",
+"prio": 1
+},
+{
+"id": "an_22724",
+"name": "Milka",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Milka",
+"Milka упаковка"
+],
+"brand": "Milka",
+"prio": 1
+},
+{
+"id": "bs_10165",
+"name": "Orbit",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Orbit",
+"Orbit упаковка"
+],
+"brand": "Orbit",
+"prio": 1
+},
+{
+"id": "bs_10933",
+"name": "Milka",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"milka",
+"milka упаковка"
+],
+"brand": "milka",
+"prio": 1
+},
+{
+"id": "bs_10945",
+"name": "Bounty",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"bounty",
+"bounty упаковка"
+],
+"brand": "bounty",
+"prio": 1
+},
+{
+"id": "zn_r152",
+"name": "NESTLE",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"NESTLE",
+"NESTLE упаковка"
+],
+"brand": "NESTLE",
+"prio": 1
+},
+{
+"id": "zn_r3058",
+"name": "MENTOS",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"MENTOS",
+"MENTOS упаковка"
+],
+"brand": "MENTOS",
+"prio": 1
+},
+{
+"id": "bs_21139",
+"name": "Maggi",
+"cat": "YORMA_DON",
+"queries": [
+"Maggi",
+"Maggi упаковка"
+],
+"brand": "Maggi",
+"prio": 1
+},
+{
+"id": "zl_22110",
+"name": "Makfa Oliy Nav 5 kg",
+"cat": "YORMA_DON",
+"queries": [
+"Makfa Oliy Nav 5 kg",
+"Makfa Oliy Nav 5 kg упаковка"
+],
+"brand": "Makfa",
+"prio": 1
+},
+{
+"id": "an_18922",
+"name": "Nestle пюре яблоко череника 1-е 90gr",
+"cat": "MEVA_SABZAVOT",
+"queries": [
+"Nestle пюре яблоко череника 1-е 90gr",
+"Nestle пюре яблоко череника 1-е 90gr упаковка"
+],
+"brand": "Nestle",
+"prio": 0
+},
+{
+"id": "an_14933",
+"name": "ARIEL kg",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"ARIEL kg",
+"ARIEL kg упаковка"
+],
+"brand": "ARIEL",
+"prio": -1
+},
+{
+"id": "an_10122",
+"name": "Roshen sitrus kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"ROSHEN SITRUS KG",
+"ROSHEN SITRUS KG упаковка"
+],
+"brand": "ROSHEN",
+"prio": -1
+},
+{
+"id": "an_10136",
+"name": "Roshen dushes kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"ROSHEN DUSHES KG",
+"ROSHEN DUSHES KG упаковка"
+],
+"brand": "ROSHEN",
+"prio": -1
+},
+{
+"id": "an_10140",
+"name": "Roshen yogurt kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"ROSHEN YOGURT KG",
+"ROSHEN YOGURT KG упаковка"
+],
+"brand": "ROSHEN",
+"prio": -1
+},
+{
+"id": "an_13828",
+"name": "Alpen gold pankicha kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"ALPEN GOLD PANKICHA KG",
+"ALPEN GOLD PANKICHA KG упаковка"
+],
+"brand": "ALPEN",
+"prio": -1
+},
+{
+"id": "an_15900",
+"name": "Roshen jus mix kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Roshen jus mix kg",
+"Roshen jus mix kg упаковка"
+],
+"brand": "Roshen",
+"prio": -1
+},
+{
+"id": "an_16270",
+"name": "Sfad kinder pechonni kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Sfad kinder pechonni kg",
+"Sfad kinder pechonni kg упаковка"
+],
+"brand": "Sfad",
+"prio": -1
+},
+{
+"id": "bs_12203",
+"name": "Oreo kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Oreo kg",
+"Oreo kg упаковка"
+],
+"brand": "Oreo",
+"prio": -1
+},
+{
+"id": "bs_12425",
+"name": "Snickers Twix Bounty kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Snikers twix bounty kg",
+"Snickers Twix Bounty kg"
+],
+"brand": "Snikers",
+"prio": -1
+},
+{
+"id": "zl_17442",
+"name": "Isko Oreo kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Isko Oreo kg",
+"Isko Oreo kg упаковка"
+],
+"brand": "Isko",
+"prio": -1
+},
+{
+"id": "zn_r5573",
+"name": "Kinder kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Kinder kg",
+"Kinder kg упаковка"
+],
+"brand": "Kinder",
+"prio": -1
+},
+{
+"id": "zn_r7742",
+"name": "MARS kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"MARS kg",
+"MARS kg упаковка"
+],
+"brand": "MARS",
+"prio": -1
+}
+]
