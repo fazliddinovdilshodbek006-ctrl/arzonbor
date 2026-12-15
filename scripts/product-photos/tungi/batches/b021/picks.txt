@@ -7,8 +7,8 @@ an_17470 1
 an_17706 4
 an_17713 4
 an_18176 3
-an_18291 0
-an_18503 5
+# removed: an_18291 (size marks on photo)
+# removed: an_18503 (cut broke the can)
 an_18559 1 cut
 an_18902 1
 an_19858 1 cut
