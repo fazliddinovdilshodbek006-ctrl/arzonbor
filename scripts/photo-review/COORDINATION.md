@@ -161,3 +161,9 @@ Ko'rilmagan rasmsiz Anora: 3414 ta (an_work/reviewed.json da yo'q, kartasi yo'q)
 - Sahifadan olib tashlandi (chata, chata2, chata3, chata5, chatb, fixa2): botda rasmi bor (369), birlashib rasmli kartochkaga qo'shilgan (108), "Bir xil mahsulot" nusxalari va bitta rasm ikki mahsulotga tushganlari (66). "Qayta ishlash" kartalariga tegilmadi. Ro'yxat: pruned/2026-12-11_chatB.json. state/ nusxalar yangilandi (live bilan bir xil).
 - chata4.js va chata6.js ga tegmadim (Chat A fayllari, nusxasi menda yo'q) — Chat A o'zi shu qoidada tozalasin.
 - Tasdiqlangan 1575 rasm PR #71 da (feat/photos-2026-12-11). Merge bo'lgach ular ham "botda bor" bo'ladi.
+
+## 2026-12-15 19:20 — Qayta ishlash tuzatildi, PR #78
+- 25 ta "Qayta ishlash" kartasi tuzatildi (chatc.js oxiridagi skript rasmni almashtiradi + RV_FIXED); db da s:'wait' qilindi.
+- Tuzatilmay qolganlar (redo'da): an_14875, an_11285, an_16839, bs_12338, bs_13968, bs_20015, bs_20249, zl_10578, zl_10592, zl_10593, zl_18626, zl_21488, zl_22961, zn_r1826.
+- PR #78 merge qilindi: 944 rasm (asosan chatc.js). chata4.js va chata6.js nusxasi menda yo'q edi (9,9 va 6,5 MB, o'qib bo'lmadi) — ulardagi tasdiqlanganlar bu PR'ga kirmagan bo'lishi mumkin.
+- Vercel: 2026-12-15 da build limiti tugagan ("Deployment rate limited — retry in 24 hours"); main deploy limit tiklangach ketadi.
