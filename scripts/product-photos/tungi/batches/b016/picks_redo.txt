@@ -1,0 +1,3 @@
+an_20784 1 cut
+bs_10692 0 keep
+zl_14028 5 keep

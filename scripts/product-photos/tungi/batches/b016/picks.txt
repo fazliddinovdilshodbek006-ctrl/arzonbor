@@ -13,7 +13,7 @@ bs_11333 2
 bs_11374 0
 bs_11403 1 cut
 bs_11538 0 cut
-bs_11647 2
+# removed: bs_11647 (cut erased the pack)
 bs_11649 3
 bs_12099 2
 bs_13587 0
@@ -31,7 +31,7 @@ zl_14028 5
 zl_15881 5
 zl_15882 0
 zl_15886 1
-zl_20163 1
+# removed: zl_20163 (cut tore the pack edge)
 zl_20465 0
 zl_20476 0
 zl_20478 5
