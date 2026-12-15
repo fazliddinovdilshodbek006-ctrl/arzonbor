@@ -1,0 +1,12 @@
+zn_r7498 1 cut
+an_20665 0 keep
+zn_r7110 3 keep
+zn_r7107 3 keep
+zn_r761 2
+an_19388 0
+an_20384 0
+an_20796 0
+an_23870 2
+bs_12078 3
+bs_12103 0
+zl_21092 0 cut
