@@ -1,0 +1,14 @@
+bs_11221 1
+zn_r1351 3 keep
+zn_r2096 1 keep
+zn_r4009 2 keep
+zn_r50 1 keep
+zn_r568 2 keep
+an_12442 0 keep
+an_22921 1 cut
+an_22990 0 cut
+an_23751 1 cut
+bs_21836 2 keep
+zl_22113 0 keep
+zn_r1527 1 keep
+zn_r2684 5 keep
