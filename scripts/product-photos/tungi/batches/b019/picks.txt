@@ -2,7 +2,7 @@ bs_20874 0
 bs_21189 1
 zl_11298 0
 zn_r1111 5
-zn_r1634 1
+# removed: zn_r1634 (cut broke the image)
 zn_r3046 3
 zn_r3055 4
 zn_r4012 2
