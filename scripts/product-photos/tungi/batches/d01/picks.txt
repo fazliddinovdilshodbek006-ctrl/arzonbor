@@ -1,0 +1,17 @@
+an_11770 0 keep
+an_13847 0 keep
+an_14435 1 keep
+an_17900 5 keep
+an_18434 3 keep
+an_18966 1 keep
+an_19216 2 keep
+an_19377 0 keep
+an_19683 0 keep
+an_20732 1 keep
+an_20835 5 keep
+an_20935 5 keep
+an_21356 0 keep
+an_21567 0 keep
+an_21989 1 keep
+an_23399 0 keep
+an_24231 5 keep
