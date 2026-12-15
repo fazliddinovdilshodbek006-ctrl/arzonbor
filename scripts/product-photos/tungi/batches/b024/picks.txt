@@ -19,7 +19,7 @@ zn_r3274 1 cut
 zn_r3463 0
 zn_r3555 1
 zn_r3564 5
-zn_r3578 4
+# removed: zn_r3578 (cut erased the white tube) zn_r3578 4
 zn_r3760 1
 zn_r3764 4
 zn_r3772 4
