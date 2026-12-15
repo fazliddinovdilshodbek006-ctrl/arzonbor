@@ -13,6 +13,6 @@ zn_r3174 0
 zn_r2567 0
 zn_r2674 1
 zn_r5107 1 cut
-zn_r5122 0
+# removed: zn_r5122 (grey round backdrop) zn_r5122 0
 zn_r5420 0
 zn_r563 1
