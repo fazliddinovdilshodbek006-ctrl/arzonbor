@@ -1,4 +1,4 @@
-bs_12874 1 cut
+# removed: bs_12874 (cut erased the pack) bs_12874 1 cut
 bs_13192 5
 bs_20379 0 cut
 bs_20785 0
