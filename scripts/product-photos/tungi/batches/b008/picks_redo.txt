@@ -1,0 +1,4 @@
+# b008 redo: gray background left on two, one cut badly
+an_20016 0 cut
+an_22734 4 cut
+an_20617 0 keep
