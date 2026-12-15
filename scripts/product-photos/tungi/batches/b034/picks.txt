@@ -1,0 +1,11 @@
+an_18440 1
+an_19387 0
+an_20069 1 keep
+an_20610 0 keep
+an_20772 0
+an_20912 1
+an_21700 1
+zn_r4293 4 keep
+zn_r7378 3 keep
+zn_r8098 3 keep
+zn_r8173 2 keep
