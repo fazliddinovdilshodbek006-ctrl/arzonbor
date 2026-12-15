@@ -2,7 +2,7 @@ an_20818 0
 an_20927 0
 an_21009 3
 an_21175 0
-an_21219 1
+# removed: an_21219 (banner or skipped kind)
 an_21698 0
 an_21774 5
 an_21815 0
@@ -10,12 +10,12 @@ an_21894 4
 an_22179 0
 an_22360 1
 an_22665 0
-an_22868 2
+# removed: an_22868 (banner or skipped kind)
 an_22980 2
 an_22981 0
 an_23013 0
 an_23072 1
-an_23390 0
+# removed: an_23390 (banner or skipped kind)
 an_23472 2
 an_23501 2
 an_23730 0
@@ -24,7 +24,7 @@ bs_10415 0 keep
 bs_10489 4
 bs_11200 1
 bs_11944 2
-bs_11955 0
+# removed: bs_11955 (banner or skipped kind)
 bs_13978 0
 bs_20333 2
 bs_20361 1
