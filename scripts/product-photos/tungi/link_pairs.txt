@@ -2,3 +2,4 @@
 # rasmli_id  ulanadigan_id  izoh
 bs_10895 zl_21734 Chortoq SUV 0.5
 bs_13151 zl_22761 Sadaf Sut Ayron 1 L plastik idish (zl_21885 "plastik chelak 1 L" ham shu bo'lishi mumkin, tekshiring)
+bs_13701 zl_11622 Chistin soda effekt 400 g (zl tomonda ta'm/turi yozilmagan, limonli bo'lsa ulang)
