@@ -1,0 +1,5 @@
+zn_r1945 3 keep
+zn_r5531 0 cut
+zn_r5809 2 cut
+zn_r5812 0 cut
+zn_r7313 1 cut
