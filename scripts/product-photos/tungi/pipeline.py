@@ -69,7 +69,7 @@ def yandex(q, n=12):
     if STATS['yandex_captcha'] >= 3 and STATS['yandex'] == 0:
         return []
     try:
-        h = fetch('https://yandex.ru/images/search?text=' + urllib.parse.quote(q), timeout=10)
+        h = fetch('https://yandex.ru/images/search?family=yes&text=' + urllib.parse.quote(q), timeout=10)
     except Exception:
         STATS['errors'] += 1
         return []
@@ -96,7 +96,7 @@ def yandex(q, n=12):
 
 def bing(q, n=12):
     url = ('https://www.bing.com/images/async?q=' + urllib.parse.quote(q) +
-           '&first=0&count=35&mmasync=1&setlang=ru')
+           '&first=0&count=35&mmasync=1&setlang=ru&adlt=strict')
     try:
         h = fetch(url, timeout=12)
     except Exception:
