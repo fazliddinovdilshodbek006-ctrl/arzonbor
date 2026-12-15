@@ -1,0 +1,7 @@
+zn_r3856 0 cut
+zn_r4033 0 cut
+zn_r4142 0 cut
+zn_r4287 0 cut
+zn_r4291 2 cut
+zn_r5306 1 cut
+zn_r5843 2 cut

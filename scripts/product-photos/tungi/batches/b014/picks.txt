@@ -20,7 +20,7 @@ zn_r4144 4
 zn_r4145 1
 zn_r4147 5
 zn_r4149 0
-zn_r4186 4
+# removed: zn_r4186 (logo only, no pack)
 zn_r4276 0
 zn_r4287 0
 zn_r4291 2
@@ -32,7 +32,7 @@ zn_r4476 1
 zn_r4478 1
 zn_r4585 0
 zn_r4619 0
-zn_r4620 1
+# removed: zn_r4620 (flat label, front+back)
 zn_r483 5
 zn_r4840 0
 zn_r4841 2
