@@ -61,7 +61,8 @@ model Store {
   priceSource        PriceSourceKind @default(MANUAL)
   posIp              String?
   // Which columns of this store's product file hold the name, code, price,
-  // stock and unit (JSON, set once on the admin "Fayl yuklash" page).
+  // stock and unit, and what they looked like (JSON, set on the admin "Fayl
+  // yuklash" page; see packages/shared/src/priceFile.ts SavedMapping).
   importColumns      String?
   prices             Price[]
   createdAt          DateTime        @default(now())
@@ -194,8 +195,58 @@ model Price {
   // The store's own product code, so later price/stock imports can match rows.
   externalCode String?
   updatedAt DateTime @updatedAt
+  // "Arzonladi" badge: the 30-day lowest price this one dropped from, and when
+  // (see packages/shared/src/priceDrop.ts). Null when there is no running drop.
+  dropFrom  Int?
+  droppedAt DateTime?
 
   @@unique([productId, storeId])
+}
+
+/// Every price a store had for a product, one row per change (import or admin
+/// edit), so price drops can be judged against the last 30 days.
+model PriceHistory {
+  id        String   @id @default(cuid())
+  productId String
+  storeId   String
+  amount    Int
+  startedAt DateTime @default(now())
+  /// import / admin / start (the price that was there when history began)
+  source    String   @default("import")
+
+  @@index([productId, storeId, startedAt])
+  @@index([storeId, startedAt])
+}
+
+/// The owner's master product base: one row per real product, with his own
+/// barcode (EAN-13, 200… series). Loaded into Neon on 15 Dec 2026; every new
+/// store file is mapped onto it.
+model MasterProduct {
+  barcode           String   @id
+  section           String
+  subsection        String
+  brand             String?
+  kind              String?
+  nameLatin         String
+  nameCyrillic      String?
+  sizeText          String?
+  unit              String?
+  /// aniq / taxminiy / tekshirilmagan (added by a file upload, not checked yet; internal only, never shown in the app)
+  sectionConfidence String   @default("aniq")
+  createdAt         DateTime @default(now()) @db.Timestamp(6)
+
+  @@index([section, subsection], map: "MasterProduct_section_idx")
+  @@index([brand])
+}
+
+/// Which master product a store's own product code is.
+model MasterLink {
+  storeId   String
+  storeCode String
+  barcode   String
+
+  @@id([storeId, storeCode])
+  @@index([barcode])
 }
 
 model User {

@@ -1,15 +1,27 @@
 import { useEffect, useMemo, useState } from 'react';
-import type { ImportLineDto, ImportOptionsDto, ImportPlanDto, ImportResultDto, ImportRowDto } from '@arzonbor/shared';
+import {
+  buildSavedMapping,
+  detectColumns,
+  parseSavedMapping,
+  type ColumnDetection,
+  type ImportLineDto,
+  type ImportOptionsDto,
+  type ImportPlanDto,
+  type ImportResultDto,
+  type ImportRowDto,
+} from '@arzonbor/shared';
 import { Link } from 'react-router-dom';
 import { api, type AdminStoreDto } from '../api.js';
-import { FIELDS, guessColumns, readSheet, toRows, unknownCsv, type Field, type SheetData } from '../importFile.js';
+import { FIELDS, readSheet, toRows, unknownCsv, type Field, type SheetData } from '../importFile.js';
+
+const SOURCE_LABEL = { saved: 'eslab qolingan', header: 'sarlavhasidan', content: "ichidagi ma'lumotdan" } as const;
 
 const fmt = (n: number | null | undefined) => (n == null ? '—' : n.toLocaleString('ru-RU').replace(/,/g, ' '));
 
 type Tab = 'linked' | 'created' | 'updated' | 'suspicious' | 'unknown' | 'excluded' | 'missing';
 const TABS: Array<{ id: Tab; label: string; hint: string }> = [
   { id: 'linked', label: "Boshqa do'kon bilan bog'landi", hint: "Bu mahsulot boshqa do'konda ham bor — ilovada bitta kartochkada solishtiriladi." },
-  { id: 'created', label: 'Yangi mahsulot', hint: "Katalogda yo'q — yangi mahsulot sifatida qo'shiladi." },
+  { id: 'created', label: 'Yangi mahsulot', hint: "Katalogda yo'q — yangi mahsulot sifatida qo'shiladi va asosiy bazaga yangi shtrix-kod bilan \"tekshirilmagan\" deb yoziladi (ilovada \"yangi\" belgisi chiqmaydi)." },
   { id: 'updated', label: "Narxi o'zgardi", hint: "Bu do'konda bor mahsulotning narxi yangilanadi." },
   { id: 'suspicious', label: 'Shubhali narx', hint: "Narx 50% dan ko'p o'zgargan — faylda xato bo'lishi mumkin. Belgilamasangiz, eski narx qoladi." },
   { id: 'unknown', label: 'Nimaligi noaniq', hint: "Nomidan nima ekani bilinmaydi. Ro'yxatni do'konga yuborib so'rang." },
@@ -30,6 +42,7 @@ function Lines({ tab, lines }: { tab: Tab; lines: ImportLineDto[] }) {
             <th>Narx</th>
             {tab === 'linked' && <th>Katalogdagi mahsulot</th>}
             {tab === 'linked' && <th>Boshqa do'kon narxi</th>}
+            {tab === 'linked' && <th>Qanday topildi</th>}
             {(tab === 'updated' || tab === 'suspicious') && <th>Eski narx</th>}
             {(tab === 'created' || tab === 'excluded') && <th>Bo'lim</th>}
           </tr>
@@ -42,6 +55,7 @@ function Lines({ tab, lines }: { tab: Tab; lines: ImportLineDto[] }) {
               <td>{fmt(l.price)}</td>
               {tab === 'linked' && <td>{l.productName}</td>}
               {tab === 'linked' && <td>{fmt(l.otherPrice)}</td>}
+              {tab === 'linked' && <td style={{ color: 'var(--color-muted)' }}>{l.via === 'master' ? 'asosiy bazadan' : 'nomidan'}</td>}
               {(tab === 'updated' || tab === 'suspicious') && <td>{fmt(l.oldPrice)}</td>}
               {(tab === 'created' || tab === 'excluded') && <td>{l.label}</td>}
             </tr>
@@ -63,6 +77,10 @@ export function Import() {
   const [file, setFile] = useState<File | null>(null);
   const [sheet, setSheet] = useState<SheetData | null>(null);
   const [cols, setCols] = useState<Partial<Record<Field, number>>>({});
+  const [detection, setDetection] = useState<ColumnDetection | null>(null);
+  /** Columns the person picked by hand: no longer a guess. */
+  const [handPicked, setHandPicked] = useState<Field[]>([]);
+  const [confirmed, setConfirmed] = useState<string[]>([]);
   const [options, setOptions] = useState<ImportOptionsDto>({ includeUnknown: false, applySuspicious: false, markMissing: true });
   const [plan, setPlan] = useState<ImportPlanDto | null>(null);
   const [result, setResult] = useState<ImportResultDto | null>(null);
@@ -76,13 +94,7 @@ export function Import() {
 
   const store = stores.find((s) => s.id === storeId);
   const savedJson = store?.importColumns ?? null;
-  const saved = useMemo(() => {
-    try {
-      return savedJson ? (JSON.parse(savedJson) as Partial<Record<Field, string>>) : undefined;
-    } catch {
-      return undefined;
-    }
-  }, [savedJson]);
+  const saved = useMemo(() => parseSavedMapping(savedJson), [savedJson]);
 
   // Re-read when the file or the store changes (not when the saved columns
   // change after an import — that would wipe the result).
@@ -95,7 +107,10 @@ export function Import() {
     readSheet(file)
       .then((s) => {
         setSheet(s);
-        setCols(guessColumns(s.headers, saved));
+        const d = detectColumns(s.headers, s.rows, saved);
+        setDetection(d);
+        setHandPicked([]);
+        setCols(Object.fromEntries(Object.entries(d.picks).map(([f, p]) => [f, p!.index])) as Partial<Record<Field, number>>);
       })
       .catch((e) => { console.error(e); setError("Faylni o'qib bo'lmadi. Excel (.xlsx) yoki CSV fayl tanlang."); })
       .finally(() => setBusy(''));
@@ -104,16 +119,25 @@ export function Import() {
 
   const rows: ImportRowDto[] = useMemo(() => (sheet ? toRows(sheet, cols) : []), [sheet, cols]);
   const missingRequired = FIELDS.filter((f) => f.required && cols[f.id] == null);
-  const columnsByName = () =>
-    Object.fromEntries(Object.entries(cols).map(([f, i]) => [f, sheet!.headers[i as number]])) as Record<string, string>;
+  const width = sheet ? Math.max(sheet.headers.length, ...sheet.rows.slice(0, 200).map((r) => r.length)) : 0;
+  const columnLabel = (i: number) => {
+    const sample = sheet?.rows.find((r) => r[i] != null && String(r[i]).trim() !== '')?.[i];
+    return `${sheet?.headers[i] || `${i + 1}-ustun`}${sample != null ? ` (masalan: ${String(sample).slice(0, 30)})` : ''}`;
+  };
+  // what the server's safety check needs to know about the columns
+  const columnNotes = (): Pick<ImportOptionsDto, 'columnChanges' | 'unsureColumns'> => ({
+    columnChanges: detection?.changes.length ? detection.changes : undefined,
+    unsureColumns: detection?.unsure.filter((f) => !handPicked.includes(f)).map((f) => FIELDS.find((x) => x.id === f)!.label),
+  });
 
   const preview = async () => {
     setBusy('preview');
     setError('');
     setResult(null);
     try {
-      const p = await api.importPreview(storeId, rows, options);
+      const p = await api.importPreview(storeId, rows, { ...options, ...columnNotes() });
       setPlan(p);
+      setConfirmed([]);
       setTab(p.linked.length ? 'linked' : p.updated.length ? 'updated' : 'created');
     } catch (e) {
       setError((e as Error).message);
@@ -126,7 +150,8 @@ export function Import() {
     setBusy('apply');
     setError('');
     try {
-      setResult(await api.importApply(storeId, rows, options, columnsByName()));
+      const mapping = buildSavedMapping(sheet!.headers, sheet!.rows, cols, rows.length);
+      setResult(await api.importApply(storeId, rows, { ...options, ...columnNotes(), confirm: confirmed }, mapping));
       setPlan(null);
       api.getStores().then(setStores).catch(() => {});
     } catch (e) {
@@ -177,7 +202,8 @@ export function Import() {
           <input className="input" type="file" accept=".xlsx,.csv" disabled={!storeId} onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
           {sheet && (
             <span style={{ fontWeight: 600, color: 'var(--color-muted)' }}>
-              {rows.length} ta mahsulot qatori topildi (sarlavha {sheet.headerRow + 1}-qatorda).
+              {rows.length} ta mahsulot qatori topildi
+              {sheet.headerRow >= 0 ? ` (sarlavha ${sheet.headerRow + 1}-qatorda).` : " (faylda sarlavha yo'q — ustunlar ichidagi ma'lumotdan topildi)."}
             </span>
           )}
         </label>
@@ -196,18 +222,36 @@ export function Import() {
                 <select
                   className="input"
                   value={cols[f.id] ?? ''}
-                  onChange={(e) => setCols({ ...cols, [f.id]: e.target.value === '' ? undefined : Number(e.target.value) })}
+                  onChange={(e) => {
+                    setCols({ ...cols, [f.id]: e.target.value === '' ? undefined : Number(e.target.value) });
+                    setHandPicked((h) => [...h, f.id]);
+                    setPlan(null);
+                  }}
                 >
                   <option value="">— yo'q —</option>
-                  {sheet.headers.map((h, i) => (
+                  {Array.from({ length: width }, (_, i) => (
                     <option key={i} value={i}>
-                      {h || `${i + 1}-ustun`}
+                      {columnLabel(i)}
                     </option>
                   ))}
                 </select>
+                {detection?.picks[f.id] && !handPicked.includes(f.id) && (
+                  <span style={{ fontWeight: 600, fontSize: 12, color: detection.unsure.includes(f.id) ? 'var(--color-danger)' : 'var(--color-muted)' }}>
+                    {SOURCE_LABEL[detection.picks[f.id]!.source]}
+                    {detection.unsure.includes(f.id) ? ' — taxmin, tekshiring' : ''}
+                  </span>
+                )}
               </label>
             ))}
           </div>
+          {detection && detection.changes.length > 0 && (
+            <div style={{ fontSize: 13, color: 'var(--color-danger)', display: 'grid', gap: 4 }}>
+              <b>Bu do'konning avvalgi faylidan farqi:</b>
+              {detection.changes.map((c) => (
+                <span key={c}>• {c}</span>
+              ))}
+            </div>
+          )}
           {rows.length > 0 && (
             <div style={{ fontSize: 13, color: 'var(--color-muted)' }}>
               Namuna: {rows.slice(0, 3).map((r) => `${r.name} — ${fmt(r.price)}`).join(' · ')}
@@ -246,7 +290,7 @@ export function Import() {
       {result && (
         <div className="card" style={{ fontSize: 15 }}>
           <b>Tayyor.</b> {result.linked} ta mahsulot boshqa do'kon bilan bog'landi, {result.created} ta yangi qo'shildi, {result.updated} ta narx
-          yangilandi, {result.markedMissing} ta "rastada yo'q" bo'ldi. Ilovada darhol ko'rinadi.
+          yangilandi, {result.markedMissing} ta "rastada yo'q" bo'ldi, {result.dropped} tasiga "arzonladi" belgisi qo'yildi. Ilovada darhol ko'rinadi.
         </div>
       )}
 
@@ -275,7 +319,34 @@ export function Import() {
           <div style={{ maxHeight: 460, overflow: 'auto' }}>
             <Lines key={tab} tab={tab} lines={plan[tab]} />
           </div>
-          <button className="btn btn-primary" style={{ width: 'auto', justifySelf: 'start' }} disabled={!!busy} onClick={apply}>
+          {plan.safety.length > 0 && (
+            <div style={{ display: 'grid', gap: 8, padding: 12, borderRadius: 10, background: 'var(--color-surface-alt)' }}>
+              <b style={{ fontSize: 14 }}>Xavfsizlik tekshiruvi</b>
+              {plan.safety.map((x) => (
+                <label key={x.code} style={{ fontSize: 13, display: 'flex', gap: 8, alignItems: 'flex-start', color: x.level === 'block' ? 'var(--color-danger)' : 'inherit' }}>
+                  {x.level === 'block' ? (
+                    <input
+                      type="checkbox"
+                      checked={confirmed.includes(x.code)}
+                      onChange={(e) => setConfirmed((c) => (e.target.checked ? [...c, x.code] : c.filter((k) => k !== x.code)))}
+                    />
+                  ) : (
+                    <b style={{ color: 'var(--color-muted-dark)' }}>!</b>
+                  )}
+                  <span>
+                    {x.message}
+                    {x.level === 'block' && <b> Tekshirdim, davom etish mumkin.</b>}
+                  </span>
+                </label>
+              ))}
+            </div>
+          )}
+          <button
+            className="btn btn-primary"
+            style={{ width: 'auto', justifySelf: 'start' }}
+            disabled={!!busy || plan.safety.some((x) => x.level === 'block' && !confirmed.includes(x.code))}
+            onClick={apply}
+          >
             {busy === 'apply' ? 'Yozilmoqda…' : '5. Tasdiqlash va ilovaga qo\'shish'}
           </button>
         </div>

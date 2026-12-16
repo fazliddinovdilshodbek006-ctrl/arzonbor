@@ -3,9 +3,13 @@ import { Prisma, type ProductCategory } from '@prisma/client';
 import {
   MatchIndex,
   buildSearchKey,
+  checkImportSafety,
   classifyProduct,
   cleanProductName,
   guessProductCategory,
+  importKey,
+  parseSavedMapping,
+  unconfirmedBlockers,
   type ImportLineDto,
   type ImportOptionsDto,
   type ImportPlanDto,
@@ -15,11 +19,51 @@ import {
 } from '@arzonbor/shared';
 import { prisma } from '../db.js';
 import { loadNameContext, refreshOutdatedNames } from '../names/pipeline.js';
+import { planDropStates, priceKey, writePriceHistory, type PriceChange } from '../pricing/history.js';
 
 /** A price that moves more than this share is held back as a likely typo in the file. */
 const SUSPICIOUS_CHANGE = 0.5;
 
 const isWeight = (unit?: string | null) => !!unit && /^(кг|kg|кгр|килограмм|kilogramm?)\.?$/i.test(unit.trim());
+
+/** App section → the master base's section name (for products a file adds to the base). */
+const MASTER_SECTION: Record<ProductCategoryId, string> = {
+  MEVA_SABZAVOT: 'Meva va sabzavot',
+  SUT_TUXUM: 'Sut va tuxum',
+  NON: 'Non va qandolat',
+  YORMA_DON: 'Yorma, un va makaron',
+  ICHIMLIK: 'Ichimliklar',
+  MAISHIY_KIMYO: 'Maishiy kimyo va tozalash',
+  GOSHT_KOLBASA: "Go'sht va baliq",
+  SHIRINLIK_GAZAK: 'Shirinliklar',
+  GIGIYENA: "Gigiyena va go'zallik",
+  BOLALAR: 'Bolalar mahsulotlari',
+  UY_BUYUMLARI: 'Boshqa tovarlar',
+  HAYVONLAR: 'Hayvonlar uchun',
+};
+/** The master base's section → app section (for a master product the app doesn't show yet). */
+const APP_SECTION: Record<string, ProductCategoryId> = {
+  ...Object.fromEntries(Object.entries(MASTER_SECTION).map(([k, v]) => [v, k as ProductCategoryId])),
+  'Choy va kofe': 'ICHIMLIK',
+  'Gazaklar va quruq mevalar': 'SHIRINLIK_GAZAK',
+  "Yog', sous va ziravor": 'YORMA_DON',
+  'Konserva va tez tayyor ovqat': 'YORMA_DON',
+};
+
+/** The next free barcode in the owner's 200… EAN-13 series. */
+export function nextBarcode(prev: string): string {
+  const body = String(BigInt(prev.slice(0, 12)) + 1n).padStart(12, '0');
+  let sum = 0;
+  body.split('').forEach((d, i) => (sum += Number(d) * (i % 2 === 0 ? 1 : 3)));
+  return body + String((10 - (sum % 10)) % 10);
+}
+
+/**
+ * A row without a store code still needs a stable key, or its price could
+ * never be updated by the next file: the name, folded (script, apostrophes,
+ * spacing), stands in for the code.
+ */
+const nameCode = (name: string) => `nom:${importKey(name).replace(/\s+/g, ' ').trim()}`.slice(0, 190);
 
 interface NewProduct {
   id: string;
@@ -28,13 +72,18 @@ interface NewProduct {
   unit: string;
   category: ProductCategoryId;
   isApproximate: boolean;
+  /** The master product it is (existing), or a new barcode to add to the base. */
+  barcode: string;
+  newMaster: { section: string; subsection: string } | null;
 }
 
 interface Plan {
   dto: ImportPlanDto;
-  priceUpdates: Array<{ priceId: string; amount: number; code: string | null }>;
+  priceUpdates: Array<{ priceId: string; productId: string; amount: number; code: string | null }>;
   linkPrices: Array<{ productId: string; amount: number; code: string | null }>;
   newProducts: Array<NewProduct & { amount: number; code: string | null }>;
+  /** Store code → master barcode links to add. */
+  newLinks: Array<{ storeCode: string; barcode: string }>;
   missingPriceIds: string[];
   presentPriceIds: string[];
 }
@@ -42,10 +91,14 @@ interface Plan {
 /**
  * Works out what a store's file changes, without writing anything:
  *  - rows whose code this store already has → price update;
- *  - new rows: non-groceries left out, unclear names held back, the rest
- *    joined to the same product of another store when there is one,
- *    otherwise a new product;
- *  - this store's products absent from the file → "rastada yo'q".
+ *  - rows whose code the master base already maps for this store → joined to
+ *    that product straight away (no name matching, nothing re-cleaned);
+ *  - other new rows: non-groceries left out, unclear names held back, the rest
+ *    joined to the same product of another store when there is one (and the
+ *    store code added to the master base), otherwise a new product — added to
+ *    the master base with the next barcode, marked "tekshirilmagan" (not checked yet, internal only);
+ *  - this store's products absent from the file → "rastada yo'q";
+ *  - the safety check over all of it.
  * Stock numbers in the file are ignored: stores sell goods they never entered
  * as received, so a 0 or negative stock doesn't mean the shelf is empty.
  */
@@ -60,6 +113,25 @@ export async function planImport(storeId: string, input: ImportRowDto[], opts: I
   });
   const byCode = new Map(own.filter((p) => p.externalCode).map((p) => [p.externalCode!, p]));
   const ownProducts = new Set(own.map((p) => p.productId));
+
+  // The master base: this store's code → barcode, and barcode ↔ app product
+  // (through any store's price row whose code the base maps).
+  const masterByCode = new Map((await prisma.masterLink.findMany({ where: { storeId }, select: { storeCode: true, barcode: true } })).map((l) => [l.storeCode, l.barcode]));
+  const barcodeProduct = await prisma.$queryRaw<Array<{ barcode: string; productId: string }>>`
+    SELECT DISTINCT ON (l."barcode") l."barcode", p."productId"
+    FROM "MasterLink" l JOIN "Price" p ON p."storeId" = l."storeId" AND p."externalCode" = l."storeCode"
+    ORDER BY l."barcode", p."productId"`;
+  const productByBarcode = new Map(barcodeProduct.map((r) => [r.barcode, r.productId]));
+  const barcodeByProduct = new Map<string, string>();
+  for (const r of barcodeProduct) if (!barcodeByProduct.has(r.productId)) barcodeByProduct.set(r.productId, r.barcode);
+  const masterNeeded = [...masterByCode.values()].filter((b) => !productByBarcode.has(b));
+  const masterRows = masterNeeded.length
+    ? await prisma.masterProduct.findMany({ where: { barcode: { in: masterNeeded } }, select: { barcode: true, nameLatin: true, section: true, unit: true } })
+    : [];
+  const masterInfo = new Map(masterRows.map((m) => [m.barcode, m]));
+  const lastBarcode =
+    (await prisma.$queryRaw<Array<{ max: string | null }>>`SELECT max("barcode") AS max FROM "MasterProduct" WHERE "barcode" ~ '^200[0-9]{10}$'`)[0]?.max ?? '2000000000008';
+  let barcodeCursor = lastBarcode;
 
   // Every priced product: what new rows may join (another store's), or
   // already have under another code (this store's — then the row is a repeat).
@@ -83,16 +155,18 @@ export async function planImport(storeId: string, input: ImportRowDto[], opts: I
     unknown: [],
     missing: [],
     skipped: 0,
+    safety: [],
   };
-  const plan: Plan = { dto, priceUpdates: [], linkPrices: [], newProducts: [], missingPriceIds: [], presentPriceIds: [] };
+  const plan: Plan = { dto, priceUpdates: [], linkPrices: [], newProducts: [], newLinks: [], missingPriceIds: [], presentPriceIds: [] };
 
   const seenCodes = new Set<string>();
   const seenNames = new Set<string>(own.map((p) => p.product.name.toLowerCase()));
   const joined = new Set<string>();
   for (const raw of input) {
     const name = String(raw.name ?? '').trim();
-    const code = raw.code != null && String(raw.code).trim() ? String(raw.code).trim() : null;
+    const fileCode = raw.code != null && String(raw.code).trim() ? String(raw.code).trim() : null;
     const price = typeof raw.price === 'number' && Number.isFinite(raw.price) ? Math.round(raw.price) : null;
+    const code = fileCode ?? (name ? nameCode(name) : null);
     if (!name || !price || price <= 0 || (code && seenCodes.has(code))) {
       dto.skipped += 1;
       continue;
@@ -112,8 +186,44 @@ export async function planImport(storeId: string, input: ImportRowDto[], opts: I
         dto.suspicious.push(line);
         if (!opts.applySuspicious) continue;
       } else dto.updated.push(line);
-      plan.priceUpdates.push({ priceId: existing.id, amount: price, code });
+      plan.priceUpdates.push({ priceId: existing.id, productId: existing.productId, amount: price, code });
       continue;
+    }
+
+    // Already in the master base for this store: join without matching names.
+    const mapped = code ? masterByCode.get(code) : undefined;
+    if (mapped) {
+      const productId = productByBarcode.get(mapped);
+      if (productId && (ownProducts.has(productId) || joined.has(productId))) {
+        dto.skipped += 1;
+        continue;
+      }
+      if (productId) {
+        joined.add(productId);
+        dto.linked.push({ code, name, price, productId, productName: catalogueName.get(productId), otherPrice: otherPrice.get(productId), via: 'master', barcode: mapped });
+        plan.linkPrices.push({ productId, amount: price, code });
+        continue;
+      }
+      // in the base but not in the app yet: show it under the base's own name
+      const m = masterInfo.get(mapped);
+      if (m) {
+        const category = APP_SECTION[m.section] ?? guessProductCategory(m.nameLatin);
+        const byWeight = m.unit === 'kg' || isWeight(raw.unit);
+        dto.created.push({ code, name: m.nameLatin, price, label: m.section, via: 'master', barcode: mapped });
+        plan.newProducts.push({
+          id: `p_${randomUUID().replace(/-/g, '').slice(0, 20)}`,
+          name: m.nameLatin,
+          original: name,
+          unit: byWeight ? 'kg' : 'dona',
+          category,
+          isApproximate: byWeight && (category === 'MEVA_SABZAVOT' || category === 'GOSHT_KOLBASA'),
+          barcode: mapped,
+          newMaster: null,
+          amount: price,
+          code,
+        });
+        continue;
+      }
     }
 
     const clean = cleanProductName(name, ctx.brands);
@@ -143,16 +253,20 @@ export async function planImport(storeId: string, input: ImportRowDto[], opts: I
     }
     if (match && match.verdict === 'same') {
       joined.add(match.productId);
-      dto.linked.push({ code, name, price, label: cls?.label, productId: match.productId, productName: catalogueName.get(match.productId), otherPrice: otherPrice.get(match.productId) });
+      const barcode = barcodeByProduct.get(match.productId);
+      dto.linked.push({ code, name, price, label: cls?.label, productId: match.productId, productName: catalogueName.get(match.productId), otherPrice: otherPrice.get(match.productId), via: 'name', barcode });
       plan.linkPrices.push({ productId: match.productId, amount: price, code });
+      if (barcode && code) plan.newLinks.push({ storeCode: code, barcode });
       continue;
     }
 
     if (!cls) {
       dto.unknown.push({ code, name, price });
       if (!opts.includeUnknown) continue;
-    } else dto.created.push({ code, name, price, label: cls.label });
+    }
     const category = cls?.section ?? guessProductCategory(clean);
+    barcodeCursor = nextBarcode(barcodeCursor);
+    if (cls) dto.created.push({ code, name, price, label: cls.label, via: 'name', barcode: barcodeCursor });
     index.add({ id: `new:${plan.newProducts.length}`, name: clean, prices: [price] });
     plan.newProducts.push({
       id: `p_${randomUUID().replace(/-/g, '').slice(0, 20)}`,
@@ -161,6 +275,8 @@ export async function planImport(storeId: string, input: ImportRowDto[], opts: I
       unit: byWeight ? 'kg' : 'dona',
       category,
       isApproximate: byWeight && (category === 'MEVA_SABZAVOT' || category === 'GOSHT_KOLBASA'),
+      barcode: barcodeCursor,
+      newMaster: { section: MASTER_SECTION[category] ?? 'Boshqa tovarlar', subsection: cls?.label ?? 'Tekshirilmagan' },
       amount: price,
       code,
     });
@@ -175,14 +291,48 @@ export async function planImport(storeId: string, input: ImportRowDto[], opts: I
       }
     }
   }
+
+  dto.safety = checkImportSafety({
+    rows: input.length,
+    skipped: dto.skipped,
+    knownCodes: byCode.size,
+    matchedCodes: plan.presentPriceIds.length,
+    updated: dto.updated.length,
+    suspicious: dto.suspicious.length,
+    missing: dto.missing.length,
+    storeInStock: own.filter((p) => p.inStock).length,
+    markMissing: opts.markMissing !== false,
+    linked: dto.linked.length,
+    created: dto.created.length,
+    unknown: dto.unknown.length,
+    lastRows: parseSavedMapping(store.importColumns)?.lastRows,
+    columnChanges: opts.columnChanges,
+    unsureColumns: opts.unsureColumns,
+  });
   return plan;
 }
 
 const chunk = <T,>(list: T[], n: number) => Array.from({ length: Math.ceil(list.length / n) }, (_, i) => list.slice(i * n, i * n + n));
 
-/** Writes a plan. New products get their Latin/Cyrillic names right after. */
+export class SafetyStop extends Error {
+  constructor(public issues: ImportPlanDto['safety']) {
+    super("Xavfsizlik tekshiruvi to'xtatdi: belgilangan muammolarni tekshirib, tasdiqlang");
+  }
+}
+
+/**
+ * Writes a plan — only when every safety blocker was ticked as checked.
+ * New products get their Latin/Cyrillic names right after.
+ */
 export async function applyImport(storeId: string, input: ImportRowDto[], opts: ImportOptionsDto): Promise<ImportResultDto> {
   const plan = await planImport(storeId, input, opts);
+  const open = unconfirmedBlockers(plan.dto.safety, opts.confirm);
+  if (open.length) throw new SafetyStop(open);
+
+  const at = new Date();
+  // "Arzonladi" is judged against the history before this file, so work it out first.
+  const changes: PriceChange[] = plan.priceUpdates.map((u) => ({ productId: u.productId, storeId, amount: u.amount }));
+  const dropStates = await planDropStates(changes, at);
 
   for (const part of chunk(plan.priceUpdates, 500)) {
     const values = part.map((u) => Prisma.sql`(${u.priceId}, ${u.amount}::int)`);
@@ -222,9 +372,33 @@ export async function applyImport(storeId: string, input: ImportRowDto[], opts: 
     });
   }
 
+  // The master base: new products get their barcode, and every new store code is mapped.
+  const newMasters = plan.newProducts.filter((p) => p.newMaster);
+  for (const part of chunk(newMasters, 500)) {
+    await prisma.masterProduct.createMany({
+      data: part.map((p) => ({
+        barcode: p.barcode,
+        section: p.newMaster!.section,
+        subsection: p.newMaster!.subsection,
+        nameLatin: p.name,
+        unit: p.unit,
+        sectionConfidence: 'tekshirilmagan',
+      })),
+      skipDuplicates: true,
+    });
+  }
+  const links = [...plan.newLinks, ...plan.newProducts.filter((p) => p.code).map((p) => ({ storeCode: p.code!, barcode: p.barcode }))];
+  for (const part of chunk(links, 1000)) {
+    await prisma.masterLink.createMany({ data: part.map((l) => ({ storeId, storeCode: l.storeCode, barcode: l.barcode })), skipDuplicates: true });
+  }
+
   for (const part of chunk(plan.missingPriceIds, 1000)) {
     await prisma.price.updateMany({ where: { id: { in: part } }, data: { inStock: false } });
   }
+
+  // Price history: every changed price, and the first price of every product new to this store.
+  await writePriceHistory([...changes, ...prices.map((p) => ({ productId: p.productId, storeId, amount: p.amount }))], dropStates, at, 'import');
+  const dropped = changes.filter((c) => dropStates.get(priceKey(c.productId, c.storeId))?.droppedAt?.getTime() === at.getTime()).length;
 
   // New products start without Latin/Cyrillic names; make them now so they
   // look right straight away (anything left is finished before the next search).
@@ -238,5 +412,6 @@ export async function applyImport(storeId: string, input: ImportRowDto[], opts: 
     linked: plan.linkPrices.length,
     created: plan.newProducts.length,
     markedMissing: plan.missingPriceIds.length,
+    dropped,
   };
 }

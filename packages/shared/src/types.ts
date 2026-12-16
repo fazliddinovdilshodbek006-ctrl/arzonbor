@@ -73,6 +73,18 @@ export interface ProductPriceDto {
   /** false when the store has none left; the price is kept for reference. */
   inStock: boolean;
   updatedAt: string;
+  /** "Arzonladi": this store's price dropped (see priceDrop.ts); null otherwise. */
+  priceDrop?: PriceDropDto | null;
+}
+
+export interface PriceDropDto {
+  /** The 30-day lowest price before the drop. */
+  from: number;
+  to: number;
+  /** How many so'm cheaper. */
+  amount: number;
+  /** Percent cheaper, to one decimal (two when below 0.1). */
+  percent: number;
 }
 
 export interface ProductWithFromPriceDto extends ProductDto {
@@ -81,6 +93,8 @@ export interface ProductWithFromPriceDto extends ProductDto {
   currency: string;
   /** Number of stores that have it in stock. */
   storeCount: number;
+  /** "Arzonladi" on the cheapest in-stock price; null otherwise. */
+  priceDrop?: PriceDropDto | null;
   inStock: boolean;
   isFeatured: boolean;
 }
@@ -141,6 +155,12 @@ export interface ImportOptionsDto {
   applySuspicious?: boolean;
   /** Mark this store's products that are missing from the file as "rastada yo'q" (default: yes). */
   markMissing?: boolean;
+  /** Safety-check blockers the person ticked as checked (codes from ImportPlanDto.safety). */
+  confirm?: string[];
+  /** Notes from the column detection: what differs from the store's last file (see priceFile.ts). */
+  columnChanges?: string[];
+  /** Required columns found only by a weak guess. */
+  unsureColumns?: string[];
 }
 
 export interface ImportLineDto {
@@ -155,6 +175,10 @@ export interface ImportLineDto {
   oldPrice?: number;
   /** Another store's price for the same product. */
   otherPrice?: number;
+  /** How a new row was tied to a product: by the master base (store code already mapped) or by its name. */
+  via?: 'master' | 'name';
+  /** The master-base barcode it was tied to (or gets, for a new product). */
+  barcode?: string;
 }
 
 export interface ImportPlanDto {
@@ -177,6 +201,8 @@ export interface ImportPlanDto {
   missing: ImportLineDto[];
   /** Rows without a price, or repeated codes. */
   skipped: number;
+  /** The safety check: "block" issues stop writing until ticked (ImportOptionsDto.confirm). */
+  safety: Array<{ code: string; level: 'block' | 'warn'; message: string }>;
 }
 
 export interface ImportResultDto {
@@ -184,4 +210,6 @@ export interface ImportResultDto {
   linked: number;
   created: number;
   markedMissing: number;
+  /** Prices that got the "arzonladi" badge with this file. */
+  dropped: number;
 }

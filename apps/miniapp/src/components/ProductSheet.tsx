@@ -5,7 +5,7 @@ import { api } from '../api.js';
 import { localizedProductName } from '../displayName.js';
 import { splitProductName } from '../productName.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
-import { formatSum } from '../i18n/format.js';
+import { formatPercent, formatSum } from '../i18n/format.js';
 import { distanceKm, useLocation } from '../state/LocationContext.js';
 import { formatKm } from '../stores.js';
 import { PriceLabel } from './PriceLabel.js';
@@ -92,6 +92,7 @@ export function ProductSheet({ product, onOpenOther, onClose }: ProductSheetProp
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                     <span style={{ fontSize: 14, fontWeight: 800, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.storeName}</span>
                     {cheapest && <span className="product-sheet-best">{t.storesList.bestPriceBadge}</span>}
+                    {r.inStock && r.priceDrop && <span className="price-drop-badge">{t.common.priceDropBadge}</span>}
                   </div>
                   <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--color-muted)', marginTop: 1, display: 'flex', alignItems: 'center', gap: 3 }}>
                     {km != null && (
@@ -106,6 +107,16 @@ export function ProductSheet({ product, onOpenOther, onClose }: ProductSheetProp
                   {r.inStock ? (
                     <>
                       {formatSum(r.amount)} <span style={{ fontSize: 12, fontWeight: 700 }}>{t.common.currency}{unitSuffix}</span>
+                      {r.priceDrop && (
+                        <>
+                          <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--color-muted)', textDecoration: 'line-through' }}>
+                            {t.common.priceDropWas(formatSum(r.priceDrop.from))}
+                          </div>
+                          <div style={{ fontSize: 11, fontWeight: 800, color: 'var(--color-primary)' }}>
+                            {t.common.priceDropBy(formatSum(r.priceDrop.amount), formatPercent(r.priceDrop.percent, language))}
+                          </div>
+                        </>
+                      )}
                     </>
                   ) : (
                     <span style={{ fontSize: 13 }}>{t.common.outOfStock}</span>

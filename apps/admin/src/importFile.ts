@@ -1,29 +1,13 @@
 import { unzipSync, strFromU8 } from 'fflate';
-import type { ImportRowDto } from '@arzonbor/shared';
+import { PRICE_FIELDS, findHeaderRow, type ImportRowDto, type PriceField } from '@arzonbor/shared';
 
-export type Field = 'name' | 'code' | 'price' | 'stock' | 'unit' | 'barcode';
-export const FIELDS: Array<{ id: Field; label: string; required?: boolean }> = [
-  { id: 'name', label: 'Mahsulot nomi', required: true },
-  { id: 'price', label: 'Sotuv narxi', required: true },
-  { id: 'code', label: 'Kod (artikul)' },
-  { id: 'unit', label: "O'lchov birligi" },
-  { id: 'stock', label: 'Qoldiq' },
-  { id: 'barcode', label: 'Shtrix-kod' },
-];
-
-/** Column header words per field, in Russian, Uzbek (both scripts) and English. */
-const HEADER_WORDS: Record<Field, RegExp> = {
-  name: /(товар|наименован|номенклатур|название|mahsulot|nomi|номи|маҳсулот|^name|product)/i,
-  price: /(цена|narx|нарх|price|стоимость продаж|розн)/i,
-  code: /(артикул|^код|kod|code|sku)/i,
-  unit: /(ед\.?\s*изм|единиц|birlik|бирлик|unit|^ед)/i,
-  stock: /(остат|qoldiq|қолдиқ|stock|количеств|кол-во)/i,
-  barcode: /(штрих|barcode|shtrix|^шк$|ean)/i,
-};
-/** Columns that look like a price but are the store's cost. */
-const NOT_PRICE = /(себестоим|закуп|cost|tannarx|таннарх|входн|приход)/i;
+// Column recognition (headers + content) and the store's remembered columns
+// live in packages/shared/src/priceFile.ts so they can be tested.
+export type Field = PriceField;
+export const FIELDS = PRICE_FIELDS;
 
 export interface SheetData {
+  /** -1 when the file has no header row. */
   headerRow: number;
   headers: string[];
   rows: unknown[][];
@@ -84,7 +68,7 @@ export function readXlsx(buf: ArrayBuffer): unknown[][] {
 
 const text = (v: unknown) => (v == null ? '' : String(v).trim());
 
-/** Reads .xlsx or .csv; finds the header row (the first one naming a product and a price column). */
+/** Reads .xlsx or .csv; finds the header row (the first one naming a product and a price column), if there is one. */
 export async function readSheet(file: File): Promise<SheetData> {
   let all: unknown[][];
   if (/\.csv$/i.test(file.name)) {
@@ -94,42 +78,10 @@ export async function readSheet(file: File): Promise<SheetData> {
   } else {
     all = readXlsx(await file.arrayBuffer());
   }
-  let headerRow = 0;
-  for (let i = 0; i < Math.min(all.length, 30); i++) {
-    const cells = all[i].map(text);
-    if (cells.some((c) => HEADER_WORDS.name.test(c)) && cells.some((c) => HEADER_WORDS.price.test(c) && !NOT_PRICE.test(c))) {
-      headerRow = i;
-      break;
-    }
-  }
-  const headers = all[headerRow].map(text);
-  return { headerRow, headers, rows: all.slice(headerRow + 1) };
-}
-
-/** Column index per field: the store's saved choice first, otherwise guessed from the headers. */
-export function guessColumns(headers: string[], saved?: Partial<Record<Field, string>>): Partial<Record<Field, number>> {
-  const out: Partial<Record<Field, number>> = {};
-  const used = new Set<number>();
-  for (const f of FIELDS) {
-    const want = saved?.[f.id];
-    let idx = want != null ? headers.findIndex((h) => h === want) : -1;
-    if (idx < 0) {
-      idx = headers.findIndex(
-        (h, i) =>
-          !used.has(i) &&
-          h &&
-          HEADER_WORDS[f.id].test(h) &&
-          !(f.id === 'price' && NOT_PRICE.test(h)) &&
-          // "Артикул*ШК" is neither a plain code nor a barcode
-          !(f.id !== 'name' && h.includes('*')),
-      );
-    }
-    if (idx >= 0) {
-      out[f.id] = idx;
-      used.add(idx);
-    }
-  }
-  return out;
+  // -1: no header row — then every row is data and columns are told apart by content
+  const headerRow = findHeaderRow(all);
+  const headers = headerRow >= 0 ? all[headerRow].map(text) : [];
+  return { headerRow, headers, rows: headerRow >= 0 ? all.slice(headerRow + 1) : all };
 }
 
 const num = (v: unknown): number | null => {
