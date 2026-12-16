@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { ImportLineDto, ImportOptionsDto, ImportPlanDto, ImportResultDto, ImportRowDto } from '@arzonbor/shared';
+import { Link } from 'react-router-dom';
 import { api, type AdminStoreDto } from '../api.js';
 import { FIELDS, guessColumns, readSheet, toRows, unknownCsv, type Field, type SheetData } from '../importFile.js';
 
@@ -167,7 +168,9 @@ export function Import() {
               </option>
             ))}
           </select>
-          <span style={{ fontWeight: 600, color: 'var(--color-muted)' }}>Yangi do'kon bo'lsa, avval "Do'konlar" sahifasida qo'shing.</span>
+          <span style={{ fontWeight: 600, color: 'var(--color-muted)' }}>
+            Do'kon ro'yxatda yo'qmi? <Link to="/stores">Avval do'kon qo'shing →</Link> (nomi, manzili, joylashuvi), keyin shu sahifaga qaytib faylni yuklang.
+          </span>
         </label>
         <label style={{ display: 'grid', gap: 6, fontWeight: 800, fontSize: 13 }}>
           2. Fayl
