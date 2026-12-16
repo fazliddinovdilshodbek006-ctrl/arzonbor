@@ -195,8 +195,14 @@ model Price {
   // The store's own product code, so later price/stock imports can match rows.
   externalCode String?
   updatedAt DateTime @updatedAt
-  // "Arzonladi" badge: the 30-day lowest price this one dropped from, and when
-  // (see packages/shared/src/priceDrop.ts). Null when there is no running drop.
+  // "Arzonladi" / "Qimmatladi" (see packages/shared/src/priceChange.ts): the
+  // price before the latest change, the day that earlier price started, and
+  // when the change happened. All null while the price has never changed.
+  prevAmount Int?
+  prevSince  DateTime?
+  changedAt  DateTime?
+  // No longer used (the old 30-day "arzonladi" rule); kept so the live
+  // database needs no column drop. Safe to remove in a later migration.
   dropFrom  Int?
   droppedAt DateTime?
 
@@ -204,7 +210,7 @@ model Price {
 }
 
 /// Every price a store had for a product, one row per change (import or admin
-/// edit), so price drops can be judged against the last 30 days.
+/// edit), so each change can be shown against the price before it.
 model PriceHistory {
   id        String   @id @default(cuid())
   productId String

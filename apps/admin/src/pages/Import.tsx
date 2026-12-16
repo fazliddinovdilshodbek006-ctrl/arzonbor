@@ -290,7 +290,7 @@ export function Import() {
       {result && (
         <div className="card" style={{ fontSize: 15 }}>
           <b>Tayyor.</b> {result.linked} ta mahsulot boshqa do'kon bilan bog'landi, {result.created} ta yangi qo'shildi, {result.updated} ta narx
-          yangilandi, {result.markedMissing} ta "rastada yo'q" bo'ldi, {result.dropped} tasiga "arzonladi" belgisi qo'yildi. Ilovada darhol ko'rinadi.
+          yangilandi, {result.markedMissing} ta "rastada yo'q" bo'ldi, {result.cheaper} tasi arzonladi, {result.pricier} tasi qimmatladi. Ilovada darhol ko'rinadi.
         </div>
       )}
 

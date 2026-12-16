@@ -2,7 +2,7 @@ export function formatSum(amount: number): string {
   return amount.toLocaleString('uz-UZ').replace(/,/g, ' ');
 }
 
-/** "12,5" for Uzbek/Russian, "12.5" for English (the "arzonladi" percent). */
+/** "12,5" for Uzbek/Russian, "12.5" for English (the "arzonladi / qimmatladi" percent). */
 export function formatPercent(p: number, language: string): string {
   const s = String(p);
   return language === 'en' ? s : s.replace('.', ',');
@@ -27,4 +27,12 @@ export function unitShortLabel(unit: string, t: { qty: { kg: string; litr: strin
   if (unit === 'kg') return t.qty.kg;
   if (unit === 'litr') return t.qty.litr;
   return t.qty.pcs;
+}
+
+/** "12-dekabr" / "12 дек" / "12 Dec" for an ISO date, in the phone's own time zone; null if none. */
+export function formatDay(iso: string | null | undefined, dayMonth: (day: number, month: number) => string): string | null {
+  if (!iso) return null;
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return null;
+  return dayMonth(d.getDate(), d.getMonth());
 }
