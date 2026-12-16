@@ -1,6 +1,6 @@
 /**
  * Store price files whose columns move, get renamed or lose their headers;
- * the safety check; and the "arzonladi" (price dropped) rule.
+ * the safety check; and the "arzonladi / qimmatladi" (price change) mark.
  * Made-up files in the style of real till exports. Run: npm test.
  */
 import { test } from 'node:test';
@@ -14,7 +14,7 @@ import {
   type PriceField,
 } from '../src/priceFile.js';
 import { checkImportSafety, unconfirmedBlockers, type SafetyInput } from '../src/importSafety.js';
-import { detectPriceDrop, nextDropState, shownPriceDrop } from '../src/priceDrop.js';
+import { changePercent, nextChangeState, shownPriceChange } from '../src/priceChange.js';
 
 const NAMES = ['Coca-Cola 1,5 л', 'Молоко Musaffo 1 л', 'Snickers 50 г', 'Олма қизил', 'Persil 3 кг', 'Pepsi 1 л', 'Нон баton', 'Kefir 1%', 'Fanta 0,5', 'Sprite 1,5'];
 const BARCODES = ['5449000000996', '4780000000013', '5000159461122', '4780000000020', '9000101300217', '4600494000010', '4780000000037', '4780000000044', '5449000011527', '5449000014535'];
@@ -135,44 +135,40 @@ test('safety: a new store with few links gets a warning, not a block', () => {
 
 const day = (n: number) => new Date(Date.UTC(2026, 11, 1) + n * 86_400_000);
 
-test('arzonladi: a real drop against the 30-day lowest price', () => {
-  const history = [{ amount: 12000, startedAt: day(0) }];
-  assert.deepEqual(detectPriceDrop(history, 10500, day(20)), { from: 12000, to: 10500, amount: 1500, percent: 12.5 });
+const iso = (n: number) => day(n).toISOString();
+
+test('price change: a drop shows from which day, how many so\'m and what percent', () => {
+  const row = { amount: 10500, prevAmount: 12000, prevSince: day(0), changedAt: day(20) };
+  assert.deepEqual(shownPriceChange(row), { direction: 'down', from: 12000, to: 10500, amount: 1500, percent: 12.5, since: iso(0), changedAt: iso(20) });
 });
 
-test('arzonladi: fake discount (raise, then "discount") gets no badge', () => {
-  const history = [
-    { amount: 10000, startedAt: day(0) },
-    { amount: 14000, startedAt: day(15) },
-  ];
-  assert.equal(detectPriceDrop(history, 11000, day(25)), null);
-  // the raise was over 30 days ago: then 14 000 → 11 000 is a real drop
-  assert.deepEqual(detectPriceDrop(history, 11000, day(50)), { from: 14000, to: 11000, amount: 3000, percent: 21.4 });
+test('price change: a rise shows too', () => {
+  const row = { amount: 14000, prevAmount: 12500, prevSince: iso(3), changedAt: iso(9) };
+  assert.deepEqual(shownPriceChange(row), { direction: 'up', from: 12500, to: 14000, amount: 1500, percent: 12, since: iso(3), changedAt: iso(9) });
 });
 
-test('arzonladi: any drop counts, however small; too little history gets no badge', () => {
-  assert.deepEqual(detectPriceDrop([{ amount: 10000, startedAt: day(0) }], 9700, day(20)), { from: 10000, to: 9700, amount: 300, percent: 3 });
-  assert.deepEqual(detectPriceDrop([{ amount: 20000, startedAt: day(0) }], 19800, day(20)), { from: 20000, to: 19800, amount: 200, percent: 1 });
-  assert.deepEqual(detectPriceDrop([{ amount: 300000, startedAt: day(0) }], 299900, day(20)), { from: 300000, to: 299900, amount: 100, percent: 0.03 });
-  assert.equal(detectPriceDrop([{ amount: 5000, startedAt: day(0) }], 5000, day(20)), null); // same price
-  assert.equal(detectPriceDrop([{ amount: 10000, startedAt: day(0) }], 8000, day(3)), null); // known 3 days only
-  assert.equal(detectPriceDrop([], 8000, day(3)), null);
+test('price change: no 30-day rule, no lower limit; a raise then a cut shows against the raised price', () => {
+  // 10 000 -> 14 000 (day 15) -> 11 000 (day 25): the latest change is 14 000 -> 11 000
+  const s1 = nextChangeState({ amount: 10000, since: day(0) }, 14000, day(15));
+  assert.deepEqual(s1, { prevAmount: 10000, prevSince: day(0), changedAt: day(15) });
+  const s2 = nextChangeState({ amount: 14000, since: day(15) }, 11000, day(25));
+  assert.deepEqual(s2, { prevAmount: 14000, prevSince: day(15), changedAt: day(25) });
+  assert.deepEqual(shownPriceChange({ amount: 11000, ...s2! }), { direction: 'down', from: 14000, to: 11000, amount: 3000, percent: 21.4, since: iso(15), changedAt: iso(25) });
+  assert.equal(shownPriceChange({ amount: 19800, prevAmount: 20000 })!.amount, 200);
+  assert.equal(changePercent(20000, 19800), 1);
+  assert.equal(changePercent(300000, 299900), 0.03);
+  assert.equal(changePercent(10000, 10300), 3);
 });
 
-test('arzonladi: shown for 14 days while the price stays down', () => {
-  const row = { amount: 10500, dropFrom: 12000, droppedAt: day(20) };
-  assert.ok(shownPriceDrop(row, day(25)));
-  assert.equal(shownPriceDrop(row, day(40)), null);
-  assert.equal(shownPriceDrop({ ...row, amount: 12000 }, day(25)), null);
+test('price change: same price or a price new to the store changes nothing; never changed shows nothing', () => {
+  assert.equal(nextChangeState({ amount: 5000, since: day(0) }, 5000, day(20)), null);
+  assert.equal(nextChangeState(null, 5000, day(20)), null);
+  assert.equal(shownPriceChange({ amount: 5000 }), null);
+  assert.equal(shownPriceChange({ amount: 5000, prevAmount: null }), null);
+  assert.equal(shownPriceChange({ amount: 5000, prevAmount: 5000, prevSince: day(0) }), null);
 });
 
-test('arzonladi: next state on a rise, a further cut and a new drop', () => {
-  const history = [
-    { amount: 12000, startedAt: day(0) },
-    { amount: 10500, startedAt: day(20) },
-  ];
-  const current = { amount: 10500, dropFrom: 12000, droppedAt: day(20) };
-  assert.deepEqual(nextDropState(current, history, 11500, day(24)), { dropFrom: null, droppedAt: null });
-  assert.deepEqual(nextDropState(current, history, 10000, day(24)), { dropFrom: 12000, droppedAt: day(20) });
-  assert.deepEqual(nextDropState(null, [{ amount: 12000, startedAt: day(0) }], 10500, day(20)), { dropFrom: 12000, droppedAt: day(20) });
+test('price change: the mark stays until the next change, however old', () => {
+  const row = { amount: 9000, prevAmount: 10000, prevSince: day(0), changedAt: day(1) };
+  assert.equal(shownPriceChange(row)!.since, iso(0));
 });

@@ -5,7 +5,7 @@ import { api } from '../api.js';
 import { localizedProductName } from '../displayName.js';
 import { splitProductName } from '../productName.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
-import { formatPercent, formatSum } from '../i18n/format.js';
+import { formatDay, formatPercent, formatSum } from '../i18n/format.js';
 import { distanceKm, useLocation } from '../state/LocationContext.js';
 import { formatKm } from '../stores.js';
 import { PriceLabel } from './PriceLabel.js';
@@ -92,7 +92,11 @@ export function ProductSheet({ product, onOpenOther, onClose }: ProductSheetProp
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                     <span style={{ fontSize: 14, fontWeight: 800, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.storeName}</span>
                     {cheapest && <span className="product-sheet-best">{t.storesList.bestPriceBadge}</span>}
-                    {r.inStock && r.priceDrop && <span className="price-drop-badge">{t.common.priceDropBadge}</span>}
+                    {r.inStock && r.priceChange && (
+                      <span className={r.priceChange.direction === 'down' ? 'price-drop-badge' : 'price-up-badge'}>
+                        {r.priceChange.direction === 'down' ? t.common.priceDownBadge : t.common.priceUpBadge}
+                      </span>
+                    )}
                   </div>
                   <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--color-muted)', marginTop: 1, display: 'flex', alignItems: 'center', gap: 3 }}>
                     {km != null && (
@@ -107,13 +111,15 @@ export function ProductSheet({ product, onOpenOther, onClose }: ProductSheetProp
                   {r.inStock ? (
                     <>
                       {formatSum(r.amount)} <span style={{ fontSize: 12, fontWeight: 700 }}>{t.common.currency}{unitSuffix}</span>
-                      {r.priceDrop && (
+                      {r.priceChange && (
                         <>
-                          <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--color-muted)', textDecoration: 'line-through' }}>
-                            {t.common.priceDropWas(formatSum(r.priceDrop.from))}
+                          <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--color-muted)' }}>
+                            {t.common.priceWas(formatSum(r.priceChange.from), formatDay(r.priceChange.since, t.common.dayMonth))}
                           </div>
-                          <div style={{ fontSize: 11, fontWeight: 800, color: 'var(--color-primary)' }}>
-                            {t.common.priceDropBy(formatSum(r.priceDrop.amount), formatPercent(r.priceDrop.percent, language))}
+                          <div style={{ fontSize: 11, fontWeight: 800, color: r.priceChange.direction === 'down' ? 'var(--color-primary)' : 'var(--color-danger)' }}>
+                            {r.priceChange.direction === 'down'
+                              ? t.common.priceDownBy(formatSum(r.priceChange.amount), formatPercent(r.priceChange.percent, language))
+                              : t.common.priceUpBy(formatSum(r.priceChange.amount), formatPercent(r.priceChange.percent, language))}
                           </div>
                         </>
                       )}

@@ -19,7 +19,7 @@ import {
 } from '@arzonbor/shared';
 import { prisma } from '../db.js';
 import { loadNameContext, refreshOutdatedNames } from '../names/pipeline.js';
-import { planDropStates, priceKey, writePriceHistory, type PriceChange } from '../pricing/history.js';
+import { planChangeStates, priceKey, writePriceHistory, type PriceChange } from '../pricing/history.js';
 
 /** A price that moves more than this share is held back as a likely typo in the file. */
 const SUSPICIOUS_CHANGE = 0.5;
@@ -330,9 +330,9 @@ export async function applyImport(storeId: string, input: ImportRowDto[], opts: 
   if (open.length) throw new SafetyStop(open);
 
   const at = new Date();
-  // "Arzonladi" is judged against the history before this file, so work it out first.
+  // "Arzonladi / qimmatladi" compares with the price before this file, so work it out first.
   const changes: PriceChange[] = plan.priceUpdates.map((u) => ({ productId: u.productId, storeId, amount: u.amount }));
-  const dropStates = await planDropStates(changes, at);
+  const changeStates = await planChangeStates(changes, at);
 
   for (const part of chunk(plan.priceUpdates, 500)) {
     const values = part.map((u) => Prisma.sql`(${u.priceId}, ${u.amount}::int)`);
@@ -397,8 +397,10 @@ export async function applyImport(storeId: string, input: ImportRowDto[], opts: 
   }
 
   // Price history: every changed price, and the first price of every product new to this store.
-  await writePriceHistory([...changes, ...prices.map((p) => ({ productId: p.productId, storeId, amount: p.amount }))], dropStates, at, 'import');
-  const dropped = changes.filter((c) => dropStates.get(priceKey(c.productId, c.storeId))?.droppedAt?.getTime() === at.getTime()).length;
+  await writePriceHistory([...changes, ...prices.map((p) => ({ productId: p.productId, storeId, amount: p.amount }))], changeStates, at, 'import');
+  const moved = changes.map((c) => ({ c, s: changeStates.get(priceKey(c.productId, c.storeId)) })).filter((x) => x.s?.prevAmount != null);
+  const cheaper = moved.filter((x) => x.c.amount < x.s!.prevAmount!).length;
+  const pricier = moved.filter((x) => x.c.amount > x.s!.prevAmount!).length;
 
   // New products start without Latin/Cyrillic names; make them now so they
   // look right straight away (anything left is finished before the next search).
@@ -412,6 +414,7 @@ export async function applyImport(storeId: string, input: ImportRowDto[], opts: 
     linked: plan.linkPrices.length,
     created: plan.newProducts.length,
     markedMissing: plan.missingPriceIds.length,
-    dropped,
+    cheaper,
+    pricier,
   };
 }

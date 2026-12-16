@@ -1,7 +1,7 @@
 import type { FastifyInstance } from 'fastify';
 import { prisma } from '../db.js';
 import { requireAdmin } from '../auth/middleware.js';
-import { planDropStates, writePriceHistory } from '../pricing/history.js';
+import { planChangeStates, writePriceHistory } from '../pricing/history.js';
 
 export async function registerPriceRoutes(app: FastifyInstance) {
   app.put<{
@@ -9,7 +9,7 @@ export async function registerPriceRoutes(app: FastifyInstance) {
   }>('/prices/matrix', async (req, reply) => {
     if (!(await requireAdmin(req, reply))) return;
     const { entries } = req.body;
-    // Only real changes go into the price history (and can earn "arzonladi").
+    // Only real changes go into the price history (and show "arzonladi" / "qimmatladi").
     const before = await prisma.price.findMany({
       where: { OR: entries.map((e) => ({ productId: e.productId, storeId: e.storeId })) },
       select: { productId: true, storeId: true, amount: true },
@@ -17,7 +17,7 @@ export async function registerPriceRoutes(app: FastifyInstance) {
     const was = new Map(before.map((p) => [`${p.productId}|${p.storeId}`, p.amount]));
     const changed = entries.filter((e) => was.get(`${e.productId}|${e.storeId}`) !== e.amount);
     const at = new Date();
-    const drops = await planDropStates(changed, at);
+    const states = await planChangeStates(changed, at);
     await prisma.$transaction(
       entries.map((e) =>
         prisma.price.upsert({
@@ -27,7 +27,7 @@ export async function registerPriceRoutes(app: FastifyInstance) {
         }),
       ),
     );
-    await writePriceHistory(changed, drops, at, 'admin');
+    await writePriceHistory(changed, states, at, 'admin');
     return { updated: entries.length };
   });
 }

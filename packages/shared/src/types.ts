@@ -73,18 +73,23 @@ export interface ProductPriceDto {
   /** false when the store has none left; the price is kept for reference. */
   inStock: boolean;
   updatedAt: string;
-  /** "Arzonladi": this store's price dropped (see priceDrop.ts); null otherwise. */
-  priceDrop?: PriceDropDto | null;
+  /** "Arzonladi" / "Qimmatladi": the latest change of this store's price (see priceChange.ts); null if it never changed. */
+  priceChange?: PriceChangeDto | null;
 }
 
-export interface PriceDropDto {
-  /** The 30-day lowest price before the drop. */
+export interface PriceChangeDto {
+  direction: 'down' | 'up';
+  /** The earlier price. */
   from: number;
   to: number;
-  /** How many so'm cheaper. */
+  /** How many so'm it moved (positive). */
   amount: number;
-  /** Percent cheaper, to one decimal (two when below 0.1). */
+  /** Percent moved (positive), to one decimal (two when below 0.1). */
   percent: number;
+  /** ISO date the earlier price started: the day it is compared with. */
+  since: string | null;
+  /** ISO date of the change. */
+  changedAt: string | null;
 }
 
 export interface ProductWithFromPriceDto extends ProductDto {
@@ -93,8 +98,8 @@ export interface ProductWithFromPriceDto extends ProductDto {
   currency: string;
   /** Number of stores that have it in stock. */
   storeCount: number;
-  /** "Arzonladi" on the cheapest in-stock price; null otherwise. */
-  priceDrop?: PriceDropDto | null;
+  /** The latest change of the cheapest in-stock price; null if it never changed. */
+  priceChange?: PriceChangeDto | null;
   inStock: boolean;
   isFeatured: boolean;
 }
@@ -210,6 +215,8 @@ export interface ImportResultDto {
   linked: number;
   created: number;
   markedMissing: number;
-  /** Prices that got the "arzonladi" badge with this file. */
-  dropped: number;
+  /** Prices that went down with this file ("arzonladi"). */
+  cheaper: number;
+  /** Prices that went up with this file ("qimmatladi"). */
+  pricier: number;
 }
