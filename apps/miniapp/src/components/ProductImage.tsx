@@ -18,10 +18,12 @@ interface ProductImageProps {
   radius?: number;
   /** Tapping the photo does this (e.g. open the product) instead of showing the sample-photo note. */
   onClick?: () => void;
+  /** Drawn over the photo's top-right corner (the price-change mark). */
+  corner?: React.ReactNode;
 }
 
 
-export function ProductImage({ src, alt, isApproximate, category, size = 96, width, height, radius = 12, onClick }: ProductImageProps) {
+export function ProductImage({ src, alt, isApproximate, category, size = 96, width, height, radius = 12, onClick, corner }: ProductImageProps) {
   const { t } = useLanguage();
   const [tipOpen, setTipOpen] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -93,6 +95,7 @@ export function ProductImage({ src, alt, isApproximate, category, size = 96, wid
           </span>
         </button>
       )}
+      {corner}
       {tipOpen && (
         <div
           onClick={(e) => e.stopPropagation()}

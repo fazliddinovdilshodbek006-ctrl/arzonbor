@@ -74,3 +74,76 @@ export function shownPriceChange(price: {
     changedAt: iso(price.changedAt),
   };
 }
+
+/** One price a store had, from `startedAt` until the next step. */
+export interface PriceStep {
+  amount: number;
+  /** ISO date this price started. */
+  startedAt: string;
+  /** How it moved against the step before it; null for the first step. */
+  change: { direction: 'down' | 'up'; amount: number; percent: number } | null;
+}
+
+/**
+ * A store's price over time for the price chart (David, 16 Dec 2026: on the
+ * big product card, show by date how each new price moved against the one
+ * before it). `history` is the raw PriceHistory rows in any order; rows that
+ * repeat the price before them are folded in, so each step is a real change.
+ * `current` is the price shown today: when the history does not end on it
+ * (older data), it is added as the last step. Only the last `limit` steps
+ * are returned; the first returned step still carries its change when there
+ * was an earlier one.
+ */
+export function priceSteps(
+  history: Array<{ amount: number; startedAt: Date | string }>,
+  current: { amount: number; since: Date | string | null } | null,
+  limit = 12,
+): PriceStep[] {
+  const rows = history
+    .filter((r) => r.amount > 0)
+    .map((r) => ({ amount: r.amount, at: new Date(r.startedAt) }))
+    .sort((a, b) => a.at.getTime() - b.at.getTime());
+  const runs: Array<{ amount: number; at: Date }> = [];
+  for (const r of rows) if (!runs.length || runs[runs.length - 1].amount !== r.amount) runs.push(r);
+  if (current && current.amount > 0 && (!runs.length || runs[runs.length - 1].amount !== current.amount)) {
+    const at = current.since ? new Date(current.since) : new Date();
+    const last = runs[runs.length - 1];
+    runs.push({ amount: current.amount, at: last && at < last.at ? last.at : at });
+  }
+  const steps: PriceStep[] = runs.map((r, i) => {
+    const prev = runs[i - 1];
+    return {
+      amount: r.amount,
+      startedAt: r.at.toISOString(),
+      change: prev
+        ? { direction: r.amount < prev.amount ? 'down' : 'up', amount: Math.abs(prev.amount - r.amount), percent: changePercent(prev.amount, r.amount) }
+        : null,
+    };
+  });
+  return steps.slice(-limit);
+}
+
+/**
+ * The average price across stores over time (David, 16 Dec 2026: the history
+ * should also show an average, so the app is a true record of prices). Each
+ * store contributes the price it had at each moment; a store counts from its
+ * first price on. The average is rounded to whole so'm, and moments where it
+ * stays the same are folded in. Returns the same steps as priceSteps.
+ */
+export function averagePriceSteps(stores: Array<Array<{ amount: number; startedAt: Date | string }>>, limit = 12): PriceStep[] {
+  const series = stores
+    .map((steps) => steps.map((s) => ({ amount: s.amount, at: new Date(s.startedAt).getTime() })).sort((a, b) => a.at - b.at))
+    .filter((s) => s.length > 0);
+  const times = [...new Set(series.flatMap((s) => s.map((p) => p.at)))].sort((a, b) => a - b);
+  const points: Array<{ amount: number; startedAt: string }> = [];
+  for (const t of times) {
+    const live = series
+      .map((s) => s.filter((p) => p.at <= t))
+      .filter((s) => s.length > 0)
+      .map((s) => s[s.length - 1]);
+    if (!live.length) continue;
+    const avg = Math.round(live.reduce((sum, p) => sum + p.amount, 0) / live.length);
+    points.push({ amount: avg, startedAt: new Date(t).toISOString() });
+  }
+  return priceSteps(points, null, limit);
+}

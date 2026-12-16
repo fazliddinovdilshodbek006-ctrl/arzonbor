@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Info, MapPin, Store } from 'lucide-react';
-import { productCategoryLabel, type ProductPriceDto, type ProductWithFromPriceDto, type StoreDto } from '@arzonbor/shared';
+import { productCategoryLabel, type ProductPriceDto, type ProductPriceHistoryDto, type ProductWithFromPriceDto, type StoreDto } from '@arzonbor/shared';
 import { api } from '../api.js';
 import { localizedProductName } from '../displayName.js';
 import { splitProductName } from '../productName.js';
@@ -8,6 +8,8 @@ import { useLanguage } from '../i18n/LanguageContext.js';
 import { formatDay, formatPercent, formatSum } from '../i18n/format.js';
 import { distanceKm, useLocation } from '../state/LocationContext.js';
 import { formatKm } from '../stores.js';
+import { PriceChangeCorner } from './PriceChangeCorner.js';
+import { PriceHistoryChart } from './PriceHistoryChart.js';
 import { PriceLabel } from './PriceLabel.js';
 import { ProductImage } from './ProductImage.js';
 import { QuantityStepper } from './QuantityStepper.js';
@@ -31,11 +33,14 @@ export function ProductSheet({ product, onOpenOther, onClose }: ProductSheetProp
   const [prices, setPrices] = useState<ProductPriceDto[] | null>(null);
   const [stores, setStores] = useState<StoreDto[]>([]);
   const [similar, setSimilar] = useState<ProductWithFromPriceDto[]>([]);
+  const [history, setHistory] = useState<ProductPriceHistoryDto[]>([]);
 
   useEffect(() => {
     let cancelled = false;
     api.getProductPrices(product.id).then((p) => !cancelled && setPrices(p)).catch(() => !cancelled && setPrices([]));
     api.getStores().then((s) => !cancelled && setStores(s)).catch(() => {});
+    setHistory([]);
+    api.getPriceHistory(product.id).then((h) => !cancelled && setHistory(h)).catch(() => {});
     api.getAlternatives(product.id).then((list) => !cancelled && setSimilar(list.filter((p) => p.inStock))).catch(() => {});
     return () => {
       cancelled = true;
@@ -53,7 +58,7 @@ export function ProductSheet({ product, onOpenOther, onClose }: ProductSheetProp
   return (
     <Sheet title={productCategoryLabel(product.category, language)} onClose={onClose} footer={<QuantityStepper product={product} block />}>
       <div className="product-sheet-photo">
-        <ProductImage src={product.imageUrl} alt={fullName} category={product.category} size={200} radius={18} />
+        <ProductImage src={product.imageUrl} alt={fullName} category={product.category} size={200} radius={18} corner={<PriceChangeCorner change={product.priceChange} />} />
       </div>
 
       <div style={{ fontSize: 20, fontWeight: 900, lineHeight: 1.25, marginTop: 14 }}>
@@ -134,6 +139,8 @@ export function ProductSheet({ product, onOpenOther, onClose }: ProductSheetProp
         </div>
       )}
 
+      <PriceHistoryChart key={product.id} histories={history} unitSuffix={unitSuffix} />
+
       {similar.length > 0 && (
         <>
           <div className="product-sheet-heading">{t.search.similarProductsTitle}</div>
@@ -143,7 +150,7 @@ export function ProductSheet({ product, onOpenOther, onClose }: ProductSheetProp
               return (
                 <div key={p.id} className="product-sheet-row">
                   <button className="product-sheet-open" onClick={() => onOpenOther(p)}>
-                    <ProductImage src={p.imageUrl} alt={name} category={p.category} size={48} radius={12} onClick={() => onOpenOther(p)} />
+                    <ProductImage src={p.imageUrl} alt={name} category={p.category} size={48} radius={12} onClick={() => onOpenOther(p)} corner={<PriceChangeCorner change={p.priceChange} compact />} />
                     <span style={{ flex: 1, minWidth: 0 }}>
                       <span className="product-sheet-similar-name">{name}</span>
                       <PriceLabel product={p} size={14} />

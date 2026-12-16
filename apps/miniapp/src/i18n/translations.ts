@@ -93,6 +93,14 @@ const uz = {
   product: {
     storePrices: "Do'konlardagi narxlar",
     updated: (date: string) => `yangilangan ${date}`,
+    priceHistory: "Narx qanday o'zgargan",
+    firstPrice: 'dastlabki narx',
+    priceNow: 'hozir',
+    averagePrice: "O'rtacha narx",
+    storesNow: "Hozir do'konlarda",
+    belowAverage: (pct: string) => `o'rtachadan ${pct}% arzon`,
+    aboveAverage: (pct: string) => `o'rtachadan ${pct}% qimmat`,
+    atAverage: "o'rtacha narxda",
   },
   qty: {
     kg: 'kg',
@@ -354,6 +362,14 @@ const ru: Copy = {
   product: {
     storePrices: 'Цены в магазинах',
     updated: (date) => `обновлено ${date}`,
+    priceHistory: 'Как менялась цена',
+    firstPrice: 'первая цена',
+    priceNow: 'сейчас',
+    averagePrice: 'Средняя цена',
+    storesNow: 'Сейчас в магазинах',
+    belowAverage: (pct: string) => `на ${pct}% дешевле средней`,
+    aboveAverage: (pct: string) => `на ${pct}% дороже средней`,
+    atAverage: 'по средней цене',
   },
   qty: {
     kg: 'кг',
@@ -613,6 +629,14 @@ const en: Copy = {
   product: {
     storePrices: 'Prices in stores',
     updated: (date) => `updated ${date}`,
+    priceHistory: 'How the price changed',
+    firstPrice: 'first price',
+    priceNow: 'now',
+    averagePrice: 'Average price',
+    storesNow: 'In stores now',
+    belowAverage: (pct: string) => `${pct}% below average`,
+    aboveAverage: (pct: string) => `${pct}% above average`,
+    atAverage: 'at the average',
   },
   qty: {
     kg: 'kg',

@@ -2,6 +2,7 @@ import type {
   AuthResponse,
   CartItemDto,
   ProductPriceDto,
+  ProductPriceHistoryDto,
   ProductWithFromPriceDto,
   RegionNode,
   StoreDto,
@@ -58,6 +59,7 @@ export const api = {
   trackInterest: (productId: string, source: 'search' | 'cart' | 'open') =>
     request<void>(`/products/${encodeURIComponent(productId)}/interest`, { method: 'POST', body: JSON.stringify({ source }) }).catch(() => {}),
   getProductPrices: (productId: string) => request<ProductPriceDto[]>(`/products/${productId}/prices`),
+  getPriceHistory: (productId: string) => request<ProductPriceHistoryDto[]>(`/products/${productId}/price-history`),
   getCart: () => request<CartItemDto[]>('/cart'),
   addToCart: (productId: string, quantity = 1) =>
     request<CartItemDto>('/cart', { method: 'POST', body: JSON.stringify({ productId, quantity }) }),
