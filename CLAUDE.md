@@ -94,6 +94,12 @@ Both apps' UI text is in Uzbek (Latin script) — match that when adding user-fa
   `arzonbor-miniapp` / `arzonbor-admin` must have Root Directory set to
   `apps/miniapp` / `apps/admin` so they use their own `vercel.json` — if they
   build from the root they pick up the API config and serve a bare "ok" page.
+- Work branches under `tools/` (e.g. the photo helper's `tools/product-photos*`)
+  never deploy to Vercel: each of the three `vercel.json` files has
+  `git.deploymentEnabled: { "tools/**": false }`. On Dec 15 2026 that branch's
+  automated commits built all three projects on every push and used up the
+  free plan's 100 deployments a day, so merges into `main` didn't go live.
+  Keep the rule in all three files.
 - NEVER run `git push --force` or rewrite history on any shared branch.
 - If a migration (`prisma migrate dev`) is involved, commit the generated
   migration files together with the schema change in the same commit.

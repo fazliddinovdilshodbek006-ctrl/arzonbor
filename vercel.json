@@ -33,5 +33,10 @@
       "includeFiles": "node_modules/.prisma/client/**",
       "maxDuration": 60
     }
+  },
+  "git": {
+    "deploymentEnabled": {
+      "tools/**": false
+    }
   }
 }
