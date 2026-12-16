@@ -81,6 +81,9 @@ export interface PriceDropDto {
   /** The 30-day lowest price before the drop. */
   from: number;
   to: number;
+  /** How many so'm cheaper. */
+  amount: number;
+  /** Percent cheaper, to one decimal (two when below 0.1). */
   percent: number;
 }
 

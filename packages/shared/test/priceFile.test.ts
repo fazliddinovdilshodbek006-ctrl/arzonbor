@@ -137,7 +137,7 @@ const day = (n: number) => new Date(Date.UTC(2026, 11, 1) + n * 86_400_000);
 
 test('arzonladi: a real drop against the 30-day lowest price', () => {
   const history = [{ amount: 12000, startedAt: day(0) }];
-  assert.deepEqual(detectPriceDrop(history, 10500, day(20)), { from: 12000, to: 10500, percent: 12 });
+  assert.deepEqual(detectPriceDrop(history, 10500, day(20)), { from: 12000, to: 10500, amount: 1500, percent: 12.5 });
 });
 
 test('arzonladi: fake discount (raise, then "discount") gets no badge', () => {
@@ -147,12 +147,14 @@ test('arzonladi: fake discount (raise, then "discount") gets no badge', () => {
   ];
   assert.equal(detectPriceDrop(history, 11000, day(25)), null);
   // the raise was over 30 days ago: then 14 000 → 11 000 is a real drop
-  assert.deepEqual(detectPriceDrop(history, 11000, day(50)), { from: 14000, to: 11000, percent: 21 });
+  assert.deepEqual(detectPriceDrop(history, 11000, day(50)), { from: 14000, to: 11000, amount: 3000, percent: 21.4 });
 });
 
-test('arzonladi: tiny drops and too little history get no badge', () => {
-  assert.equal(detectPriceDrop([{ amount: 10000, startedAt: day(0) }], 9700, day(20)), null); // 3%
-  assert.equal(detectPriceDrop([{ amount: 5000, startedAt: day(0) }], 4600, day(20)), null); // 400 so'm
+test('arzonladi: any drop counts, however small; too little history gets no badge', () => {
+  assert.deepEqual(detectPriceDrop([{ amount: 10000, startedAt: day(0) }], 9700, day(20)), { from: 10000, to: 9700, amount: 300, percent: 3 });
+  assert.deepEqual(detectPriceDrop([{ amount: 20000, startedAt: day(0) }], 19800, day(20)), { from: 20000, to: 19800, amount: 200, percent: 1 });
+  assert.deepEqual(detectPriceDrop([{ amount: 300000, startedAt: day(0) }], 299900, day(20)), { from: 300000, to: 299900, amount: 100, percent: 0.03 });
+  assert.equal(detectPriceDrop([{ amount: 5000, startedAt: day(0) }], 5000, day(20)), null); // same price
   assert.equal(detectPriceDrop([{ amount: 10000, startedAt: day(0) }], 8000, day(3)), null); // known 3 days only
   assert.equal(detectPriceDrop([], 8000, day(3)), null);
 });

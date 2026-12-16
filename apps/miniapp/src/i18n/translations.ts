@@ -22,6 +22,7 @@ const uz = {
     approximateBadge: 'Taxminiy',
     priceDropBadge: 'Arzonladi',
     priceDropWas: (sum: string) => `${sum} so'm edi`,
+    priceDropBy: (sum: string, pct: string) => `${sum} so'm arzon (−${pct}%)`,
   },
   tabs: {
     home: 'Asosiy',
@@ -279,6 +280,7 @@ const ru: Copy = {
     approximateBadge: 'Примерно',
     priceDropBadge: 'Подешевело',
     priceDropWas: (sum: string) => `было ${sum} сум`,
+    priceDropBy: (sum: string, pct: string) => `дешевле на ${sum} сум (−${pct}%)`,
   },
   tabs: {
     home: 'Главная',
@@ -534,6 +536,7 @@ const en: Copy = {
     approximateBadge: 'Approx.',
     priceDropBadge: 'Price drop',
     priceDropWas: (sum: string) => `was ${sum} so'm`,
+    priceDropBy: (sum: string, pct: string) => `${sum} so'm cheaper (−${pct}%)`,
   },
   tabs: {
     home: 'Home',

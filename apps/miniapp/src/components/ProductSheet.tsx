@@ -5,7 +5,7 @@ import { api } from '../api.js';
 import { localizedProductName } from '../displayName.js';
 import { splitProductName } from '../productName.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
-import { formatSum } from '../i18n/format.js';
+import { formatPercent, formatSum } from '../i18n/format.js';
 import { distanceKm, useLocation } from '../state/LocationContext.js';
 import { formatKm } from '../stores.js';
 import { PriceLabel } from './PriceLabel.js';
@@ -108,9 +108,14 @@ export function ProductSheet({ product, onOpenOther, onClose }: ProductSheetProp
                     <>
                       {formatSum(r.amount)} <span style={{ fontSize: 12, fontWeight: 700 }}>{t.common.currency}{unitSuffix}</span>
                       {r.priceDrop && (
-                        <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--color-muted)', textDecoration: 'line-through' }}>
-                          {t.common.priceDropWas(formatSum(r.priceDrop.from))}
-                        </div>
+                        <>
+                          <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--color-muted)', textDecoration: 'line-through' }}>
+                            {t.common.priceDropWas(formatSum(r.priceDrop.from))}
+                          </div>
+                          <div style={{ fontSize: 11, fontWeight: 800, color: 'var(--color-primary)' }}>
+                            {t.common.priceDropBy(formatSum(r.priceDrop.amount), formatPercent(r.priceDrop.percent, language))}
+                          </div>
+                        </>
                       )}
                     </>
                   ) : (

@@ -1,6 +1,6 @@
 import type { ProductWithFromPriceDto } from '@arzonbor/shared';
 import { useLanguage } from '../i18n/LanguageContext.js';
-import { formatSum } from '../i18n/format.js';
+import { formatPercent, formatSum } from '../i18n/format.js';
 
 interface PriceLabelProps {
   product: Pick<ProductWithFromPriceDto, 'fromPrice' | 'inStock' | 'unit' | 'priceDrop'>;
@@ -13,7 +13,7 @@ interface PriceLabelProps {
  * small, so the price is the first thing the eye lands on.
  */
 export function PriceLabel({ product, size = 18 }: PriceLabelProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const small = Math.max(11, Math.round(size * 0.68));
 
   if (!product.inStock || !product.fromPrice) {
@@ -37,7 +37,7 @@ export function PriceLabel({ product, size = 18 }: PriceLabelProps) {
       {after && <span style={{ fontSize: small, fontWeight: 700 }}>{after}</span>}
       {product.priceDrop && (
         <span className="price-drop-badge" style={{ marginLeft: 6, verticalAlign: 'middle' }}>
-          {t.common.priceDropBadge}
+          {t.common.priceDropBadge} −{formatPercent(product.priceDrop.percent, language)}%
         </span>
       )}
     </div>

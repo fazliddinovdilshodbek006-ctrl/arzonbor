@@ -10,6 +10,7 @@ import {
   type ImportResultDto,
   type ImportRowDto,
 } from '@arzonbor/shared';
+import { Link } from 'react-router-dom';
 import { api, type AdminStoreDto } from '../api.js';
 import { FIELDS, readSheet, toRows, unknownCsv, type Field, type SheetData } from '../importFile.js';
 
@@ -20,7 +21,7 @@ const fmt = (n: number | null | undefined) => (n == null ? '—' : n.toLocaleStr
 type Tab = 'linked' | 'created' | 'updated' | 'suspicious' | 'unknown' | 'excluded' | 'missing';
 const TABS: Array<{ id: Tab; label: string; hint: string }> = [
   { id: 'linked', label: "Boshqa do'kon bilan bog'landi", hint: "Bu mahsulot boshqa do'konda ham bor — ilovada bitta kartochkada solishtiriladi." },
-  { id: 'created', label: 'Yangi mahsulot', hint: "Katalogda yo'q — yangi mahsulot sifatida qo'shiladi va asosiy bazaga yangi shtrix-kod bilan \"yangi\" (tekshirilmagan) deb yoziladi." },
+  { id: 'created', label: 'Yangi mahsulot', hint: "Katalogda yo'q — yangi mahsulot sifatida qo'shiladi va asosiy bazaga yangi shtrix-kod bilan \"tekshirilmagan\" deb yoziladi (ilovada \"yangi\" belgisi chiqmaydi)." },
   { id: 'updated', label: "Narxi o'zgardi", hint: "Bu do'konda bor mahsulotning narxi yangilanadi." },
   { id: 'suspicious', label: 'Shubhali narx', hint: "Narx 50% dan ko'p o'zgargan — faylda xato bo'lishi mumkin. Belgilamasangiz, eski narx qoladi." },
   { id: 'unknown', label: 'Nimaligi noaniq', hint: "Nomidan nima ekani bilinmaydi. Ro'yxatni do'konga yuborib so'rang." },
@@ -192,7 +193,9 @@ export function Import() {
               </option>
             ))}
           </select>
-          <span style={{ fontWeight: 600, color: 'var(--color-muted)' }}>Yangi do'kon bo'lsa, avval "Do'konlar" sahifasida qo'shing.</span>
+          <span style={{ fontWeight: 600, color: 'var(--color-muted)' }}>
+            Do'kon ro'yxatda yo'qmi? <Link to="/stores">Avval do'kon qo'shing →</Link> (nomi, manzili, joylashuvi), keyin shu sahifaga qaytib faylni yuklang.
+          </span>
         </label>
         <label style={{ display: 'grid', gap: 6, fontWeight: 800, fontSize: 13 }}>
           2. Fayl

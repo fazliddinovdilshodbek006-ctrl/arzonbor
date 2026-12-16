@@ -96,7 +96,7 @@ interface Plan {
  *  - other new rows: non-groceries left out, unclear names held back, the rest
  *    joined to the same product of another store when there is one (and the
  *    store code added to the master base), otherwise a new product — added to
- *    the master base with the next barcode, marked "yangi" for checking;
+ *    the master base with the next barcode, marked "tekshirilmagan" (not checked yet, internal only);
  *  - this store's products absent from the file → "rastada yo'q";
  *  - the safety check over all of it.
  * Stock numbers in the file are ignored: stores sell goods they never entered
@@ -246,7 +246,12 @@ export async function planImport(storeId: string, input: ImportRowDto[], opts: I
       dto.skipped += 1;
       continue;
     }
-    if (match && match.verdict === 'same' && !joined.has(match.productId)) {
+    if (match && match.verdict === 'same' && (joined.has(match.productId) || match.productId.startsWith('new:'))) {
+      // another row of this file is already the same product (written in other words)
+      dto.skipped += 1;
+      continue;
+    }
+    if (match && match.verdict === 'same') {
       joined.add(match.productId);
       const barcode = barcodeByProduct.get(match.productId);
       dto.linked.push({ code, name, price, label: cls?.label, productId: match.productId, productName: catalogueName.get(match.productId), otherPrice: otherPrice.get(match.productId), via: 'name', barcode });
@@ -262,6 +267,7 @@ export async function planImport(storeId: string, input: ImportRowDto[], opts: I
     const category = cls?.section ?? guessProductCategory(clean);
     barcodeCursor = nextBarcode(barcodeCursor);
     if (cls) dto.created.push({ code, name, price, label: cls.label, via: 'name', barcode: barcodeCursor });
+    index.add({ id: `new:${plan.newProducts.length}`, name: clean, prices: [price] });
     plan.newProducts.push({
       id: `p_${randomUUID().replace(/-/g, '').slice(0, 20)}`,
       name: clean,
@@ -376,7 +382,7 @@ export async function applyImport(storeId: string, input: ImportRowDto[], opts: 
         subsection: p.newMaster!.subsection,
         nameLatin: p.name,
         unit: p.unit,
-        sectionConfidence: 'yangi',
+        sectionConfidence: 'tekshirilmagan',
       })),
       skipDuplicates: true,
     });

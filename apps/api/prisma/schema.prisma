@@ -231,7 +231,7 @@ model MasterProduct {
   nameCyrillic      String?
   sizeText          String?
   unit              String?
-  /// aniq / taxminiy / yangi (added by a file upload, not checked yet)
+  /// aniq / taxminiy / tekshirilmagan (added by a file upload, not checked yet; internal only, never shown in the app)
   sectionConfidence String   @default("aniq")
   createdAt         DateTime @default(now()) @db.Timestamp(6)
 

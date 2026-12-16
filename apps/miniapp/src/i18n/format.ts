@@ -2,6 +2,12 @@ export function formatSum(amount: number): string {
   return amount.toLocaleString('uz-UZ').replace(/,/g, ' ');
 }
 
+/** "12,5" for Uzbek/Russian, "12.5" for English (the "arzonladi" percent). */
+export function formatPercent(p: number, language: string): string {
+  const s = String(p);
+  return language === 'en' ? s : s.replace('.', ',');
+}
+
 /** Goods sold by weight/volume, which can be bought in half steps (0.5 kg, 1.5 kg, ...). */
 export function isWeighedUnit(unit: string): boolean {
   return unit === 'kg' || unit === 'litr';

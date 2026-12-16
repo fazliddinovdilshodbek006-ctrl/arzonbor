@@ -7,8 +7,11 @@
  * discount) doesn't earn the badge: the 30-day lowest still includes the
  * price from before the raise.
  *
+ * Any drop counts, however small (David, 16 Dec 2026: no lower limit, even
+ * 200 so'm is worth showing). The badge shows the exact amount in so'm and
+ * the percent.
+ *
  * Also required:
- *  - the drop is at least 5% and at least 500 so'm (tiny changes are noise);
  *  - we have known the store's price for at least 7 days before the drop (a
  *    store that just joined has no "before" to compare with).
  * The badge then shows for 14 days while the price stays at or below the
@@ -17,8 +20,9 @@
 
 export const PRICE_DROP_RULE = {
   windowDays: 30,
-  minPercent: 5,
-  minAmount: 500,
+  /** No lower limit: any drop of at least 1 so'm counts. */
+  minPercent: 0,
+  minAmount: 1,
   minHistoryDays: 7,
   showDays: 14,
 };
@@ -34,9 +38,20 @@ export interface PriceDrop {
   /** The 30-day lowest price before the drop. */
   from: number;
   to: number;
-  /** Whole percent, e.g. 12 for 12% cheaper. */
+  /** How many so'm cheaper (from - to). */
+  amount: number;
+  /** Percent cheaper, to one decimal (two when below 0.1), e.g. 12.5. */
   percent: number;
 }
+
+/** Percent cheaper, to one decimal; two decimals when the drop is below 0.1%. */
+export function dropPercent(from: number, to: number): number {
+  const p = ((from - to) / from) * 100;
+  const one = Math.round(p * 10) / 10;
+  return one > 0 ? one : Math.round(p * 100) / 100;
+}
+
+const drop = (from: number, to: number): PriceDrop => ({ from, to, amount: from - to, percent: dropPercent(from, to) });
 
 const DAY = 86_400_000;
 const ms = (d: Date | string) => (typeof d === 'string' ? Date.parse(d) : d.getTime());
@@ -66,7 +81,7 @@ export function detectPriceDrop(history: PricePoint[], amount: number, at: Date,
 
   const diff = lowest - amount;
   if (diff < rule.minAmount || (diff / lowest) * 100 < rule.minPercent) return null;
-  return { from: lowest, to: amount, percent: Math.floor((diff / lowest) * 100) };
+  return drop(lowest, amount);
 }
 
 /** The badge for a price row as stored (Price.dropFrom / Price.droppedAt), or null. */
@@ -78,8 +93,7 @@ export function shownPriceDrop(
   if (!price.dropFrom || !price.droppedAt) return null;
   if (now.getTime() - ms(price.droppedAt) > rule.showDays * DAY) return null;
   if (price.amount >= price.dropFrom) return null;
-  const diff = price.dropFrom - price.amount;
-  return { from: price.dropFrom, to: price.amount, percent: Math.floor((diff / price.dropFrom) * 100) };
+  return drop(price.dropFrom, price.amount);
 }
 
 /**
