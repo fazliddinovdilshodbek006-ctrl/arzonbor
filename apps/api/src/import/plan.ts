@@ -137,11 +137,40 @@ export async function planImport(storeId: string, input: ImportRowDto[], opts: I
   // already have under another code (this store's — then the row is a repeat).
   const catalogue = await prisma.product.findMany({
     where: { prices: { some: {} } },
-    select: { id: true, name: true, nameOriginal: true, prices: { select: { amount: true, storeId: true } } },
+    select: {
+      id: true,
+      name: true,
+      nameOriginal: true,
+      nameLatin: true,
+      nameCyrillic: true,
+      nameRu: true,
+      prices: { select: { amount: true, storeId: true } },
+    },
   });
-  const index = new MatchIndex(catalogue.map((c) => ({ id: c.id, name: c.name, prices: c.prices.map((p) => p.amount) })));
+  // every form of the name takes part: a store writing "Qahva qora karta" meets "КОФЕ ЧЕРНАЯ КАРТА"
+  const index = new MatchIndex(
+    catalogue.map((c) => ({
+      id: c.id,
+      name: c.name,
+      names: [c.nameOriginal, c.nameLatin, c.nameCyrillic, c.nameRu].filter((n): n is string => !!n),
+      prices: c.prices.map((p) => p.amount),
+    })),
+  );
   const catalogueName = new Map(catalogue.map((c) => [c.id, c.name]));
   const otherPrice = new Map(catalogue.map((c) => [c.id, c.prices.find((p) => p.storeId !== storeId)?.amount]));
+
+  // Codes this store listed twice that were merged into one card (reason 'instore', see dedupe.ts):
+  // such a code in the file is that card again, never a new product.
+  const mergedCodes = new Map(
+    (
+      await prisma.$queryRaw<Array<{ code: string; intoId: string }>>`
+        SELECT DISTINCT ON (code) code, "intoId" FROM (
+          SELECT ("product"::json)->'price'->>'externalCode' AS code, "intoId", "createdAt"
+          FROM "ProductMerge" WHERE "reason" = 'instore' AND ("product"::json)->'price'->>'storeId' = ${storeId}
+        ) m WHERE code IS NOT NULL ORDER BY code, "createdAt" DESC`
+    ).map((r) => [r.code, r.intoId]),
+  );
+  const choices = opts.reviewChoices ?? {};
 
   const dto: ImportPlanDto = {
     storeId,
@@ -154,6 +183,7 @@ export async function planImport(storeId: string, input: ImportRowDto[], opts: I
     excluded: [],
     unknown: [],
     missing: [],
+    review: [],
     skipped: 0,
     safety: [],
   };
@@ -187,6 +217,13 @@ export async function planImport(storeId: string, input: ImportRowDto[], opts: I
         if (!opts.applySuspicious) continue;
       } else dto.updated.push(line);
       plan.priceUpdates.push({ priceId: existing.id, productId: existing.productId, amount: price, code });
+      continue;
+    }
+
+    // A second code of a card this store already has (merged earlier): count it, open nothing.
+    const mergedInto = code ? mergedCodes.get(code) : undefined;
+    if (mergedInto && (ownProducts.has(mergedInto) || joined.has(mergedInto))) {
+      dto.skipped += 1;
       continue;
     }
 
@@ -251,6 +288,37 @@ export async function planImport(storeId: string, input: ImportRowDto[], opts: I
       dto.skipped += 1;
       continue;
     }
+    if (match && match.verdict === 'unsure') {
+      // not sure it is the same product: a person decides; until then nothing is opened
+      const choice = code ? choices[code] : undefined;
+      const candidate = match.productId.startsWith('new:') ? plan.newProducts[Number(match.productId.slice(4))] : undefined;
+      if (choice === 'same') {
+        if (candidate || ownProducts.has(match.productId) || joined.has(match.productId)) {
+          dto.skipped += 1;
+          continue;
+        }
+        joined.add(match.productId);
+        const barcode = barcodeByProduct.get(match.productId);
+        dto.linked.push({ code, name, price, label: cls?.label, productId: match.productId, productName: catalogueName.get(match.productId), otherPrice: otherPrice.get(match.productId), via: 'review', barcode });
+        plan.linkPrices.push({ productId: match.productId, amount: price, code });
+        if (barcode && code) plan.newLinks.push({ storeCode: code, barcode });
+        continue;
+      }
+      if (choice !== 'new') {
+        dto.review.push({
+          code,
+          name,
+          price,
+          label: cls?.label,
+          productId: candidate ? undefined : match.productId,
+          productName: candidate ? candidate.name : catalogueName.get(match.productId),
+          otherPrice: candidate ? candidate.amount : otherPrice.get(match.productId),
+          why: match.unsure ?? 'words',
+          diff: match.diff,
+        });
+        continue;
+      }
+    }
     if (match && match.verdict === 'same') {
       joined.add(match.productId);
       const barcode = barcodeByProduct.get(match.productId);
@@ -309,6 +377,13 @@ export async function planImport(storeId: string, input: ImportRowDto[], opts: I
     columnChanges: opts.columnChanges,
     unsureColumns: opts.unsureColumns,
   });
+  if (dto.review.length) {
+    dto.safety.push({
+      code: 'review_pending',
+      level: 'warn',
+      message: `${dto.review.length} ta qatorni bazadagi mahsulot bilan bir xilmi yoki yo'qmi aniq bilib bo'lmadi. Ular "Tekshirish kerak" bo'limida: belgilamaguningizcha ular uchun yangi kartochka ochilmaydi, narxi ham yozilmaydi.`,
+    });
+  }
   return plan;
 }
 
@@ -414,6 +489,7 @@ export async function applyImport(storeId: string, input: ImportRowDto[], opts: 
     linked: plan.linkPrices.length,
     created: plan.newProducts.length,
     markedMissing: plan.missingPriceIds.length,
+    heldForReview: plan.dto.review.length,
     cheaper,
     pricier,
   };

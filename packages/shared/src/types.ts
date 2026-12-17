@@ -166,6 +166,12 @@ export interface ImportOptionsDto {
   columnChanges?: string[];
   /** Required columns found only by a weak guess. */
   unsureColumns?: string[];
+  /**
+   * Answers to ImportPlanDto.review, by row code: 'same' joins the row to the
+   * product it was compared with, 'new' opens a new card. Rows without an
+   * answer stay held back (no card, no price) and are asked again next time.
+   */
+  reviewChoices?: Record<string, 'same' | 'new'>;
 }
 
 export interface ImportLineDto {
@@ -181,9 +187,13 @@ export interface ImportLineDto {
   /** Another store's price for the same product. */
   otherPrice?: number;
   /** How a new row was tied to a product: by the master base (store code already mapped) or by its name. */
-  via?: 'master' | 'name';
+  via?: 'master' | 'name' | 'review';
   /** The master-base barcode it was tied to (or gets, for a new product). */
   barcode?: string;
+  /** Review rows: what leaves the doubt (price far apart, only one name gives the size, kg against litres, words differ). */
+  why?: 'price' | 'size' | 'unit' | 'words';
+  /** Review rows: the words only one of the two names has. */
+  diff?: string[];
 }
 
 export interface ImportPlanDto {
@@ -204,6 +214,12 @@ export interface ImportPlanDto {
   unknown: ImportLineDto[];
   /** This store's products missing from the file. */
   missing: ImportLineDto[];
+  /**
+   * New rows that may be a product already in the catalogue (or another row of
+   * this file) but the names don't settle it: held back until a person answers
+   * (ImportOptionsDto.reviewChoices). productId is empty when the other one is a row of this file.
+   */
+  review: ImportLineDto[];
   /** Rows without a price, or repeated codes. */
   skipped: number;
   /** The safety check: "block" issues stop writing until ticked (ImportOptionsDto.confirm). */
@@ -215,6 +231,8 @@ export interface ImportResultDto {
   linked: number;
   created: number;
   markedMissing: number;
+  /** Rows held back for a person to compare (ImportPlanDto.review). */
+  heldForReview: number;
   /** Prices that went down with this file ("arzonladi"). */
   cheaper: number;
   /** Prices that went up with this file ("qimmatladi"). */
