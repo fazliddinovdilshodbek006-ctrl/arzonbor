@@ -76,4 +76,10 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    # Night photo search (scripts/product-photos/tungi): runs instead of the
+    # Wikimedia pilot whenever a tungi_job.py job file is present.
+    if os.path.exists(os.path.join(HERE, 'tungi_job.py')):
+        import runpy
+        runpy.run_path(os.path.join(HERE, 'tungi', 'pipeline.py'), run_name='__main__')
+    else:
+        main()
