@@ -67,6 +67,14 @@ FROM "Product" a, "Product" b
 WHERE a."id" = ${A} AND b."id" = ${B}
   AND NOT EXISTS (SELECT 1 FROM "Price" x JOIN "Price" y ON x."storeId" = y."storeId" WHERE x."productId" = ${A} AND y."productId" = ${B}) ON CONFLICT ("id") DO NOTHING;`,
     `UPDATE "Price" SET "productId" = ${B} WHERE "productId" = ${A} AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = ${M});`,
+    // each store's price history goes with its price, so the history stays whole
+    `UPDATE "PriceHistory" SET "productId" = ${B} WHERE "productId" = ${A} AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = ${M});`,
+    // shoppers' interest in the removed product counts for the one that stays
+    `INSERT INTO "ProductInterest" ("productId","day","points","opens","searches","carts")
+SELECT ${B}, i."day", i."points", i."opens", i."searches", i."carts" FROM "ProductInterest" i
+WHERE i."productId" = ${A} AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = ${M})
+ON CONFLICT ("productId","day") DO UPDATE SET "points" = "ProductInterest"."points" + EXCLUDED."points", "opens" = "ProductInterest"."opens" + EXCLUDED."opens",
+  "searches" = "ProductInterest"."searches" + EXCLUDED."searches", "carts" = "ProductInterest"."carts" + EXCLUDED."carts";`,
     `DELETE FROM "CartItem" c WHERE c."productId" = ${A} AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = ${M}) AND EXISTS (SELECT 1 FROM "CartItem" d WHERE d."userId" = c."userId" AND d."productId" = ${B});`,
     `UPDATE "CartItem" SET "productId" = ${B} WHERE "productId" = ${A} AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = ${M});`,
     `UPDATE "Product" b SET "imageUrl" = a."imageUrl" FROM "Product" a WHERE b."id" = ${B} AND a."id" = ${A} AND b."imageUrl" IS NULL AND a."imageUrl" IS NOT NULL AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = ${M});`,
@@ -84,14 +92,17 @@ export async function applyMerges(pairs: MergePair[]): Promise<number> {
   return done;
 }
 
-/** Splits a merge: the removed product comes back with the prices it had. */
+/** Splits a merge: the removed product comes back with the prices it had and their history. */
 export async function undoMerge(mergeId: string): Promise<boolean> {
   const m = await prisma.productMerge.findUnique({ where: { id: mergeId } });
   if (!m) return false;
   const ids = m.priceIds.split(',').filter(Boolean);
+  // the stores whose prices go back take their price history back too
+  const stores = ids.length ? (await prisma.price.findMany({ where: { id: { in: ids }, productId: m.intoId }, select: { storeId: true } })).map((p) => p.storeId) : [];
   await prisma.$transaction([
     prisma.$executeRaw`INSERT INTO "Product" SELECT * FROM json_populate_record(NULL::"Product", ${m.product}::json) ON CONFLICT ("id") DO NOTHING`,
     prisma.price.updateMany({ where: { id: { in: ids }, productId: m.intoId }, data: { productId: m.fromId } }),
+    prisma.priceHistory.updateMany({ where: { productId: m.intoId, storeId: { in: stores } }, data: { productId: m.fromId } }),
     prisma.productMerge.delete({ where: { id: m.id } }),
   ]);
   return true;
