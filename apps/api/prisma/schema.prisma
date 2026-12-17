@@ -290,7 +290,8 @@ model ProductMerge {
   intoId    String
   fromName  String
   intoName  String
-  /// equal / description / detail — how sure the match was (see packages/shared importRules.ts).
+  /// equal / description / detail — how sure the match was (see packages/shared importRules.ts);
+  /// instore — one store listed the product twice (product holds {product, price, history}).
   reason    String
   /// The removed product row as JSON.
   product   String

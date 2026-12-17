@@ -6,6 +6,7 @@ const REASON: Record<MergeDto['reason'], string> = {
   description: "Faqat qadoq/ta'rif so'zi farqli",
   detail: "Bittasida qo'shimcha so'z bor",
   partner: "Do'kon egasi tasdiqlagan (hamkor paneli)",
+  instore: "Bitta do'kon bir mahsulotni ikki marta yozgan",
 };
 
 /**
