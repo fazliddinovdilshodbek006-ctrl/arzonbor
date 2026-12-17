@@ -7,7 +7,7 @@
 -- Vodiy's price and its price history move to the existing card; the Vodiy-only card is
 -- kept in ProductMerge (reason 'detail') and can be split back.
 
--- Pairs: 416
+-- Pairs: 423
 
 -- Nutrilak 600 g → Nutrilak 1k 600 g
 INSERT INTO "ProductMerge" ("id","fromId","intoId","fromName","intoName","reason","product","priceIds","createdAt")
@@ -7912,3 +7912,136 @@ DELETE FROM "CartItem" c WHERE c."productId" = 'p_ffa60201d30f4a939ad4' AND EXIS
 UPDATE "CartItem" SET "productId" = 'zl_21730' WHERE "productId" = 'p_ffa60201d30f4a939ad4' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_ffa60201d30f4a939ad4');
 UPDATE "Product" b SET "imageUrl" = a."imageUrl" FROM "Product" a WHERE b."id" = 'zl_21730' AND a."id" = 'p_ffa60201d30f4a939ad4' AND b."imageUrl" IS NULL AND a."imageUrl" IS NOT NULL AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_ffa60201d30f4a939ad4');
 DELETE FROM "Product" WHERE "id" = 'p_ffa60201d30f4a939ad4' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_ffa60201d30f4a939ad4');
+
+-- Chortog premium 075 → Chortoq, Premium шиша бутилка 0.75 L
+INSERT INTO "ProductMerge" ("id","fromId","intoId","fromName","intoName","reason","product","priceIds","createdAt")
+SELECT 'mgv4_p_608ab748d7f442cdb9a8', a."id", b."id", a."name", b."name", 'detail', row_to_json(a)::text,
+  COALESCE((SELECT string_agg(pr."id", ',') FROM "Price" pr WHERE pr."productId" = a."id"), ''), NOW()
+FROM "Product" a, "Product" b
+WHERE a."id" = 'p_608ab748d7f442cdb9a8' AND b."id" = 'zn_r1648'
+  AND NOT EXISTS (SELECT 1 FROM "Price" x JOIN "Price" y ON x."storeId" = y."storeId" WHERE x."productId" = 'p_608ab748d7f442cdb9a8' AND y."productId" = 'zn_r1648') ON CONFLICT ("id") DO NOTHING;
+UPDATE "Price" SET "productId" = 'zn_r1648' WHERE "productId" = 'p_608ab748d7f442cdb9a8' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_608ab748d7f442cdb9a8');
+UPDATE "PriceHistory" SET "productId" = 'zn_r1648' WHERE "productId" = 'p_608ab748d7f442cdb9a8' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_608ab748d7f442cdb9a8');
+INSERT INTO "ProductInterest" ("productId","day","points","opens","searches","carts")
+SELECT 'zn_r1648', i."day", i."points", i."opens", i."searches", i."carts" FROM "ProductInterest" i
+WHERE i."productId" = 'p_608ab748d7f442cdb9a8' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_608ab748d7f442cdb9a8')
+ON CONFLICT ("productId","day") DO UPDATE SET "points" = "ProductInterest"."points" + EXCLUDED."points", "opens" = "ProductInterest"."opens" + EXCLUDED."opens",
+  "searches" = "ProductInterest"."searches" + EXCLUDED."searches", "carts" = "ProductInterest"."carts" + EXCLUDED."carts";
+DELETE FROM "CartItem" c WHERE c."productId" = 'p_608ab748d7f442cdb9a8' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_608ab748d7f442cdb9a8') AND EXISTS (SELECT 1 FROM "CartItem" d WHERE d."userId" = c."userId" AND d."productId" = 'zn_r1648');
+UPDATE "CartItem" SET "productId" = 'zn_r1648' WHERE "productId" = 'p_608ab748d7f442cdb9a8' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_608ab748d7f442cdb9a8');
+UPDATE "Product" b SET "imageUrl" = a."imageUrl" FROM "Product" a WHERE b."id" = 'zn_r1648' AND a."id" = 'p_608ab748d7f442cdb9a8' AND b."imageUrl" IS NULL AND a."imageUrl" IS NOT NULL AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_608ab748d7f442cdb9a8');
+DELETE FROM "Product" WHERE "id" = 'p_608ab748d7f442cdb9a8' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_608ab748d7f442cdb9a8');
+
+-- Chortog premium 033 → Chortoq Suv, Premium шиша бутилка 0.33 L
+INSERT INTO "ProductMerge" ("id","fromId","intoId","fromName","intoName","reason","product","priceIds","createdAt")
+SELECT 'mgv4_p_b96ac9662340420283f7', a."id", b."id", a."name", b."name", 'detail', row_to_json(a)::text,
+  COALESCE((SELECT string_agg(pr."id", ',') FROM "Price" pr WHERE pr."productId" = a."id"), ''), NOW()
+FROM "Product" a, "Product" b
+WHERE a."id" = 'p_b96ac9662340420283f7' AND b."id" = 'zn_r3882'
+  AND NOT EXISTS (SELECT 1 FROM "Price" x JOIN "Price" y ON x."storeId" = y."storeId" WHERE x."productId" = 'p_b96ac9662340420283f7' AND y."productId" = 'zn_r3882') ON CONFLICT ("id") DO NOTHING;
+UPDATE "Price" SET "productId" = 'zn_r3882' WHERE "productId" = 'p_b96ac9662340420283f7' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_b96ac9662340420283f7');
+UPDATE "PriceHistory" SET "productId" = 'zn_r3882' WHERE "productId" = 'p_b96ac9662340420283f7' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_b96ac9662340420283f7');
+INSERT INTO "ProductInterest" ("productId","day","points","opens","searches","carts")
+SELECT 'zn_r3882', i."day", i."points", i."opens", i."searches", i."carts" FROM "ProductInterest" i
+WHERE i."productId" = 'p_b96ac9662340420283f7' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_b96ac9662340420283f7')
+ON CONFLICT ("productId","day") DO UPDATE SET "points" = "ProductInterest"."points" + EXCLUDED."points", "opens" = "ProductInterest"."opens" + EXCLUDED."opens",
+  "searches" = "ProductInterest"."searches" + EXCLUDED."searches", "carts" = "ProductInterest"."carts" + EXCLUDED."carts";
+DELETE FROM "CartItem" c WHERE c."productId" = 'p_b96ac9662340420283f7' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_b96ac9662340420283f7') AND EXISTS (SELECT 1 FROM "CartItem" d WHERE d."userId" = c."userId" AND d."productId" = 'zn_r3882');
+UPDATE "CartItem" SET "productId" = 'zn_r3882' WHERE "productId" = 'p_b96ac9662340420283f7' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_b96ac9662340420283f7');
+UPDATE "Product" b SET "imageUrl" = a."imageUrl" FROM "Product" a WHERE b."id" = 'zn_r3882' AND a."id" = 'p_b96ac9662340420283f7' AND b."imageUrl" IS NULL AND a."imageUrl" IS NOT NULL AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_b96ac9662340420283f7');
+DELETE FROM "Product" WHERE "id" = 'p_b96ac9662340420283f7' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_b96ac9662340420283f7');
+
+-- Aksiya chortog 0.75 shisha → Chortoq, Шиша бутилка 0,75 L
+INSERT INTO "ProductMerge" ("id","fromId","intoId","fromName","intoName","reason","product","priceIds","createdAt")
+SELECT 'mgv4_p_257db76353a9412b8441', a."id", b."id", a."name", b."name", 'detail', row_to_json(a)::text,
+  COALESCE((SELECT string_agg(pr."id", ',') FROM "Price" pr WHERE pr."productId" = a."id"), ''), NOW()
+FROM "Product" a, "Product" b
+WHERE a."id" = 'p_257db76353a9412b8441' AND b."id" = 'zl_10827'
+  AND NOT EXISTS (SELECT 1 FROM "Price" x JOIN "Price" y ON x."storeId" = y."storeId" WHERE x."productId" = 'p_257db76353a9412b8441' AND y."productId" = 'zl_10827') ON CONFLICT ("id") DO NOTHING;
+UPDATE "Price" SET "productId" = 'zl_10827' WHERE "productId" = 'p_257db76353a9412b8441' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_257db76353a9412b8441');
+UPDATE "PriceHistory" SET "productId" = 'zl_10827' WHERE "productId" = 'p_257db76353a9412b8441' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_257db76353a9412b8441');
+INSERT INTO "ProductInterest" ("productId","day","points","opens","searches","carts")
+SELECT 'zl_10827', i."day", i."points", i."opens", i."searches", i."carts" FROM "ProductInterest" i
+WHERE i."productId" = 'p_257db76353a9412b8441' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_257db76353a9412b8441')
+ON CONFLICT ("productId","day") DO UPDATE SET "points" = "ProductInterest"."points" + EXCLUDED."points", "opens" = "ProductInterest"."opens" + EXCLUDED."opens",
+  "searches" = "ProductInterest"."searches" + EXCLUDED."searches", "carts" = "ProductInterest"."carts" + EXCLUDED."carts";
+DELETE FROM "CartItem" c WHERE c."productId" = 'p_257db76353a9412b8441' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_257db76353a9412b8441') AND EXISTS (SELECT 1 FROM "CartItem" d WHERE d."userId" = c."userId" AND d."productId" = 'zl_10827');
+UPDATE "CartItem" SET "productId" = 'zl_10827' WHERE "productId" = 'p_257db76353a9412b8441' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_257db76353a9412b8441');
+UPDATE "Product" b SET "imageUrl" = a."imageUrl" FROM "Product" a WHERE b."id" = 'zl_10827' AND a."id" = 'p_257db76353a9412b8441' AND b."imageUrl" IS NULL AND a."imageUrl" IS NOT NULL AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_257db76353a9412b8441');
+DELETE FROM "Product" WHERE "id" = 'p_257db76353a9412b8441' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_257db76353a9412b8441');
+
+-- Borjomi 075 shisha → Borjomi шиша бутилка 0,75 L
+INSERT INTO "ProductMerge" ("id","fromId","intoId","fromName","intoName","reason","product","priceIds","createdAt")
+SELECT 'mgv4_p_4b7ffaf391a944299803', a."id", b."id", a."name", b."name", 'detail', row_to_json(a)::text,
+  COALESCE((SELECT string_agg(pr."id", ',') FROM "Price" pr WHERE pr."productId" = a."id"), ''), NOW()
+FROM "Product" a, "Product" b
+WHERE a."id" = 'p_4b7ffaf391a944299803' AND b."id" = 'zl_22229'
+  AND NOT EXISTS (SELECT 1 FROM "Price" x JOIN "Price" y ON x."storeId" = y."storeId" WHERE x."productId" = 'p_4b7ffaf391a944299803' AND y."productId" = 'zl_22229') ON CONFLICT ("id") DO NOTHING;
+UPDATE "Price" SET "productId" = 'zl_22229' WHERE "productId" = 'p_4b7ffaf391a944299803' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_4b7ffaf391a944299803');
+UPDATE "PriceHistory" SET "productId" = 'zl_22229' WHERE "productId" = 'p_4b7ffaf391a944299803' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_4b7ffaf391a944299803');
+INSERT INTO "ProductInterest" ("productId","day","points","opens","searches","carts")
+SELECT 'zl_22229', i."day", i."points", i."opens", i."searches", i."carts" FROM "ProductInterest" i
+WHERE i."productId" = 'p_4b7ffaf391a944299803' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_4b7ffaf391a944299803')
+ON CONFLICT ("productId","day") DO UPDATE SET "points" = "ProductInterest"."points" + EXCLUDED."points", "opens" = "ProductInterest"."opens" + EXCLUDED."opens",
+  "searches" = "ProductInterest"."searches" + EXCLUDED."searches", "carts" = "ProductInterest"."carts" + EXCLUDED."carts";
+DELETE FROM "CartItem" c WHERE c."productId" = 'p_4b7ffaf391a944299803' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_4b7ffaf391a944299803') AND EXISTS (SELECT 1 FROM "CartItem" d WHERE d."userId" = c."userId" AND d."productId" = 'zl_22229');
+UPDATE "CartItem" SET "productId" = 'zl_22229' WHERE "productId" = 'p_4b7ffaf391a944299803' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_4b7ffaf391a944299803');
+UPDATE "Product" b SET "imageUrl" = a."imageUrl" FROM "Product" a WHERE b."id" = 'zl_22229' AND a."id" = 'p_4b7ffaf391a944299803' AND b."imageUrl" IS NULL AND a."imageUrl" IS NOT NULL AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_4b7ffaf391a944299803');
+DELETE FROM "Product" WHERE "id" = 'p_4b7ffaf391a944299803' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_4b7ffaf391a944299803');
+
+-- Borjomi pet 0,7 l → Borjomi ПЭТ бутилка 0,75 L
+INSERT INTO "ProductMerge" ("id","fromId","intoId","fromName","intoName","reason","product","priceIds","createdAt")
+SELECT 'mgv4_p_99af311e71ee4d85bd5b', a."id", b."id", a."name", b."name", 'detail', row_to_json(a)::text,
+  COALESCE((SELECT string_agg(pr."id", ',') FROM "Price" pr WHERE pr."productId" = a."id"), ''), NOW()
+FROM "Product" a, "Product" b
+WHERE a."id" = 'p_99af311e71ee4d85bd5b' AND b."id" = 'zl_22616'
+  AND NOT EXISTS (SELECT 1 FROM "Price" x JOIN "Price" y ON x."storeId" = y."storeId" WHERE x."productId" = 'p_99af311e71ee4d85bd5b' AND y."productId" = 'zl_22616') ON CONFLICT ("id") DO NOTHING;
+UPDATE "Price" SET "productId" = 'zl_22616' WHERE "productId" = 'p_99af311e71ee4d85bd5b' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_99af311e71ee4d85bd5b');
+UPDATE "PriceHistory" SET "productId" = 'zl_22616' WHERE "productId" = 'p_99af311e71ee4d85bd5b' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_99af311e71ee4d85bd5b');
+INSERT INTO "ProductInterest" ("productId","day","points","opens","searches","carts")
+SELECT 'zl_22616', i."day", i."points", i."opens", i."searches", i."carts" FROM "ProductInterest" i
+WHERE i."productId" = 'p_99af311e71ee4d85bd5b' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_99af311e71ee4d85bd5b')
+ON CONFLICT ("productId","day") DO UPDATE SET "points" = "ProductInterest"."points" + EXCLUDED."points", "opens" = "ProductInterest"."opens" + EXCLUDED."opens",
+  "searches" = "ProductInterest"."searches" + EXCLUDED."searches", "carts" = "ProductInterest"."carts" + EXCLUDED."carts";
+DELETE FROM "CartItem" c WHERE c."productId" = 'p_99af311e71ee4d85bd5b' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_99af311e71ee4d85bd5b') AND EXISTS (SELECT 1 FROM "CartItem" d WHERE d."userId" = c."userId" AND d."productId" = 'zl_22616');
+UPDATE "CartItem" SET "productId" = 'zl_22616' WHERE "productId" = 'p_99af311e71ee4d85bd5b' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_99af311e71ee4d85bd5b');
+UPDATE "Product" b SET "imageUrl" = a."imageUrl" FROM "Product" a WHERE b."id" = 'zl_22616' AND a."id" = 'p_99af311e71ee4d85bd5b' AND b."imageUrl" IS NULL AND a."imageUrl" IS NOT NULL AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_99af311e71ee4d85bd5b');
+DELETE FROM "Product" WHERE "id" = 'p_99af311e71ee4d85bd5b' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_99af311e71ee4d85bd5b');
+
+-- Ark ti 0,5 l → Arktea choy 0,5 L, assorti
+INSERT INTO "ProductMerge" ("id","fromId","intoId","fromName","intoName","reason","product","priceIds","createdAt")
+SELECT 'mgv4_p_6a14e5d0df3743d6aaaf', a."id", b."id", a."name", b."name", 'detail', row_to_json(a)::text,
+  COALESCE((SELECT string_agg(pr."id", ',') FROM "Price" pr WHERE pr."productId" = a."id"), ''), NOW()
+FROM "Product" a, "Product" b
+WHERE a."id" = 'p_6a14e5d0df3743d6aaaf' AND b."id" = 'an_22076'
+  AND NOT EXISTS (SELECT 1 FROM "Price" x JOIN "Price" y ON x."storeId" = y."storeId" WHERE x."productId" = 'p_6a14e5d0df3743d6aaaf' AND y."productId" = 'an_22076') ON CONFLICT ("id") DO NOTHING;
+UPDATE "Price" SET "productId" = 'an_22076' WHERE "productId" = 'p_6a14e5d0df3743d6aaaf' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_6a14e5d0df3743d6aaaf');
+UPDATE "PriceHistory" SET "productId" = 'an_22076' WHERE "productId" = 'p_6a14e5d0df3743d6aaaf' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_6a14e5d0df3743d6aaaf');
+INSERT INTO "ProductInterest" ("productId","day","points","opens","searches","carts")
+SELECT 'an_22076', i."day", i."points", i."opens", i."searches", i."carts" FROM "ProductInterest" i
+WHERE i."productId" = 'p_6a14e5d0df3743d6aaaf' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_6a14e5d0df3743d6aaaf')
+ON CONFLICT ("productId","day") DO UPDATE SET "points" = "ProductInterest"."points" + EXCLUDED."points", "opens" = "ProductInterest"."opens" + EXCLUDED."opens",
+  "searches" = "ProductInterest"."searches" + EXCLUDED."searches", "carts" = "ProductInterest"."carts" + EXCLUDED."carts";
+DELETE FROM "CartItem" c WHERE c."productId" = 'p_6a14e5d0df3743d6aaaf' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_6a14e5d0df3743d6aaaf') AND EXISTS (SELECT 1 FROM "CartItem" d WHERE d."userId" = c."userId" AND d."productId" = 'an_22076');
+UPDATE "CartItem" SET "productId" = 'an_22076' WHERE "productId" = 'p_6a14e5d0df3743d6aaaf' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_6a14e5d0df3743d6aaaf');
+UPDATE "Product" b SET "imageUrl" = a."imageUrl" FROM "Product" a WHERE b."id" = 'an_22076' AND a."id" = 'p_6a14e5d0df3743d6aaaf' AND b."imageUrl" IS NULL AND a."imageUrl" IS NOT NULL AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_6a14e5d0df3743d6aaaf');
+DELETE FROM "Product" WHERE "id" = 'p_6a14e5d0df3743d6aaaf' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_6a14e5d0df3743d6aaaf');
+
+-- Dubay choy 8810 400 g → 8810 Зеленый Чай 400 g
+INSERT INTO "ProductMerge" ("id","fromId","intoId","fromName","intoName","reason","product","priceIds","createdAt")
+SELECT 'mgv4_p_16b5f434572441acb6e1', a."id", b."id", a."name", b."name", 'detail', row_to_json(a)::text,
+  COALESCE((SELECT string_agg(pr."id", ',') FROM "Price" pr WHERE pr."productId" = a."id"), ''), NOW()
+FROM "Product" a, "Product" b
+WHERE a."id" = 'p_16b5f434572441acb6e1' AND b."id" = 'zl_10580'
+  AND NOT EXISTS (SELECT 1 FROM "Price" x JOIN "Price" y ON x."storeId" = y."storeId" WHERE x."productId" = 'p_16b5f434572441acb6e1' AND y."productId" = 'zl_10580') ON CONFLICT ("id") DO NOTHING;
+UPDATE "Price" SET "productId" = 'zl_10580' WHERE "productId" = 'p_16b5f434572441acb6e1' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_16b5f434572441acb6e1');
+UPDATE "PriceHistory" SET "productId" = 'zl_10580' WHERE "productId" = 'p_16b5f434572441acb6e1' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_16b5f434572441acb6e1');
+INSERT INTO "ProductInterest" ("productId","day","points","opens","searches","carts")
+SELECT 'zl_10580', i."day", i."points", i."opens", i."searches", i."carts" FROM "ProductInterest" i
+WHERE i."productId" = 'p_16b5f434572441acb6e1' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_16b5f434572441acb6e1')
+ON CONFLICT ("productId","day") DO UPDATE SET "points" = "ProductInterest"."points" + EXCLUDED."points", "opens" = "ProductInterest"."opens" + EXCLUDED."opens",
+  "searches" = "ProductInterest"."searches" + EXCLUDED."searches", "carts" = "ProductInterest"."carts" + EXCLUDED."carts";
+DELETE FROM "CartItem" c WHERE c."productId" = 'p_16b5f434572441acb6e1' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_16b5f434572441acb6e1') AND EXISTS (SELECT 1 FROM "CartItem" d WHERE d."userId" = c."userId" AND d."productId" = 'zl_10580');
+UPDATE "CartItem" SET "productId" = 'zl_10580' WHERE "productId" = 'p_16b5f434572441acb6e1' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_16b5f434572441acb6e1');
+UPDATE "Product" b SET "imageUrl" = a."imageUrl" FROM "Product" a WHERE b."id" = 'zl_10580' AND a."id" = 'p_16b5f434572441acb6e1' AND b."imageUrl" IS NULL AND a."imageUrl" IS NOT NULL AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_16b5f434572441acb6e1');
+DELETE FROM "Product" WHERE "id" = 'p_16b5f434572441acb6e1' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgv4_p_16b5f434572441acb6e1');
