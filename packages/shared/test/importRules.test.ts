@@ -179,3 +179,26 @@ test('MatchIndex: doubtful pairs go to review, the closest whole name wins (Dec 
   assert.equal(m("Yog' 1 L", 22000)?.verdict, 'same');
   assert.equal(m("Bo'tqa fruto nyanya 200 g", 30000)?.productId, 'fruto');
 });
+
+test('MatchIndex: Zero is its own drink (Koka Cola 0.5 L z, Dec 2026)', () => {
+  const index = new MatchIndex([
+    { id: 'plain', name: 'Coca-Cola газланган ширин пэт бутилка 0,5 L', prices: [7000] },
+    { id: 'zero', name: 'Coca-Cola Zero 0,5 L', prices: [8000] },
+    { id: 'elma', name: 'Салфетки Elma Z 200 dona', prices: [14000] },
+  ]);
+  const m = (name: string, price: number) => index.find([name], price);
+  // a lone "z" after the volume is Zero: never the plain bottle, the Zero one when there is one
+  assert.notEqual(m('Koka Cola 0.5 L z', 8000)?.productId === 'plain' && m('Koka Cola 0.5 L z', 8000)?.verdict === 'same', true);
+  assert.equal(m('Koka Cola 0.5 L z', 8000)?.productId, 'zero');
+  assert.equal(m('Koka Cola 0.5 L z', 8000)?.verdict, 'same');
+  assert.equal(m('Кока-Кола без сахара 0,5 л', 8000)?.productId, 'zero');
+  // only the plain card in the base: Zero goes to review, not joined
+  const plainOnly = new MatchIndex([{ id: 'plain', name: 'Coca-Cola газланган ширин пэт бутилка 0,5 L', prices: [7000] }]);
+  assert.equal(plainOnly.find(['Koka Cola 0.5 L z'], 8000)?.verdict, 'unsure');
+  assert.equal(plainOnly.find(['Coca-Cola Light 0,5 L'], 7000)?.verdict, 'unsure');
+  // "z banka" is the tin can, not Zero: never the glass bottle
+  const sh = new MatchIndex([{ id: 'sh', name: 'Koka Cola 0.25 sh shisha', prices: [7000] }]);
+  assert.notEqual(sh.find(['Koka Cola 0.25 z banka'], 7000)?.verdict, 'same');
+  // "Z" in a name without litres is not Zero
+  assert.equal(m('Elma Z 200 dona', 14000)?.productId, 'elma');
+});

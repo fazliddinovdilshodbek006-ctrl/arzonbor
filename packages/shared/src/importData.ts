@@ -276,7 +276,8 @@ export const FLAVOR_SYNONYMS: Record<string, string[]> = {
   kora: ["қора", "black", "черный", "чёрный", "cerniy"],
   oq: ["оқ", "white", "белый", "белая", "beliy"],
   orik: ["apricot", "ўрик", "урик", "o'rik", "o'rikli", "ўрикли", "урикли", "абрикос", "абрикосовый", "абрикосовая"],
-  zero: ["shakarsiz", "шакарсиз", "diet", "sugarfree"],
+  zero: ["shakarsiz", "шакарсиз", "diet", "sugarfree", "зеро"],
+  light: ["lite", "лайт", "layt"],
 };
 
 /**

@@ -337,8 +337,14 @@ const DEFAULT_FLAVOR = new Map(Object.entries(BRAND_DEFAULT_FLAVOR).map(([b, f])
  */
 export function matchParts(key: string): { words: string[]; pack: string | null } {
   const kinds = new Set<string>();
-  if (/(^| )(j b|jb|z b|zb)( |$)/.test(key)) kinds.add('can');
+  if (/(^| )(j|z) ?b(anka)?( |$)/.test(key)) kinds.add('can');
   const words: string[] = [];
+  // "без сахара", "sugar free": the sugar-free drink, written out
+  key = key.replace(/(^| )bez sahar[a-z]*/g, '$1zero').replace(/(^| )sugar ?fr(ee|i)\b/g, '$1zero');
+  // a lone "z" closing a drink's name after its volume ("Koka Cola 0,5 l z") is how stores shorten Zero;
+  // "z banka" / "z b" is the tin can, and a name without litres keeps "z" as nothing ("Elma Z")
+  const zeroMark = /(^| )z$/.test(key) && nameSizes(key).some((x) => x.c === 'v');
+  if (zeroMark) words.push('zero');
   // "0,5 л.zero": a word glued to the unit with a dot is still a word
   for (const raw of nameWords(key.replace(/([a-z])\.(?=[a-z])/g, '$1 '))) {
     let w = raw.replace(/\.+$/, '');
@@ -653,6 +659,9 @@ export class MatchIndex {
           }
         }
         const diff = [...onlyA, ...onlyB];
+        // Zero or Light on one side only: maybe the same drink written short, maybe not — a person decides
+        const sugarWords = diff.filter((d) => !DESCRIPTION.has(d));
+        const sugarOnly = sugarWords.length > 0 && sugarWords.every((d) => d === 'zero' || d === 'light');
         const risky = diff.some((d) => PURPOSE.has(d) || [...PURPOSE].some((u) => u.length > 3 && similarity(d, u) >= 88));
         const common = [...set].filter((w) => item.words.has(w) && !DESCRIPTION.has(w));
         // a flavour alone doesn't tie two names: "Malinali pechenye" is not "Malina"
@@ -711,6 +720,8 @@ export class MatchIndex {
           else if (level === 'main' && !onlyA.size && !nums && extra.length <= 1 && !loosePair && within(0.05) === true) [verdict, reason] = ['same', 'size'];
           else if ((agree && (gap == null || gap <= 0.35)) || (level === 'detail' && extra.length <= 1 && within(0.2) === true))
             [verdict, reason, unsure] = ['unsure', level, 'size'];
+        } else if (sugarOnly && !packClash && !typeClash && anchored && sizeKind !== 'unit' && (gap == null || gap <= 0.25)) {
+          [verdict, reason, unsure] = ['unsure', 'main', 'words'];
         } else if (wide && sizeKind === 'same' && within(0.1) === true) {
           [verdict, reason, unsure] = ['unsure', 'main', 'words'];
         } else if (level && sizeKind === 'unit') {
