@@ -1,1 +1,1 @@
-JOB = {"mode": "process", "batch": "v001"}
+JOB = {"mode": "process", "batch": "v002"}
