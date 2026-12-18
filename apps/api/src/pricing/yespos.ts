@@ -9,11 +9,14 @@ import type { YesposInfo, YesposProduct } from '@arzonbor/shared';
 const BASE = (process.env.YESPOS_BASE_URL ?? 'https://marketplace.yestask.uz/api/v1').replace(/\/$/, '');
 
 async function post<T>(key: string, path: string, headers: Record<string, string> = {}): Promise<T> {
+  const t0 = Date.now();
   const res = await fetch(BASE + path, {
     method: 'POST',
     headers: { 'API-Key': key, 'Content-Type': 'application/json', ...headers },
     body: '{}',
     signal: AbortSignal.timeout(25_000),
+  }).catch((e: Error) => {
+    throw new Error(`YesPos ${path}: ${e.name === 'TimeoutError' ? 'javob kelmadi' : e.message} (${Math.round((Date.now() - t0) / 1000)}s)`);
   });
   const json = (await res.json().catch(() => ({}))) as { code?: number; data?: T; error?: string };
   if (!res.ok || json.error || json.code !== 0) throw new Error(`YesPos ${path}: ${res.status}${json.error ? ` ${json.error}` : ''}`);
@@ -32,3 +35,19 @@ export async function yesposProducts(key: string): Promise<YesposProduct[]> {
 /** Price and stock of every product at one branch (one call, no paging). */
 export const yesposBranchInfo = (key: string, branch: number) =>
   post<YesposInfo[]>(key, '/marketplace/products/info', { Branch: String(branch) });
+
+/** Connection test for diagnosing a key/host problem: shows which step stalls and how long it takes. */
+export async function yesposPing(key: string) {
+  const step = async (name: string, run: () => Promise<unknown>) => {
+    const t0 = Date.now();
+    try {
+      const r = await run();
+      return { name, ok: true, ms: Date.now() - t0, info: r };
+    } catch (e) {
+      return { name, ok: false, ms: Date.now() - t0, error: (e as Error).message };
+    }
+  };
+  const host = await step('host', async () => (await fetch(BASE, { signal: AbortSignal.timeout(8_000) })).status);
+  const branches = await step('branch/list', async () => (await yesposBranches(key)).map((b) => ({ id: b.id, name: b.name })));
+  return { base: BASE, steps: [host, branches] };
+}

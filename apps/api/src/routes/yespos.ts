@@ -4,7 +4,7 @@ import { parseYesposStores, yesposRows, type YesposProduct, type YesposStoreConf
 import { isAdminRequest } from '../auth/middleware.js';
 import { prisma } from '../db.js';
 import { SafetyStop, applyImport, planImport } from '../import/plan.js';
-import { yesposBranchInfo, yesposBranches, yesposProducts } from '../pricing/yespos.js';
+import { yesposBranchInfo, yesposBranches, yesposPing, yesposProducts } from '../pricing/yespos.js';
 
 /**
  * YesPos price sync. Called by the GitHub Actions schedule (header
@@ -79,6 +79,16 @@ export async function registerYesposRoutes(app: FastifyInstance) {
       }
     }
     return { at: new Date().toISOString(), stores: results, ok: results.every((r) => r.ok) };
+  });
+
+  // Same check for the scheduler secret: reports which step stalls (host, branch list) and how long it takes.
+  app.get<{ Querystring: { keyEnv?: string } }>('/yespos/ping', async (req, reply) => {
+    if (!fromScheduler(req) && !isAdminRequest(req)) return reply.code(401).send({ error: 'Unauthorized' });
+    const name = req.query.keyEnv ?? '';
+    if (!/^YESPOS_KEY_[A-Z0-9_]+$/.test(name)) return reply.code(400).send({ error: 'keyEnv YESPOS_KEY_ bilan boshlanishi kerak' });
+    const key = process.env[name];
+    if (!key) return reply.code(404).send({ error: `${name} sozlanmagan` });
+    return yesposPing(key);
   });
 
   // Which branches a key opens: the first thing to check when a key arrives.
