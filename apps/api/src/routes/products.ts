@@ -1,6 +1,6 @@
 import type { FastifyInstance } from 'fastify';
 import type { Price, Product } from '@prisma/client';
-import { PRODUCT_CATEGORIES, type ProductCategoryId } from '@arzonbor/shared';
+import { PRODUCT_CATEGORIES, priceSteps, type ProductCategoryId, type ProductPriceHistoryDto } from '@arzonbor/shared';
 import { correctToken, guessProductCategory, pickAlternatives, rankByType, scoreSearchMatch, searchTokens, shouldHidePrefixOnlyMatches, shownPriceChange } from '@arzonbor/shared';
 import { prisma } from '../db.js';
 import { isAdminRequest, requireAdmin } from '../auth/middleware.js';
@@ -257,6 +257,36 @@ export async function registerProductRoutes(app: FastifyInstance) {
         priceChange: shownPriceChange(row),
       }))
       .sort((a, b) => a.amount - b.amount);
+  });
+
+  // Each store's price over time, for the chart on the big product card.
+  app.get<{ Params: { id: string } }>('/products/:id/price-history', async (req) => {
+    const priceRows = await prisma.price.findMany({ where: { productId: req.params.id } });
+    if (priceRows.length === 0) return [];
+    const [stores, history] = await Promise.all([
+      prisma.store.findMany({ where: { id: { in: priceRows.map((p) => p.storeId) } }, select: { id: true, name: true } }),
+      prisma.priceHistory.findMany({
+        where: { productId: req.params.id },
+        select: { storeId: true, amount: true, startedAt: true },
+        orderBy: { startedAt: 'asc' },
+      }),
+    ]);
+    const storeNameById = new Map(stores.map((s) => [s.id, s.name]));
+    const historyByStore = new Map<string, Array<{ amount: number; startedAt: Date }>>();
+    for (const h of history) {
+      if (!historyByStore.has(h.storeId)) historyByStore.set(h.storeId, []);
+      historyByStore.get(h.storeId)!.push(h);
+    }
+    const out: ProductPriceHistoryDto[] = priceRows.map((row) => ({
+      storeId: row.storeId,
+      storeName: storeNameById.get(row.storeId) ?? 'Noma’lum do’kon',
+      inStock: row.inStock,
+      steps: priceSteps(historyByStore.get(row.storeId) ?? [], { amount: row.amount, since: row.changedAt ?? row.updatedAt }),
+    }));
+    // In stock first, then the cheapest now.
+    return out.sort(
+      (a, b) => Number(b.inStock) - Number(a.inStock) || (a.steps.at(-1)?.amount ?? 0) - (b.steps.at(-1)?.amount ?? 0),
+    );
   });
 
   app.post<{ Body: { name: string; unit: string; imageUrl?: string; isApproximate?: boolean; category?: ProductCategoryId } }>(

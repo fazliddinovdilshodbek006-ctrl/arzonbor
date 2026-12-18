@@ -15,6 +15,7 @@ import { api } from '../api.js';
 import { QuantityStepper } from '../components/QuantityStepper.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { PriceLabel } from '../components/PriceLabel.js';
+import { PriceChangeCorner } from '../components/PriceChangeCorner.js';
 import { useProductDetails } from '../state/ProductDetailsContext.js';
 import { splitProductName } from '../productName.js';
 import { ProductImage } from '../components/ProductImage.js';
@@ -122,7 +123,7 @@ function ProductCard({ product }: { product: ProductWithFromPriceDto }) {
 
   return (
     <div className="product-card">
-      <ProductImage src={product.imageUrl} alt={fullName} isApproximate={product.isApproximate} category={product.category} width={140} height={150} radius={14} onClick={() => openProduct(product)} />
+      <ProductImage src={product.imageUrl} alt={fullName} isApproximate={product.isApproximate} category={product.category} width={140} height={150} radius={14} onClick={() => openProduct(product)} corner={<PriceChangeCorner change={product.priceChange} />} />
       <div style={{ flex: 1 }} onClick={() => openProduct(product)}>
         <div className="product-card-title">
           {title}

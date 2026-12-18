@@ -77,6 +77,31 @@
   overflow: hidden;
 }
 
+.price-history-stores {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  margin-bottom: 8px;
+  scrollbar-width: none;
+}
+
+.price-history-store {
+  flex: none;
+  border: 1.5px solid var(--color-border-strong);
+  background: none;
+  color: var(--color-muted-dark);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.price-history-store.active {
+  border-color: var(--color-primary);
+  background: var(--color-primary-tint);
+  color: var(--color-primary);
+}
+
 .product-sheet-handy {
   flex: none;
   background: var(--color-primary);

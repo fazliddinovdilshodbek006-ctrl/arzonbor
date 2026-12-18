@@ -1,9 +1,9 @@
 import type { ProductWithFromPriceDto } from '@arzonbor/shared';
 import { useLanguage } from '../i18n/LanguageContext.js';
-import { formatPercent, formatSum } from '../i18n/format.js';
+import { formatSum } from '../i18n/format.js';
 
 interface PriceLabelProps {
-  product: Pick<ProductWithFromPriceDto, 'fromPrice' | 'inStock' | 'unit' | 'priceChange'>;
+  product: Pick<ProductWithFromPriceDto, 'fromPrice' | 'inStock' | 'unit'>;
   /** Font size of the number itself; the words around it are smaller. */
   size?: number;
 }
@@ -13,7 +13,7 @@ interface PriceLabelProps {
  * small, so the price is the first thing the eye lands on.
  */
 export function PriceLabel({ product, size = 18 }: PriceLabelProps) {
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
   const small = Math.max(11, Math.round(size * 0.68));
 
   if (!product.inStock || !product.fromPrice) {
@@ -35,13 +35,6 @@ export function PriceLabel({ product, size = 18 }: PriceLabelProps) {
       {before && <span style={{ fontSize: small, fontWeight: 700 }}>{before}</span>}
       <span style={{ fontSize: size, fontWeight: 900, letterSpacing: -0.2 }}>{at >= 0 ? sum : full}</span>
       {after && <span style={{ fontSize: small, fontWeight: 700 }}>{after}</span>}
-      {product.priceChange && (
-        <span className={product.priceChange.direction === 'down' ? 'price-drop-badge' : 'price-up-badge'} style={{ marginLeft: 6, verticalAlign: 'middle' }}>
-          {product.priceChange.direction === 'down'
-            ? `${t.common.priceDownBadge} −${formatPercent(product.priceChange.percent, language)}%`
-            : `${t.common.priceUpBadge} +${formatPercent(product.priceChange.percent, language)}%`}
-        </span>
-      )}
     </div>
   );
 }

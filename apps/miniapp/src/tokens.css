@@ -832,3 +832,38 @@ button {
   font-weight: 900;
   white-space: nowrap;
 }
+
+/* Price-change corner mark on product photos: green down, red up. */
+.price-corner {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 6px 2px 4px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1.3;
+  color: #fff;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+.price-corner-compact {
+  top: 3px;
+  right: 3px;
+  padding: 1px 4px 1px 3px;
+  font-size: 9px;
+  gap: 1px;
+}
+
+.price-corner-down {
+  background: #2F9E62;
+}
+
+.price-corner-up {
+  background: #E5484D;
+}

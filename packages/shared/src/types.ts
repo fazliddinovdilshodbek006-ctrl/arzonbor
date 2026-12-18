@@ -92,6 +92,19 @@ export interface PriceChangeDto {
   changedAt: string | null;
 }
 
+/** One store's price over time, for the price chart on the big product card. */
+export interface ProductPriceHistoryDto {
+  storeId: string;
+  storeName: string;
+  inStock: boolean;
+  /** Oldest first; each step is a real change (see priceSteps in priceChange.ts). */
+  steps: Array<{
+    amount: number;
+    startedAt: string;
+    change: { direction: 'down' | 'up'; amount: number; percent: number } | null;
+  }>;
+}
+
 export interface ProductWithFromPriceDto extends ProductDto {
   /** Cheapest in-stock price; null when no store has it in stock. */
   fromPrice: number | null;
