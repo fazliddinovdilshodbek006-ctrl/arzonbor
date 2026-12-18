@@ -132,3 +132,15 @@
   color: var(--color-primary);
   cursor: pointer;
 }
+
+.product-sheet-sort {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.product-sheet-sort .chip {
+  height: 36px;
+  cursor: pointer;
+}

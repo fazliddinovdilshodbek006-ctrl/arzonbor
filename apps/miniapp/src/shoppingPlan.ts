@@ -173,38 +173,53 @@ export function computeShoppingPlan(
   return { recommended, singleStore, cheapestProducts, travelKnown: recommended.travelKm != null };
 }
 
+/** How the big product card orders its stores; the shopper picks. */
+export type ProductStoreSort = 'price' | 'distance';
+
 /**
- * One product's stores in the order the big product card lists them (David,
- * 16 Dec 2026: the store should be both the nearest and the cheapest). With
- * the shopper's location, stores in stock come first, ordered by price plus
- * the trip there and back, with the same weights as the cart plan, so a far
- * store has to be noticeably cheaper to come first. Stores without map
- * coordinates follow, by price. Without location: in stock first, cheapest
- * first. `bestForYouId` is the top store when the order used distances and
- * more than one store has it in stock.
+ * One product's stores as the big product card lists them (David, 18 Dec
+ * 2026: show "Eng arzon" and "Eng yaqin" separately and let the shopper
+ * choose). Stores in stock always come first. By price: cheapest first, the
+ * nearer one on a tie. By distance: stores with map coordinates first,
+ * nearest first, the cheaper one on a tie. `cheapestId` is set only when one
+ * store is cheaper than every other in stock; `nearestId` only when two or
+ * more stores in stock have a known distance and one is nearer than the rest.
  */
-export function rankProductStores<T extends { storeId: string; amount: number; inStock: boolean }>(
+export function orderProductStores<T extends { storeId: string; amount: number; inStock: boolean }>(
   rows: T[],
   stores: Pick<StoreDto, 'id' | 'lat' | 'lng'>[],
   home: Coords | null,
-): { rows: T[]; bestForYouId: string | null } {
+  by: ProductStoreSort,
+): { rows: T[]; cheapestId: string | null; nearestId: string | null } {
   const byId = new Map(stores.map((s) => [s.id, s]));
-  const trip = (r: T): number | null => {
+  const kmOf = (r: T): number | null => {
     const s = byId.get(r.storeId);
     if (!home || s?.lat == null || s?.lng == null) return null;
-    return Math.round((routeKm(home, [{ lat: s.lat, lng: s.lng }]) * TRAVEL_WEIGHT_PER_KM) / 100) * 100;
+    return distanceKm(home, { lat: s.lat, lng: s.lng });
   };
-  const scored = rows.map((row) => ({ row, trip: trip(row) }));
-  scored.sort(
-    (a, b) =>
-      Number(b.row.inStock) - Number(a.row.inStock) ||
-      Number(a.trip == null) - Number(b.trip == null) ||
-      a.row.amount + (a.trip ?? 0) - (b.row.amount + (b.trip ?? 0)) ||
-      a.row.amount - b.row.amount,
-  );
-  const inStockKnown = scored.filter((s) => s.row.inStock && s.trip != null);
-  return {
-    rows: scored.map((s) => s.row),
-    bestForYouId: inStockKnown.length >= 2 && scored[0].trip != null ? scored[0].row.storeId : null,
-  };
+  const items = rows.map((row) => ({ row, km: kmOf(row) }));
+  const kmCmp = (a: number | null, b: number | null) => (a == null ? (b == null ? 0 : 1) : b == null ? -1 : a - b);
+  items.sort((a, b) => {
+    const stock = Number(b.row.inStock) - Number(a.row.inStock);
+    if (stock) return stock;
+    return by === 'distance'
+      ? kmCmp(a.km, b.km) || a.row.amount - b.row.amount
+      : a.row.amount - b.row.amount || kmCmp(a.km, b.km);
+  });
+
+  const inStock = items.filter((i) => i.row.inStock);
+  let cheapestId: string | null = null;
+  if (inStock.length > 1) {
+    const low = Math.min(...inStock.map((i) => i.row.amount));
+    const lows = inStock.filter((i) => i.row.amount === low);
+    if (lows.length === 1) cheapestId = lows[0].row.storeId;
+  }
+  let nearestId: string | null = null;
+  const known = inStock.filter((i) => i.km != null);
+  if (known.length > 1) {
+    const near = Math.min(...known.map((i) => i.km!));
+    const nears = known.filter((i) => i.km === near);
+    if (nears.length === 1) nearestId = nears[0].row.storeId;
+  }
+  return { rows: items.map((i) => i.row), cheapestId, nearestId };
 }
