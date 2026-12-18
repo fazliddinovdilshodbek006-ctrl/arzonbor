@@ -1,0 +1,495 @@
+{
+"job": {
+"mode": "search",
+"batch": "x8810",
+"queue": "queue_oolong.json",
+"start": 0,
+"end": 7
+},
+"stats": {
+"yandex": 27,
+"yandex_captcha": 0,
+"bing": 0,
+"errors": 0
+},
+"cands": {
+"p_8591bf46a3f7412c9cf0": [
+{
+"img": "https://sc04.alicdn.com/kf/Heea2d2e529db46bc940c4666796166730/Grape-Oolong-Tea-Grape-Flavor-Oolong-China-Fruit-Tea-Bag-Manufacturer-Wholesale-Hot-Sale.jpg",
+"page": "",
+"title": "",
+"score": 1,
+"file": "3fa34f593c60.jpg",
+"size": [
+2000,
+2000
+]
+},
+{
+"img": "https://sc04.alicdn.com/kf/H8ceb45db49434274b7e39aa0dc68c4e55/EU-Standard-Dahongpao-Oolong-Tea-Loose-Leaf-Natural-Wuyi-Rock-Tea--Big-Red-Robe-Oolong-Tea-High-Mountain-Da-Hong-Pao.jpg",
+"page": "",
+"title": "",
+"score": 1,
+"file": "4f6273c1e925.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://images.uzum.uz/clbnv15ennt861iq3mr0/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a0bfbbf7ae63.jpg",
+"size": [
+1050,
+1400
+]
+},
+{
+"img": "https://images.uzum.uz/clbnv15ennt861iq3msg/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "bdb47ee57b04.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://images.uzum.uz/clbnv15ennt861iq3mrg/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "1a82c5de3386.jpg",
+"size": [
+1050,
+1400
+]
+},
+{
+"img": "https://main-cdn.sbermegamarket.ru/big2/hlr-system/-35/106/002/510/244/42/100050493194b1.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "61eb92579325.jpg",
+"size": [
+1000,
+1000
+]
+}
+],
+"zl_22536": [
+{
+"img": "https://images.uzum.uz/clbnv15ennt861iq3mr0/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a0bfbbf7ae63.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://images.uzum.uz/clbnv15ennt861iq3mrg/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "1a82c5de3386.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/11620615/2a0000018f58a0db2b0d4acd87e1c36b2b4a/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "5bacd35484e9.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/1004200/WkfMIBjugYfI4uQQFh7PxA.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "7f880839152e.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://images.uzum.uz/clbnv15ennt861iq3ms0/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "5031e376107a.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://images.uzum.uz/clbnv15ennt861iq3msg/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "bdb47ee57b04.jpg",
+"size": [
+1080,
+1440
+]
+}
+],
+"an_23536": [
+{
+"img": "https://images.uzum.uz/clbnv15ennt861iq3msg/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "bdb47ee57b04.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://images.uzum.uz/clbnv15ennt861iq3mrg/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "1a82c5de3386.jpg",
+"size": [
+1050,
+1400
+]
+},
+{
+"img": "https://images.uzum.uz/clbnv15ennt861iq3mr0/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a0bfbbf7ae63.jpg",
+"size": [
+1050,
+1400
+]
+},
+{
+"img": "https://basket-10.wbbasket.ru/vol1551/part155182/155182910/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "cfce87bb21b3.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-0/6547029756.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "db954fbedcb9.jpg",
+"size": [
+3187,
+2523
+]
+},
+{
+"img": "https://main-cdn.sbermegamarket.ru/hlr-system/159/341/051/410/252/20/600007640126b0.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "613394f8b3b6.jpg",
+"size": [
+1080,
+1440
+]
+}
+],
+"zl_10579": [
+{
+"img": "https://images.uzum.uz/clbnv15ennt861iq3msg/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "bdb47ee57b04.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://images.uzum.uz/clbnv15ennt861iq3mrg/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "1a82c5de3386.jpg",
+"size": [
+1050,
+1400
+]
+},
+{
+"img": "https://images.uzum.uz/clbnv15ennt861iq3mr0/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a0bfbbf7ae63.jpg",
+"size": [
+1050,
+1400
+]
+},
+{
+"img": "https://cdn.metro-cc.ru/ru/ru_pim_366060001001_01.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "8dbb035de43a.jpg",
+"size": [
+548,
+800
+]
+},
+{
+"img": "http://bluemart.ru/upload/img/2013/10/3dd129ab9dc2dab02402476f118a3710.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "b5fdaaa56bff.jpg",
+"size": [
+750,
+550
+]
+},
+{
+"img": "https://main-cdn.sbermegamarket.ru/big2/hlr-system/-1/75/56/30/73/08/17/100023772516b0.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "0755bec3507e.jpg",
+"size": [
+1000,
+1000
+]
+}
+],
+"zl_10578": [
+{
+"img": "https://sc04.alicdn.com/kf/H821b5c77865b477bb58b38e4729d7338A/Factory-Price-Hei-Wulong-Black-Dragon-Oolong-Slimming-Tea-Oolong-Black-Oolong-Loose-Tea.jpg",
+"page": "",
+"title": "",
+"score": 1,
+"file": "2750d2d37993.jpg",
+"size": [
+800,
+800
+]
+},
+{
+"img": "https://images.uzum.uz/clbnv15ennt861iq3mr0/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a0bfbbf7ae63.jpg",
+"size": [
+1050,
+1400
+]
+},
+{
+"img": "https://images.uzum.uz/clbnv15ennt861iq3mrg/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "1a82c5de3386.jpg",
+"size": [
+1050,
+1400
+]
+},
+{
+"img": "https://images.uzum.uz/clbnv15ennt861iq3msg/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "bdb47ee57b04.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://basket-25.wbbasket.ru/vol4476/part447619/447619867/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f65064dd41d8.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://basket-26.wbbasket.ru/vol4801/part480190/480190827/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "8820c09201e2.jpg",
+"size": [
+900,
+1200
+]
+}
+],
+"zl_10580": [
+{
+"img": "https://images.uzum.uz/clbnv15ennt861iq3msg/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "bdb47ee57b04.jpg",
+"size": [
+1050,
+1400
+]
+},
+{
+"img": "https://images.uzum.uz/clbnv15ennt861iq3mr0/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a0bfbbf7ae63.jpg",
+"size": [
+1050,
+1400
+]
+},
+{
+"img": "https://images.uzum.uz/clbnv15ennt861iq3mrg/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "1a82c5de3386.jpg",
+"size": [
+1050,
+1400
+]
+},
+{
+"img": "https://cdn.insales-shop.ru/images/products/1/6925/834018061/%D1%83%D0%BB%D1%83%D0%BD.PNG",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f71c204a33cb.jpg",
+"size": [
+673,
+754
+]
+},
+{
+"img": "https://basket-25.wbbasket.ru/vol4476/part447619/447619867/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f65064dd41d8.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://images.uzum.uz/clbnv15ennt861iq3ms0/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "5031e376107a.jpg",
+"size": [
+1050,
+1400
+]
+}
+],
+"zl_19933": [
+{
+"img": "https://sc04.alicdn.com/kf/H8ceb45db49434274b7e39aa0dc68c4e55/EU-Standard-Dahongpao-Oolong-Tea-Loose-Leaf-Natural-Wuyi-Rock-Tea--Big-Red-Robe-Oolong-Tea-High-Mountain-Da-Hong-Pao.jpg",
+"page": "",
+"title": "",
+"score": 1,
+"file": "4f6273c1e925.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://images.uzum.uz/clbnv15ennt861iq3mr0/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a0bfbbf7ae63.jpg",
+"size": [
+1050,
+1400
+]
+},
+{
+"img": "https://images.uzum.uz/clbnv15ennt861iq3msg/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "bdb47ee57b04.jpg",
+"size": [
+1050,
+1400
+]
+},
+{
+"img": "https://images.uzum.uz/clbnv15ennt861iq3mrg/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "1a82c5de3386.jpg",
+"size": [
+1050,
+1400
+]
+},
+{
+"img": "https://main-cdn.sbermegamarket.ru/big2/hlr-system/-35/106/002/510/244/42/100050493194b1.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "61eb92579325.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://roast.by/upload/iblock/4df/0pttsixfm02gku17ngdasdi2tz7u7zjw.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "4e239e8ef83f.jpg",
+"size": [
+800,
+1154
+]
+}
+]
+},
+"no_candidates": [],
+"not_reached": []
+}
