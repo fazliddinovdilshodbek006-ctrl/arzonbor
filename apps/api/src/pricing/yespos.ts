@@ -27,8 +27,8 @@ export interface YesposBranch { id: number; name: string; address?: string }
 
 export const yesposBranches = (key: string) => post<YesposBranch[]>(key, '/branch/list');
 
-export async function yesposProducts(key: string): Promise<YesposProduct[]> {
-  const cats = await post<Array<{ id: number; name: string; products?: YesposProduct[] }>>(key, '/marketplace/products');
+export async function yesposProducts(key: string, branch?: number): Promise<YesposProduct[]> {
+  const cats = await post<Array<{ id: number; name: string; products?: YesposProduct[] }>>(key, '/marketplace/products', branch ? { Branch: String(branch) } : {});
   return cats.flatMap((c) => c.products ?? []);
 }
 
@@ -51,7 +51,7 @@ export async function yesposPing(key: string, deep = false, branch = 1) {
   const branches = await step('branch/list', async () => (await yesposBranches(key)).map((b) => ({ id: b.id, name: b.name })));
   if (!deep) return { base: BASE, steps: [host, branches] };
   const products = await step('marketplace/products', async () => {
-    const list = await yesposProducts(key);
+    const list = await yesposProducts(key, branch);
     return { count: list.length, sample: list.slice(0, 2) };
   });
   const info = await step('products/info', async () => {

@@ -28,8 +28,8 @@ function fromScheduler(req: FastifyRequest): boolean {
 async function syncStore(c: YesposStoreConfig, catalogues: Map<string, Promise<YesposProduct[]>>, forceDry: boolean) {
   const key = process.env[c.keyEnv];
   if (!key) return { storeId: c.storeId, ok: false, error: `${c.keyEnv} sozlanmagan` };
-  if (!catalogues.has(c.keyEnv)) catalogues.set(c.keyEnv, yesposProducts(key));
-  const [products, info] = await Promise.all([catalogues.get(c.keyEnv)!, yesposBranchInfo(key, c.branch)]);
+  if (!catalogues.has(`${c.keyEnv}:${c.branch}`)) catalogues.set(`${c.keyEnv}:${c.branch}`, yesposProducts(key, c.branch));
+  const [products, info] = await Promise.all([catalogues.get(`${c.keyEnv}:${c.branch}`)!, yesposBranchInfo(key, c.branch)]);
   const built = yesposRows(products, info, c.code);
 
   const known = new Set(
