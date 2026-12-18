@@ -10,7 +10,7 @@ import { distanceKm, useLocation } from '../state/LocationContext.js';
 import { formatKm } from '../stores.js';
 import { PriceChangeCorner } from './PriceChangeCorner.js';
 import { PriceHistoryChart } from './PriceHistoryChart.js';
-import { rankProductStores } from '../shoppingPlan.js';
+import { orderProductStores, type ProductStoreSort } from '../shoppingPlan.js';
 import { PriceLabel } from './PriceLabel.js';
 import { ProductImage } from './ProductImage.js';
 import { QuantityStepper } from './QuantityStepper.js';
@@ -35,12 +35,14 @@ export function ProductSheet({ product, onOpenOther, onClose }: ProductSheetProp
   const [stores, setStores] = useState<StoreDto[]>([]);
   const [similar, setSimilar] = useState<ProductWithFromPriceDto[]>([]);
   const [history, setHistory] = useState<ProductPriceHistoryDto[]>([]);
+  const [sortBy, setSortBy] = useState<ProductStoreSort>('price');
 
   useEffect(() => {
     let cancelled = false;
     api.getProductPrices(product.id).then((p) => !cancelled && setPrices(p)).catch(() => !cancelled && setPrices([]));
     api.getStores().then((s) => !cancelled && setStores(s)).catch(() => {});
     setHistory([]);
+    setSortBy('price');
     api.getPriceHistory(product.id).then((h) => !cancelled && setHistory(h)).catch(() => {});
     api.getAlternatives(product.id).then((list) => !cancelled && setSimilar(list.filter((p) => p.inStock))).catch(() => {});
     return () => {
@@ -51,12 +53,9 @@ export function ProductSheet({ product, onOpenOther, onClose }: ProductSheetProp
   const fullName = localizedProductName(product, language);
   const { title, size, details } = splitProductName(fullName);
 
-  // In stock first; with location, by price plus the trip, so the nearest good deal is on top.
-  const { rows, bestForYouId } = rankProductStores(prices ?? [], stores, coords);
+  // In stock first; the shopper picks cheapest first or nearest first.
+  const { rows, cheapestId, nearestId } = orderProductStores(prices ?? [], stores, coords, sortBy);
   const inStockAmounts = rows.filter((r) => r.inStock).map((r) => r.amount);
-  const lowest = inStockAmounts.length > 1 ? Math.min(...inStockAmounts) : null;
-  // "Eng arzon" only when one store really is cheaper than every other — not on a tie.
-  const cheapestId = lowest != null && inStockAmounts.filter((a) => a === lowest).length === 1 ? rows.find((r) => r.inStock && r.amount === lowest)!.storeId : null;
   const inStockCount = inStockAmounts.length;
   const unitSuffix = product.unit === 'kg' ? ` / ${t.qty.kg}` : product.unit === 'litr' ? ` / ${t.qty.litr}` : '';
 
@@ -82,6 +81,16 @@ export function ProductSheet({ product, onOpenOther, onClose }: ProductSheetProp
       </div>
 
       <div className="product-sheet-heading">{t.product.storePrices}</div>
+      {nearestId && (
+        <div className="product-sheet-sort">
+          <button className={`chip${sortBy === 'price' ? ' active' : ''}`} onClick={() => setSortBy('price')}>
+            {t.storesList.bestPriceBadge}
+          </button>
+          <button className={`chip${sortBy === 'distance' ? ' active' : ''}`} onClick={() => setSortBy('distance')}>
+            {t.cart.nearestBadge}
+          </button>
+        </div>
+      )}
       {prices == null ? (
         <div className="skeleton" style={{ height: 56, borderRadius: 16 }} />
       ) : rows.length === 0 ? (
@@ -92,7 +101,7 @@ export function ProductSheet({ product, onOpenOther, onClose }: ProductSheetProp
             const store = stores.find((s) => s.id === r.storeId);
             const km = coords && store?.lat != null && store?.lng != null ? distanceKm(coords, { lat: store.lat, lng: store.lng }) : null;
             const cheapest = r.storeId === cheapestId;
-            const bestForYou = r.storeId === bestForYouId;
+            const nearest = r.storeId === nearestId;
             return (
               <div key={r.storeId} className="product-sheet-row" style={{ opacity: r.inStock ? 1 : 0.55 }}>
                 <div className="icon-tile" style={{ width: 36, height: 36, borderRadius: 12, flex: 'none' }}>
@@ -101,8 +110,8 @@ export function ProductSheet({ product, onOpenOther, onClose }: ProductSheetProp
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                     <span style={{ fontSize: 14, fontWeight: 800, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.storeName}</span>
-                    {bestForYou && <span className="product-sheet-handy">{t.storesList.bestForYouBadge}</span>}
                     {cheapest && <span className="product-sheet-best">{t.storesList.bestPriceBadge}</span>}
+                    {nearest && <span className="product-sheet-handy">{t.cart.nearestBadge}</span>}
                     {r.inStock && r.priceChange && (
                       <span className={r.priceChange.direction === 'down' ? 'price-drop-badge' : 'price-up-badge'}>
                         {r.priceChange.direction === 'down' ? t.common.priceDownBadge : t.common.priceUpBadge}
@@ -144,14 +153,11 @@ export function ProductSheet({ product, onOpenOther, onClose }: ProductSheetProp
           })}
         </div>
       )}
-      {inStockCount > 1 &&
-        (bestForYouId ? (
-          <div className="product-sheet-sort-note">{t.product.sortedByPriceAndTrip}</div>
-        ) : !coords ? (
-          <button className="product-sheet-sort-note product-sheet-sort-link" onClick={() => void refreshLocation()}>
-            <MapPin size={12} style={{ flex: 'none' }} /> {t.product.enableLocationForBest}
-          </button>
-        ) : null)}
+      {inStockCount > 1 && !coords && (
+        <button className="product-sheet-sort-note product-sheet-sort-link" onClick={() => void refreshLocation()}>
+          <MapPin size={12} style={{ flex: 'none' }} /> {t.product.enableLocationForBest}
+        </button>
+      )}
 
       <PriceHistoryChart key={product.id} histories={history} unitSuffix={unitSuffix} />
 
