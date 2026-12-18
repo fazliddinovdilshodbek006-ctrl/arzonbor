@@ -12,6 +12,7 @@ import { registerDictionaryRoutes } from './routes/dictionary.js';
 import { registerImportRoutes } from './routes/import.js';
 import { registerRateLimit } from './auth/rateLimit.js';
 import { registerPartnerRoutes } from './routes/partner.js';
+import { registerYesposRoutes } from './routes/yespos.js';
 
 export async function buildApp() {
   const app = Fastify({ logger: true });
@@ -32,6 +33,7 @@ export async function buildApp() {
   await registerTelegramRoutes(app);
   await registerDictionaryRoutes(app);
   await registerImportRoutes(app);
+  await registerYesposRoutes(app);
 
   return app;
 }
