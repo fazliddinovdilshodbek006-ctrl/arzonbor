@@ -93,6 +93,8 @@ const uz = {
   product: {
     storePrices: "Do'konlardagi narxlar",
     updated: (date: string) => `yangilangan ${date}`,
+    sortedByPriceAndTrip: "Narx va sizdan uzoqligi hisobga olingan: yuqoridagisi sizga eng qulayi",
+    enableLocationForBest: "Joylashuvni yoqsangiz, sizga eng yaqin va arzon do'kon tepada chiqadi",
   },
   qty: {
     kg: 'kg',
@@ -142,6 +144,7 @@ const uz = {
     cheapestSort: 'Arzonlari',
     openNow: 'Hozir ochiq',
     bestPriceBadge: 'Eng arzon',
+    bestForYouBadge: 'Sizga eng qulay',
     selectStore: 'Tanlash',
     totalRow: 'Jami',
     availableCount: (n: number, total: number) => `${total} tadan ${n} tasi bor`,
@@ -354,6 +357,8 @@ const ru: Copy = {
   product: {
     storePrices: 'Цены в магазинах',
     updated: (date) => `обновлено ${date}`,
+    sortedByPriceAndTrip: 'С учётом цены и расстояния: сверху самый удобный для вас',
+    enableLocationForBest: 'Включите геолокацию, и сверху будет ближайший недорогой магазин',
   },
   qty: {
     kg: 'кг',
@@ -403,6 +408,7 @@ const ru: Copy = {
     cheapestSort: 'Дешевле',
     openNow: 'Открыто сейчас',
     bestPriceBadge: 'Дешевле всех',
+    bestForYouBadge: 'Удобнее всего',
     selectStore: 'Выбрать',
     totalRow: 'Итого',
     availableCount: (n, total) => `есть ${n} из ${total}`,
@@ -613,6 +619,8 @@ const en: Copy = {
   product: {
     storePrices: 'Prices in stores',
     updated: (date) => `updated ${date}`,
+    sortedByPriceAndTrip: 'Sorted by price and distance: the top one suits you best',
+    enableLocationForBest: 'Turn on location to see the nearest good deal on top',
   },
   qty: {
     kg: 'kg',
@@ -662,6 +670,7 @@ const en: Copy = {
     cheapestSort: 'Cheapest',
     openNow: 'Open now',
     bestPriceBadge: 'Cheapest',
+    bestForYouBadge: 'Best for you',
     selectStore: 'Select',
     totalRow: 'Total',
     availableCount: (n, total) => `${n} of ${total} available`,
