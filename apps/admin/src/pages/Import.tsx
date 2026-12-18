@@ -18,8 +18,14 @@ const SOURCE_LABEL = { saved: 'eslab qolingan', header: 'sarlavhasidan', content
 
 const fmt = (n: number | null | undefined) => (n == null ? '—' : n.toLocaleString('ru-RU').replace(/,/g, ' '));
 
-type Tab = 'linked' | 'created' | 'updated' | 'suspicious' | 'unknown' | 'excluded' | 'missing';
+type Tab = 'review' | 'linked' | 'created' | 'updated' | 'suspicious' | 'unknown' | 'excluded' | 'missing';
+type Choices = Record<string, 'same' | 'new'>;
 const TABS: Array<{ id: Tab; label: string; hint: string }> = [
+  {
+    id: 'review',
+    label: 'Tekshirish kerak',
+    hint: "Bazadagi mahsulotga o'xshaydi, lekin nomi, hajmi yoki narxi aniq bir xil emas. \"Bir xil\" — o'sha kartochkaga qo'shiladi, \"Boshqa\" — yangi kartochka ochiladi. Belgilanmaganlar uchun hech narsa yozilmaydi, keyingi faylda yana so'raladi.",
+  },
   { id: 'linked', label: "Boshqa do'kon bilan bog'landi", hint: "Bu mahsulot boshqa do'konda ham bor — ilovada bitta kartochkada solishtiriladi." },
   { id: 'created', label: 'Yangi mahsulot', hint: "Katalogda yo'q — yangi mahsulot sifatida qo'shiladi va asosiy bazaga yangi shtrix-kod bilan \"tekshirilmagan\" deb yoziladi (ilovada \"yangi\" belgisi chiqmaydi)." },
   { id: 'updated', label: "Narxi o'zgardi", hint: "Bu do'konda bor mahsulotning narxi yangilanadi." },
@@ -29,7 +35,14 @@ const TABS: Array<{ id: Tab; label: string; hint: string }> = [
   { id: 'missing', label: "Faylda yo'q", hint: "Bu do'konda bor edi, yangi faylda yo'q — \"rastada yo'q\" deb belgilanadi." },
 ];
 
-function Lines({ tab, lines }: { tab: Tab; lines: ImportLineDto[] }) {
+const WHY: Record<string, string> = {
+  price: 'narxi farq qiladi',
+  size: 'hajmi faqat bittasida yozilgan',
+  unit: 'biri kg, biri litr',
+  words: "nomida qo'shimcha so'z bor",
+};
+
+function Lines({ tab, lines, choices, choose }: { tab: Tab; lines: ImportLineDto[]; choices?: Choices; choose?: (code: string, c: 'same' | 'new' | null) => void }) {
   const [limit, setLimit] = useState(200);
   if (!lines.length) return <div style={{ color: 'var(--color-muted)', padding: 12 }}>Bo'sh</div>;
   return (
@@ -40,8 +53,10 @@ function Lines({ tab, lines }: { tab: Tab; lines: ImportLineDto[] }) {
             <th>Kod</th>
             <th>Fayldagi nomi</th>
             <th>Narx</th>
-            {tab === 'linked' && <th>Katalogdagi mahsulot</th>}
-            {tab === 'linked' && <th>Boshqa do'kon narxi</th>}
+            {(tab === 'linked' || tab === 'review') && <th>{tab === 'review' ? "O'xshash mahsulot" : 'Katalogdagi mahsulot'}</th>}
+            {(tab === 'linked' || tab === 'review') && <th>{tab === 'review' ? 'Uning narxi' : "Boshqa do'kon narxi"}</th>}
+            {tab === 'review' && <th>Nimasi aniq emas</th>}
+            {tab === 'review' && <th>Qaror</th>}
             {tab === 'linked' && <th>Qanday topildi</th>}
             {(tab === 'updated' || tab === 'suspicious') && <th>Eski narx</th>}
             {(tab === 'created' || tab === 'excluded') && <th>Bo'lim</th>}
@@ -53,9 +68,36 @@ function Lines({ tab, lines }: { tab: Tab; lines: ImportLineDto[] }) {
               <td style={{ color: 'var(--color-muted)' }}>{l.code ?? '—'}</td>
               <td>{l.name}</td>
               <td>{fmt(l.price)}</td>
-              {tab === 'linked' && <td>{l.productName}</td>}
-              {tab === 'linked' && <td>{fmt(l.otherPrice)}</td>}
-              {tab === 'linked' && <td style={{ color: 'var(--color-muted)' }}>{l.via === 'master' ? 'asosiy bazadan' : 'nomidan'}</td>}
+              {(tab === 'linked' || tab === 'review') && (
+                <td>
+                  {l.productName}
+                  {tab === 'review' && !l.productId && <span style={{ color: 'var(--color-muted)' }}> (shu fayldagi boshqa qator)</span>}
+                </td>
+              )}
+              {(tab === 'linked' || tab === 'review') && <td>{fmt(l.otherPrice)}</td>}
+              {tab === 'linked' && (
+                <td style={{ color: 'var(--color-muted)' }}>{l.via === 'master' ? 'asosiy bazadan' : l.via === 'review' ? 'siz belgilagansiz' : 'nomidan'}</td>
+              )}
+              {tab === 'review' && (
+                <td style={{ color: 'var(--color-muted)' }}>
+                  {WHY[l.why ?? 'words']}
+                  {l.diff?.length ? `: ${l.diff.join(', ')}` : ''}
+                </td>
+              )}
+              {tab === 'review' && l.code && choose && (
+                <td style={{ whiteSpace: 'nowrap' }}>
+                  {(['same', 'new'] as const).map((c) => (
+                    <button
+                      key={c}
+                      className={choices?.[l.code!] === c ? 'btn btn-primary' : 'btn btn-outline'}
+                      style={{ width: 'auto', height: 28, padding: '0 10px', fontSize: 12, marginRight: 4 }}
+                      onClick={() => choose(l.code!, choices?.[l.code!] === c ? null : c)}
+                    >
+                      {c === 'same' ? 'Bir xil' : 'Boshqa'}
+                    </button>
+                  ))}
+                </td>
+              )}
               {(tab === 'updated' || tab === 'suspicious') && <td>{fmt(l.oldPrice)}</td>}
               {(tab === 'created' || tab === 'excluded') && <td>{l.label}</td>}
             </tr>
@@ -81,6 +123,14 @@ export function Import() {
   /** Columns the person picked by hand: no longer a guess. */
   const [handPicked, setHandPicked] = useState<Field[]>([]);
   const [confirmed, setConfirmed] = useState<string[]>([]);
+  const [choices, setChoices] = useState<Choices>({});
+  const choose = (code: string, c: 'same' | 'new' | null) =>
+    setChoices((prev) => {
+      const next = { ...prev };
+      if (c) next[code] = c;
+      else delete next[code];
+      return next;
+    });
   const [options, setOptions] = useState<ImportOptionsDto>({ includeUnknown: false, applySuspicious: false, markMissing: true });
   const [plan, setPlan] = useState<ImportPlanDto | null>(null);
   const [result, setResult] = useState<ImportResultDto | null>(null);
@@ -100,6 +150,7 @@ export function Import() {
   // change after an import — that would wipe the result).
   useEffect(() => {
     setPlan(null);
+    setChoices({});
     setResult(null);
     setError('');
     if (!file) return setSheet(null);
@@ -135,10 +186,10 @@ export function Import() {
     setError('');
     setResult(null);
     try {
-      const p = await api.importPreview(storeId, rows, { ...options, ...columnNotes() });
+      const p = await api.importPreview(storeId, rows, { ...options, ...columnNotes(), reviewChoices: choices });
       setPlan(p);
       setConfirmed([]);
-      setTab(p.linked.length ? 'linked' : p.updated.length ? 'updated' : 'created');
+      setTab(p.review.length ? 'review' : p.linked.length ? 'linked' : p.updated.length ? 'updated' : 'created');
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -151,7 +202,8 @@ export function Import() {
     setError('');
     try {
       const mapping = buildSavedMapping(sheet!.headers, sheet!.rows, cols, rows.length);
-      setResult(await api.importApply(storeId, rows, { ...options, ...columnNotes(), confirm: confirmed }, mapping));
+      setResult(await api.importApply(storeId, rows, { ...options, ...columnNotes(), confirm: confirmed, reviewChoices: choices }, mapping));
+      setChoices({});
       setPlan(null);
       api.getStores().then(setStores).catch(() => {});
     } catch (e) {
@@ -171,8 +223,8 @@ export function Import() {
   };
 
   const counts: Record<Tab, number> = plan
-    ? { linked: plan.linked.length, created: plan.created.length, updated: plan.updated.length, suspicious: plan.suspicious.length, unknown: plan.unknown.length, excluded: plan.excluded.length, missing: plan.missing.length }
-    : { linked: 0, created: 0, updated: 0, suspicious: 0, unknown: 0, excluded: 0, missing: 0 };
+    ? { review: plan.review.length, linked: plan.linked.length, created: plan.created.length, updated: plan.updated.length, suspicious: plan.suspicious.length, unknown: plan.unknown.length, excluded: plan.excluded.length, missing: plan.missing.length }
+    : { review: 0, linked: 0, created: 0, updated: 0, suspicious: 0, unknown: 0, excluded: 0, missing: 0 };
 
   return (
     <div className="main-content">
@@ -291,6 +343,7 @@ export function Import() {
         <div className="card" style={{ fontSize: 15 }}>
           <b>Tayyor.</b> {result.linked} ta mahsulot boshqa do'kon bilan bog'landi, {result.created} ta yangi qo'shildi, {result.updated} ta narx
           yangilandi, {result.markedMissing} ta "rastada yo'q" bo'ldi, {result.cheaper} tasi arzonladi, {result.pricier} tasi qimmatladi. Ilovada darhol ko'rinadi.
+          {result.heldForReview > 0 && ` ${result.heldForReview} ta qator tekshiruvda qoldi: ular uchun hech narsa yozilmadi, keyingi faylda yana so'raladi.`}
         </div>
       )}
 
@@ -317,7 +370,7 @@ export function Import() {
             </button>
           )}
           <div style={{ maxHeight: 460, overflow: 'auto' }}>
-            <Lines key={tab} tab={tab} lines={plan[tab]} />
+            <Lines key={tab} tab={tab} lines={plan[tab]} choices={choices} choose={choose} />
           </div>
           {plan.safety.length > 0 && (
             <div style={{ display: 'grid', gap: 8, padding: 12, borderRadius: 10, background: 'var(--color-surface-alt)' }}>

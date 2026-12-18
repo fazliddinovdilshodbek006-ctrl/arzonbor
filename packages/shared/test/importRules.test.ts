@@ -125,3 +125,80 @@ test('matching: white onion is not green onion, caffeine-free is not plain', () 
   assert.notEqual(idx.find(['Piyoz oq kg'], 20000)?.verdict, 'same');
   assert.notEqual(idx.find(['Coca-Cola Zero Caffeine алюминий банка 0,33 l'], 8000)?.verdict, 'same');
 });
+
+test('MatchIndex: one product written another way (Vodiy Market, Dec 2026)', () => {
+  const index = new MatchIndex([
+    { id: 'coca', name: 'Coca-Cola газланган ширин пэт бутилка 0,5 L', prices: [7000] },
+    { id: 'kofe', name: 'КОФЕ ЧЕРНАЯ КАРТА 95Г', names: ['Qahva qora karta 95 g'], prices: [48000] },
+    { id: 'sting', name: 'Sting, алюминий банка 0.449 L', prices: [8000] },
+    { id: 'magnat', name: 'Quddus Magnat 100gr', prices: [6000] },
+    { id: 'family', name: 'Family ПЭТ бутилка 10 л', prices: [11000] },
+    { id: 'dadu', name: 'Dadu muzqaymoq 110 g', prices: [7000] },
+    { id: 'grizli', name: 'Grizli 50 g', prices: [7000] },
+  ]);
+  const same = (name: string, price: number) => {
+    const m = index.find([name], price);
+    return m?.verdict === 'same' ? m.productId : null;
+  };
+  // brand spelt as it sounds
+  assert.equal(same('Koka Cola 0.5 L', 7000), 'coca');
+  assert.equal(same('Femili 10.0 L', 10000), 'family');
+  // Uzbek name meets the Russian one through the product's translated form
+  assert.equal(same('Qahva qora karta 95 g', 48000), 'kofe');
+  // grams and millilitres are one size
+  assert.equal(same('Sting 449 g', 8000), 'sting');
+  // word order
+  assert.equal(same('Dadu 110 g muzqaymoq', 7000), 'dadu');
+  // only one name gives the size: same at a close price, not at a far one
+  assert.equal(same('Magnat', 6000), 'magnat');
+  assert.equal(same('Magnat', 9000), null);
+  // a different size stays a different product
+  assert.equal(same('Grizli 85 g', 8000), null);
+});
+
+test('MatchIndex: doubtful pairs go to review, the closest whole name wins (Dec 2026)', () => {
+  const index = new MatchIndex([
+    { id: 'vim', name: 'Vim 5 l', prices: [60000] },
+    { id: 'qulupnay', name: 'Qulupnay', prices: [30000] },
+    { id: 'jshort', name: "Johnson's детский шампунь 200 ml", prices: [32000] },
+    { id: 'jlong', name: "Шампунь детский Johnson's Baby с экстрактом Ромашки", prices: [32000] },
+    { id: 'lazzat', name: 'Lazzat', prices: [15000] },
+    { id: 'yog', name: "Yog' 1ltr", prices: [22000] },
+    { id: 'fruto', name: "FrutoNyanya bo'tqa 200 g", prices: [32000] },
+  ]);
+  const m = (name: string, price: number) => index.find([name], price);
+  // kilograms against litres in a big pack are never joined by themselves
+  assert.notEqual(m('Vim gel 5 kg', 60000)?.verdict, 'same');
+  // a flavour word alone is not a product
+  assert.notEqual(m('Qulupnay 30 g', 30000)?.verdict, 'same');
+  // the card with the very same name, not a shorter one that also shares words
+  assert.equal(m("Шампунь детский Johnson's Baby с экстрактом Ромашки", 32000)?.productId, 'jlong');
+  // one shared word is a lead, never proof
+  assert.equal(m('Kolbasa Lazzat', 15000)?.verdict, 'unsure');
+  // "1ltr" is one litre; a glued brand is the same brand
+  assert.equal(m("Yog' 1 L", 22000)?.verdict, 'same');
+  assert.equal(m("Bo'tqa fruto nyanya 200 g", 30000)?.productId, 'fruto');
+});
+
+test('MatchIndex: Zero is its own drink (Koka Cola 0.5 L z, Dec 2026)', () => {
+  const index = new MatchIndex([
+    { id: 'plain', name: 'Coca-Cola газланган ширин пэт бутилка 0,5 L', prices: [7000] },
+    { id: 'zero', name: 'Coca-Cola Zero 0,5 L', prices: [8000] },
+    { id: 'elma', name: 'Салфетки Elma Z 200 dona', prices: [14000] },
+  ]);
+  const m = (name: string, price: number) => index.find([name], price);
+  // a lone "z" after the volume is Zero: never the plain bottle, the Zero one when there is one
+  assert.notEqual(m('Koka Cola 0.5 L z', 8000)?.productId === 'plain' && m('Koka Cola 0.5 L z', 8000)?.verdict === 'same', true);
+  assert.equal(m('Koka Cola 0.5 L z', 8000)?.productId, 'zero');
+  assert.equal(m('Koka Cola 0.5 L z', 8000)?.verdict, 'same');
+  assert.equal(m('Кока-Кола без сахара 0,5 л', 8000)?.productId, 'zero');
+  // only the plain card in the base: Zero goes to review, not joined
+  const plainOnly = new MatchIndex([{ id: 'plain', name: 'Coca-Cola газланган ширин пэт бутилка 0,5 L', prices: [7000] }]);
+  assert.equal(plainOnly.find(['Koka Cola 0.5 L z'], 8000)?.verdict, 'unsure');
+  assert.equal(plainOnly.find(['Coca-Cola Light 0,5 L'], 7000)?.verdict, 'unsure');
+  // "z banka" is the tin can, not Zero: never the glass bottle
+  const sh = new MatchIndex([{ id: 'sh', name: 'Koka Cola 0.25 sh shisha', prices: [7000] }]);
+  assert.notEqual(sh.find(['Koka Cola 0.25 z banka'], 7000)?.verdict, 'same');
+  // "Z" in a name without litres is not Zero
+  assert.equal(m('Elma Z 200 dona', 14000)?.productId, 'elma');
+});

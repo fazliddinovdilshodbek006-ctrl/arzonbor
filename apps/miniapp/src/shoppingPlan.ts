@@ -172,3 +172,39 @@ export function computeShoppingPlan(
 
   return { recommended, singleStore, cheapestProducts, travelKnown: recommended.travelKm != null };
 }
+
+/**
+ * One product's stores in the order the big product card lists them (David,
+ * 16 Dec 2026: the store should be both the nearest and the cheapest). With
+ * the shopper's location, stores in stock come first, ordered by price plus
+ * the trip there and back, with the same weights as the cart plan, so a far
+ * store has to be noticeably cheaper to come first. Stores without map
+ * coordinates follow, by price. Without location: in stock first, cheapest
+ * first. `bestForYouId` is the top store when the order used distances and
+ * more than one store has it in stock.
+ */
+export function rankProductStores<T extends { storeId: string; amount: number; inStock: boolean }>(
+  rows: T[],
+  stores: Pick<StoreDto, 'id' | 'lat' | 'lng'>[],
+  home: Coords | null,
+): { rows: T[]; bestForYouId: string | null } {
+  const byId = new Map(stores.map((s) => [s.id, s]));
+  const trip = (r: T): number | null => {
+    const s = byId.get(r.storeId);
+    if (!home || s?.lat == null || s?.lng == null) return null;
+    return Math.round((routeKm(home, [{ lat: s.lat, lng: s.lng }]) * TRAVEL_WEIGHT_PER_KM) / 100) * 100;
+  };
+  const scored = rows.map((row) => ({ row, trip: trip(row) }));
+  scored.sort(
+    (a, b) =>
+      Number(b.row.inStock) - Number(a.row.inStock) ||
+      Number(a.trip == null) - Number(b.trip == null) ||
+      a.row.amount + (a.trip ?? 0) - (b.row.amount + (b.trip ?? 0)) ||
+      a.row.amount - b.row.amount,
+  );
+  const inStockKnown = scored.filter((s) => s.row.inStock && s.trip != null);
+  return {
+    rows: scored.map((s) => s.row),
+    bestForYouId: inStockKnown.length >= 2 && scored[0].trip != null ? scored[0].row.storeId : null,
+  };
+}

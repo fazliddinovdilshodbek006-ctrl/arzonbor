@@ -337,8 +337,14 @@ const DEFAULT_FLAVOR = new Map(Object.entries(BRAND_DEFAULT_FLAVOR).map(([b, f])
  */
 export function matchParts(key: string): { words: string[]; pack: string | null } {
   const kinds = new Set<string>();
-  if (/(^| )(j b|jb|z b|zb)( |$)/.test(key)) kinds.add('can');
+  if (/(^| )(j|z) ?b(anka)?( |$)/.test(key)) kinds.add('can');
   const words: string[] = [];
+  // "без сахара", "sugar free": the sugar-free drink, written out
+  key = key.replace(/(^| )bez sahar[a-z]*/g, '$1zero').replace(/(^| )sugar ?fr(ee|i)\b/g, '$1zero');
+  // a lone "z" closing a drink's name after its volume ("Koka Cola 0,5 l z") is how stores shorten Zero;
+  // "z banka" / "z b" is the tin can, and a name without litres keeps "z" as nothing ("Elma Z")
+  const zeroMark = /(^| )z$/.test(key) && nameSizes(key).some((x) => x.c === 'v');
+  if (zeroMark) words.push('zero');
   // "0,5 л.zero": a word glued to the unit with a dot is still a word
   for (const raw of nameWords(key.replace(/([a-z])\.(?=[a-z])/g, '$1 '))) {
     let w = raw.replace(/\.+$/, '');
@@ -409,10 +415,10 @@ const numKey = (x: string) => {
 };
 const UNIT_BASE: Record<string, [string, number]> = {
   g: ['m', 1], gr: ['m', 1], gram: ['m', 1], kg: ['m', 1000], mg: ['m', 0.001],
-  ml: ['v', 1], l: ['v', 1000], lt: ['v', 1000], litr: ['v', 1000],
+  ml: ['v', 1], l: ['v', 1000], lt: ['v', 1000], ltr: ['v', 1000], litr: ['v', 1000],
   dona: ['c', 1], sht: ['c', 1], ta: ['c', 1], tali: ['c', 1], li: ['c', 1],
 };
-const SIZE_TOKEN = /(\d+(?:[.,]\d+)?)\s*(kg|mg|gram|gr|g|ml|litr|lt|l|dona|sht|tali|ta|li)?(?![a-z])/g;
+const SIZE_TOKEN = /(\d+(?:[.,]\d+)?)\s*(kg|mg|gram|gr|g|ml|litr|ltr|lt|l|dona|sht|tali|ta|li)?(?![a-z])/g;
 
 /** Numbers in the name with their kind (m = weight, v = volume, c = count), in base units. */
 export function nameSizes(key: string): Array<{ v: string; c?: string }> {
@@ -433,10 +439,47 @@ export function nameSizes(key: string): Array<{ v: string; c?: string }> {
 export function nameNumbers(key: string): string {
   return nameSizes(key).map((x) => x.v).join('|');
 }
-function sizesAgree(a: Array<{ v: string; c?: string }>, b: Array<{ v: string; c?: string }>): boolean {
-  return a.length === b.length && a.every((x, i) => x.v === b[i].v && (!x.c || !b[i].c || x.c === b[i].c));
+/**
+ * How two pack sizes compare: "same" (every number agrees: "0,5 l" = "500 ml"),
+ * "unit" (the numbers agree but one is weight and the other volume) or null.
+ * Below 1000 grams / millilitres stores write either for the same pack
+ * ("Sting 449 g" = "0,449 L"); a big pack in kg against one in litres
+ * ("Vim gel 5 kg" / "Vim 5 L") is left for a person to decide.
+ */
+function sizesCompare(a: Array<{ v: string; c?: string }>, b: Array<{ v: string; c?: string }>): 'same' | 'unit' | null {
+  if (a.length !== b.length) return null;
+  let unit = false;
+  for (let i = 0; i < a.length; i++) {
+    const x = a[i];
+    const y = b[i];
+    if (x.v !== y.v) return null;
+    if (!x.c || !y.c || x.c === y.c) continue;
+    if (x.c === 'c' || y.c === 'c') return null;
+    if (Number(x.v) >= 1000) unit = true;
+  }
+  return unit ? 'unit' : 'same';
 }
-const GLUED_SIZE = /^[\d.,]+(kg|mg|gram|gr|g|ml|litr|lt|l|dona|sht|tali|ta|li)$/;
+
+/**
+ * A word as it sounds, so one brand written two ways meets itself: "Koka" =
+ * "Coca", "Chokokrem" ≈ "Chococream", "Femili" ≈ "Family", "Dizzi" = "Dizzy",
+ * "Xopster" = "Hopster". Used only to find candidates and to pair a misspelt
+ * word with its twin, never to decide on its own.
+ */
+export function soundKey(w: string): string {
+  return w
+    .replace(/sh/g, '1')
+    .replace(/ch/g, '2')
+    .replace(/ph/g, 'f')
+    .replace(/c(?=[eiy])/g, 's')
+    .replace(/[cq]/g, 'k')
+    .replace(/x/g, 'h')
+    .replace(/w/g, 'v')
+    .replace(/y/g, 'i')
+    .replace(/ea/g, 'e')
+    .replace(/(.)\1+/g, '$1');
+}
+const GLUED_SIZE = /^[\d.,]+(kg|mg|gram|gr|g|ml|litr|ltr|lt|l|dona|sht|tali|ta|li)$/;
 export function nameWords(key: string): string[] {
   return key.split(/[^a-z0-9%.]+/).filter((w) => w && !FILLER.has(w) && !/^[\d.,%]+$/.test(w) && !GLUED_SIZE.test(w));
 }
@@ -444,38 +487,67 @@ export function nameWords(key: string): string[] {
 export interface CatalogueItem {
   id: string;
   name: string;
+  /**
+   * The product's other names (the store's own text, the Uzbek Latin and the
+   * Russian form): a Russian name like "Кофе Черная карта" only meets the Uzbek
+   * "Qahva qora karta" through the translated form.
+   */
+  names?: Array<string | null | undefined>;
   /** Prices other stores ask for it (so a match can be checked by price). */
   prices: number[];
 }
 
-export type MatchVerdict = 'same' | 'different' | 'price_differs';
+/**
+ * same — one product, join the prices; unsure — very likely one product but
+ * something a rule can't settle (price gap, only one name says the size, kg
+ * against litres): a person decides, no new card is opened meanwhile;
+ * different — another product.
+ */
+export type MatchVerdict = 'same' | 'unsure' | 'different';
 
 export interface MatchResult {
   productId: string;
   verdict: MatchVerdict;
-  /** Why "same": names equal after folding, only packaging/description words differ, or one name adds detail. */
-  reason?: 'equal' | 'description' | 'detail' | 'main';
+  /**
+   * Why "same": names equal after folding, only packaging/description words
+   * differ, one name adds detail, the main part agrees, or (size) the names
+   * agree but only one says the pack size and the price is within 10%.
+   */
+  reason?: 'equal' | 'description' | 'detail' | 'main' | 'size';
+  /** Why "unsure": the price is too far apart, only one name gives the size, or weight against volume. */
+  unsure?: 'price' | 'size' | 'unit' | 'words';
   /** Words only one of the two names has. */
   diff: string[];
   score: number;
 }
 
-const closePrice = (price: number | null | undefined, prices: number[], tol: number): boolean | null => {
+/** Price gap (share of the higher price) up to which two prices may still be one product. */
+const priceGap = (price: number | null | undefined, prices: number[]): number | null => {
   if (!price || !prices.length) return null;
-  return prices.some((p) => Math.abs(price - p) / Math.max(price, p) <= tol);
+  return Math.min(...prices.map((p) => Math.abs(price - p) / Math.max(price, p)));
 };
 
+/** A name's words folded by sound, for comparing two whole names ("koka cola" ≈ "coca cola"). */
+const soundSet = (s: Set<string>) => new Set([...s].map((w) => (w.length >= 4 ? soundKey(w) : w)));
+
 /**
- * Finds the same product in the catalogue. The pack size (every number in the
- * name) must be identical; then
- *  - names that differ only in script/spelling/word order → same (price within 40%);
- *  - extra packaging / description words on either side → same (price within 20%);
- *  - one name adds detail to the other and shares 2+ real words → same (price within 20%);
- *  - a flavour, colour, gender or purpose word differs → different
- *    ("Gubka" vs "Gubka dush", "Huggies qiz" vs "Huggies o'g'il").
+ * Finds the same product in the catalogue. A brand, flavour, colour, purpose,
+ * package or pack size that differs keeps two products apart; a name written
+ * another way (script, spelling, brand as it sounds, word order, extra words)
+ * doesn't. Every name form of a catalogue product is tried (store text, Latin,
+ * Cyrillic, Russian). Then:
+ *  - names equal after folding → same (price within 40%);
+ *  - only packaging / description words differ → same (price within 20%);
+ *  - one name adds detail and shares 2+ real words → same (price within 15%);
+ *  - one name only adds words to the main part → same (price within 10%);
+ *  - only one name gives the pack size → same when the words agree and the price is within 10%;
+ *  - grams against millilitres under 1000 count as one size ("Sting 449 g" = "0,449 L");
+ * and when the words agree but the price (up to 50% apart), a one-sided size
+ * or kg-against-litres leaves a doubt → unsure (a person decides, see plan.ts).
+ * A clearly different price (more than 50% apart) keeps them apart.
  */
 export class MatchIndex {
-  private items: Array<{ id: string; words: Set<string>; pack: string | null; nums: string; sizes: Array<{ v: string; c?: string }>; prices: number[] }> = [];
+  private items: Array<{ id: string; words: Set<string>; sound: Set<string>; pack: string | null; nums: string; sizes: Array<{ v: string; c?: string }>; prices: number[] }> = [];
   private byWord = new Map<string, number[]>();
 
   constructor(catalogue: CatalogueItem[]) {
@@ -484,16 +556,26 @@ export class MatchIndex {
 
   /** Adds one product (e.g. a new one from the file being read, so repeats in the file join it). */
   add(c: CatalogueItem): void {
-    const key = importKey(c.name);
+    const seen = new Set<string>();
+    for (const name of [c.name, ...(c.names ?? [])]) {
+      if (!name) continue;
+      const key = importKey(name);
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      this.addForm(c.id, key, c.prices);
+    }
+  }
+
+  private addForm(id: string, key: string, prices: number[]): void {
     const parts = matchParts(key);
     const words = new Set(parts.words);
     if (!words.size) return;
     const sizes = nameSizes(key);
-    const i = this.items.push({ id: c.id, words, pack: parts.pack, nums: sizes.map((x) => x.v).join('|'), sizes, prices: c.prices }) - 1;
+    const i = this.items.push({ id, words, sound: soundSet(words), pack: parts.pack, nums: sizes.map((x) => x.v).join('|'), sizes, prices }) - 1;
     for (const w of words) {
       if (DESCRIPTION.has(w) && words.size > 1) continue;
-      // whole word, plus its first three letters so a misspelt word still finds it
-      for (const k of w.length >= 4 ? [w, `~${w.slice(0, 3)}`] : [w]) {
+      // whole word, its first three letters (a misspelt word still finds it) and how it sounds (Koka = Coca)
+      for (const k of lookupKeys(w)) {
         const list = this.byWord.get(k);
         if (list) list.push(i);
         else this.byWord.set(k, [i]);
@@ -504,27 +586,43 @@ export class MatchIndex {
   /** `names`: the cleaned name and the store's original text; both are tried. */
   find(names: string[], price?: number | null, skip?: (productId: string) => boolean): MatchResult | null {
     let best: { rank: [number, number]; res: MatchResult } | null = null;
+    const RANK: Record<MatchVerdict, number> = { same: 2, unsure: 1, different: 0 };
     for (const name of names) {
       const key = importKey(name);
       const parts = matchParts(key);
       const words = parts.words;
       const set = new Set(words);
       if (!set.size) continue;
+      const sound = soundSet(set);
       const sizes = nameSizes(key);
       const nums = sizes.map((x) => x.v).join('|');
-      const cand = new Set<number>();
+      // candidate → how the sizes compare ('same' | 'unit' | 'one' = only one name gives a size)
+      const cand = new Map<number, 'same' | 'unit' | 'one'>();
       for (const w of set) {
-        for (const k of w.length >= 4 ? [w, `~${w.slice(0, 3)}`] : [w]) {
-          for (const i of this.byWord.get(k) ?? []) if (this.items[i].nums === nums && sizesAgree(sizes, this.items[i].sizes) && !skip?.(this.items[i].id)) cand.add(i);
+        for (const k of lookupKeys(w)) {
+          for (const i of this.byWord.get(k) ?? []) {
+            const it = this.items[i];
+            if (cand.has(i) || skip?.(it.id)) continue;
+            const sc = it.nums === nums ? sizesCompare(sizes, it.sizes) : null;
+            if (sc) cand.set(i, sc);
+            else if (!nums !== !it.nums) cand.set(i, 'one');
+          }
         }
       }
-      const scored = [...cand]
-        .map((i) => ({ i, set: setRatio(set, this.items[i].words) }))
+      const scored = [...cand.keys()]
+        .map((i) => {
+          const it = this.items[i];
+          const sr = Math.max(setRatio(set, it.words), setRatio(sound, it.sound));
+          return { i, set: sr >= 70 ? sr : setRatio(foldTo(set, it.words), it.words) };
+        })
         .filter((c) => c.set >= 70)
-        .sort((a, b) => b.set - a.set)
-        .slice(0, 6);
+        // many names score 100 on the shared words alone; the closest whole name goes first
+        .map((c) => ({ ...c, whole: sortRatio(words, [...this.items[c.i].words]) + (cand.get(c.i) === 'same' ? 5 : 0) }))
+        .sort((a, b) => b.set - a.set || b.whole - a.whole)
+        .slice(0, 20);
       for (const { i, set: sr } of scored) {
         const item = this.items[i];
+        const sizeKind = cand.get(i)!;
         const mine = new Set(set);
         const theirs = new Set(item.words);
         dropDefaultFlavor(mine, theirs);
@@ -532,49 +630,133 @@ export class MatchIndex {
         const onlyB = new Set([...theirs].filter((w) => !mine.has(w)));
         // plastic bottle, glass and can are different products even with one name
         const packClash = !!parts.pack && !!item.pack && parts.pack !== item.pack;
-        // a misspelt word on one side cancels its pair on the other
+        // a misspelt word, or a brand written as it sounds, cancels its pair on the other side
         const misspelt: string[] = [];
         for (const w of [...onlyA]) {
           // two different flavours or colours are never a misspelling of each other ("ok" white, "kok" green)
-          const pair = [...onlyB].find((v) => similarity(w, v) >= 80 && !(FLAVOR_OF.has(w) && FLAVOR_OF.has(v)));
+          const pair = [...onlyB].find(
+            (v) =>
+              (similarity(w, v) >= 80 || (w.length >= 4 && v.length >= 4 && similarity(soundKey(w), soundKey(v)) >= 80)) &&
+              !(FLAVOR_OF.has(w) && FLAVOR_OF.has(v)),
+          );
           if (pair) {
             onlyA.delete(w);
             onlyB.delete(pair);
             misspelt.push(w);
           }
         }
+        // one name glues two words that the other writes apart ("FrutoNyanya" / "fruto nyanya")
+        for (const [one, two] of [[onlyA, onlyB], [onlyB, onlyA]] as const) {
+          for (const w of [...one]) {
+            const parts2 = [...two];
+            const hit = parts2.flatMap((x) => parts2.filter((y) => y !== x).map((y) => [x, y])).find(([x, y]) => x + y === w);
+            if (hit) {
+              one.delete(w);
+              two.delete(hit[0]);
+              two.delete(hit[1]);
+              misspelt.push(w);
+            }
+          }
+        }
         const diff = [...onlyA, ...onlyB];
+        // Zero or Light on one side only: maybe the same drink written short, maybe not — a person decides
+        const sugarWords = diff.filter((d) => !DESCRIPTION.has(d));
+        const sugarOnly = sugarWords.length > 0 && sugarWords.every((d) => d === 'zero' || d === 'light');
         const risky = diff.some((d) => PURPOSE.has(d) || [...PURPOSE].some((u) => u.length > 3 && similarity(d, u) >= 88));
         const common = [...set].filter((w) => item.words.has(w) && !DESCRIPTION.has(w));
         // a flavour alone doesn't tie two names: "Malinali pechenye" is not "Malina"
         const anchored = [...common, ...misspelt].some((w) => !FLAVOR_OF.has(w) && !DESCRIPTION.has(w));
+        const shared = common.length + misspelt.length;
+        // words that name the product itself: not a flavour, not a description
+        const real = [...common, ...misspelt].filter((w) => !FLAVOR_OF.has(w) && !DESCRIPTION.has(w)).length;
         const sr2 = sortRatio(words, [...item.words]);
-        const pc20 = closePrice(price, item.prices, 0.2);
-        const pc40 = closePrice(price, item.prices, 0.4);
+        const gap = priceGap(price, item.prices);
+        const within = (tol: number) => (gap == null ? null : gap <= tol);
         const onlyDescription = diff.every((d) => DESCRIPTION.has(d));
         const sideDescription = (s: Set<string>) => [...s].every((d) => DESCRIPTION.has(d));
-        let verdict: MatchVerdict;
-        let reason: MatchResult['reason'];
-        const extra = [...onlyA, ...onlyB].filter((d) => !DESCRIPTION.has(d));
+        const extra = diff.filter((d) => !DESCRIPTION.has(d));
         // tea and juice of one brand: each name says what it is, and they differ
         const typeClash = [...onlyA].some((w) => KIND.has(w)) && [...onlyB].some((w) => KIND.has(w));
-        if (risky || packClash || typeClash || (!anchored && diff.length)) verdict = 'different';
-        else if (!diff.length) [verdict, reason] = pc40 === false ? ['price_differs', undefined] : ['same', 'equal'];
-        else if (onlyDescription) [verdict, reason] = pc20 === false ? ['price_differs', undefined] : ['same', 'description'];
-        else if (onlyA.size && onlyB.size && !(sideDescription(onlyA) || sideDescription(onlyB))) verdict = 'different';
-        // one name only adds detail: the extra words must be fewer than the shared ones, and the price close
-        else if (common.length >= 2 && extra.length < common.length && closePrice(price, item.prices, 0.15)) [verdict, reason] = ['same', 'detail'];
-        // main part agrees, nothing but extra words on one side, no flavour/purpose clash, price within 10%
-        else if (!(onlyA.size && onlyB.size) && common.length >= 1 && anchored && closePrice(price, item.prices, 0.1) === true) [verdict, reason] = ['same', 'main'];
-        else verdict = 'different';
-        const rank: [number, number] = [verdict === 'same' ? 1 : 0, sr2 + sr];
+
+        // how well the words agree, and the price gap each level allows
+        let level: 'equal' | 'description' | 'detail' | 'main' | null = null;
+        if (risky || packClash || typeClash || (!anchored && diff.length)) level = null;
+        else if (!diff.length) level = 'equal';
+        else if (onlyDescription) level = 'description';
+        else if (onlyA.size && onlyB.size && !(sideDescription(onlyA) || sideDescription(onlyB))) level = null;
+        else if (shared >= 2 && extra.length < shared) level = 'detail';
+        else if (!(onlyA.size && onlyB.size) && shared >= 1 && anchored && extra.length <= 2) level = 'main';
+        // one name only says more ("Pringles Paprika chipsi 165 g" / "Pringles 165 g"): never joined, but worth asking
+        const wide = !level && !risky && !packClash && !typeClash && anchored && !(onlyA.size && onlyB.size) && !!nums;
+        const TOL = { equal: 0.4, description: 0.2, detail: 0.15, main: 0.1 } as const;
+
+        let verdict: MatchVerdict = 'different';
+        let reason: MatchResult['reason'];
+        let unsure: MatchResult['unsure'];
+        // a word paired only by a loose spelling ("limonat" / "limon"), not by how it sounds
+        const loosePair = misspelt.some((w) => {
+          const v = [...item.words].find((x) => !mine.has(x) && x !== w && (similarity(w, x) >= 80 || similarity(soundKey(w), soundKey(x)) >= 80));
+          return !v || (soundKey(v) !== soundKey(w) && similarity(w, v) < 90);
+        });
+        const agree = level === 'equal' || level === 'description';
+        if (level && sizeKind === 'same') {
+          const ok = within(TOL[level]);
+          // without a price, only names that agree outright are joined
+          // one shared word alone ("Kolbasa Lazzat" / "Lazzat") is only a lead, never proof
+          if (level === 'main' && shared < 2 && !(nums && extra.length <= 1)) {
+            if (ok === true) [verdict, reason, unsure] = ['unsure', level, 'words'];
+          } else if (level === 'description' && real < 2 && !nums) {
+            // "Orex" / "Yongoq pechenye": one word and a description say too little
+            if (ok !== false) [verdict, reason, unsure] = ['unsure', level, 'words'];
+          } else if (ok === true || (ok === null && agree)) [verdict, reason] = ['same', level];
+          // worth asking only while the price is not clearly different
+          else if (gap == null || gap <= (level === 'main' ? 0.25 : 0.5)) [verdict, reason, unsure] = ['unsure', level, 'price'];
+        } else if (level && sizeKind === 'one') {
+          // only one name gives the size: the words must agree; the price says whether it is that pack
+          // one word ("Qulupnay", "Bonduelle") names a flavour or a whole brand, not one pack
+          const enough = real >= 2 || (real === 1 && level === 'equal');
+          if (agree && enough && !loosePair && within(0.1) === true) [verdict, reason] = ['same', 'size'];
+          // a short name ("Magnat") and the full one ("Quddus Magnat 100 g") at the very same price
+          else if (level === 'main' && !onlyA.size && !nums && extra.length <= 1 && !loosePair && within(0.05) === true) [verdict, reason] = ['same', 'size'];
+          else if ((agree && (gap == null || gap <= 0.35)) || (level === 'detail' && extra.length <= 1 && within(0.2) === true))
+            [verdict, reason, unsure] = ['unsure', level, 'size'];
+        } else if (sugarOnly && !packClash && !typeClash && anchored && sizeKind !== 'unit' && (gap == null || gap <= 0.25)) {
+          [verdict, reason, unsure] = ['unsure', 'main', 'words'];
+        } else if (wide && sizeKind === 'same' && within(0.1) === true) {
+          [verdict, reason, unsure] = ['unsure', 'main', 'words'];
+        } else if (level && sizeKind === 'unit') {
+          if (level !== 'main' && (gap == null || gap <= 0.2)) [verdict, reason, unsure] = ['unsure', level, 'unit'];
+        }
+        const rank: [number, number] = [RANK[verdict], sr2 + sr + (sizeKind === 'same' ? 5 : 0)];
         if (!best || rank[0] > best.rank[0] || (rank[0] === best.rank[0] && rank[1] > best.rank[1])) {
-          best = { rank, res: { productId: item.id, verdict, reason, diff, score: Math.round(Math.max(sr, sr2)) } };
+          best = { rank, res: { productId: item.id, verdict, reason, unsure, diff, score: Math.round(Math.max(sr, sr2)) } };
         }
       }
     }
     return best?.res ?? null;
   }
+}
+
+/** Each word of `a` that the other name spells another way ("femili" / "family") takes that spelling. */
+function foldTo(a: Set<string>, b: Set<string>): Set<string> {
+  const out = new Set<string>();
+  for (const w of a) {
+    if (b.has(w) || w.length < 4) {
+      out.add(w);
+      continue;
+    }
+    const v = [...b].find((x) => x.length >= 4 && !a.has(x) && (similarity(w, x) >= 80 || similarity(soundKey(w), soundKey(x)) >= 80));
+    out.add(v ?? w);
+  }
+  return out;
+}
+
+function lookupKeys(w: string): string[] {
+  if (w.length < 4) return [w];
+  const sound = soundKey(w);
+  // the consonants alone, so a vowel written another way still finds it ("Femili" / "Family")
+  const skeleton = sound[0] + sound.slice(1).replace(/[aeiou]/g, '');
+  return [w, `~${w.slice(0, 3)}`, `^${sound}`, `#${skeleton}`];
 }
 
 export { VARIANT };

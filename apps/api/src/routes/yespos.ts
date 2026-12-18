@@ -1,0 +1,93 @@
+import { timingSafeEqual } from 'node:crypto';
+import type { FastifyInstance, FastifyRequest } from 'fastify';
+import { parseYesposStores, yesposRows, type YesposProduct, type YesposStoreConfig } from '@arzonbor/shared';
+import { isAdminRequest } from '../auth/middleware.js';
+import { prisma } from '../db.js';
+import { SafetyStop, applyImport, planImport } from '../import/plan.js';
+import { yesposBranchInfo, yesposBranches, yesposProducts } from '../pricing/yespos.js';
+
+/**
+ * YesPos price sync. Called by the GitHub Actions schedule (header
+ * X-Sync-Secret = YESPOS_SYNC_SECRET) or by an admin. Off until YESPOS_STORES
+ * lists a store; each store is 'dry' (report only) until switched to 'apply'.
+ *
+ * Automatic runs only update prices and stock of products this store already
+ * has (matched by its own code), through the normal import: same safety check,
+ * "Arzonladi/Qimmatladi" and price history (written only when a price changes).
+ * Products new to the store are only counted; they come in through the admin
+ * file import, where a person checks the matches.
+ */
+function fromScheduler(req: FastifyRequest): boolean {
+  const secret = process.env.YESPOS_SYNC_SECRET ?? '';
+  const got = req.headers['x-sync-secret'];
+  if (secret.length < 16 || typeof got !== 'string') return false;
+  const a = Buffer.from(got), b = Buffer.from(secret);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+
+async function syncStore(c: YesposStoreConfig, catalogues: Map<string, Promise<YesposProduct[]>>, forceDry: boolean) {
+  const key = process.env[c.keyEnv];
+  if (!key) return { storeId: c.storeId, ok: false, error: `${c.keyEnv} sozlanmagan` };
+  if (!catalogues.has(c.keyEnv)) catalogues.set(c.keyEnv, yesposProducts(key));
+  const [products, info] = await Promise.all([catalogues.get(c.keyEnv)!, yesposBranchInfo(key, c.branch)]);
+  const built = yesposRows(products, info, c.code);
+
+  const known = new Set(
+    (await prisma.price.findMany({ where: { storeId: c.storeId, externalCode: { not: null } }, select: { externalCode: true } })).map((p) => p.externalCode!),
+  );
+  const rows = built.rows.filter((r) => r.code && known.has(r.code));
+  const summary = {
+    storeId: c.storeId,
+    ok: true,
+    mode: forceDry ? 'dry' : c.mode,
+    yesposProducts: products.length,
+    withPrice: built.rows.length,
+    noPrice: built.noPrice,
+    matchedOurCodes: rows.length,
+    newToUs: built.rows.length - rows.length,
+    ourCodes: known.size,
+  };
+  // Too few matches means the codes don't line up (wrong store, branch or code field): never write then.
+  if (rows.length === 0 || rows.length < known.size * 0.3) return { ...summary, ok: false, error: "Kodlar mos kelmadi: YESPOS_STORES dagi branch yoki code ni tekshiring" };
+
+  const opts = { markMissing: true };
+  if (summary.mode === 'dry') {
+    const plan = await planImport(c.storeId, rows, opts);
+    return { ...summary, wouldUpdate: plan.dto.updated.length, unchanged: plan.dto.unchanged, suspicious: plan.dto.suspicious.length, wouldMarkMissing: plan.dto.missing.length, safety: plan.dto.safety, samples: plan.dto.updated.slice(0, 20) };
+  }
+  try {
+    const result = await applyImport(c.storeId, rows, opts);
+    return { ...summary, ...result };
+  } catch (e) {
+    if (e instanceof SafetyStop) return { ...summary, ok: false, error: e.message, safety: e.issues };
+    throw e;
+  }
+}
+
+export async function registerYesposRoutes(app: FastifyInstance) {
+  app.post<{ Body: { storeId?: string; dry?: boolean } | undefined }>('/yespos/sync', async (req, reply) => {
+    if (!fromScheduler(req) && !isAdminRequest(req)) return reply.code(401).send({ error: 'Unauthorized' });
+    const stores = parseYesposStores(process.env.YESPOS_STORES).filter((s) => !req.body?.storeId || s.storeId === req.body.storeId);
+    const catalogues = new Map<string, Promise<YesposProduct[]>>();
+    const results = [];
+    for (const s of stores) {
+      try {
+        results.push(await syncStore(s, catalogues, Boolean(req.body?.dry)));
+      } catch (e) {
+        req.log.error({ storeId: s.storeId, err: (e as Error).message }, 'yespos sync failed');
+        results.push({ storeId: s.storeId, ok: false, error: (e as Error).message });
+      }
+    }
+    return { at: new Date().toISOString(), stores: results, ok: results.every((r) => r.ok) };
+  });
+
+  // Which branches a key opens: the first thing to check when a key arrives.
+  app.get<{ Querystring: { keyEnv?: string } }>('/yespos/branches', async (req, reply) => {
+    if (!isAdminRequest(req)) return reply.code(401).send({ error: 'Unauthorized' });
+    const name = req.query.keyEnv ?? '';
+    if (!/^YESPOS_KEY_[A-Z0-9_]+$/.test(name)) return reply.code(400).send({ error: 'keyEnv YESPOS_KEY_ bilan boshlanishi kerak' });
+    const key = process.env[name];
+    if (!key) return reply.code(404).send({ error: `${name} sozlanmagan` });
+    return { branches: await yesposBranches(key) };
+  });
+}

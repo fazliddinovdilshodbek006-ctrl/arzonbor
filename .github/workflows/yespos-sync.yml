@@ -1,0 +1,39 @@
+name: YesPos narx yangilash
+
+# Every hour from 07:00 to 23:00 Tashkent (02:00-18:00 UTC), ask the API to
+# pull prices and stock from YesPos. Does nothing until the repo secret
+# ARZONBOR_SYNC_SECRET is set (and the API's YESPOS_STORES lists a store).
+# Hourly, not every few minutes: each run wakes the Neon database for ~5
+# minutes, and the free plan allows 100 compute hours a month.
+on:
+  schedule:
+    - cron: '7 2-18 * * *'
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: 'Faqat hisobot (narxlarni yozmaydi)'
+        type: boolean
+        default: true
+
+concurrency:
+  group: yespos-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Sync
+        env:
+          SECRET: ${{ secrets.ARZONBOR_SYNC_SECRET }}
+          DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry || false }}
+        run: |
+          if [ -z "$SECRET" ]; then echo "ARZONBOR_SYNC_SECRET hali qo'yilmagan, o'tkazib yuborildi"; exit 0; fi
+          curl -sS --max-time 120 -o out.json -w '%{http_code}\n' -X POST https://arzonbor-api.vercel.app/yespos/sync \
+            -H "X-Sync-Secret: $SECRET" -H 'Content-Type: application/json' \
+            -d "{\"dry\": $DRY}" > code.txt
+          cat code.txt
+          jq '.stores[] | del(.samples)' out.json || cat out.json
+          test "$(cat code.txt)" = 200
+          jq -e '.ok' out.json > /dev/null
