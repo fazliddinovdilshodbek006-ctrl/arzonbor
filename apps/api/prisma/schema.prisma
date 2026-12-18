@@ -118,6 +118,12 @@ model Product {
   nameRuLocked  Boolean    @default(false)
   // Words the dictionary doesn't know yet, "missing_ru:слово|missing_uz:so'z".
   translationIssues String   @default("")
+  // The manufacturer's real barcode (EAN-8/12/13 with a valid check digit),
+  // taken from a store file that carries real barcodes (first: Roshen).
+  // Null when unknown. Not unique: a few products share one barcode until merged.
+  barcode       String?
+  // Where the barcode came from, e.g. "roshen:name-match".
+  barcodeSource String?
   prices        Price[]
   cartItems     CartItem[]
   interest      ProductInterest[]
@@ -125,6 +131,7 @@ model Product {
 
   @@index([needsReview])
   @@index([namesVersion])
+  @@index([barcode])
 }
 
 /// How much shoppers looked for a product, one row per product per day:
