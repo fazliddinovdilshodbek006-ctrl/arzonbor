@@ -420,24 +420,24 @@ UPDATE "CartItem" SET "productId" = 'an_22529' WHERE "productId" = 'p_89f6e74938
 UPDATE "Product" b SET "imageUrl" = a."imageUrl" FROM "Product" a WHERE b."id" = 'an_22529' AND a."id" = 'p_89f6e74938b143498e72' AND b."imageUrl" IS NULL AND a."imageUrl" IS NOT NULL AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_p_89f6e74938b143498e72');
 DELETE FROM "Product" WHERE "id" = 'p_89f6e74938b143498e72' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_p_89f6e74938b143498e72');
 
--- Qop 1 kg Icegold → Kopcha 1 kg ise gold
+-- Kopcha 1 kg ise gold → Qop 1 kg Icegold
 INSERT INTO "ProductMerge" ("id","fromId","intoId","fromName","intoName","reason","product","priceIds","createdAt")
-SELECT 'mgx12_zn_r1182', a."id", b."id", a."name", b."name", 'detail', row_to_json(a)::text,
+SELECT 'mgx12_p_f402233d29f44222893d', a."id", b."id", a."name", b."name", 'detail', row_to_json(a)::text,
   COALESCE((SELECT string_agg(pr."id", ',') FROM "Price" pr WHERE pr."productId" = a."id"), ''), NOW()
 FROM "Product" a, "Product" b
-WHERE a."id" = 'zn_r1182' AND b."id" = 'p_f402233d29f44222893d'
-  AND NOT EXISTS (SELECT 1 FROM "Price" x JOIN "Price" y ON x."storeId" = y."storeId" WHERE x."productId" = 'zn_r1182' AND y."productId" = 'p_f402233d29f44222893d') ON CONFLICT ("id") DO NOTHING;
-UPDATE "Price" SET "productId" = 'p_f402233d29f44222893d' WHERE "productId" = 'zn_r1182' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_zn_r1182');
-UPDATE "PriceHistory" SET "productId" = 'p_f402233d29f44222893d' WHERE "productId" = 'zn_r1182' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_zn_r1182');
+WHERE a."id" = 'p_f402233d29f44222893d' AND b."id" = 'zn_r1182'
+  AND NOT EXISTS (SELECT 1 FROM "Price" x JOIN "Price" y ON x."storeId" = y."storeId" WHERE x."productId" = 'p_f402233d29f44222893d' AND y."productId" = 'zn_r1182') ON CONFLICT ("id") DO NOTHING;
+UPDATE "Price" SET "productId" = 'zn_r1182' WHERE "productId" = 'p_f402233d29f44222893d' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_p_f402233d29f44222893d');
+UPDATE "PriceHistory" SET "productId" = 'zn_r1182' WHERE "productId" = 'p_f402233d29f44222893d' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_p_f402233d29f44222893d');
 INSERT INTO "ProductInterest" ("productId","day","points","opens","searches","carts")
-SELECT 'p_f402233d29f44222893d', i."day", i."points", i."opens", i."searches", i."carts" FROM "ProductInterest" i
-WHERE i."productId" = 'zn_r1182' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_zn_r1182')
+SELECT 'zn_r1182', i."day", i."points", i."opens", i."searches", i."carts" FROM "ProductInterest" i
+WHERE i."productId" = 'p_f402233d29f44222893d' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_p_f402233d29f44222893d')
 ON CONFLICT ("productId","day") DO UPDATE SET "points" = "ProductInterest"."points" + EXCLUDED."points", "opens" = "ProductInterest"."opens" + EXCLUDED."opens",
   "searches" = "ProductInterest"."searches" + EXCLUDED."searches", "carts" = "ProductInterest"."carts" + EXCLUDED."carts";
-DELETE FROM "CartItem" c WHERE c."productId" = 'zn_r1182' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_zn_r1182') AND EXISTS (SELECT 1 FROM "CartItem" d WHERE d."userId" = c."userId" AND d."productId" = 'p_f402233d29f44222893d');
-UPDATE "CartItem" SET "productId" = 'p_f402233d29f44222893d' WHERE "productId" = 'zn_r1182' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_zn_r1182');
-UPDATE "Product" b SET "imageUrl" = a."imageUrl" FROM "Product" a WHERE b."id" = 'p_f402233d29f44222893d' AND a."id" = 'zn_r1182' AND b."imageUrl" IS NULL AND a."imageUrl" IS NOT NULL AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_zn_r1182');
-DELETE FROM "Product" WHERE "id" = 'zn_r1182' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_zn_r1182');
+DELETE FROM "CartItem" c WHERE c."productId" = 'p_f402233d29f44222893d' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_p_f402233d29f44222893d') AND EXISTS (SELECT 1 FROM "CartItem" d WHERE d."userId" = c."userId" AND d."productId" = 'zn_r1182');
+UPDATE "CartItem" SET "productId" = 'zn_r1182' WHERE "productId" = 'p_f402233d29f44222893d' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_p_f402233d29f44222893d');
+UPDATE "Product" b SET "imageUrl" = a."imageUrl" FROM "Product" a WHERE b."id" = 'zn_r1182' AND a."id" = 'p_f402233d29f44222893d' AND b."imageUrl" IS NULL AND a."imageUrl" IS NOT NULL AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_p_f402233d29f44222893d');
+DELETE FROM "Product" WHERE "id" = 'p_f402233d29f44222893d' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_p_f402233d29f44222893d');
 
 -- Mayonez Maheev prov 770 g → Махеевъ, Провансаль 60% 770 ml
 INSERT INTO "ProductMerge" ("id","fromId","intoId","fromName","intoName","reason","product","priceIds","createdAt")
@@ -1180,24 +1180,24 @@ UPDATE "CartItem" SET "productId" = 'zn_r3650' WHERE "productId" = 'p_59184ac58b
 UPDATE "Product" b SET "imageUrl" = a."imageUrl" FROM "Product" a WHERE b."id" = 'zn_r3650' AND a."id" = 'p_59184ac58b5344d5aba8' AND b."imageUrl" IS NULL AND a."imageUrl" IS NOT NULL AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_p_59184ac58b5344d5aba8');
 DELETE FROM "Product" WHERE "id" = 'p_59184ac58b5344d5aba8' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_p_59184ac58b5344d5aba8');
 
--- 7 DAYS Kruassan 105 g/r → Kruassan 7kun 105 g
+-- Kruassan 7kun 105 g → 7 DAYS Kruassan 105 g/r
 INSERT INTO "ProductMerge" ("id","fromId","intoId","fromName","intoName","reason","product","priceIds","createdAt")
-SELECT 'mgx12_zn_r2423', a."id", b."id", a."name", b."name", 'detail', row_to_json(a)::text,
+SELECT 'mgx12_p_1ec536efad014c9d87be', a."id", b."id", a."name", b."name", 'detail', row_to_json(a)::text,
   COALESCE((SELECT string_agg(pr."id", ',') FROM "Price" pr WHERE pr."productId" = a."id"), ''), NOW()
 FROM "Product" a, "Product" b
-WHERE a."id" = 'zn_r2423' AND b."id" = 'p_1ec536efad014c9d87be'
-  AND NOT EXISTS (SELECT 1 FROM "Price" x JOIN "Price" y ON x."storeId" = y."storeId" WHERE x."productId" = 'zn_r2423' AND y."productId" = 'p_1ec536efad014c9d87be') ON CONFLICT ("id") DO NOTHING;
-UPDATE "Price" SET "productId" = 'p_1ec536efad014c9d87be' WHERE "productId" = 'zn_r2423' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_zn_r2423');
-UPDATE "PriceHistory" SET "productId" = 'p_1ec536efad014c9d87be' WHERE "productId" = 'zn_r2423' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_zn_r2423');
+WHERE a."id" = 'p_1ec536efad014c9d87be' AND b."id" = 'zn_r2423'
+  AND NOT EXISTS (SELECT 1 FROM "Price" x JOIN "Price" y ON x."storeId" = y."storeId" WHERE x."productId" = 'p_1ec536efad014c9d87be' AND y."productId" = 'zn_r2423') ON CONFLICT ("id") DO NOTHING;
+UPDATE "Price" SET "productId" = 'zn_r2423' WHERE "productId" = 'p_1ec536efad014c9d87be' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_p_1ec536efad014c9d87be');
+UPDATE "PriceHistory" SET "productId" = 'zn_r2423' WHERE "productId" = 'p_1ec536efad014c9d87be' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_p_1ec536efad014c9d87be');
 INSERT INTO "ProductInterest" ("productId","day","points","opens","searches","carts")
-SELECT 'p_1ec536efad014c9d87be', i."day", i."points", i."opens", i."searches", i."carts" FROM "ProductInterest" i
-WHERE i."productId" = 'zn_r2423' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_zn_r2423')
+SELECT 'zn_r2423', i."day", i."points", i."opens", i."searches", i."carts" FROM "ProductInterest" i
+WHERE i."productId" = 'p_1ec536efad014c9d87be' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_p_1ec536efad014c9d87be')
 ON CONFLICT ("productId","day") DO UPDATE SET "points" = "ProductInterest"."points" + EXCLUDED."points", "opens" = "ProductInterest"."opens" + EXCLUDED."opens",
   "searches" = "ProductInterest"."searches" + EXCLUDED."searches", "carts" = "ProductInterest"."carts" + EXCLUDED."carts";
-DELETE FROM "CartItem" c WHERE c."productId" = 'zn_r2423' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_zn_r2423') AND EXISTS (SELECT 1 FROM "CartItem" d WHERE d."userId" = c."userId" AND d."productId" = 'p_1ec536efad014c9d87be');
-UPDATE "CartItem" SET "productId" = 'p_1ec536efad014c9d87be' WHERE "productId" = 'zn_r2423' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_zn_r2423');
-UPDATE "Product" b SET "imageUrl" = a."imageUrl" FROM "Product" a WHERE b."id" = 'p_1ec536efad014c9d87be' AND a."id" = 'zn_r2423' AND b."imageUrl" IS NULL AND a."imageUrl" IS NOT NULL AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_zn_r2423');
-DELETE FROM "Product" WHERE "id" = 'zn_r2423' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_zn_r2423');
+DELETE FROM "CartItem" c WHERE c."productId" = 'p_1ec536efad014c9d87be' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_p_1ec536efad014c9d87be') AND EXISTS (SELECT 1 FROM "CartItem" d WHERE d."userId" = c."userId" AND d."productId" = 'zn_r2423');
+UPDATE "CartItem" SET "productId" = 'zn_r2423' WHERE "productId" = 'p_1ec536efad014c9d87be' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_p_1ec536efad014c9d87be');
+UPDATE "Product" b SET "imageUrl" = a."imageUrl" FROM "Product" a WHERE b."id" = 'zn_r2423' AND a."id" = 'p_1ec536efad014c9d87be' AND b."imageUrl" IS NULL AND a."imageUrl" IS NOT NULL AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_p_1ec536efad014c9d87be');
+DELETE FROM "Product" WHERE "id" = 'p_1ec536efad014c9d87be' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_p_1ec536efad014c9d87be');
 
 -- Flash 0.45 ros → Flash Up Energy Drink 0.45 L Rus Blue
 INSERT INTO "ProductMerge" ("id","fromId","intoId","fromName","intoName","reason","product","priceIds","createdAt")
@@ -1256,24 +1256,24 @@ UPDATE "CartItem" SET "productId" = 'zl_15012' WHERE "productId" = 'p_587757e61a
 UPDATE "Product" b SET "imageUrl" = a."imageUrl" FROM "Product" a WHERE b."id" = 'zl_15012' AND a."id" = 'p_587757e61a63429395f8' AND b."imageUrl" IS NULL AND a."imageUrl" IS NOT NULL AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_p_587757e61a63429395f8');
 DELETE FROM "Product" WHERE "id" = 'p_587757e61a63429395f8' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_p_587757e61a63429395f8');
 
--- 7Days 300 g → Kruassan 7kun 300 g
+-- Kruassan 7kun 300 g → 7Days 300 g
 INSERT INTO "ProductMerge" ("id","fromId","intoId","fromName","intoName","reason","product","priceIds","createdAt")
-SELECT 'mgx12_zn_r8198', a."id", b."id", a."name", b."name", 'detail', row_to_json(a)::text,
+SELECT 'mgx12_p_1d5bc4b79dcc402f8739', a."id", b."id", a."name", b."name", 'detail', row_to_json(a)::text,
   COALESCE((SELECT string_agg(pr."id", ',') FROM "Price" pr WHERE pr."productId" = a."id"), ''), NOW()
 FROM "Product" a, "Product" b
-WHERE a."id" = 'zn_r8198' AND b."id" = 'p_1d5bc4b79dcc402f8739'
-  AND NOT EXISTS (SELECT 1 FROM "Price" x JOIN "Price" y ON x."storeId" = y."storeId" WHERE x."productId" = 'zn_r8198' AND y."productId" = 'p_1d5bc4b79dcc402f8739') ON CONFLICT ("id") DO NOTHING;
-UPDATE "Price" SET "productId" = 'p_1d5bc4b79dcc402f8739' WHERE "productId" = 'zn_r8198' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_zn_r8198');
-UPDATE "PriceHistory" SET "productId" = 'p_1d5bc4b79dcc402f8739' WHERE "productId" = 'zn_r8198' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_zn_r8198');
+WHERE a."id" = 'p_1d5bc4b79dcc402f8739' AND b."id" = 'zn_r8198'
+  AND NOT EXISTS (SELECT 1 FROM "Price" x JOIN "Price" y ON x."storeId" = y."storeId" WHERE x."productId" = 'p_1d5bc4b79dcc402f8739' AND y."productId" = 'zn_r8198') ON CONFLICT ("id") DO NOTHING;
+UPDATE "Price" SET "productId" = 'zn_r8198' WHERE "productId" = 'p_1d5bc4b79dcc402f8739' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_p_1d5bc4b79dcc402f8739');
+UPDATE "PriceHistory" SET "productId" = 'zn_r8198' WHERE "productId" = 'p_1d5bc4b79dcc402f8739' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_p_1d5bc4b79dcc402f8739');
 INSERT INTO "ProductInterest" ("productId","day","points","opens","searches","carts")
-SELECT 'p_1d5bc4b79dcc402f8739', i."day", i."points", i."opens", i."searches", i."carts" FROM "ProductInterest" i
-WHERE i."productId" = 'zn_r8198' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_zn_r8198')
+SELECT 'zn_r8198', i."day", i."points", i."opens", i."searches", i."carts" FROM "ProductInterest" i
+WHERE i."productId" = 'p_1d5bc4b79dcc402f8739' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_p_1d5bc4b79dcc402f8739')
 ON CONFLICT ("productId","day") DO UPDATE SET "points" = "ProductInterest"."points" + EXCLUDED."points", "opens" = "ProductInterest"."opens" + EXCLUDED."opens",
   "searches" = "ProductInterest"."searches" + EXCLUDED."searches", "carts" = "ProductInterest"."carts" + EXCLUDED."carts";
-DELETE FROM "CartItem" c WHERE c."productId" = 'zn_r8198' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_zn_r8198') AND EXISTS (SELECT 1 FROM "CartItem" d WHERE d."userId" = c."userId" AND d."productId" = 'p_1d5bc4b79dcc402f8739');
-UPDATE "CartItem" SET "productId" = 'p_1d5bc4b79dcc402f8739' WHERE "productId" = 'zn_r8198' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_zn_r8198');
-UPDATE "Product" b SET "imageUrl" = a."imageUrl" FROM "Product" a WHERE b."id" = 'p_1d5bc4b79dcc402f8739' AND a."id" = 'zn_r8198' AND b."imageUrl" IS NULL AND a."imageUrl" IS NOT NULL AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_zn_r8198');
-DELETE FROM "Product" WHERE "id" = 'zn_r8198' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_zn_r8198');
+DELETE FROM "CartItem" c WHERE c."productId" = 'p_1d5bc4b79dcc402f8739' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_p_1d5bc4b79dcc402f8739') AND EXISTS (SELECT 1 FROM "CartItem" d WHERE d."userId" = c."userId" AND d."productId" = 'zn_r8198');
+UPDATE "CartItem" SET "productId" = 'zn_r8198' WHERE "productId" = 'p_1d5bc4b79dcc402f8739' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_p_1d5bc4b79dcc402f8739');
+UPDATE "Product" b SET "imageUrl" = a."imageUrl" FROM "Product" a WHERE b."id" = 'zn_r8198' AND a."id" = 'p_1d5bc4b79dcc402f8739' AND b."imageUrl" IS NULL AND a."imageUrl" IS NOT NULL AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_p_1d5bc4b79dcc402f8739');
+DELETE FROM "Product" WHERE "id" = 'p_1d5bc4b79dcc402f8739' AND EXISTS (SELECT 1 FROM "ProductMerge" WHERE "id" = 'mgx12_p_1d5bc4b79dcc402f8739');
 
 -- Gubka lemon 6 dona 2xil rang → Lemon Moon губки для посуды лимон 6 dona
 INSERT INTO "ProductMerge" ("id","fromId","intoId","fromName","intoName","reason","product","priceIds","createdAt")
