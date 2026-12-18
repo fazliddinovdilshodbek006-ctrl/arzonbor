@@ -37,7 +37,7 @@ export const yesposBranchInfo = (key: string, branch: number) =>
   post<YesposInfo[]>(key, '/marketplace/products/info', { Branch: String(branch) });
 
 /** Connection test for diagnosing a key/host problem: shows which step stalls and how long it takes. */
-export async function yesposPing(key: string) {
+export async function yesposPing(key: string, deep = false, branch = 1) {
   const step = async (name: string, run: () => Promise<unknown>) => {
     const t0 = Date.now();
     try {
@@ -49,5 +49,14 @@ export async function yesposPing(key: string) {
   };
   const host = await step('host', async () => (await fetch(BASE, { signal: AbortSignal.timeout(8_000) })).status);
   const branches = await step('branch/list', async () => (await yesposBranches(key)).map((b) => ({ id: b.id, name: b.name })));
-  return { base: BASE, steps: [host, branches] };
+  if (!deep) return { base: BASE, steps: [host, branches] };
+  const products = await step('marketplace/products', async () => {
+    const list = await yesposProducts(key);
+    return { count: list.length, sample: list.slice(0, 2) };
+  });
+  const info = await step('products/info', async () => {
+    const list = await yesposBranchInfo(key, branch);
+    return { count: list.length, sample: list.slice(0, 2) };
+  });
+  return { base: BASE, steps: [host, branches, products, info] };
 }

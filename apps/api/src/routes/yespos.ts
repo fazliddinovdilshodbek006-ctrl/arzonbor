@@ -82,13 +82,13 @@ export async function registerYesposRoutes(app: FastifyInstance) {
   });
 
   // Same check for the scheduler secret: reports which step stalls (host, branch list) and how long it takes.
-  app.get<{ Querystring: { keyEnv?: string } }>('/yespos/ping', async (req, reply) => {
+  app.get<{ Querystring: { keyEnv?: string; deep?: string; branch?: string } }>('/yespos/ping', async (req, reply) => {
     if (!fromScheduler(req) && !isAdminRequest(req)) return reply.code(401).send({ error: 'Unauthorized' });
     const name = req.query.keyEnv ?? '';
     if (!/^YESPOS_KEY_[A-Z0-9_]+$/.test(name)) return reply.code(400).send({ error: 'keyEnv YESPOS_KEY_ bilan boshlanishi kerak' });
     const key = process.env[name];
     if (!key) return reply.code(404).send({ error: `${name} sozlanmagan` });
-    return yesposPing(key);
+    return yesposPing(key, req.query.deep === '1', Number(req.query.branch) || 1);
   });
 
   // Which branches a key opens: the first thing to check when a key arrives.
