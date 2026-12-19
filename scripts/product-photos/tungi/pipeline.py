@@ -153,6 +153,34 @@ def download(u, dst):
         return None
 
 
+# Open Food Facts: free product base looked up by barcode (data ODbL, photos
+# CC-BY-SA, credit "Open Food Facts contributors"). Used first for items with a real barcode.
+OFF_INFO = {}
+
+
+def off_lookup(bc):
+    url = ('https://world.openfoodfacts.org/api/v2/product/%s.json?fields='
+           'product_name,product_name_ru,brands,quantity,image_front_url,image_url,selected_images' % bc)
+    try:
+        d = json.loads(fetch(url, timeout=12, headers={'User-Agent': 'ArzonBor-photo-helper/1.0'}))
+    except Exception:
+        STATS['errors'] += 1
+        return []
+    if d.get('status') != 1:
+        return []
+    pr = d.get('product') or {}
+    STATS['off'] = STATS.get('off', 0) + 1
+    OFF_INFO[bc] = {k: pr.get(k) for k in ('product_name', 'product_name_ru', 'brands', 'quantity')}
+    urls = []
+    front = ((pr.get('selected_images') or {}).get('front') or {}).get('display') or {}
+    for u in [pr.get('image_front_url'), pr.get('image_url')] + list(front.values()):
+        if u and u not in urls:
+            urls.append(u.replace('.400.jpg', '.full.jpg').replace('.200.jpg', '.full.jpg'))
+    page = 'https://world.openfoodfacts.org/product/%s' % bc
+    return [{'img': u, 'page': page, 'title': 'Open Food Facts ' + (pr.get('product_name') or ''), 'score': 99,
+             'license': 'CC-BY-SA, Open Food Facts contributors'} for u in urls[:3]]
+
+
 def search_one(item, cdir):
     z = item['id']
     if time.time() - T0 > BUDGET:
@@ -160,6 +188,11 @@ def search_one(item, cdir):
     queries = item['queries']
     keys = norm_words(item.get('brand') or '')
     found, seen = [], set()
+    if item.get('bc'):
+        for c in off_lookup(item['bc']):
+            if c['img'] not in seen:
+                seen.add(c['img'])
+                found.append(c)
     for q in queries:
         res = yandex(q)
         if not res:
@@ -248,7 +281,7 @@ def run_search(job):
                 cands[z] = picks
     shown = [it for it in items if cands.get(it['id'])]
     n = draw_sheets(shown, cands, cdir, bdir)
-    json.dump({'job': job, 'stats': STATS, 'cands': cands,
+    json.dump({'job': job, 'stats': STATS, 'cands': cands, 'off_info': OFF_INFO,
                'no_candidates': [it['id'] for it in items if it['id'] in cands and not cands[it['id']]],
                'not_reached': not_reached},
               open(os.path.join(bdir, 'cands.json'), 'w'), ensure_ascii=False, indent=0)
