@@ -297,6 +297,43 @@ def run_search(job):
     print('search done', job['batch'], len(items), 'with candidates', len(shown), 'sheets', n, STATS, flush=True)
 
 
+def run_off(job):
+    """Open Food Facts only: look every item up by its barcode (at most ~90 a minute,
+    the API's limit) and keep the photos of the ones it knows."""
+    queue = json.load(open(os.path.join(HERE, job.get('queue', 'queue.json'))))
+    items = queue[job.get('start', 0):job.get('end', len(queue))]
+    bdir = os.path.join(HERE, 'batches', job['batch'])
+    cdir = os.path.join('/tmp', 'tungi_cands')
+    os.makedirs(bdir, exist_ok=True)
+    os.makedirs(cdir, exist_ok=True)
+    cands, not_reached = {}, []
+    budget = job.get('budget', 50 * 60)
+    for it in items:
+        if time.time() - T0 > budget:
+            not_reached.append(it['id'])
+            continue
+        t = time.time()
+        found = off_lookup(it['bc']) if it.get('bc') else []
+        if found:
+            files = [os.path.join(cdir, hashlib.md5(c['img'].encode()).hexdigest()[:12] + '.jpg') for c in found]
+            picks = []
+            for c, f in zip(found, files):
+                size = download(c['img'], f)
+                if size:
+                    c['file'] = os.path.basename(f)
+                    c['size'] = list(size)
+                    picks.append(c)
+            if picks:
+                cands[it['id']] = picks
+        time.sleep(max(0, 0.68 - (time.time() - t)))
+    shown = [it for it in items if cands.get(it['id'])]
+    n = draw_sheets(shown, cands, cdir, bdir)
+    json.dump({'job': job, 'stats': STATS, 'cands': cands, 'off_info': OFF_INFO,
+               'no_candidates': [], 'not_reached': not_reached},
+              open(os.path.join(bdir, 'cands.json'), 'w'), ensure_ascii=False, indent=0)
+    print('off done', job['batch'], len(items), 'found', len(shown), 'sheets', n, STATS, flush=True)
+
+
 # ── cutting out ──────────────────────────────────────────────────────────────
 _SESSION = None
 
@@ -431,6 +468,8 @@ def run_process(job):
 def main(job):
     if job['mode'] == 'search':
         run_search(job)
+    elif job['mode'] == 'off':
+        run_off(job)
     elif job['mode'] == 'process':
         run_process(job)
     elif job['mode'] == 'both':
