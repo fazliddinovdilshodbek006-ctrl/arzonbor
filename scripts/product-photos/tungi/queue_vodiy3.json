@@ -1,0 +1,9735 @@
+[
+{
+"id": "bs_21243",
+"name": "Totli kulchatoy",
+"cat": "NON",
+"queries": [
+"Totli kulchatoy",
+"Totli kulchatoy купить"
+],
+"brand": "Totli",
+"prio": 15
+},
+{
+"id": "zl_10290",
+"name": "Мумтоз, - Полиэтилен пакет 1 000 g",
+"cat": "YORMA_DON",
+"queries": [
+"Мумтоз, - Полиэтилен пакет 1 000 g",
+"Мумтоз, полиэтиленовый пакет 1 000 г",
+"Mumtoz uni, paket 1000 g"
+],
+"brand": "",
+"prio": 15
+},
+{
+"id": "zl_10291",
+"name": "Мумтоз, - Полиэтилен пакет 2000 g",
+"cat": "YORMA_DON",
+"queries": [
+"Мумтоз, - Полиэтилен пакет 2000 g",
+"Мумтоз, полиэтиленовый пакет 2000 г",
+"Mumtoz uni, paket 2000 g"
+],
+"brand": "",
+"prio": 15
+},
+{
+"id": "zl_10468",
+"name": "Qurut 1000",
+"cat": "SUT_TUXUM",
+"queries": [
+"Qurut 1000",
+"Курт 1000",
+"Qurut 1000 купить"
+],
+"brand": "",
+"prio": 15
+},
+{
+"id": "zl_10576",
+"name": "Rizq кук чой 400 g",
+"cat": "ICHIMLIK",
+"queries": [
+"Rizq кук чой 400 g",
+"Rizq ko'k choy 400 g",
+"Rizq кук чой 400 g купить"
+],
+"brand": "",
+"prio": 15
+},
+{
+"id": "zl_11237",
+"name": "Shotoot carbonated soft drink 320 ml",
+"cat": "ICHIMLIK",
+"queries": [
+"Shotoot carbonated soft drink 320 ml",
+"Shotoot gazlangan ichimlik 320 ml",
+"Shotoot carbonated soft drink 320 ml купить"
+],
+"brand": "",
+"prio": 15
+},
+{
+"id": "zl_12447",
+"name": "Akbari",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Akbari",
+"Akbari купить"
+],
+"brand": "",
+"prio": 15
+},
+{
+"id": "zl_12501",
+"name": "Томат сардоба 1000 g",
+"cat": "YORMA_DON",
+"queries": [
+"Томат сардоба 1000 g",
+"Томат сардоба 1000 г",
+"Sardoba tomat pastasi 1000 g"
+],
+"brand": "",
+"prio": 15
+},
+{
+"id": "zl_12850",
+"name": "Carbon, Сочларни ювиш учун бальзам, ПЭТ бутилка 250 ml",
+"cat": "GIGIYENA",
+"queries": [
+"Carbon, Сочларни ювиш учун бальзам, ПЭТ бутилка 250 ml",
+"Carbon soch balzami, PET butilka 250 ml",
+"Carbon, Сочларни ювиш учун бальзам, ПЭТ бутилка 250 ml купить"
+],
+"brand": "",
+"prio": 15
+},
+{
+"id": "zl_14768",
+"name": "Каймок 200 g шербулок",
+"cat": "SUT_TUXUM",
+"queries": [
+"Каймок 200 g шербулок",
+"Сливки 200 г шербулок",
+"Sherbuloq qaymoq 200 g"
+],
+"brand": "",
+"prio": 15
+},
+{
+"id": "zl_15585",
+"name": "NAN 4 Optipro Смесь молочная с 18 мес 1200 g",
+"cat": "YORMA_DON",
+"queries": [
+"NAN 4 Optipro Смесь молочная с 18 мес 1200 g",
+"НАН 4 Optipro Смесь молочная с 18 мес 1200 г",
+"NAN 4 Optipro sutli aralashma, 18 oylikdan 1200 g"
+],
+"brand": "NAN",
+"prio": 15
+},
+{
+"id": "zl_16256",
+"name": "Agro brbo 600",
+"cat": "SUT_TUXUM",
+"queries": [
+"Agro brbo 600",
+"Agro Bravo 600 g",
+"Agro brbo 600 купить"
+],
+"brand": "",
+"prio": 15
+},
+{
+"id": "zl_16830",
+"name": "Patircha pechenye",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Patircha pechenye",
+"Patircha печенье",
+"Patircha pechenye купить"
+],
+"brand": "",
+"prio": 15
+},
+{
+"id": "zl_17837",
+"name": "Royal Pomegranate, Анор 1.5 L",
+"cat": "ICHIMLIK",
+"queries": [
+"Royal Pomegranate, Анор 1.5 L",
+"Royal Pomegranate, гранат 1,5 л",
+"Royal Pomegranate anor 1,5 L"
+],
+"brand": "",
+"prio": 15
+},
+{
+"id": "zl_17854",
+"name": "Smetana Sadaf 25%",
+"cat": "SUT_TUXUM",
+"queries": [
+"Smetana Sadaf 25%",
+"Сметана Садаф 25%",
+"Sadaf smetana 25%"
+],
+"brand": "Sadaf",
+"prio": 15
+},
+{
+"id": "zl_18651",
+"name": "Choy s30 400 g",
+"cat": "ICHIMLIK",
+"queries": [
+"Choy s30 400 g",
+"Чай s30 400 г",
+"S30 choy 400 g"
+],
+"brand": "",
+"prio": 15
+},
+{
+"id": "zl_18839",
+"name": "Arabika",
+"cat": "ICHIMLIK",
+"queries": [
+"Arabika",
+"Arabika купить"
+],
+"brand": "",
+"prio": 15
+},
+{
+"id": "zl_18981",
+"name": "Bilayn suxari",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Bilayn suxari",
+"Bilayn сухари",
+"Bilayn suxari купить"
+],
+"brand": "",
+"prio": 15
+},
+{
+"id": "zl_19058",
+"name": "Чайкофскый для чая и кофе 1000 g",
+"cat": "ICHIMLIK",
+"queries": [
+"Чайкофскый для чая и кофе 1000 g",
+"Чайкофскый для чая и кофе 1000 г",
+"Chaykovskiy choy va qahva uchun shakar 1000 g"
+],
+"brand": "",
+"prio": 15
+},
+{
+"id": "zl_21192",
+"name": "Rabito Soska Zanjir 7.30.002",
+"cat": "BOLALAR",
+"queries": [
+"Rabito Soska Zanjir 7.30.002",
+"Rabito zanjirli so'rg'ich",
+"Rabito Soska Zanjir 7.30.002 купить"
+],
+"brand": "",
+"prio": 15
+},
+{
+"id": "zl_21261",
+"name": "Каймок 450 g шербулок",
+"cat": "SUT_TUXUM",
+"queries": [
+"Каймок 450 g шербулок",
+"Сливки 450 г шербулок",
+"Sherbuloq qaymoq 450 g"
+],
+"brand": "",
+"prio": 15
+},
+{
+"id": "zl_21262",
+"name": "Tvorog Sherbuloq",
+"cat": "SUT_TUXUM",
+"queries": [
+"Tvorog Sherbuloq",
+"Творог Sherbuloq",
+"Sherbuloq tvorogi"
+],
+"brand": "",
+"prio": 15
+},
+{
+"id": "zl_21270",
+"name": "Sherin Dilazaftiri",
+"cat": "GOSHT_KOLBASA",
+"queries": [
+"Sherin Dilazaftiri",
+"Шерин Dilazaftiri",
+"Sherin nonushta kolbasasi"
+],
+"brand": "Sherin",
+"prio": 15
+},
+{
+"id": "zl_21275",
+"name": "Anjan eskimo",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Anjan eskimo",
+"Anjan эскимо",
+"Anjan eskimo купить"
+],
+"brand": "",
+"prio": 15
+},
+{
+"id": "zl_21322",
+"name": "Lazzat extra sosiska",
+"cat": "GOSHT_KOLBASA",
+"queries": [
+"Lazzat extra sosiska",
+"Лаззат extra сосиска",
+"Lazzat Ekstra sosiskasi"
+],
+"brand": "Lazzat",
+"prio": 15
+},
+{
+"id": "zl_21340",
+"name": "Sosiska sirli sherin",
+"cat": "GOSHT_KOLBASA",
+"queries": [
+"Sosiska sirli sherin",
+"Сосиска сырная Шерин",
+"Sherin pishloqli sosiskalar"
+],
+"brand": "Sherin",
+"prio": 15
+},
+{
+"id": "zl_21347",
+"name": "Panda prani",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Panda prani",
+"Panda pryanik",
+"Panda prani купить"
+],
+"brand": "",
+"prio": 15
+},
+{
+"id": "zl_21351",
+"name": "Panda trubochka",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Panda trubochka",
+"Panda трубочка",
+"Panda trubochka купить"
+],
+"brand": "",
+"prio": 15
+},
+{
+"id": "zl_21419",
+"name": "Chuda keks",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Chuda keks",
+"Chuda кекс",
+"Chuda keks купить"
+],
+"brand": "",
+"prio": 15
+},
+{
+"id": "zl_21735",
+"name": "Ermak қурт қатиқли 150 g",
+"cat": "SUT_TUXUM",
+"queries": [
+"Ermak қурт қатиқли 150 g",
+"Ermak qatiqli qurt 150 g",
+"Ermak қурт қатиқли 150 g купить"
+],
+"brand": "Ermak",
+"prio": 15
+},
+{
+"id": "zl_21764",
+"name": "Garzan пэт бутилка 0,75 L",
+"cat": "ICHIMLIK",
+"queries": [
+"Garzan пэт бутилка 0,75 L",
+"Garzan пэт бутылка 0,75 л",
+"Garzan, PET butilka 0,75 L"
+],
+"brand": "",
+"prio": 15
+},
+{
+"id": "zl_22030",
+"name": "1371 Tashkent Mineral пэт бутилка 1 L",
+"cat": "ICHIMLIK",
+"queries": [
+"1371 Tashkent Mineral пэт бутилка 1 L",
+"1371 Tashkent минеральная пэт бутылка 1 л",
+"1371 Tashkent Mineral mineral suvi, PET butilka 1 L"
+],
+"brand": "",
+"prio": 15
+},
+{
+"id": "zl_22126",
+"name": "Behamad 0,5 L",
+"cat": "ICHIMLIK",
+"queries": [
+"Behamad 0,5 L",
+"Behamad 0,5 л",
+"Behamad 0,5 L купить"
+],
+"brand": "",
+"prio": 15
+},
+{
+"id": "zl_22207",
+"name": "Rash Milk Sariyog' 200 g",
+"cat": "SUT_TUXUM",
+"queries": [
+"Rash Milk Sariyog' 200 g",
+"Рашмилк масло сливочное 200 г",
+"Rash Milk Sariyog' 200 g купить"
+],
+"brand": "Rash Milk",
+"prio": 15
+},
+{
+"id": "zl_22644",
+"name": "Omaf 0.35",
+"cat": "SUT_TUXUM",
+"queries": [
+"Omaf 0.35",
+"Omaf 0,35 L",
+"Omaf 0.35 купить"
+],
+"brand": "",
+"prio": 15
+},
+{
+"id": "bs_11802",
+"name": "sanam xina",
+"cat": "GIGIYENA",
+"queries": [
+"sanam xina",
+"Sanam xinasi",
+"sanam xina купить"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "bs_21170",
+"name": "Makon tea 400g",
+"cat": "ICHIMLIK",
+"queries": [
+"Makon tea 400g",
+"Makon tea 400 г",
+"Makon choyi 400 g"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "bs_21708",
+"name": "PERLA VLAJ. SALFETKA 15+2 SHT ASSORTI",
+"cat": "GIGIYENA",
+"queries": [
+"PERLA VLAJ. SALFETKA 15+2 SHT ASSORTI",
+"Perla nam salfetkalar, 15+2 dona",
+"PERLA VLAJ. SALFETKA 15+2 SHT ASSORTI купить"
+],
+"brand": "Perla",
+"prio": 14
+},
+{
+"id": "zl_10257",
+"name": "НАН каша детиски 1x2= 600 g",
+"cat": "YORMA_DON",
+"queries": [
+"НАН каша детиски 1x2= 600 g",
+"НАН каша детский 1x2= 600 г",
+"NAN bolalar bo'tqasi 2x300 g"
+],
+"brand": "NAN",
+"prio": 14
+},
+{
+"id": "zl_10583",
+"name": "Оолонг г20 250 g",
+"cat": "ICHIMLIK",
+"queries": [
+"Оолонг г20 250 g",
+"Оолонг г20 250 г",
+"Oolong G20 choyi 250 g"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zl_10809",
+"name": "Lay's 70 g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Lay's 70 g",
+"Лейс 70 г",
+"Lay's 70 g купить"
+],
+"brand": "Lay's",
+"prio": 14
+},
+{
+"id": "zl_12206",
+"name": "Aprel, Кир ювиш кукуни қўлда ювиш учун Полиэтилен пакет 250 g",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Aprel, Кир ювиш кукуни қўлда ювиш учун Полиэтилен пакет 250 g",
+"Апрель, стиральный порошок ручной стирки полиэтиленовый пакет 250 г",
+"Aprel qo'lda kir yuvish kukuni, paket 250 g"
+],
+"brand": "Aprel",
+"prio": 14
+},
+{
+"id": "zl_13291",
+"name": "Iriska panda",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Iriska panda",
+"Panda iriskasi",
+"Iriska panda купить"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zl_13677",
+"name": "Gulli salfetka",
+"cat": "GIGIYENA",
+"queries": [
+"Gulli salfetka",
+"Gulli салфетки",
+"Gulli salfetka купить"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zl_14392",
+"name": "Rash Milk Sariyog' 500 g",
+"cat": "SUT_TUXUM",
+"queries": [
+"Rash Milk Sariyog' 500 g",
+"Рашмилк масло сливочное 500 г",
+"Rash Milk Sariyog' 500 g купить"
+],
+"brand": "Rash Milk",
+"prio": 14
+},
+{
+"id": "zl_14413",
+"name": "Черноголовка Шиша 0,5 L",
+"cat": "ICHIMLIK",
+"queries": [
+"Черноголовка Шиша 0,5 L",
+"Черноголовка стекло 0,5 л",
+"Chernogolovka, shisha 0,5 L"
+],
+"brand": "Chernogolovka",
+"prio": 14
+},
+{
+"id": "zl_14673",
+"name": "Dunyo Muzqaymoq 60 g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Dunyo Muzqaymoq 60 g",
+"Dunyo мороженое 60 г",
+"Dunyo Muzqaymoq 60 g купить"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zl_14754",
+"name": "Bumaga \"Momiq",
+"cat": "GIGIYENA",
+"queries": [
+"Bumaga \"Momiq",
+"Бумага \"Momiq",
+"Momiq qog'ozi"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zl_14919",
+"name": "Moxito muz",
+"cat": "ICHIMLIK",
+"queries": [
+"Moxito muz",
+"Moxito лед",
+"Mojito muz"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zl_16064",
+"name": "Мумтоз, - Полиэтилен пакет 5 000 g",
+"cat": "YORMA_DON",
+"queries": [
+"Мумтоз, - Полиэтилен пакет 5 000 g",
+"Мумтоз, полиэтиленовый пакет 5 000 г",
+"Mumtoz uni, paket 5000 g"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zl_17532",
+"name": "Perla 3 donali",
+"cat": "BOLALAR",
+"queries": [
+"Perla 3 donali",
+"Перла 3 шт",
+"Perla 3 taglik, dona"
+],
+"brand": "Perla",
+"prio": 14
+},
+{
+"id": "zl_18888",
+"name": "Americano",
+"cat": "ICHIMLIK",
+"queries": [
+"Americano",
+"Americano купить"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zl_19199",
+"name": "Saber muzqaymoq",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Saber muzqaymoq",
+"Saber мороженое",
+"Saber muzqaymoq купить"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zl_19397",
+"name": "Губка Киммат 6 Ок",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Губка Киммат 6 Ок",
+"Губка Киммат 6 белый",
+"Kimmat gubkasi 6 dona, oq"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zl_19915",
+"name": "Газета рожок",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Газета рожок",
+"Gazeta rojok muzqaymoq",
+"Газета рожок купить"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zl_20116",
+"name": "95 choy kg",
+"cat": "ICHIMLIK",
+"queries": [
+"95 choy kg",
+"95 чай кг",
+"95 choy, kg"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zl_20658",
+"name": "Maggi Приправа Универсальная 70 g",
+"cat": "YORMA_DON",
+"queries": [
+"Maggi Приправа Универсальная 70 g",
+"Магги Приправа Универсальная 70 г",
+"Maggi universal ziravor 70 g"
+],
+"brand": "Maggi",
+"prio": 14
+},
+{
+"id": "zl_21054",
+"name": "MoFun More Joy More Fun Classic 380 g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"MoFun More Joy More Fun Classic 380 g",
+"MoFun More Joy More Fun классический 380 г",
+"MoFun More Joy Classic 380 g"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zl_21136",
+"name": "Aprel kakao",
+"cat": "YORMA_DON",
+"queries": [
+"Aprel kakao",
+"Апрель какао",
+"Aprel kakao купить"
+],
+"brand": "Aprel",
+"prio": 14
+},
+{
+"id": "zl_21148",
+"name": "Laila Прокладки 10 dona",
+"cat": "GIGIYENA",
+"queries": [
+"Laila Прокладки 10 dona",
+"Laila Прокладки 10 шт",
+"Laila prokladkalar 10 dona"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zl_21277",
+"name": "Best imperia 100 g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Best imperia 100 g",
+"Best imperia 100 g купить"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zl_21325",
+"name": "Andalus doktorskaya",
+"cat": "GOSHT_KOLBASA",
+"queries": [
+"Andalus doktorskaya",
+"Andalus докторская",
+"Andalus Doktorskaya kolbasasi"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zl_21348",
+"name": "Panda tik tak",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Panda tik tak",
+"Panda Tic Tac",
+"Panda tik tak купить"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zl_21353",
+"name": "Panda djem",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Panda djem",
+"Panda джем",
+"Panda djemli"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zl_21710",
+"name": "Катик 1% 1 L Sadaf",
+"cat": "SUT_TUXUM",
+"queries": [
+"Катик 1% 1 L Sadaf",
+"Твердый 1% 1 л Садаф",
+"Sadaf qatiq 1% 1 L"
+],
+"brand": "Sadaf",
+"prio": 14
+},
+{
+"id": "zl_21732",
+"name": "Chortoq апельсинли тетра пак 1 L",
+"cat": "ICHIMLIK",
+"queries": [
+"Chortoq апельсинли тетра пак 1 L",
+"Чорток апельсиновый тетра пак 1 л",
+"Chortoq apelsin sharbati, Tetra Pak 1 L"
+],
+"brand": "Chortoq",
+"prio": 14
+},
+{
+"id": "zl_21796",
+"name": "Milliy Sharbat Yurtim Yurtim Jida ёввойи жийда таъмли алюминий банка 0,5 L",
+"cat": "ICHIMLIK",
+"queries": [
+"Milliy Sharbat Yurtim Yurtim Jida ёввойи жийда таъмли алюминий банка 0,5 L",
+"Milliy Sharbat Yurtim yovvoyi jiyda ta'mli, alyuminiy banka 0,5 L",
+"Milliy Sharbat Yurtim Yurtim Jida ёввойи жийда таъмли алюминий банка 0,5 L купить"
+],
+"brand": "Milliy",
+"prio": 14
+},
+{
+"id": "zl_21889",
+"name": "Ryajenka 3.2% Sadaf",
+"cat": "SUT_TUXUM",
+"queries": [
+"Ryajenka 3.2% Sadaf",
+"Ряженка 3.2% Садаф",
+"Sadaf ryajenka 3,2%"
+],
+"brand": "Sadaf",
+"prio": 14
+},
+{
+"id": "zl_21940",
+"name": "Haservey shampun 800 ml",
+"cat": "GIGIYENA",
+"queries": [
+"Haservey shampun 800 ml",
+"Haservey шампунь 800 мл",
+"Haservey shampuni 800 ml"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zl_22025",
+"name": "Djazzy 100 g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Djazzy 100 g",
+"Djazzy 100 г",
+"Djazzy 100 g купить"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zl_22135",
+"name": "Yarko Gel 500 g",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Yarko Gel 500 g",
+"Yarko гель 500 г",
+"Yarko Gel 500 g купить"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zl_22290",
+"name": "Bavi kapsula 2x",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Bavi kapsula 2x",
+"Бави капсулы 2x",
+"Bavi kapsula 2x купить"
+],
+"brand": "Bavi",
+"prio": 14
+},
+{
+"id": "zl_22699",
+"name": "Hopster 0.45",
+"cat": "ICHIMLIK",
+"queries": [
+"Hopster 0.45",
+"Hopster 0,45 L",
+"Hopster 0.45 купить"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zl_22719",
+"name": "Tuya pechenye",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Tuya pechenye",
+"Tuya печенье",
+"Tuya pechenyesi"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zl_22732",
+"name": "Unitaz cho'tka",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Unitaz cho'tka",
+"Унитаз щетка",
+"Unitaz cho'tkasi"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zl_22842",
+"name": "Сметана 15% 400 g шер",
+"cat": "SUT_TUXUM",
+"queries": [
+"Сметана 15% 400 g шер",
+"Сметана 15% 400 г шер",
+"Sher smetana 15% 400 g"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zl_22877",
+"name": "3000li qurt",
+"cat": "SUT_TUXUM",
+"queries": [
+"3000li qurt",
+"3000 li qurt",
+"3000li qurt купить"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zn_r1005",
+"name": "Elma aroma салфетка flowers",
+"cat": "GIGIYENA",
+"queries": [
+"Elma aroma салфетка flowers",
+"Elma Aroma Flowers salfetkalar",
+"Elma aroma салфетка flowers купить"
+],
+"brand": "Elma",
+"prio": 14
+},
+{
+"id": "zn_r1220",
+"name": "Ayron  Mazza 1lit",
+"cat": "SUT_TUXUM",
+"queries": [
+"Ayron Mazza 1lit",
+"Mazza ayron 1 L",
+"Ayron Mazza 1lit купить"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zn_r1301",
+"name": "сгушёное молоко заречие1,5кг",
+"cat": "SUT_TUXUM",
+"queries": [
+"сгушёное молоко заречие1,5кг",
+"Сгушёное молоко заречие1,5 кг",
+"Zarechye quyultirilgan sut 1,5 kg"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zn_r1302",
+"name": "Сгущёнка с сахаром Заречие 8,5% 1000гр",
+"cat": "SUT_TUXUM",
+"queries": [
+"Сгущёнка с сахаром Заречие 8,5% 1000гр",
+"Сгущёнка с сахаром Заречие 8,5% 1000 г",
+"Zarechye shakarli quyultirilgan sut 8,5% 1000 g"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zn_r1315",
+"name": "Мороженое Настоящий 85г",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Мороженое Настоящий 85г",
+"Мороженое Настоящий 85 г",
+"Nastoyashchiy muzqaymoq 85 g"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zn_r1398",
+"name": "Qardosh ун 2кг",
+"cat": "YORMA_DON",
+"queries": [
+"Qardosh ун 2кг",
+"Qardosh мука 2 кг",
+"Qardosh uni 2 kg"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zn_r1503",
+"name": "хурмо палмфрут 500гр",
+"cat": "MEVA_SABZAVOT",
+"queries": [
+"хурмо палмфрут 500гр",
+"Хурмо палмфрут 500 г",
+"Palm Fruit xurmosi 500 g"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zn_r1828",
+"name": "KUBIK Arzon",
+"cat": "YORMA_DON",
+"queries": [
+"KUBIK Arzon",
+"Кубики Arzon",
+"Kubik, arzon"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zn_r1905",
+"name": "миллий чой 7100 1кг",
+"cat": "ICHIMLIK",
+"queries": [
+"миллий чой 7100 1кг",
+"Миллий чай 7100 1 кг",
+"Milliy choy 7100 1 kg"
+],
+"brand": "Milliy",
+"prio": 14
+},
+{
+"id": "zn_r1906",
+"name": "миллий чой 7100 400гр",
+"cat": "ICHIMLIK",
+"queries": [
+"миллий чой 7100 400гр",
+"Миллий чай 7100 400 г",
+"Milliy choy 7100 400 g"
+],
+"brand": "Milliy",
+"prio": 14
+},
+{
+"id": "zn_r201",
+"name": "BANANIVIY KEKS YJF",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"BANANIVIY KEKS YJF",
+"YJF bananli keks",
+"BANANIVIY KEKS YJF купить"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zn_r2809",
+"name": "Limoo sof moxito, мохито таъмли пэт бутилка 1 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Limoo sof moxito, мохито таъмли пэт бутилка 1 л",
+"Limoo Sof Mojito, PET butilka 1 L",
+"Limoo sof moxito, мохито таъмли пэт бутилка 1 л купить"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zn_r3616",
+"name": "SOK BEHAMAD 200 G",
+"cat": "ICHIMLIK",
+"queries": [
+"SOK BEHAMAD 200 G",
+"Сок Behamad 200 г",
+"Behamad sharbati 200 g"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zn_r3689",
+"name": "Palmera кондиционер для белья 2л",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Palmera кондиционер для белья 2л",
+"Palmera кондиционер для белья 2 л",
+"Palmera kir konditsioneri 2 L"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zn_r3707",
+"name": "Нурафшан, СТЗ Черноголовка пэт бутилка 0,5 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Нурафшан, СТЗ Черноголовка пэт бутилка 0,5 л",
+"Нурафшан, СТЗ Черноголовка пэт бутылка 0,5 л",
+"Nurafshan STZ Chernogolovka, PET butilka 0,5 L"
+],
+"brand": "Chernogolovka",
+"prio": 14
+},
+{
+"id": "zn_r3984",
+"name": "Marojna 1kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Marojna 1kg",
+"Мороженое 1 кг",
+"Muzqaymoq 1 kg"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zn_r4035",
+"name": "Сосиска Ширинтой (Sherin)",
+"cat": "GOSHT_KOLBASA",
+"queries": [
+"Сосиска Ширинтой (Sherin)",
+"Сосиска Ширинтой (Шерин)",
+"Sherin Shirintoy sosiskalari"
+],
+"brand": "Sherin",
+"prio": 14
+},
+{
+"id": "zn_r4399",
+"name": "лола вафли панда 200гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"лола вафли панда 200гр",
+"Lola Panda vafli 200 g",
+"лола вафли панда 200гр купить"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zn_r524",
+"name": "Be balzam 430gr",
+"cat": "GIGIYENA",
+"queries": [
+"Be balzam 430gr",
+"Be бальзам 430 г",
+"Be balzam 430 g"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zn_r5264",
+"name": "Sitiy dom sirok",
+"cat": "SUT_TUXUM",
+"queries": [
+"Sitiy dom sirok",
+"Sytiy Dom sirogi",
+"Sitiy dom sirok купить"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zn_r5277",
+"name": "Светлогорье Мороженное",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Светлогорье Мороженное",
+"Светлогорье Мороженое",
+"Svetlogorye muzqaymoq"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zn_r5289",
+"name": "Anjan ice klubnika 700gr",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Anjan ice klubnika 700gr",
+"Anjan ice клубника 700 г",
+"Anjan qulupnayli muzqaymoq 700 g"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zn_r5785",
+"name": "LAL ANAAR, анорли 0,5 л",
+"cat": "ICHIMLIK",
+"queries": [
+"LAL ANAAR, анорли 0,5 л",
+"Lal Anaar anor sharbati 0,5 L",
+"LAL ANAAR, анорли 0,5 л купить"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zn_r6014",
+"name": "Маршмело Мелло Краферс, 80гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Маршмело Мелло Краферс, 80гр",
+"Маршмело Мелло Краферс, 80 г",
+"Krafers Mello marshmallou 80 g"
+],
+"brand": "Krafers",
+"prio": 14
+},
+{
+"id": "zn_r6161",
+"name": "Kir sovun zunnur kichik",
+"cat": "GIGIYENA",
+"queries": [
+"Kir sovun zunnur kichik",
+"Zunnur kir sovuni, kichik",
+"Kir sovun zunnur kichik купить"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zn_r6264",
+"name": "Дихлофос без запаха 200гр HACER",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Дихлофос без запаха 200гр HACER",
+"Дихлофос без запаха 200 г Hacer",
+"Hacer hidsiz dixlofos 200 g"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "zn_r718",
+"name": "Shatot  0.450",
+"cat": "ICHIMLIK",
+"queries": [
+"Shatot 0.450",
+"Shatoot 0,45 L",
+"Shatot 0.450 купить"
+],
+"brand": "",
+"prio": 14
+},
+{
+"id": "an_11744",
+"name": "Spring tea 350gr",
+"cat": "ICHIMLIK",
+"queries": [
+"Spring tea 350gr",
+"Spring Tea чай 350 г",
+"Spring Tea choy 350 g"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "an_12884",
+"name": "Nesquik  1л",
+"cat": "ICHIMLIK",
+"queries": [
+"Nesquik 1л",
+"Несквик 1 л",
+"Nesquik 1 L"
+],
+"brand": "Nesquik",
+"prio": 13
+},
+{
+"id": "an_16088",
+"name": "Bamboozy",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Bamboozy",
+"Бамбузи",
+"Bamboozy купить"
+],
+"brand": "Bamboozy",
+"prio": 13
+},
+{
+"id": "an_16896",
+"name": "Asad choy 25 tali",
+"cat": "ICHIMLIK",
+"queries": [
+"Asad choy 25 tali",
+"Asad чай, 25 пакет",
+"Asad choy, 25 paket"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "an_22807",
+"name": "Yog\" paxta  Anhor  4.2litr",
+"cat": "YORMA_DON",
+"queries": [
+"Yog\" paxta Anhor 4.2litr",
+"Anhor хлопковое масло растительное 4,2 л",
+"Anhor paxta yog'i 4,2 L"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "an_24018",
+"name": "Batsam kofe",
+"cat": "ICHIMLIK",
+"queries": [
+"Batsam kofe",
+"Batsam кофе",
+"Batsam qahva"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "bs_10138",
+"name": "QURUT 5000",
+"cat": "SUT_TUXUM",
+"queries": [
+"QURUT 5000",
+"Курт 5000",
+"Qurut 5 000"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "bs_10791",
+"name": "Яйцо сюрприз Сарик бола бокс мини",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Яйцо сюрприз Сарик бола бокс мини",
+"Яйцо сюрприз желтый ребенок бокс мини",
+"Sariq Bola mini syurpriz tuxum qutisi"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "bs_10858",
+"name": "sovun quti",
+"cat": "GIGIYENA",
+"queries": [
+"sovun quti",
+"Мыло коробка",
+"Sovun qutisi"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "bs_11308",
+"name": "KETLER круассан с начинкой",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"KETLER круассан с начинкой",
+"Ketler to'ldirilgan kruassan",
+"KETLER круассан с начинкой купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "bs_11706",
+"name": "Smetana 15% molochnaya radost 330gr",
+"cat": "SUT_TUXUM",
+"queries": [
+"Smetana 15% molochnaya radost 330gr",
+"Molochnaya Radost smetanasi 15% 330 g",
+"Smetana 15% molochnaya radost 330gr купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "bs_11875",
+"name": "СЛИВИЧНИ МАСЛО ШЕДРОЕ СОЛНЦЕ 250г",
+"cat": "SUT_TUXUM",
+"queries": [
+"СЛИВИЧНИ МАСЛО ШЕДРОЕ СОЛНЦЕ 250г",
+"Сливични масло Щедрое лето солнце 250 г",
+"Shchedroye Solntse qaymoqli yog' 250 g"
+],
+"brand": "Shchedroye leto",
+"prio": 13
+},
+{
+"id": "bs_12117",
+"name": "Sadaf mazzarella",
+"cat": "SUT_TUXUM",
+"queries": [
+"Sadaf mazzarella",
+"Sadaf mozzarella pishlog'i",
+"Sadaf mazzarella купить"
+],
+"brand": "Sadaf",
+"prio": 13
+},
+{
+"id": "bs_12234",
+"name": "zarqand yurak",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"zarqand yurak",
+"Zarqand Yurak konfeti",
+"zarqand yurak купить"
+],
+"brand": "Zarqand",
+"prio": 13
+},
+{
+"id": "bs_12236",
+"name": "Mini Americano",
+"cat": "ICHIMLIK",
+"queries": [
+"Mini Americano",
+"Mini Americano qahvasi",
+"Mini Americano купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "bs_12250",
+"name": "Suxoy moloko",
+"cat": "SUT_TUXUM",
+"queries": [
+"Suxoy moloko",
+"Сухое молоко",
+"Quruq sut"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "bs_12334",
+"name": "Oq qand",
+"cat": "YORMA_DON",
+"queries": [
+"Oq qand",
+"Белый рафинад",
+"Oq qand купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "bs_13003",
+"name": "Sayhun Premium, ПЭТ бутилка 1,5 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Sayhun Premium, ПЭТ бутилка 1,5 л",
+"Sayhun Premium, Пэт бутылка 1,5 л",
+"Sayhun Premium suvi 1,5 l"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "bs_13033",
+"name": "Kivi",
+"cat": "MEVA_SABZAVOT",
+"queries": [
+"Kivi",
+"Киви",
+"Kivi купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "bs_13046",
+"name": "Olma Maldavan",
+"cat": "MEVA_SABZAVOT",
+"queries": [
+"Olma Maldavan",
+"Яблоко Maldavan",
+"Olma, Moldova navi"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "bs_13406",
+"name": "Arfa shokolat",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Arfa shokolat",
+"Arfa шоколад",
+"Arfa shokoladi"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "bs_13639",
+"name": "Shahan suv 5lit",
+"cat": "ICHIMLIK",
+"queries": [
+"Shahan suv 5lit",
+"Shahan suvi 5 l",
+"Shahan suv 5lit купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "bs_13640",
+"name": "Shahand suv",
+"cat": "ICHIMLIK",
+"queries": [
+"Shahand suv",
+"Shahand вода",
+"Shahand suvi"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "bs_13724",
+"name": "Olivia",
+"cat": "YORMA_DON",
+"queries": [
+"Olivia",
+"Оливия",
+"Olivia купить"
+],
+"brand": "Olivia",
+"prio": 13
+},
+{
+"id": "bs_13746",
+"name": "Qoqon xolva",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Qoqon xolva",
+"Qoqon халва",
+"Qo'qon xolvasi"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "bs_13772",
+"name": "Мороженное Каро Вазира",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Мороженное Каро Вазира",
+"Мороженое Каро Вазира",
+"Karo Vazira muzqaymog'i"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "bs_13843",
+"name": "салфетка рулон фамилла",
+"cat": "GIGIYENA",
+"queries": [
+"салфетка рулон фамилла",
+"Салфетки рулон фамилла",
+"Familia rulonli qog'oz sochiq"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "bs_20120",
+"name": "мороженое гранд",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"мороженое гранд",
+"Grand muzqaymog'i",
+"мороженое гранд купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "bs_20179",
+"name": "Шарбат таркибли ичимликлар MUZY Анор пэт бутылка 0.9 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Шарбат таркибли ичимликлар MUZY Анор пэт бутылка 0.9 л",
+"Muzy anor sharbati 0,9 l",
+"Шарбат таркибли ичимликлар MUZY Анор пэт бутылка 0.9 л купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "bs_20193",
+"name": "Kinder arzon",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Kinder arzon",
+"Kinder",
+"Kinder arzon купить"
+],
+"brand": "Kinder",
+"prio": 13
+},
+{
+"id": "bs_20207",
+"name": "Quddus rajok",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Quddus rajok",
+"Quddus rojok muzqaymog'i",
+"Quddus rajok купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "bs_20533",
+"name": "Совун хитой",
+"cat": "GIGIYENA",
+"queries": [
+"Совун хитой",
+"Мыло китайское",
+"Xitoy sovuni"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "bs_20649",
+"name": "nanji pergamentnaya bumaga",
+"cat": "GIGIYENA",
+"queries": [
+"nanji pergamentnaya bumaga",
+"Nanji pergament qog'ozi",
+"nanji pergamentnaya bumaga купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "bs_20781",
+"name": "Tuz 1kg",
+"cat": "YORMA_DON",
+"queries": [
+"Tuz 1kg",
+"Соль 1 кг",
+"Tuz 1 kg"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "bs_20856",
+"name": "Ofarin yogurt",
+"cat": "SUT_TUXUM",
+"queries": [
+"Ofarin yogurt",
+"Ofarin йогурт",
+"Ofarin yogurti"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "bs_21279",
+"name": "Yog' 1ltr",
+"cat": "YORMA_DON",
+"queries": [
+"Yog' 1ltr",
+"Масло растительное 1 л",
+"O'simlik yog'i 1 l"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "bs_21470",
+"name": "ДАФНА БАБУ паперс 1лик",
+"cat": "BOLALAR",
+"queries": [
+"ДАФНА БАБУ паперс 1лик",
+"Дафна Бабу Памперс 1лик",
+"Dafna Babu tagliklar №1"
+],
+"brand": "Pampers",
+"prio": 13
+},
+{
+"id": "bs_21666",
+"name": "Tish chotka",
+"cat": "GIGIYENA",
+"queries": [
+"Tish chotka",
+"Tish щетка",
+"Tish cho'tkasi"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "bs_21770",
+"name": "Bomazza yogurt 200gr",
+"cat": "SUT_TUXUM",
+"queries": [
+"Bomazza yogurt 200gr",
+"Бомацца йогурт 200 г",
+"Bomazza yogurti 200 g"
+],
+"brand": "Bomazza",
+"prio": 13
+},
+{
+"id": "bs_21813",
+"name": "Pistara",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Pistara",
+"Pistara купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_10355",
+"name": "Milter, ёғлилиги 85%, дой пак пакет 0,55 kg",
+"cat": "YORMA_DON",
+"queries": [
+"Milter, ёғлилиги 85%, дой пак пакет 0,55 kg",
+"Милтер, жирность 85%, дой пак пакет 0,55 кг",
+"Milter mayonez 85%, doy-pak 0,55 kg"
+],
+"brand": "Milter",
+"prio": 13
+},
+{
+"id": "zl_10599",
+"name": "Rizq R71 1000uh",
+"cat": "ICHIMLIK",
+"queries": [
+"Rizq R71 1000uh",
+"Rizq R71 choy 1000 g",
+"Rizq R71 1000uh купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_10613",
+"name": "Spring green tea 100x",
+"cat": "ICHIMLIK",
+"queries": [
+"Spring green tea 100x",
+"Spring Green Tea 100 dona",
+"Spring green tea 100x купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_10616",
+"name": "Spring green tea ajdar 350 g",
+"cat": "ICHIMLIK",
+"queries": [
+"Spring green tea ajdar 350 g",
+"Spring green tea ajdar 350 g купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_10626",
+"name": "Spring маоцзянь 200 g",
+"cat": "ICHIMLIK",
+"queries": [
+"Spring маоцзянь 200 g",
+"Spring маоцзянь 200 г",
+"Spring Maojian choyi 200 g"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_10711",
+"name": "Sancho kgli",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Sancho kgli",
+"Sancho на развес",
+"Sancho, kg"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_12053",
+"name": "Шампунь Carbon Fruttis 2000 ml",
+"cat": "GIGIYENA",
+"queries": [
+"Шампунь Carbon Fruttis 2000 ml",
+"Шампунь Carbon Fruttis 2000 мл",
+"Carbon Fruttis shampuni 2000 ml"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_12158",
+"name": "Zunnur katta",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Zunnur katta",
+"Zunnur большой",
+"Zunnur, katta"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_12204",
+"name": "Нихол 1,8",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Нихол 1,8",
+"Nixol 1,8",
+"Нихол 1,8 купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_12441",
+"name": "Dafna baby \"3\"",
+"cat": "BOLALAR",
+"queries": [
+"Dafna baby \"3\"",
+"Dafna Baby 3 taglik",
+"Dafna baby \"3\" купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_13295",
+"name": "Panda logo",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Panda logo",
+"Panda logo купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_14506",
+"name": "Vostochniy sir",
+"cat": "SUT_TUXUM",
+"queries": [
+"Vostochniy sir",
+"Восточный сыр",
+"Vostochniy pishloq"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_14622",
+"name": "Jec semichka kgli",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Jec semichka kgli",
+"Jec семечки на развес",
+"Jec kungaboqar pistasi, kg"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_15087",
+"name": "Malyuk премиум 350 g",
+"cat": "BOLALAR",
+"queries": [
+"Malyuk премиум 350 g",
+"Малюк премиум 350 г",
+"Malyuk Premium 350 g"
+],
+"brand": "Malyuk",
+"prio": 13
+},
+{
+"id": "zl_15995",
+"name": "Lochira choco",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Lochira choco",
+"Lochira choko",
+"Lochira choco купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_16514",
+"name": "Lalaku 5",
+"cat": "BOLALAR",
+"queries": [
+"Lalaku 5",
+"Лалаку 5",
+"Lalaku 5 taglik"
+],
+"brand": "Lalaku",
+"prio": 13
+},
+{
+"id": "zl_16573",
+"name": "Quddus salafanli 500 g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Quddus salafanli 500 g",
+"Quddus, selofanda 500 g",
+"Quddus salafanli 500 g купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_16717",
+"name": "Шоколадные конфеты - Millennium - пористий молочный и белый 32 g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Шоколадные конфеты - Millennium - пористий молочный и белый 32 g",
+"Шоколадные конфеты Миллениум пористый молочный и белый 32 г",
+"Millennium g'ovakli sutli va oq shokoladli konfet 32 g"
+],
+"brand": "Millennium",
+"prio": 13
+},
+{
+"id": "zl_17221",
+"name": "Bambi 4 li pampers qoy",
+"cat": "BOLALAR",
+"queries": [
+"Bambi 4 li pampers qoy",
+"Bambi 4 taglik",
+"Bambi 4 li pampers qoy купить"
+],
+"brand": "Pampers",
+"prio": 13
+},
+{
+"id": "zl_17222",
+"name": "Bambi 5 li pampers qoy",
+"cat": "BOLALAR",
+"queries": [
+"Bambi 5 li pampers qoy",
+"Bambi 5 taglik",
+"Bambi 5 li pampers qoy купить"
+],
+"brand": "Pampers",
+"prio": 13
+},
+{
+"id": "zl_17597",
+"name": "Bambuk pechenye",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Bambuk pechenye",
+"Bambuk печенье",
+"Bambuk pechenyesi"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_17943",
+"name": "Bukvashka",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Bukvashka",
+"Bukvashka купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_18528",
+"name": "Rash milk protein 285 g",
+"cat": "SUT_TUXUM",
+"queries": [
+"Rash milk protein 285 g",
+"Рашмилк протеин 285 г",
+"Rash milk protein 285 g купить"
+],
+"brand": "Rash Milk",
+"prio": 13
+},
+{
+"id": "zl_18865",
+"name": "Panda vafer",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Panda vafer",
+"Panda vafer купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_19226",
+"name": "Tarakan bur Classic Premium",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Tarakan bur Classic Premium",
+"Tarakan bur Classic Premium купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_19623",
+"name": "Ukrainskiy 500 g",
+"cat": "SUT_TUXUM",
+"queries": [
+"Ukrainskiy 500 g",
+"Ukrainskiy sariyog' 500 g",
+"Ukrainskiy 500 g купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_19672",
+"name": "Lunnoye pechenye",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Lunnoye pechenye",
+"Lunnoye pechenye купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_19839",
+"name": "Anjan qopli 1 kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Anjan qopli 1 kg",
+"Anjan muzqaymoq, qopda 1 kg",
+"Anjan qopli 1 kg купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_20126",
+"name": "Pasha dori mayda",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Pasha dori mayda",
+"Pashsha dori, mayda",
+"Pasha dori mayda купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_20163",
+"name": "Cheff S Sousom 90 g",
+"cat": "YORMA_DON",
+"queries": [
+"Cheff S Sousom 90 g",
+"Cheff S Sousom 90 г",
+"Cheff sousli lapsha 90 g"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_20389",
+"name": "Зоикан Чуп",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Зоикан Чуп",
+"Zoikan chups",
+"Зоикан Чуп купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_20597",
+"name": "Kepchut ''moravka'' 300 g",
+"cat": "YORMA_DON",
+"queries": [
+"Kepchut ''moravka'' 300 g",
+"Muravka ketchupi 300 g",
+"Kepchut ''moravka'' 300 g купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_20881",
+"name": "Maselko",
+"cat": "SUT_TUXUM",
+"queries": [
+"Maselko",
+"Маселко",
+"Maselko купить"
+],
+"brand": "Maselko",
+"prio": 13
+},
+{
+"id": "zl_21051",
+"name": "Two bayt kgli",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Two bayt kgli",
+"Two Bite, kg",
+"Two bayt kgli купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_21120",
+"name": "Ansor ot tushonka",
+"cat": "YORMA_DON",
+"queries": [
+"Ansor ot tushonka",
+"Ansor ot go'shti tushonkasi",
+"Ansor ot tushonka купить"
+],
+"brand": "Ansor",
+"prio": 13
+},
+{
+"id": "zl_21133",
+"name": "Malina murabbo 1 L",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Malina murabbo 1 L",
+"Малина варенье 1 л",
+"Malina murabbosi 1 L"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_21138",
+"name": "Zizi 5tali",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Zizi 5tali",
+"Zizi 5 шт",
+"Zizi 5 dona"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_21139",
+"name": "Кисель Груйпфрут 180 g",
+"cat": "ICHIMLIK",
+"queries": [
+"Кисель Груйпфрут 180 g",
+"Кисель Груйпфрут 180 г",
+"Greypfrutli kisel 180 g"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_21241",
+"name": "Sifad бедана 400 g",
+"cat": "GOSHT_KOLBASA",
+"queries": [
+"Sifad бедана 400 g",
+"Sifad перепелиный 400 г",
+"Sifad bedana go'shti 400 g"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_21293",
+"name": "Trubochka toza muzqaymoq",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Trubochka toza muzqaymoq",
+"Трубочка чистое мороженое",
+"Toza trubochka muzqaymoq"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_21331",
+"name": "File sherin",
+"cat": "GOSHT_KOLBASA",
+"queries": [
+"File sherin",
+"Филе Шерин",
+"Sherin file"
+],
+"brand": "Sherin",
+"prio": 13
+},
+{
+"id": "zl_21345",
+"name": "Panda glazur",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Panda glazur",
+"Panda глазурь",
+"Panda glazurli"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_21352",
+"name": "Panda remiks",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Panda remiks",
+"Panda Remix",
+"Panda remiks купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_21355",
+"name": "Panda roll",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Panda roll",
+"Panda roll купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_21360",
+"name": "R/z alpeyski",
+"cat": "GOSHT_KOLBASA",
+"queries": [
+"R/z alpeyski",
+"R/z Alpiyskiy",
+"R/z alpeyski купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_21374",
+"name": "Sir master",
+"cat": "SUT_TUXUM",
+"queries": [
+"Sir master",
+"Master pishlog'i",
+"Sir master купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_21731",
+"name": "Chortoq олча тетра пак 1 L",
+"cat": "ICHIMLIK",
+"queries": [
+"Chortoq олча тетра пак 1 L",
+"Чорток вишня тетра пак 1 л",
+"Chortoq olcha sharbati, Tetra Pak 1 L"
+],
+"brand": "Chortoq",
+"prio": 13
+},
+{
+"id": "zl_22284",
+"name": "Сметана 25% рохатижон 370 g",
+"cat": "SUT_TUXUM",
+"queries": [
+"Сметана 25% рохатижон 370 g",
+"Сметана 25% рохатижон 370 г",
+"Rohatijon smetana 25% 370 g"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_22285",
+"name": "Сметана рохатижон 20%",
+"cat": "SUT_TUXUM",
+"queries": [
+"Сметана рохатижон 20%",
+"Rohatijon smetana 20%",
+"Сметана рохатижон 20% купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_22291",
+"name": "Dolche art panda",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Dolche art panda",
+"Dolce Art Panda",
+"Dolche art panda купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_22299",
+"name": "Aroma 3 kg",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Aroma 3 kg",
+"Aroma 3 кг",
+"Aroma 3 kg купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_22361",
+"name": "Paxta qand",
+"cat": "YORMA_DON",
+"queries": [
+"Paxta qand",
+"Хлопковый рафинад",
+"Paxta qand купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_22371",
+"name": "Mavis Golg Mini",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Mavis Golg Mini",
+"Мавис Golg Mini",
+"Mavis Gold mini"
+],
+"brand": "Mavis",
+"prio": 13
+},
+{
+"id": "zl_22427",
+"name": "Zarqand Mella 4517-kod",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Zarqand Mella 4517-kod",
+"Zarqand Mella 4517",
+"Zarqand Mella 4517-kod купить"
+],
+"brand": "Zarqand",
+"prio": 13
+},
+{
+"id": "zl_22573",
+"name": "Ёнгок печенье жемли",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Ёнгок печенье жемли",
+"Djemli yong'oq pechenyesi",
+"Ёнгок печенье жемли купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_22579",
+"name": "Bis kvi 150 g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Bis kvi 150 g",
+"Bisquit 150 g",
+"Bis kvi 150 g купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_22817",
+"name": "Captain Miller",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Captain Miller",
+"Captain Miller купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zl_22947",
+"name": "Totli Semichka 300 g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Totli Semichka 300 g",
+"Тотли семечки 300 г",
+"Totli kungaboqar pistali 300 g"
+],
+"brand": "Totli",
+"prio": 13
+},
+{
+"id": "zn_r1101",
+"name": "Мороженое настоящий конус 85г",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Мороженое настоящий конус 85г",
+"Мороженое настоящий конус 85 г",
+"Nastoyashchiy muzqaymoq, konusda 85 g"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r1102",
+"name": "Prestige\\Bodom morojna",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Prestige\\Bodom morojna",
+"Prestige\\миндаль мороженое",
+"Prestige bodomli muzqaymoq"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r1186",
+"name": "Ajva",
+"cat": "MEVA_SABZAVOT",
+"queries": [
+"Ajva",
+"Ajva xurmo",
+"Ajva купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r1191",
+"name": "BEBETO MARMELED MIX",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"BEBETO MARMELED MIX",
+"Бебето Marmeled Mix",
+"Bebeto marmelad Mix"
+],
+"brand": "Bebeto",
+"prio": 13
+},
+{
+"id": "zn_r1304",
+"name": "Hurmo Ashar mazafati karobkali",
+"cat": "MEVA_SABZAVOT",
+"queries": [
+"Hurmo Ashar mazafati karobkali",
+"Ashar Mazafati xurmosi, karobkada",
+"Hurmo Ashar mazafati karobkali купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r1330",
+"name": "Panda butter cookies",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Panda butter cookies",
+"Panda butter cookies купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r1478",
+"name": "Kazan lapsha 60gr",
+"cat": "YORMA_DON",
+"queries": [
+"Kazan lapsha 60gr",
+"Kazan лапша 60 г",
+"Kazan lapsha 60 g"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r1574",
+"name": "Rich sok assorti 1 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Rich sok assorti 1 л",
+"Rich сок ассорти 1 л",
+"Rich sharbat assorti 1 L"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r1602",
+"name": "Skazka kgli asorti",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Skazka kgli asorti",
+"Сказка кг ассорти",
+"Skazka assorti, kg"
+],
+"brand": "Skazka",
+"prio": 13
+},
+{
+"id": "zn_r1711",
+"name": "BOMAZZA TVORIGI",
+"cat": "SUT_TUXUM",
+"queries": [
+"BOMAZZA TVORIGI",
+"Бомацца Tvorigi",
+"Bomazza tvorogi"
+],
+"brand": "Bomazza",
+"prio": 13
+},
+{
+"id": "zn_r172",
+"name": "berezoviy sok 1l",
+"cat": "ICHIMLIK",
+"queries": [
+"berezoviy sok 1l",
+"Березовый сок 1 л",
+"Qayin sharbati 1 L"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r1734",
+"name": "lag'mon 400gr",
+"cat": "UY_BUYUMLARI",
+"queries": [
+"lag'mon 400gr",
+"Lag'mon 400 г",
+"Lag'mon 400 g"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r1915",
+"name": "Gazzak 100 gr",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Gazzak 100 gr",
+"Газзак 100 г",
+"Gazzak 100 g"
+],
+"brand": "Gazzak",
+"prio": 13
+},
+{
+"id": "zn_r1917",
+"name": "Gazzak 200gr",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Gazzak 200gr",
+"Газзак 200 г",
+"Gazzak 200 g"
+],
+"brand": "Gazzak",
+"prio": 13
+},
+{
+"id": "zn_r2103",
+"name": "Chini Qatiq",
+"cat": "SUT_TUXUM",
+"queries": [
+"Chini Qatiq",
+"Chini твердый",
+"Chini Qatiq купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r2248",
+"name": "FIX marojna",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"FIX marojna",
+"FIX мороженое",
+"Fix muzqaymoq"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r2467",
+"name": "Grizzly tobasko 110g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Grizzly tobasko 110g",
+"Grizzly Tabasco ta'mli chips 110 g",
+"Grizzly tobasko 110g купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r2576",
+"name": "Вафельный пломбир  900г",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Вафельный пломбир 900г",
+"Вафельный пломбир 900 г",
+"Vafli plombir 900 g"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r2588",
+"name": "Ширин слад.кукуруза в кароб. 100гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Ширин слад.кукуруза в кароб. 100гр",
+"Shirin makkajo'xori, karobkada 100 g",
+"Ширин слад.кукуруза в кароб. 100гр купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r2763",
+"name": "Tala, шафтоли ифорли, полиэтилен челак 700 г",
+"cat": "UY_BUYUMLARI",
+"queries": [
+"Tala, шафтоли ифорли, полиэтилен челак 700 г",
+"Tala, персик ароматный, полиэтиленовое ведро 700 г",
+"Tala shaftoli isli, chelakda 700 g"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r2784",
+"name": "sherin xayirlitong sosiska",
+"cat": "GOSHT_KOLBASA",
+"queries": [
+"sherin xayirlitong sosiska",
+"Sherin Xayrli tong sosiskasi",
+"sherin xayirlitong sosiska купить"
+],
+"brand": "Sherin",
+"prio": 13
+},
+{
+"id": "zn_r2932",
+"name": "Chig'atoy ketchup 500g",
+"cat": "YORMA_DON",
+"queries": [
+"Chig'atoy ketchup 500g",
+"Chig'atoy кетчуп 500 г",
+"Chig'atoy ketchup 500 g"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r2967",
+"name": "Zam zam kaktus banichniy 320ml",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Zam zam kaktus banichniy 320ml",
+"Zam Zam kaktus ta'mli ichimlik, banka 320 ml",
+"Zam zam kaktus banichniy 320ml купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r2979",
+"name": "LAL-ANAAR, Анорли 0,25 л",
+"cat": "ICHIMLIK",
+"queries": [
+"LAL-ANAAR, Анорли 0,25 л",
+"Lal Anaar anor sharbati 0,25 L",
+"LAL-ANAAR, Анорли 0,25 л купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r300",
+"name": "ANJAN DUBAI PISTACHIO",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"ANJAN DUBAI PISTACHIO",
+"Anjan Dubai Pistachio muzqaymoq",
+"ANJAN DUBAI PISTACHIO купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r3251",
+"name": "мороженое кора кум 80гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"мороженое кора кум 80гр",
+"Мороженое черное кум 80 г",
+"Qora qum muzqaymoq 80 g"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r326",
+"name": "Madad Малиновое Варенье 720г",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Madad Малиновое Варенье 720г",
+"Madad Малиновое Варенье 720 г",
+"Madad malina murabbosi 720 g"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r3443",
+"name": "Jes Касинка сирный полчка",
+"cat": "SUT_TUXUM",
+"queries": [
+"Jes Касинка сирный полчка",
+"Jes Касинка сырный полчка",
+"Jes Kasinka pishloqli tayoqchalar"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r351",
+"name": "ВЛАЖНАЯ САЛФЕТКА 15шт",
+"cat": "GIGIYENA",
+"queries": [
+"ВЛАЖНАЯ САЛФЕТКА 15шт",
+"Влажная салфетка 15 шт",
+"Nam salfetka 15 dona"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r3611",
+"name": "Плонбир Натурель 1кг",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Плонбир Натурель 1кг",
+"Плонбир Натурель 1 кг",
+"Naturel plombir 1 kg"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r3650",
+"name": "Nestle Gold selection 196 gr",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Nestle Gold selection 196 gr",
+"Нестле Gold selection 196 г",
+"Nestle Gold Selection 196 g"
+],
+"brand": "Nestle",
+"prio": 13
+},
+{
+"id": "zn_r3730",
+"name": "yess qurt 30g",
+"cat": "SUT_TUXUM",
+"queries": [
+"yess qurt 30g",
+"Yess курт 30 г",
+"Yess qurt 30 g"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r3783",
+"name": "Panda parvoz",
+"cat": "YORMA_DON",
+"queries": [
+"Panda parvoz",
+"Panda parvoz купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r3807",
+"name": "R/z favorut vakum",
+"cat": "GOSHT_KOLBASA",
+"queries": [
+"R/z favorut vakum",
+"R/z Favorit, vakuumda",
+"R/z favorut vakum купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r4004",
+"name": "ВЛАЖНИЙ САЛФЕТКА 120",
+"cat": "GIGIYENA",
+"queries": [
+"ВЛАЖНИЙ САЛФЕТКА 120",
+"Nam salfetka 120 dona",
+"ВЛАЖНИЙ САЛФЕТКА 120 купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r4108",
+"name": "Element, 10 дона 1,36 г.",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Element, 10 дона 1,36 г.",
+"Element, 10 шт 1,36 г",
+"Element saqich 10 dona 1,36 g"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r4168",
+"name": "Dolce Frutto Морож",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Dolce Frutto Морож",
+"Dolce Frutto muzqaymoq",
+"Dolce Frutto Морож купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r4176",
+"name": "кат кат 70гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"кат кат 70гр",
+"Кат кат 70 г",
+"Kat Kat 70 g"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r418",
+"name": "Шпроты",
+"cat": "YORMA_DON",
+"queries": [
+"Шпроты",
+"Shprot",
+"Шпроты купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r4212",
+"name": "chulch lata",
+"cat": "YORMA_DON",
+"queries": [
+"chulch lata",
+"Paypoq latta",
+"chulch lata купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r4217",
+"name": "тарок набор",
+"cat": "UY_BUYUMLARI",
+"queries": [
+"тарок набор",
+"Taroq to'plami",
+"тарок набор купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r4236",
+"name": "Lactel коктейль локо моко со вкусом печенья 200мл",
+"cat": "SUT_TUXUM",
+"queries": [
+"Lactel коктейль локо моко со вкусом печенья 200мл",
+"Лактель коктейль локо моко со вкусом печенье 200 мл",
+"Lactel Loko Moko pechenye ta'mli sut kokteyli 200 ml"
+],
+"brand": "Lactel",
+"prio": 13
+},
+{
+"id": "zn_r4297",
+"name": "TIP-TOP, Тетра Пак 0,25 л",
+"cat": "ICHIMLIK",
+"queries": [
+"TIP-TOP, Тетра Пак 0,25 л",
+"Tip Top, Tetra Pak 0,25 L",
+"TIP-TOP, Тетра Пак 0,25 л купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r4319",
+"name": "Печенье Ту байт Чоко сендвич Н\"Медов, шт",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Печенье Ту байт Чоко сендвич Н\"Медов, шт",
+"Печенье Ту байт Чоко сэндвич Н\"Медов, шт",
+"Two Bite Choko Sandwich pechenye, dona"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r4578",
+"name": "мороженое голден 9999",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"мороженое голден 9999",
+"Golden 9999 muzqaymoq",
+"мороженое голден 9999 купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r4675",
+"name": "totli yongoq",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"totli yongoq",
+"Тотли орех",
+"Totli yong'oqcha"
+],
+"brand": "Totli",
+"prio": 13
+},
+{
+"id": "zn_r4694",
+"name": "TOTLI MINI BISCUITS 120 GR tangacha",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"TOTLI MINI BISCUITS 120 GR tangacha",
+"Totli Mini Biscuits tangacha 120 g",
+"TOTLI MINI BISCUITS 120 GR tangacha купить"
+],
+"brand": "Totli",
+"prio": 13
+},
+{
+"id": "zn_r4699",
+"name": "сок берхамад 200гр",
+"cat": "ICHIMLIK",
+"queries": [
+"сок берхамад 200гр",
+"Сок берхамад 200 г",
+"Berhamad sharbati 200 g"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r4781",
+"name": "лактел творожок персик 110гр",
+"cat": "SUT_TUXUM",
+"queries": [
+"лактел творожок персик 110гр",
+"Лактель творожок персик 110 г",
+"Lactel shaftolili tvorojok 110 g"
+],
+"brand": "Lactel",
+"prio": 13
+},
+{
+"id": "zn_r4863",
+"name": "QORA NON",
+"cat": "NON",
+"queries": [
+"QORA NON",
+"Черный хлеб",
+"QORA NON купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r5027",
+"name": "urik",
+"cat": "MEVA_SABZAVOT",
+"queries": [
+"urik",
+"O'rik",
+"urik купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r504",
+"name": "Сгущенка с сахаром 8,5 % 500г заречие",
+"cat": "SUT_TUXUM",
+"queries": [
+"Сгущенка с сахаром 8,5 % 500г заречие",
+"Сгущенка с сахаром 8,5 % 500 г заречие",
+"Zarechye shakarli quyultirilgan sut 8,5% 500 g"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r5078",
+"name": "Semichka Xolva 0.5",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Semichka Xolva 0.5",
+"Семечки халва 0.5",
+"Kungaboqar holvasi 0,5"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r5141",
+"name": "Vetchina",
+"cat": "GOSHT_KOLBASA",
+"queries": [
+"Vetchina",
+"Vetchina купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r5152",
+"name": "Sadaf sut smons 4% 1l",
+"cat": "SUT_TUXUM",
+"queries": [
+"Sadaf sut smons 4% 1l",
+"Sadaf Sut 4% 1 L",
+"Sadaf sut smons 4% 1l купить"
+],
+"brand": "Sadaf",
+"prio": 13
+},
+{
+"id": "zn_r5165",
+"name": "Sadaf sut, кефир ёғлилиги 1,0% 4 %, шиша банка 1 л",
+"cat": "SUT_TUXUM",
+"queries": [
+"Sadaf sut, кефир ёғлилиги 1,0% 4 %, шиша банка 1 л",
+"Садаф молоко, кефир жирность 1,0% 4 %, стеклянная банка 1 л",
+"Sadaf Sut kefir 4%, shisha banka 1 L"
+],
+"brand": "Sadaf",
+"prio": 13
+},
+{
+"id": "zn_r5266",
+"name": "Mishutka sirok 45gr",
+"cat": "SUT_TUXUM",
+"queries": [
+"Mishutka sirok 45gr",
+"Mishutka сырок 45 г",
+"Mishutka sirok 45 g"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r5516",
+"name": "Chortoq 0,75 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Chortoq 0,75 л",
+"Чорток 0,75 л",
+"Chortoq 0,75 L"
+],
+"brand": "Chortoq",
+"prio": 13
+},
+{
+"id": "zn_r557",
+"name": "холва аввали 500гр ким",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"холва аввали 500гр ким",
+"Avvali holvasi 500 g, qimmat",
+"холва аввали 500гр ким купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r56",
+"name": "classo",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"classo",
+"classo купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r6017",
+"name": "GUPKA 5TALI",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"GUPKA 5TALI",
+"Губка 5 шт",
+"Gubka 5 dona"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r6112",
+"name": "Vlajniy salfetka 20tali",
+"cat": "GIGIYENA",
+"queries": [
+"Vlajniy salfetka 20tali",
+"Nam salfetka 20 dona",
+"Vlajniy salfetka 20tali купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r6246",
+"name": "Vazelin 20 мл.",
+"cat": "GIGIYENA",
+"queries": [
+"Vazelin 20 мл.",
+"Vazelin 20 мл",
+"Vazelin 20 ml"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r634",
+"name": "F.Raffaello бутун бодом билан 120г",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"F.Raffaello бутун бодом билан 120г",
+"Raffaello butun bodomli 120 g",
+"F.Raffaello бутун бодом билан 120г купить"
+],
+"brand": "Raffaello",
+"prio": 13
+},
+{
+"id": "zn_r642",
+"name": "Atlas Dubai muzqaymoq",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Atlas Dubai muzqaymoq",
+"Atlas Dubai мороженое",
+"Atlas Dubai muzqaymoq купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r6668",
+"name": "Чай ROYAL мультифрут 30шт.",
+"cat": "ICHIMLIK",
+"queries": [
+"Чай ROYAL мультифрут 30шт.",
+"Чай Royal мультифрут 30 шт",
+"Royal multimevali choy 30 dona"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r6999",
+"name": "Makiz лапша 1кг",
+"cat": "YORMA_DON",
+"queries": [
+"Makiz лапша 1кг",
+"Макиз лапша 1 кг",
+"Makiz lapsha 1 kg"
+],
+"brand": "Makiz",
+"prio": 13
+},
+{
+"id": "zn_r7047",
+"name": "мирай вафли 180гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"мирай вафли 180гр",
+"Miray vafli 180 g",
+"мирай вафли 180гр купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r7079",
+"name": "Choco Pie Фруктовый 180гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Choco Pie Фруктовый 180гр",
+"Choco Pie Фруктовый 180 г",
+"Choco Pie mevali 180 g"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r7087",
+"name": "Sladok Неженка/Пышечки 500гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Sladok Неженка/Пышечки 500гр",
+"Сладок Неженка/Пышечки 500 г",
+"Sladok Nejenka va Pishechki 500 g"
+],
+"brand": "Sladok",
+"prio": 13
+},
+{
+"id": "zn_r711",
+"name": "Qop Marojna 1KG",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Qop Marojna 1KG",
+"Qop мороженое 1 кг",
+"Muzqaymoq, qopda 1 kg"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r728",
+"name": "Парижель малина-сгу.молоко 210г",
+"cat": "SUT_TUXUM",
+"queries": [
+"Парижель малина-сгу.молоко 210г",
+"Парижель малина-сгу.молоко 210 г",
+"Parijel malina va quyultirilgan sutli 210 g"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r7403",
+"name": "Kondi pryanik",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Kondi pryanik",
+"Kondi пряник",
+"Kondi pryanigi"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r7608",
+"name": "ELSEVE, орзу узунлиги, 200 мл",
+"cat": "GIGIYENA",
+"queries": [
+"ELSEVE, орзу узунлиги, 200 мл",
+"Эльсев, Орзу узунлиги, 200 мл",
+"Elseve Orzu uzunligi 200 ml"
+],
+"brand": "Elseve",
+"prio": 13
+},
+{
+"id": "zn_r765",
+"name": "Hoshimiy мороженое 100г",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Hoshimiy мороженое 100г",
+"Hoshimiy muzqaymoq 100 g",
+"Hoshimiy мороженое 100г купить"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r7787",
+"name": "Chig'atoy mayanez 0.25g",
+"cat": "YORMA_DON",
+"queries": [
+"Chig'atoy mayanez 0.25g",
+"Chig'atoy майонез 0,25 г",
+"Chig'atoy mayonez 0,25 kg"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r7839",
+"name": "Напиток  Double Dare 275ml",
+"cat": "ICHIMLIK",
+"queries": [
+"Напиток Double Dare 275ml",
+"Напиток Double Dare 275 мл",
+"Double Dare ichimligi 275 ml"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r7947",
+"name": "Veranda 500мл",
+"cat": "ICHIMLIK",
+"queries": [
+"Veranda 500мл",
+"Veranda 500 мл",
+"Veranda 500 ml"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r8161",
+"name": "Oreo 264гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Oreo 264гр",
+"Орео 264 г",
+"Oreo 264 g"
+],
+"brand": "Oreo",
+"prio": 13
+},
+{
+"id": "zn_r895",
+"name": "Olivia suyuq sovun 300g",
+"cat": "GIGIYENA",
+"queries": [
+"Olivia suyuq sovun 300g",
+"Оливия жидкое мыло 300 г",
+"Olivia suyuq sovun 300 g"
+],
+"brand": "Olivia",
+"prio": 13
+},
+{
+"id": "zn_r943",
+"name": "восток марожна 100гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"восток марожна 100гр",
+"Восток мороженое 100 г",
+"Vostok muzqaymog'i 100 g"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "zn_r978",
+"name": "Kent Шоколадная Паста какао и молоко 350гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Kent Шоколадная Паста какао и молоко 350гр",
+"Кент Шоколадная Паста какао и молоко 350 г",
+"Kent kakao va sutli shokolad pastasi 350 g"
+],
+"brand": "Kent",
+"prio": 13
+},
+{
+"id": "zn_r993",
+"name": "N'MEDOV CHOCO CHIPS 15 G",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"N'MEDOV CHOCO CHIPS 15 G",
+"N'medov Choco чипсы 15 г",
+"N. Medov Choco Chips 15 g"
+],
+"brand": "",
+"prio": 13
+},
+{
+"id": "an_10576",
+"name": "мализиа дездорант 150гр",
+"cat": "GIGIYENA",
+"queries": [
+"мализиа дездорант 150гр",
+"Malizia дезодорант 150 г",
+"Malizia dezodorant 150 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_11010",
+"name": "Соя Амой оригинал, 180мл",
+"cat": "YORMA_DON",
+"queries": [
+"Соя Амой оригинал, 180мл",
+"Соя Амой оригинал, 180 мл",
+"Amoy original soya sousi 180 ml"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_12776",
+"name": "ШАМПУНЬ ЧИСТАЯ ЛИНИЯ 400МЛ",
+"cat": "GIGIYENA",
+"queries": [
+"ШАМПУНЬ ЧИСТАЯ ЛИНИЯ 400МЛ",
+"Чистая Линия шампунь 400 мл",
+"Chistaya Liniya shampun 400 ml"
+],
+"brand": "Chistaya Liniya",
+"prio": 12
+},
+{
+"id": "an_12793",
+"name": "Туалетное мыло JO 125гр",
+"cat": "GIGIYENA",
+"queries": [
+"Туалетное мыло JO 125гр",
+"Туалетное мыло JO 125 г",
+"JO atir sovun 125 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_12926",
+"name": "Pista Dulana",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Pista Dulana",
+"Dulana фисташки",
+"Dulana pista"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_13083",
+"name": "Dobriy Sok 1 lt Assarti",
+"cat": "ICHIMLIK",
+"queries": [
+"Dobriy Sok 1 lt Assarti",
+"Добрый сок 1 л, ассорти",
+"Dobriy sharbat 1 L, assorti"
+],
+"brand": "Dobriy",
+"prio": 12
+},
+{
+"id": "an_13100",
+"name": "Сливоч.масло Она, 200гр",
+"cat": "YORMA_DON",
+"queries": [
+"Сливоч.масло Она, 200гр",
+"Ona масло сливочное 200 г",
+"Ona sariyog' 200 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_13314",
+"name": "копча кокон 500гр марожна",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"копча кокон 500гр марожна",
+"Пакетик Kokon мороженое 500 г",
+"Kopcha Kokon muzqaymoq 500 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_13430",
+"name": "rashmilk sir kalbasni",
+"cat": "SUT_TUXUM",
+"queries": [
+"rashmilk sir kalbasni",
+"Rash Milk kolbasa pishlog'i",
+"rashmilk sir kalbasni купить"
+],
+"brand": "Rash Milk",
+"prio": 12
+},
+{
+"id": "an_13528",
+"name": "PINCHUZA  5 TALI",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"PINCHUZA 5 TALI",
+"Pinchuza 5 шт",
+"Pinchuza 5 dona"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_13693",
+"name": "NOXOT VAKUM  KICHIK",
+"cat": "YORMA_DON",
+"queries": [
+"NOXOT VAKUM KICHIK",
+"Горох vakum маленький",
+"No'xat, vakuumda, kichik"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_13782",
+"name": "ROMBIK  PECHONNI  PANDA",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"ROMBIK PECHONNI PANDA",
+"Panda Rombik печенье",
+"Panda Rombik pechenye"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_13825",
+"name": "Пряники Баронские с кунжутом 700г",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Пряники Баронские с кунжутом 700г",
+"Пряники Баронские с кунжутом 700 г",
+"Baronskiye kunjutli pryaniklar 700 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_13964",
+"name": "Macun asal 12gr",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Macun asal 12gr",
+"Macun мед 12 г",
+"Macun asal 12 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_14032",
+"name": "ROSHEN конфеты фруктовый 1кг",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"ROSHEN конфеты фруктовый 1кг",
+"Рошен фруктовые конфеты 1 кг",
+"Roshen mevali konfetlar 1 kg"
+],
+"brand": "Roshen",
+"prio": 12
+},
+{
+"id": "an_14048",
+"name": "CHULUCH LATTA KICHIK",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"CHULUCH LATTA KICHIK",
+"Chuluch latta, kichik",
+"CHULUCH LATTA KICHIK купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_14178",
+"name": "жевательная.резинка.шт",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"жевательная.резинка.шт",
+"Saqich, donalab",
+"жевательная.резинка.шт купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_14188",
+"name": "Else tea vishniya 125 ml",
+"cat": "ICHIMLIK",
+"queries": [
+"Else tea vishniya 125 ml",
+"Else Tea вишневый чай 125 мл",
+"Else Tea olchali choy 125 ml"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_14236",
+"name": "ELIT PRANNIK KAROBKALI",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"ELIT PRANNIK KAROBKALI",
+"Elit пряник, в коробке",
+"Elit pryanik, qutida"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_14240",
+"name": "делфин туз 650гр",
+"cat": "YORMA_DON",
+"queries": [
+"делфин туз 650гр",
+"Delfin соль 650 г",
+"Delfin tuz 650 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_14273",
+"name": "Чай Bayce 110 черный, фрукт.  80 гр",
+"cat": "ICHIMLIK",
+"queries": [
+"Чай Bayce 110 черный, фрукт. 80 гр",
+"Bayce черный фруктовый чай 110, 80 г",
+"Bayce qora mevali choy 110, 80 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_14349",
+"name": "PIZZA PITSA",
+"cat": "YORMA_DON",
+"queries": [
+"PIZZA PITSA",
+"Pitsa",
+"PIZZA PITSA купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_14479",
+"name": "DEYA PICHONNI ORIO (035-039)  KG",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"DEYA PICHONNI ORIO (035-039) KG",
+"Deya Орео печенье",
+"Deya Oreo pechenyesi"
+],
+"brand": "Oreo",
+"prio": 12
+},
+{
+"id": "an_14483",
+"name": "QUDDUS KUNJUTLI IRISKA",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"QUDDUS KUNJUTLI IRISKA",
+"QUDDUS KUNJUTLI IRISKA купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_14559",
+"name": "Nash sad sok",
+"cat": "ICHIMLIK",
+"queries": [
+"Nash sad sok",
+"Nash Sad сок",
+"Nash Sad sharbat"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_14565",
+"name": "Nur Dlya zavtrik pushti",
+"cat": "YORMA_DON",
+"queries": [
+"Nur Dlya zavtrik pushti",
+"Nur nonushta uchun, pushti",
+"Nur Dlya zavtrik pushti купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_14589",
+"name": "PINCHUZA KATTA 5 TALI DONA",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"PINCHUZA KATTA 5 TALI DONA",
+"Pinchuza большой, 5 шт",
+"Pinchuza katta, 5 dona"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_14603",
+"name": "MAVIS PICHONNI (2-01) 420gr",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"MAVIS PICHONNI (2-01) 420gr",
+"Мавис печенье 420 г",
+"Mavis pechenye 420 g"
+],
+"brand": "Mavis",
+"prio": 12
+},
+{
+"id": "an_14657",
+"name": "XURMO MASHAD",
+"cat": "MEVA_SABZAVOT",
+"queries": [
+"XURMO MASHAD",
+"Xurmo, Mashhad",
+"XURMO MASHAD купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_14676",
+"name": "BRANDO PALOCHKA KG 006",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"BRANDO PALOCHKA KG 006",
+"Brando палочки кг 006",
+"Brando tayoqcha pechenye 006"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_14682",
+"name": "QUDDUS PRANNIK 600gr",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"QUDDUS PRANNIK 600gr",
+"Quddus пряник 600 г",
+"Quddus pryanik 600 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_14713",
+"name": "LAMM QUL+IDISH UCHUN GEL UNVERSAL 450ML",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"LAMM QUL+IDISH UCHUN GEL UNVERSAL 450ML",
+"Lamm qo'l va idish uchun universal gel 450 ml",
+"LAMM QUL+IDISH UCHUN GEL UNVERSAL 450ML купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_14716",
+"name": "MILLIY OSH TUZI 600 GR",
+"cat": "YORMA_DON",
+"queries": [
+"MILLIY OSH TUZI 600 GR",
+"Миллий поваренная соль 600 г",
+"Milliy osh tuzi 600 g"
+],
+"brand": "Milliy",
+"prio": 12
+},
+{
+"id": "an_14731",
+"name": "AGRO BRAVO MALAKU 1050 gr",
+"cat": "SUT_TUXUM",
+"queries": [
+"AGRO BRAVO MALAKU 1050 gr",
+"Agro Bravo молоко 1050 г",
+"Agro Bravo sut 1050 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_14815",
+"name": "BARKO SHANTI CREM",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"BARKO SHANTI CREM",
+"Barko Shanti Cream",
+"BARKO SHANTI CREM купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_14918",
+"name": "MADAD ADJIKA",
+"cat": "YORMA_DON",
+"queries": [
+"MADAD ADJIKA",
+"Madad аджика",
+"MADAD ADJIKA купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_14924",
+"name": "MAZZA BULICHKALARI",
+"cat": "NON",
+"queries": [
+"MAZZA BULICHKALARI",
+"Mazza булочка",
+"Mazza bulochkalari"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_14965",
+"name": "geroy 3talik",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"geroy 3talik",
+"Geroy 3 шт",
+"Geroy 3 dona"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_15003",
+"name": "SADAF QATIQ BACHOL 3.2%",
+"cat": "SUT_TUXUM",
+"queries": [
+"SADAF QATIQ BACHOL 3.2%",
+"Sadaf qatiq 3,2%, bochkada",
+"SADAF QATIQ BACHOL 3.2% купить"
+],
+"brand": "Sadaf",
+"prio": 12
+},
+{
+"id": "an_15023",
+"name": "Xilol somsa xamiri",
+"cat": "NON",
+"queries": [
+"Xilol somsa xamiri",
+"Xilol somsa xamiri купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_15062",
+"name": "IDEAL KIRSOVUN KATTA",
+"cat": "GIGIYENA",
+"queries": [
+"IDEAL KIRSOVUN KATTA",
+"Ideal kir sovun, katta",
+"IDEAL KIRSOVUN KATTA купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_15065",
+"name": "MAVIS (3-90 3-91) OQ-QORA",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"MAVIS (3-90 3-91) OQ-QORA",
+"Мавис белый и черный",
+"Mavis oq va qora"
+],
+"brand": "Mavis",
+"prio": 12
+},
+{
+"id": "an_15095",
+"name": "Munis pechonni 900g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Munis pechonni 900g",
+"Munis печенье 900 г",
+"Munis pechenye 900 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_15142",
+"name": "SLADOK ЗАВАРНИКИ 150g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"SLADOK ЗАВАРНИКИ 150g",
+"Сладок заварники 150 г",
+"Sladok zavarnoy pirojnoe 150 g"
+],
+"brand": "Sladok",
+"prio": 12
+},
+{
+"id": "an_15186",
+"name": "ASHAR XURMO",
+"cat": "MEVA_SABZAVOT",
+"queries": [
+"ASHAR XURMO",
+"Xurmo Ashar",
+"ASHAR XURMO купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_15203",
+"name": "Oasis сгущеночка 1300г",
+"cat": "SUT_TUXUM",
+"queries": [
+"Oasis сгущеночка 1300г",
+"Oasis сгущенное молоко 1300 г",
+"Oasis quyultirilgan sut 1300 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_15244",
+"name": "SIM CHUTKA",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"SIM CHUTKA",
+"Simli щетка",
+"Simli cho'tka"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_15289",
+"name": "Mega kukruza katta",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Mega kukruza katta",
+"Mega кукуруза, большой",
+"Mega makkajo'xori, katta"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_15405",
+"name": "QUDDUS ICE CREM",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"QUDDUS ICE CREM",
+"Quddus мороженое",
+"Quddus muzqaymoq"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_15445",
+"name": "FIGARO ZEYTUN ASSORTI",
+"cat": "YORMA_DON",
+"queries": [
+"FIGARO ZEYTUN ASSORTI",
+"Figaro оливки, ассорти",
+"Figaro zaytun, assorti"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_15478",
+"name": "MUMTOZ TUZLAMA ASSORTI 1.8 L",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"MUMTOZ TUZLAMA ASSORTI 1.8 L",
+"Mumtoz tuzlama, assorti 1,8 L",
+"MUMTOZ TUZLAMA ASSORTI 1.8 L купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_15479",
+"name": "MUMTOZ TUZLAMA ASSORTI 0.7 L",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"MUMTOZ TUZLAMA ASSORTI 0.7 L",
+"Mumtoz tuzlama, assorti 0,7 L",
+"MUMTOZ TUZLAMA ASSORTI 0.7 L купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_15521",
+"name": "Men sovun",
+"cat": "GIGIYENA",
+"queries": [
+"Men sovun",
+"Men мыло",
+"Erkaklar sovuni"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_15527",
+"name": "BUMAGA HELLO",
+"cat": "GIGIYENA",
+"queries": [
+"BUMAGA HELLO",
+"Hello бумага",
+"Hello qog'oz"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_15542",
+"name": "BALSAM HYAL 500g",
+"cat": "GIGIYENA",
+"queries": [
+"BALSAM HYAL 500g",
+"Hyal бальзам 500 г",
+"Hyal balzam 500 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_15637",
+"name": "Juss suv",
+"cat": "ICHIMLIK",
+"queries": [
+"Juss suv",
+"Juss вода",
+"Juss suv купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_15704",
+"name": "stalichnaya lazzat",
+"cat": "GOSHT_KOLBASA",
+"queries": [
+"stalichnaya lazzat",
+"Lazzat stolichnaya kolbasa",
+"stalichnaya lazzat купить"
+],
+"brand": "Lazzat",
+"prio": 12
+},
+{
+"id": "an_15753",
+"name": "OTTO Trubichka",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"OTTO Trubichka",
+"Otto трубочка",
+"Otto trubochka"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_15845",
+"name": "Gugu Oq suvin",
+"cat": "GIGIYENA",
+"queries": [
+"Gugu Oq suvin",
+"Гугу белое мыло",
+"Gugu oq sovun"
+],
+"brand": "Gugu",
+"prio": 12
+},
+{
+"id": "an_15936",
+"name": "Quddus Magnat 100gr",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Quddus Magnat 100gr",
+"Quddus Magnat 100 г",
+"Quddus Magnat 100 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_15990",
+"name": "MAVIS Pechonniy (M2-58) (M2-163)",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"MAVIS Pechonniy (M2-58) (M2-163)",
+"Мавис печенье",
+"Mavis pechenye"
+],
+"brand": "Mavis",
+"prio": 12
+},
+{
+"id": "an_16004",
+"name": "SOLIHA KANTENIR PECHONNIY",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"SOLIHA KANTENIR PECHONNIY",
+"Soliha pechenye, konteynerda",
+"SOLIHA KANTENIR PECHONNIY купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_16007",
+"name": "PANDA qulipnaylik vafli 2kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"PANDA qulipnaylik vafli 2kg",
+"Panda клубничные вафли 2 кг",
+"Panda qulupnayli vafli 2 kg"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_16245",
+"name": "palmolive",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"palmolive",
+"Палмолив",
+"palmolive купить"
+],
+"brand": "Palmolive",
+"prio": 12
+},
+{
+"id": "an_16248",
+"name": "ALsafi kalbasnoy sir",
+"cat": "SUT_TUXUM",
+"queries": [
+"ALsafi kalbasnoy sir",
+"Alsafi kolbasa pishlog'i",
+"ALsafi kalbasnoy sir купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_16264",
+"name": "Varanka",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Varanka",
+"Varanka купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_16284",
+"name": "orik magizli konteynr",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"orik magizli konteynr",
+"Mag'izli o'rik, konteynerda",
+"orik magizli konteynr купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_16299",
+"name": "qora uzum",
+"cat": "MEVA_SABZAVOT",
+"queries": [
+"qora uzum",
+"Черный виноград",
+"qora uzum купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_16439",
+"name": "KAMPOT KRISHKA",
+"cat": "ICHIMLIK",
+"queries": [
+"KAMPOT KRISHKA",
+"Kompot qopqog'i",
+"KAMPOT KRISHKA купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_16554",
+"name": "SADAF QURT",
+"cat": "SUT_TUXUM",
+"queries": [
+"SADAF QURT",
+"Садаф курт",
+"SADAF QURT купить"
+],
+"brand": "Sadaf",
+"prio": 12
+},
+{
+"id": "an_16595",
+"name": "SHERIN EKSTRA DOKTOR",
+"cat": "GOSHT_KOLBASA",
+"queries": [
+"SHERIN EKSTRA DOKTOR",
+"Шерин Ekstra докторская колбаса",
+"Sherin Ekstra doktorskaya kolbasa"
+],
+"brand": "Sherin",
+"prio": 12
+},
+{
+"id": "an_16611",
+"name": "asl baraka kalbasni sir",
+"cat": "SUT_TUXUM",
+"queries": [
+"asl baraka kalbasni sir",
+"Asl Baraka kolbasa pishlog'i",
+"asl baraka kalbasni sir купить"
+],
+"brand": "Baraka",
+"prio": 12
+},
+{
+"id": "an_16703",
+"name": "marojna kitay",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"marojna kitay",
+"Xitoy muzqaymog'i",
+"marojna kitay купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_16705",
+"name": "pingivin suv assarti 490mL",
+"cat": "ICHIMLIK",
+"queries": [
+"pingivin suv assarti 490mL",
+"Pingvin вода, ассорти 490 мл",
+"Pingvin suv, assorti 490 ml"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_16731",
+"name": "Tim doktorskiy",
+"cat": "GOSHT_KOLBASA",
+"queries": [
+"Tim doktorskiy",
+"Tim докторская колбаса",
+"Tim doktorskaya kolbasa"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_16739",
+"name": "domestos",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"domestos",
+"Доместос",
+"domestos купить"
+],
+"brand": "Domestos",
+"prio": 12
+},
+{
+"id": "an_16765",
+"name": "Andalus dlya zaftrak",
+"cat": "YORMA_DON",
+"queries": [
+"Andalus dlya zaftrak",
+"Andalus nonushta uchun",
+"Andalus dlya zaftrak купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_16783",
+"name": "nur doktorski",
+"cat": "GOSHT_KOLBASA",
+"queries": [
+"nur doktorski",
+"Nur докторская колбаса",
+"Nur doktorskaya kolbasa"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_16804",
+"name": "Detski sovin romashka 90gr",
+"cat": "BOLALAR",
+"queries": [
+"Detski sovin romashka 90gr",
+"Bolalar sovuni, moychechakli 90 g",
+"Detski sovin romashka 90gr купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_16844",
+"name": "TISH CHOTKA K -SHORE",
+"cat": "GIGIYENA",
+"queries": [
+"TISH CHOTKA K -SHORE",
+"K-Shore зубная щетка",
+"K-Shore tish cho'tkasi"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_16902",
+"name": "Shodlik dlya zaftrak",
+"cat": "YORMA_DON",
+"queries": [
+"Shodlik dlya zaftrak",
+"Shodlik nonushta uchun",
+"Shodlik dlya zaftrak купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_16904",
+"name": "Qatlama",
+"cat": "NON",
+"queries": [
+"Qatlama",
+"Слоеный",
+"Qatlama купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_16933",
+"name": "Engil sirok",
+"cat": "SUT_TUXUM",
+"queries": [
+"Engil sirok",
+"Сырок, легкий",
+"Sirok, yengil"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_16934",
+"name": "Tornado kinder",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Tornado kinder",
+"Tornado Киндер",
+"Tornado kinder купить"
+],
+"brand": "Kinder",
+"prio": 12
+},
+{
+"id": "an_16994",
+"name": "Yarko gel 3kg",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Yarko gel 3kg",
+"Yarko гель 3 кг",
+"Yarko gel 3 kg"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_17001",
+"name": "Andalus salyami vakum dona",
+"cat": "GOSHT_KOLBASA",
+"queries": [
+"Andalus salyami vakum dona",
+"Andalus салями vakum штука",
+"Andalus salyami, vakuumda"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_17017",
+"name": "oneo zvachka 14 gr",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"oneo zvachka 14 gr",
+"Oneo жевательная резинка 14 г",
+"Oneo saqich 14 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_17034",
+"name": "Sirok bez saxr",
+"cat": "SUT_TUXUM",
+"queries": [
+"Sirok bez saxr",
+"Сырок, без сахара",
+"Sirok, shakarsiz"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_17094",
+"name": "Xurmo 500gr",
+"cat": "MEVA_SABZAVOT",
+"queries": [
+"Xurmo 500gr",
+"Xurmo 500 г",
+"Xurmo 500 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_17181",
+"name": "Tvorog yogsiz",
+"cat": "SUT_TUXUM",
+"queries": [
+"Tvorog yogsiz",
+"Творог, обезжиренный",
+"Tvorog, yog'siz"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_17182",
+"name": "Deu latta",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Deu latta",
+"Deu latta купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_17200",
+"name": "Salyut",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Salyut",
+"Salyut купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_17231",
+"name": "pech pech kurasan",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"pech pech kurasan",
+"Pech-Pech круассан",
+"Pech-Pech kruassan"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_17238",
+"name": "gupka 3 tali",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"gupka 3 tali",
+"Губка, 3 шт",
+"Gubka, 3 dona"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_17259",
+"name": "Bebeto маршмеллов 60г",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Bebeto маршмеллов 60г",
+"Бебето маршмеллоу 60 г",
+"Bebeto marshmellou 60 g"
+],
+"brand": "Bebeto",
+"prio": 12
+},
+{
+"id": "an_17384",
+"name": "Micco olcha 0.5",
+"cat": "ICHIMLIK",
+"queries": [
+"Micco olcha 0.5",
+"Micco вишня 0,5 л",
+"Micco olcha 0,5 L"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_17425",
+"name": "масло шофф 50мл",
+"cat": "BOLALAR",
+"queries": [
+"масло шофф 50мл",
+"Shoff детское масло растительное 50 мл",
+"Shoff bolalar yog'i 50 ml"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_17490",
+"name": "Pochti gotova somsa hamir 1kg",
+"cat": "YORMA_DON",
+"queries": [
+"Pochti gotova somsa hamir 1kg",
+"Pochti Gotovo somsa xamiri 1 kg",
+"Pochti gotova somsa hamir 1kg купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_17492",
+"name": "Wellnax освижител для унитаза 3шт",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Wellnax освижител для унитаза 3шт",
+"Wellnax освижител для унитаза 3 шт",
+"Wellnax unitaz uchun xushbo'ylantirgich, 3 dona"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_17533",
+"name": "chortoq marojna karobka",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"chortoq marojna karobka",
+"Чорток мороженое, в коробке",
+"Chortoq muzqaymoq, qutida"
+],
+"brand": "Chortoq",
+"prio": 12
+},
+{
+"id": "an_17584",
+"name": "CHUPI MEVALI",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"CHUPI MEVALI",
+"Чупа Чупс фруктовый",
+"Chupa Chups mevali"
+],
+"brand": "Chupa Chups",
+"prio": 12
+},
+{
+"id": "an_17689",
+"name": "ferrero rocher 4ta",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"ferrero rocher 4ta",
+"Ферреро Роше 4 шт",
+"Ferrero Rocher 4 dona"
+],
+"brand": "Ferrero Rocher",
+"prio": 12
+},
+{
+"id": "an_17712",
+"name": "Shvabra lattali",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Shvabra lattali",
+"Lattali shvabra",
+"Shvabra lattali купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_17747",
+"name": "Алкоголсиз ичимликлар (газланган ва газланмаган) Red hall Анор алюминий банка 0.3 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Алкоголсиз ичимликлар (газланган ва газланмаган) Red hall Анор алюминий банка 0.3 л",
+"RedHall anor, temir bankada 0,3 L",
+"Алкоголсиз ичимликлар (газланган ва газланмаган) Red hall Анор алюминий банка 0.3 л купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_17785",
+"name": "Doktor balzam",
+"cat": "GIGIYENA",
+"queries": [
+"Doktor balzam",
+"Doktor бальзам",
+"Doktor balzam купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_17849",
+"name": "Совитилган чой Fella яшил олма таъмли тетра пак 0,125 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Совитилган чой Fella яшил олма таъмли тетра пак 0,125 л",
+"Fella yashil olma ta'mli sovutilgan choy, tetra pakda 0,125 L",
+"Совитилган чой Fella яшил олма таъмли тетра пак 0,125 л купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_17895",
+"name": "Настенька",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Настенька",
+"Nastenka",
+"Настенька купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_17898",
+"name": "PIALA ЧАЙ 10 ПАКЕТИКОВ",
+"cat": "ICHIMLIK",
+"queries": [
+"PIALA ЧАЙ 10 ПАКЕТИКОВ",
+"Piala чай, 10 пакет",
+"Piala choy, 10 paket"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_18014",
+"name": "ENSO MALOCHNI QOPCHA 200.GR",
+"cat": "SUT_TUXUM",
+"queries": [
+"ENSO MALOCHNI QOPCHA 200.GR",
+"Enso sutli, qopchada 200 g",
+"ENSO MALOCHNI QOPCHA 200.GR купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_18100",
+"name": "Dubai Asvajitel",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Dubai Asvajitel",
+"Dubai освежитель воздуха",
+"Dubai havo tozalagich"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_18130",
+"name": "anjan orginali",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"anjan orginali",
+"Anjan original мороженое",
+"Anjan original muzqaymoq"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_18157",
+"name": "Zinnura napalion+medovik",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Zinnura napalion+medovik",
+"Zinnura napoleon va medovik torti",
+"Zinnura napalion+medovik купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_18161",
+"name": "Каша Доброе Утро овсяная с бананом и сливками Увелка 200г",
+"cat": "YORMA_DON",
+"queries": [
+"Каша Доброе Утро овсяная с бананом и сливками Увелка 200г",
+"Каша Доброе Утро овсяная с бананом и сливками Увелка 200 г",
+"Uvelka suli bo'tqasi Dobroye utro, banan va qaymoqli 200 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_18197",
+"name": "Yog 2l",
+"cat": "YORMA_DON",
+"queries": [
+"Yog 2l",
+"Масло растительное 2 л",
+"O'simlik yog'i 2 L"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_18214",
+"name": "Adjika mumtoz",
+"cat": "YORMA_DON",
+"queries": [
+"Adjika mumtoz",
+"Mumtoz аджика",
+"Mumtoz adjika"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_18251",
+"name": "Mitticha ezoza boks kichik",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Mitticha ezoza boks kichik",
+"Mitticha Ezoza коробка, маленький",
+"Mitticha Ezoza quti, kichik"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_18321",
+"name": "POBEDA",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"POBEDA",
+"Победа",
+"POBEDA купить"
+],
+"brand": "Pobeda",
+"prio": 12
+},
+{
+"id": "an_18337",
+"name": "hasarvey shampun",
+"cat": "GIGIYENA",
+"queries": [
+"hasarvey shampun",
+"Haservey шампунь",
+"Haservey shampun"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_18375",
+"name": "Bolalar tich chotkasi chofn",
+"cat": "BOLALAR",
+"queries": [
+"Bolalar tich chotkasi chofn",
+"Детская зубная щетка",
+"Bolalar tish cho'tkasi"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_18458",
+"name": "жевательные резинки алиф палпи",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"жевательные резинки алиф палпи",
+"Alif Палпи жевательная резинка",
+"Alif Pulpy saqichlari"
+],
+"brand": "Pulpy",
+"prio": 12
+},
+{
+"id": "an_18520",
+"name": "олтин ёнгок простой",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"олтин ёнгок простой",
+"Золотой орех простой",
+"Oltin Yong'oq oddiy"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_18562",
+"name": "dafna 4",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"dafna 4",
+"dafna 4 купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_18581",
+"name": "Бонди пюре яблоко-груша 90г",
+"cat": "YORMA_DON",
+"queries": [
+"Бонди пюре яблоко-груша 90г",
+"Бонди пюре яблоко-груша 90 г",
+"Bondi pyure, olma va nok 90 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_18665",
+"name": "Family ПЭТ бутилка 10 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Family ПЭТ бутилка 10 л",
+"Family Пэт бутылка 10 л",
+"Family suv, PET butilkada 10 L"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_18692",
+"name": "Qurt 2000 li",
+"cat": "SUT_TUXUM",
+"queries": [
+"Qurt 2000 li",
+"Qurt, 2000 so'mlik",
+"Qurt 2000 li купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_18705",
+"name": "Salat Chimchi",
+"cat": "YORMA_DON",
+"queries": [
+"Salat Chimchi",
+"Chimchi salati",
+"Salat Chimchi купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_18784",
+"name": "KONTI JEVINKA",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"KONTI JEVINKA",
+"KONTI JEVINKA купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_18922",
+"name": "Nestle пюре яблоко череника 1-е 90gr",
+"cat": "YORMA_DON",
+"queries": [
+"Nestle пюре яблоко череника 1-е 90gr",
+"Нестле пюре яблоко череника 1-е 90 г",
+"Nestle pyure, olma va chernika 90 g"
+],
+"brand": "Nestle",
+"prio": 12
+},
+{
+"id": "an_18953",
+"name": "Rizq 200gr",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Rizq 200gr",
+"Rizq 200 г",
+"Rizq 200 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_19013",
+"name": "KINDER KRA KRA",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"KINDER KRA KRA",
+"Киндер Kra Kra",
+"KINDER KRA KRA купить"
+],
+"brand": "Kinder",
+"prio": 12
+},
+{
+"id": "an_19040",
+"name": "Crystal, Кир ювиш кукуни қўлда ювиш учун Лаванда ифори Полипропилен пакет 250 г.",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Crystal, Кир ювиш кукуни қўлда ювиш учун Лаванда ифори Полипропилен пакет 250 г.",
+"Crystal, стиральный порошок ручной стирки Лаванда аромат Полипропилен пакет 250 г",
+"Crystal qo'lda yuvish uchun kir yuvish kukuni, lavanda ifori 250 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_19058",
+"name": "чоко фарм кердир чужа",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"чоко фарм кердир чужа",
+"Choco Farm Киндер",
+"Choco Farm Kinder"
+],
+"brand": "Kinder",
+"prio": 12
+},
+{
+"id": "an_19070",
+"name": "хонемун 15гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"хонемун 15гр",
+"Honeymoon 15 г",
+"Honeymoon 15 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_19114",
+"name": "карамель энержи 1кг",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"карамель энержи 1кг",
+"Energy карамель 1 кг",
+"Energy karamel 1 kg"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_19159",
+"name": "KOKAND HALVA MEDINATAJ 300 GR",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"KOKAND HALVA MEDINATAJ 300 GR",
+"Medinataj qo'qon holvasi 300 g",
+"KOKAND HALVA MEDINATAJ 300 GR купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_19290",
+"name": "пикник 80 гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"пикник 80 гр",
+"Пикник 80 г",
+"Piknik 80 g"
+],
+"brand": "Picnic",
+"prio": 12
+},
+{
+"id": "an_19447",
+"name": "Impra, Шри-Ланка япроқли 25 пак қути",
+"cat": "ICHIMLIK",
+"queries": [
+"Impra, Шри-Ланка япроқли 25 пак қути",
+"Импра, Шри-Ланка листовой 25 пак коробка",
+"Impra Shri-Lanka bargli choyi, 25 paket"
+],
+"brand": "Impra",
+"prio": 12
+},
+{
+"id": "an_19468",
+"name": "Marta, Кир ювиш кукуни, қўлда ювиш учун пакет 900gr",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Marta, Кир ювиш кукуни, қўлда ювиш учун пакет 900gr",
+"Marta ручной стирки стиральный порошок 900 г",
+"Marta qo'lda yuvish uchun kir yuvish kukuni 900 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_19503",
+"name": "кеко кекс 34г",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"кеко кекс 34г",
+"Keko кекс 34 г",
+"Keko keks 34 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_19515",
+"name": "Нихол парашок",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Нихол парашок",
+"Nihol стиральный порошок",
+"Nihol kir yuvish kukuni"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_19535",
+"name": "елегансе атир",
+"cat": "GIGIYENA",
+"queries": [
+"елегансе атир",
+"Elegance atir",
+"елегансе атир купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_19550",
+"name": "Мавис юбилейное",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Мавис юбилейное",
+"Mavis Yubileynoye",
+"Мавис юбилейное купить"
+],
+"brand": "Mavis",
+"prio": 12
+},
+{
+"id": "an_19563",
+"name": "Шоколадное масло сливочное 200 гр",
+"cat": "SUT_TUXUM",
+"queries": [
+"Шоколадное масло сливочное 200 гр",
+"Шоколадное масло сливочное 200 г",
+"Shokoladli sariyog' 200 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_19601",
+"name": "DORO 55ml",
+"cat": "GIGIYENA",
+"queries": [
+"DORO 55ml",
+"Doro 55 мл",
+"Doro atir 55 ml"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_19641",
+"name": "Напиток Винут Добрянка, 330мл баноч",
+"cat": "ICHIMLIK",
+"queries": [
+"Напиток Винут Добрянка, 330мл баноч",
+"Напиток Винут Добрянка, 330 мл баноч",
+"Dobryanka Vinut ichimligi, temir bankada 330 ml"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_19717",
+"name": "детский шампун 400мл",
+"cat": "BOLALAR",
+"queries": [
+"детский шампун 400мл",
+"Детский шампунь 400 мл",
+"Bolalar shampuni 400 ml"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_19755",
+"name": "LIMONTEL,  алюминий банка 0,45 л",
+"cat": "ICHIMLIK",
+"queries": [
+"LIMONTEL, алюминий банка 0,45 л",
+"Limontel, алюминиевая банка 0,45 л",
+"Limontel temir bankada 0,45 L"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_19783",
+"name": "ШЕДЕВРЫ ПЕЧЕНЬЕ 250ГР",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"ШЕДЕВРЫ ПЕЧЕНЬЕ 250ГР",
+"Shedevri печенье 250 г",
+"Shedevri pechenye 250 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_19824",
+"name": "лата 3 тали",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"лата 3 тали",
+"Latta, 3 шт",
+"Latta, 3 dona"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_19842",
+"name": "плитка улкер 66гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"плитка улкер 66гр",
+"Улкер шоколад плитка 66 г",
+"Ulker shokolad plitkasi 66 g"
+],
+"brand": "Ulker",
+"prio": 12
+},
+{
+"id": "an_19865",
+"name": "areon капсула",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"areon капсула",
+"Areon капсулы",
+"Areon kapsula"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_19926",
+"name": "диппо сорнет катта",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"диппо сорнет катта",
+"Dippo kornet, katta",
+"диппо сорнет катта купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_19928",
+"name": "Яйце киндер зоопарк",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Яйце киндер зоопарк",
+"Киндер Zoopark яйца",
+"Kinder Zoopark tuxumi"
+],
+"brand": "Kinder",
+"prio": 12
+},
+{
+"id": "an_19961",
+"name": "Deya сендвич печенье со сливочной начинкой 100гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Deya сендвич печенье со сливочной начинкой 100гр",
+"Deya сэндвич печенье со сливочной начинкой 100 г",
+"Deya qaymoqli ichlikli sendvich pechenye 100 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_20044",
+"name": "ABUBAKR, Мол гўшти, Полиэтилен пакет 500 г.",
+"cat": "GOSHT_KOLBASA",
+"queries": [
+"ABUBAKR, Мол гўшти, Полиэтилен пакет 500 г.",
+"Abubakr говядина 500 г",
+"Abubakr mol go'shti 500 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_20060",
+"name": "Бехамад 1 лт эрон",
+"cat": "ICHIMLIK",
+"queries": [
+"Бехамад 1 лт эрон",
+"Behamad Eron 1 л",
+"Behamad Eron 1 L"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_20130",
+"name": "ЧУДО МОЛОЧНЫЙ КОКТЕЙЛЬ МИКС 200гр",
+"cat": "SUT_TUXUM",
+"queries": [
+"ЧУДО МОЛОЧНЫЙ КОКТЕЙЛЬ МИКС 200гр",
+"Чудо молочный коктейль микс 200 г",
+"Chudo sutli kokteyl, aralash 200 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_20232",
+"name": "орешка 3 тали",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"орешка 3 тали",
+"Oreshki, 3 шт",
+"Oreshki, 3 dona"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_20251",
+"name": "CHEMPION PRAYNIK PACHKALIK 300GR",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"CHEMPION PRAYNIK PACHKALIK 300GR",
+"Champion pryanik, pachkada 300 g",
+"CHEMPION PRAYNIK PACHKALIK 300GR купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_20258",
+"name": "\"Kinder\" magic surprise",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"\"Kinder\" magic surprise",
+"Киндер Magic Surprise",
+"Kinder Magic Surprise"
+],
+"brand": "Kinder",
+"prio": 12
+},
+{
+"id": "an_20301",
+"name": "SABER, COLA пэт бутилка 1.5 л",
+"cat": "ICHIMLIK",
+"queries": [
+"SABER, COLA пэт бутилка 1.5 л",
+"Saber, Cola пэт бутылка 1,5 л",
+"Saber kola, PET butilkada 1,5 L"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_20323",
+"name": "SABER WATER, шиша бутилка 0,33 л",
+"cat": "ICHIMLIK",
+"queries": [
+"SABER WATER, шиша бутилка 0,33 л",
+"Saber Water, стеклянная бутылка 0,33 л",
+"Saber Water shisha butilkada 0,33 L"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_20351",
+"name": "ДАФНА гель для посуды 450 мл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"ДАФНА гель для посуды 450 мл",
+"Dafna посуда мытье гель 450 мл",
+"Dafna idish yuvish geli 450 ml"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_20393",
+"name": "порашок арианев 900 го",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"порашок арианев 900 го",
+"Arinew стиральный порошок 900 г",
+"Arinew kir yuvish kukuni 900 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_20458",
+"name": "Miray classic banan 25g",
+"cat": "UY_BUYUMLARI",
+"queries": [
+"Miray classic banan 25g",
+"Miray классический, банановый 25 г",
+"Miray klassik, bananli 25 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_20484",
+"name": "Shokoladnaya konfet ''Trocler'' 0.5kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Shokoladnaya konfet ''Trocler'' 0.5kg",
+"Trocler шоколадные конфеты 0,5 кг",
+"Trocler shokoladli konfet 0,5 kg"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_20487",
+"name": "Дрожа Angel",
+"cat": "YORMA_DON",
+"queries": [
+"Дрожа Angel",
+"Angel дрожжи",
+"Angel xamirturush"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_20490",
+"name": "GARDEN,пэт бутилка 1,2 л",
+"cat": "ICHIMLIK",
+"queries": [
+"GARDEN,пэт бутилка 1,2 л",
+"Гарден, пэт бутылка 1,2 л",
+"Garden PET butilkada 1,2 L"
+],
+"brand": "Garden",
+"prio": 12
+},
+{
+"id": "an_20531",
+"name": "тори гел 500мл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"тори гел 500мл",
+"Tori гель 500 мл",
+"Tori gel 500 ml"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_20533",
+"name": "BEST GEL 200 GR",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"BEST GEL 200 GR",
+"Best гель 200 г",
+"Best gel 200 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_20707",
+"name": "холва кукон коробка",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"холва кукон коробка",
+"Qo'qon халва, в коробке",
+"Qo'qon holvasi, qutida"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_20797",
+"name": "Volida Tvorojnaya pasta s shokoladom 350 g",
+"cat": "SUT_TUXUM",
+"queries": [
+"Volida Tvorojnaya pasta s shokoladom 350 g",
+"Volida шоколадный творог паста 350 г",
+"Volida shokoladli tvorog pastasi 350 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_20813",
+"name": "OLIVIA SHAMPUN 1000ml",
+"cat": "GIGIYENA",
+"queries": [
+"OLIVIA SHAMPUN 1000ml",
+"Оливия шампунь 1000 мл",
+"Olivia shampun 1000 ml"
+],
+"brand": "Olivia",
+"prio": 12
+},
+{
+"id": "an_20837",
+"name": "CRAFERS ДУБРОВНИК МОЛОЧНАЯ ПЛИТКА 90ГР",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"CRAFERS ДУБРОВНИК МОЛОЧНАЯ ПЛИТКА 90ГР",
+"Краферс Dubrovnik молочный шоколад плитка 90 г",
+"Crafers Dubrovnik sutli shokolad plitkasi 90 g"
+],
+"brand": "Krafers",
+"prio": 12
+},
+{
+"id": "an_20942",
+"name": "эсси ЙОГУРТ ананас апельсин 2.5 фоиз",
+"cat": "SUT_TUXUM",
+"queries": [
+"эсси ЙОГУРТ ананас апельсин 2.5 фоиз",
+"Essi йогурт 2,5%, ананас и апельсин",
+"Essi yogurt 2,5%, ananas va apelsin"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_20957",
+"name": "Hello kids kukuruzi",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Hello kids kukuruzi",
+"Hello Kids кукуруза",
+"Hello Kids makkajo'xori"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_21008",
+"name": "Deya Glazer с кокос 150гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Deya Glazer с кокос 150гр",
+"Deya Glazer кокосовый 150 г",
+"Deya Glazer kokosli 150 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_21025",
+"name": "Metro, Ulker buyuk 50 г",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Metro, Ulker buyuk 50 г",
+"Улкер Metro большой 50 г",
+"Ulker Metro katta 50 g"
+],
+"brand": "Ulker",
+"prio": 12
+},
+{
+"id": "an_21028",
+"name": "плитка батон фундукли 30гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"плитка батон фундукли 30гр",
+"Лес ореховый шоколад батончик 30 г",
+"O'rmon yong'oqli shokolad batonchik 30 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_21164",
+"name": "LOREVA ОСВЕЖИТЕЛЬ 110МЛ",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"LOREVA ОСВЕЖИТЕЛЬ 110МЛ",
+"Loreva освежитель воздуха 110 мл",
+"Loreva havo tozalagich 110 ml"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_21203",
+"name": "Flavis, анор пэт бутилка 0.3 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Flavis, анор пэт бутилка 0.3 л",
+"Флавис, гранат пэт бутылка 0,3 л",
+"Flavis anor, PET butilkada 0,3 L"
+],
+"brand": "Flavis",
+"prio": 12
+},
+{
+"id": "an_21283",
+"name": "релиш 1100гр",
+"cat": "YORMA_DON",
+"queries": [
+"релиш 1100гр",
+"Relish 1100 г",
+"Relish 1100 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_21411",
+"name": "1371 Tashkent Mineral, пэт бутилка 0.33 л",
+"cat": "ICHIMLIK",
+"queries": [
+"1371 Tashkent Mineral, пэт бутилка 0.33 л",
+"1371 Tashkent минеральный, пэт бутылка 0,33 л",
+"1371 Tashkent Mineral PET butilkada 0,33 L"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_21450",
+"name": "Toshkent Bulochka bananli 280gr",
+"cat": "NON",
+"queries": [
+"Toshkent Bulochka bananli 280gr",
+"Toshkent булочка, банановый 280 г",
+"Toshkent bulochka, bananli 280 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_21532",
+"name": "Hochland chiz",
+"cat": "SUT_TUXUM",
+"queries": [
+"Hochland chiz",
+"Хохланд сыр",
+"Hochland pishloq"
+],
+"brand": "Hochland",
+"prio": 12
+},
+{
+"id": "an_21561",
+"name": "BEN CROISSANT ASSORTI",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"BEN CROISSANT ASSORTI",
+"Ben круассан, ассорти",
+"Ben kruassan, assorti"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_21604",
+"name": "nescafe ise multipack",
+"cat": "ICHIMLIK",
+"queries": [
+"nescafe ise multipack",
+"Nescafe multipak",
+"nescafe ise multipack купить"
+],
+"brand": "Nescafe",
+"prio": 12
+},
+{
+"id": "an_21627",
+"name": "Доктор шампунь 2100мл",
+"cat": "GIGIYENA",
+"queries": [
+"Доктор шампунь 2100мл",
+"Doktor шампунь 2100 мл",
+"Doktor shampun 2100 ml"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_21738",
+"name": "Шампунь Pro Series Глубокое восстановление 500мл",
+"cat": "GIGIYENA",
+"queries": [
+"Шампунь Pro Series Глубокое восстановление 500мл",
+"Шампунь Pro Series Глубокое восстановление 500 мл",
+"Pro Series chuqur tiklovchi shampun 500 ml"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_21753",
+"name": "биг сокол оладиг хйбрид 5",
+"cat": "GIGIYENA",
+"queries": [
+"биг сокол оладиг хйбрид 5",
+"Big Sokol Hybrid 5 soqol olish kassetasi",
+"биг сокол оладиг хйбрид 5 купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_21764",
+"name": "MIF BREF",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"MIF BREF",
+"Mif Бреф",
+"MIF BREF купить"
+],
+"brand": "Bref",
+"prio": 12
+},
+{
+"id": "an_21783",
+"name": "kotex",
+"cat": "GIGIYENA",
+"queries": [
+"kotex",
+"Котекс",
+"kotex купить"
+],
+"brand": "Kotex",
+"prio": 12
+},
+{
+"id": "an_21835",
+"name": "Sladok zavarki 800g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Sladok zavarki 800g",
+"Sladok zavarnoy pirojnoe 800 g",
+"Sladok zavarki 800g купить"
+],
+"brand": "Sladok",
+"prio": 12
+},
+{
+"id": "an_21935",
+"name": "Saber Snack 208gr",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Saber Snack 208gr",
+"Saber Snack 208 г",
+"Saber Snack 208 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_21945",
+"name": "Tip-Top sok 1 lt",
+"cat": "ICHIMLIK",
+"queries": [
+"Tip-Top sok 1 lt",
+"Tip-Top сок 1 л",
+"Tip-Top sharbat 1 L"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_21974",
+"name": "Grenki Flint 27гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Grenki Flint 27гр",
+"Grenki Флинт 27 г",
+"Flint grenki 27 g"
+],
+"brand": "Flint",
+"prio": 12
+},
+{
+"id": "an_22065",
+"name": "Carbon, барча турдаги сочларни ювиш учун кўк ранг, ПЭТ бутилка 1200 мл.",
+"cat": "GIGIYENA",
+"queries": [
+"Carbon, барча турдаги сочларни ювиш учун кўк ранг, ПЭТ бутилка 1200 мл.",
+"Carbon barcha turdagi sochlar uchun shampun, ko'k, PET butilkada 1200 ml",
+"Carbon, барча турдаги сочларни ювиш учун кўк ранг, ПЭТ бутилка 1200 мл. купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_22070",
+"name": "Стреч пленка YODIK",
+"cat": "UY_BUYUMLARI",
+"queries": [
+"Стреч пленка YODIK",
+"Yodik stretch plyonka",
+"Стреч пленка YODIK купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_22076",
+"name": "Arktea chay 0.5 Assarti",
+"cat": "ICHIMLIK",
+"queries": [
+"Arktea chay 0.5 Assarti",
+"Arktea чай 0,5 л, ассорти",
+"Arktea choy 0,5 L, assorti"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_22091",
+"name": "Colgate new value pack 146 gr",
+"cat": "GIGIYENA",
+"queries": [
+"Colgate new value pack 146 gr",
+"Колгейт New Value Pack зубная паста 146 г",
+"Colgate New Value Pack tish pastasi 146 g"
+],
+"brand": "Colgate",
+"prio": 12
+},
+{
+"id": "an_22107",
+"name": "Fella, шафтоли яшил чой 0.5 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Fella, шафтоли яшил чой 0.5 л",
+"Fella персиковый зеленый чай 0,5 л",
+"Fella shaftolili ko'k choy 0,5 L"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_22109",
+"name": "Дидо, кўк чой олча таъмли тетра пак 0.25 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Дидо, кўк чой олча таъмли тетра пак 0.25 л",
+"Dido ko'k choy, olcha ta'mli, tetra pakda 0,25 L",
+"Дидо, кўк чой олча таъмли тетра пак 0.25 л купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_22117",
+"name": "МИЛЛИЙ 400ГР 707",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"МИЛЛИЙ 400ГР 707",
+"Миллий 707, 400 г",
+"Milliy 707, 400 g"
+],
+"brand": "Milliy",
+"prio": 12
+},
+{
+"id": "an_22141",
+"name": "ZELENI CHAY",
+"cat": "ICHIMLIK",
+"queries": [
+"ZELENI CHAY",
+"Зеленый чай",
+"Ko'k choy"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_22162",
+"name": "бисколате",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"бисколате",
+"Biscolata",
+"бисколате купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_22270",
+"name": "Yurtim Pulpy banichniy 0.5",
+"cat": "ICHIMLIK",
+"queries": [
+"Yurtim Pulpy banichniy 0.5",
+"Юртим Палпи со вкусом банана 0,5 л",
+"Yurtim Pulpy banan ta'mli 0,5 L"
+],
+"brand": "Yurtim",
+"prio": 12
+},
+{
+"id": "an_22279",
+"name": "Grenki 180 gr Assarti",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Grenki 180 gr Assarti",
+"Grenki 180 г, ассорти",
+"Grenki 180 g, assorti"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_22301",
+"name": "AK45 500ML",
+"cat": "ICHIMLIK",
+"queries": [
+"AK45 500ML",
+"AK45 500 мл",
+"AK45 500 ml"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_22339",
+"name": "Хрус тим патир пишлок тамили 100гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Хрус тим патир пишлок тамили 100гр",
+"Xrusteam patir, pishloq ta'mli 100 g",
+"Хрус тим патир пишлок тамили 100гр купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_22398",
+"name": "silk sovun",
+"cat": "GIGIYENA",
+"queries": [
+"silk sovun",
+"Silk мыло",
+"silk sovun купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_22410",
+"name": "унверсал губка 5 тали арикчали",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"унверсал губка 5 тали арикчали",
+"Universal gubka, 5 dona, ariqchali",
+"унверсал губка 5 тали арикчали купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_22437",
+"name": "oasis оливковое масло 250 мл",
+"cat": "YORMA_DON",
+"queries": [
+"oasis оливковое масло 250 мл",
+"Oasis масло оливковое 250 мл",
+"Oasis zaytun yog'i 250 ml"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_22529",
+"name": "Evita, ПЭТ бутилка 0,5 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Evita, ПЭТ бутилка 0,5 л",
+"Evita, Пэт бутылка 0,5 л",
+"Evita PET butilkada 0,5 L"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_22602",
+"name": "Салфетки Влажные Коттон Клуб, 120 шт",
+"cat": "GIGIYENA",
+"queries": [
+"Салфетки Влажные Коттон Клуб, 120 шт",
+"Cotton Club влажные салфетки, 120 шт",
+"Cotton Club nam salfetka, 120 dona"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_22610",
+"name": "Totli heart 300gr",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Totli heart 300gr",
+"Тотли Heart 300 г",
+"Totli Heart 300 g"
+],
+"brand": "Totli",
+"prio": 12
+},
+{
+"id": "an_22746",
+"name": "MUSAFFO ГУСТОЙ 1,5 % 95 Г",
+"cat": "SUT_TUXUM",
+"queries": [
+"MUSAFFO ГУСТОЙ 1,5 % 95 Г",
+"Мусаффо густой 1,5 % 95 г",
+"Musaffo quyuq yogurt 1,5% 95 g"
+],
+"brand": "Musaffo",
+"prio": 12
+},
+{
+"id": "an_22917",
+"name": "Lal Anaar, апельсинли пэт бутилка 1 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Lal Anaar, апельсинли пэт бутилка 1 л",
+"Lal Anaar, апельсиновая пэт бутылка 1 л",
+"Lal-Anaar apelsinli, PET butilkada 1 L"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_23023",
+"name": "сельдь - Поедим Рыбки - филе в масле 1000г",
+"cat": "GOSHT_KOLBASA",
+"queries": [
+"сельдь - Поедим Рыбки - филе в масле 1000г",
+"Poyedim Ribki сельдь филе, в масле 1000 г",
+"Poyedim Ribki seld filesi, yog'da 1000 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_23026",
+"name": "Ariel 2.5 kg",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Ariel 2.5 kg",
+"Ариэль стиральный порошок 2,5 кг",
+"Ariel kir yuvish kukuni 2,5 kg"
+],
+"brand": "Ariel",
+"prio": 12
+},
+{
+"id": "an_23189",
+"name": "мофун кекс",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"мофун кекс",
+"MoFun кекс",
+"MoFun keks"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_23304",
+"name": "бест житкое порошок 2,4",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"бест житкое порошок 2,4",
+"Best жидкий стиральный порошок 2,4",
+"Best suyuq kir yuvish kukuni 2,4"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_23336",
+"name": "флориа туалет когози",
+"cat": "GIGIYENA",
+"queries": [
+"флориа туалет когози",
+"Floria туалетная бумага",
+"Floria hojatxona qog'ozi"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_23398",
+"name": "БАЛАМ КУРАССАН 45 Г",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"БАЛАМ КУРАССАН 45 Г",
+"Balam круассан 45 г",
+"Balam kruassan 45 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_23535",
+"name": "Sladunisa shokolad",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Sladunisa shokolad",
+"Sladunisa шоколад",
+"Sladunisa shokolad купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_23570",
+"name": "Конфеты вафелные Miller Captain \"Deya\" 420гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Конфеты вафелные Miller Captain \"Deya\" 420гр",
+"Deya Miller Captain вафли конфеты 420 г",
+"Deya Miller Captain vafli konfetlar 420 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_23614",
+"name": "RAYA, анор таъмли алюминий банка 0.33 л",
+"cat": "ICHIMLIK",
+"queries": [
+"RAYA, анор таъмли алюминий банка 0.33 л",
+"Raya, со вкусом граната алюминиевая банка 0,33 л",
+"Raya anor ta'mli, temir bankada 0,33 L"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_23627",
+"name": "GRIZZLY 100 G",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"GRIZZLY 100 G",
+"Grizzly 100 г",
+"GRIZZLY 100 G купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_23689",
+"name": "DIDO sharbati",
+"cat": "ICHIMLIK",
+"queries": [
+"DIDO sharbati",
+"Dido сок",
+"Dido sharbat"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_23728",
+"name": "камалак туалет когози",
+"cat": "GIGIYENA",
+"queries": [
+"камалак туалет когози",
+"Kamalak туалетная бумага",
+"Kamalak hojatxona qog'ozi"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_23808",
+"name": "Grenki Flint 100gr Assarti",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Grenki Flint 100gr Assarti",
+"Grenki Флинт 100 г Assarti",
+"Flint grenki 100 g, assorti"
+],
+"brand": "Flint",
+"prio": 12
+},
+{
+"id": "an_23823",
+"name": "chortog choco disert",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"chortog choco disert",
+"Чорток шоколадный десерт",
+"Chortoq shokoladli desert"
+],
+"brand": "Chortoq",
+"prio": 12
+},
+{
+"id": "an_23921",
+"name": "Madad Koza Assorti+sous",
+"cat": "YORMA_DON",
+"queries": [
+"Madad Koza Assorti+sous",
+"Madad Koza ассорти+соус",
+"Madad ko'zada assorti va sous"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_23923",
+"name": "Best Bdring 1L",
+"cat": "YORMA_DON",
+"queries": [
+"Best Bdring 1L",
+"Best огурец 1 л",
+"Best bodring 1 L"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_24005",
+"name": "салфетка есма рулон",
+"cat": "GIGIYENA",
+"queries": [
+"салфетка есма рулон",
+"Эсма рулон салфетки",
+"Esma rulon salfetka"
+],
+"brand": "Esma",
+"prio": 12
+},
+{
+"id": "an_24034",
+"name": "ZINNURA PADARISHNI",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"ZINNURA PADARISHNI",
+"Zinnura sovg'abop",
+"ZINNURA PADARISHNI купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_24063",
+"name": "gupka york",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"gupka york",
+"York губка",
+"York gubka"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_24215",
+"name": "Un 1 sort 2 kg",
+"cat": "YORMA_DON",
+"queries": [
+"Un 1 sort 2 kg",
+"Мука, 1-сорт 2 кг",
+"Un, 1-nav 2 kg"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_24216",
+"name": "Un 1 sort 1 kg",
+"cat": "YORMA_DON",
+"queries": [
+"Un 1 sort 1 kg",
+"Мука, 1-сорт 1 кг",
+"Un, 1-nav 1 kg"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "an_24325",
+"name": "panda shokoladli",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"panda shokoladli",
+"Panda шоколадный",
+"panda shokoladli купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_10075",
+"name": "LEYS 37G",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"LEYS 37G",
+"Лейс 37 г",
+"Lay's chips 37 g"
+],
+"brand": "Lay's",
+"prio": 12
+},
+{
+"id": "bs_10080",
+"name": "LEYS MAX",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"LEYS MAX",
+"Лейс max",
+"Lay's Max chips"
+],
+"brand": "Lay's",
+"prio": 12
+},
+{
+"id": "bs_10231",
+"name": "Средство для чистки кух.рак.ванн АБС, 750мл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Средство для чистки кух.рак.ванн АБС, 750мл",
+"Средство для чистки кух.рак.ванн АБС, 750 мл",
+"ABC oshxona, rakovina va vanna tozalash vositasi 750 ml"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_10343",
+"name": "The Syrup, Банан, ПЭТ бутилка 1 л",
+"cat": "ICHIMLIK",
+"queries": [
+"The Syrup, Банан, ПЭТ бутилка 1 л",
+"The Syrup, банан, Пэт бутылка 1 л",
+"The Syrup banan siropi 1 l"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_10370",
+"name": "pobeda plitka s",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"pobeda plitka s",
+"Победа плитка s",
+"Pobeda plitka shokoladi"
+],
+"brand": "Pobeda",
+"prio": 12
+},
+{
+"id": "bs_10391",
+"name": "Milka Plitka",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Milka Plitka",
+"Милка плитка",
+"Milka plitka shokoladi"
+],
+"brand": "Milka",
+"prio": 12
+},
+{
+"id": "bs_10475",
+"name": "Mirinda",
+"cat": "ICHIMLIK",
+"queries": [
+"Mirinda",
+"Миринда",
+"Mirinda купить"
+],
+"brand": "Mirinda",
+"prio": 12
+},
+{
+"id": "bs_10518",
+"name": "LAL ANAAR, анорли базилик уруғли пэт бутилка 0.3 л",
+"cat": "ICHIMLIK",
+"queries": [
+"LAL ANAAR, анорли базилик уруғли пэт бутилка 0.3 л",
+"Lal Anaar rayhon urug'li anor ichimligi 0,3 l",
+"LAL ANAAR, анорли базилик уруғли пэт бутилка 0.3 л купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_11218",
+"name": "Gusto ponchik",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Gusto ponchik",
+"Gusto ponchigi",
+"Gusto ponchik купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_11342",
+"name": "Махеевъ, ошхона учун 140г",
+"cat": "YORMA_DON",
+"queries": [
+"Махеевъ, ошхона учун 140г",
+"Махеевъ, для кухни 140 г",
+"Maheev oshxona mayonezi 140 g"
+],
+"brand": "Maheev",
+"prio": 12
+},
+{
+"id": "bs_11459",
+"name": "голден чой 95 1000гр",
+"cat": "ICHIMLIK",
+"queries": [
+"голден чой 95 1000гр",
+"Golden 95 choyi 1 kg",
+"голден чой 95 1000гр купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_11467",
+"name": "Чой флейча кора 350гр",
+"cat": "ICHIMLIK",
+"queries": [
+"Чой флейча кора 350гр",
+"Flecha qora choy 350 g",
+"Чой флейча кора 350гр купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_11861",
+"name": "Сенатор кофе",
+"cat": "ICHIMLIK",
+"queries": [
+"Сенатор кофе",
+"Senator kofe",
+"Сенатор кофе купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_11988",
+"name": "ravon makaron 1kg",
+"cat": "YORMA_DON",
+"queries": [
+"ravon makaron 1kg",
+"Ravon макароны 1 кг",
+"Ravon makaroni 1 kg"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_12161",
+"name": "taroq nabor",
+"cat": "UY_BUYUMLARI",
+"queries": [
+"taroq nabor",
+"Taroq набор",
+"Taroq to'plami"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_12197",
+"name": "limon pechenye",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"limon pechenye",
+"Лимон печенье",
+"Limonli pechenye"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_12253",
+"name": "snkersli pechenye",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"snkersli pechenye",
+"Snickersli печенье",
+"Snickersli pechenye"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_12256",
+"name": "Raduga ponchik",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Raduga ponchik",
+"Raduga ponchigi",
+"Raduga ponchik купить"
+],
+"brand": "Raduga",
+"prio": 12
+},
+{
+"id": "bs_12282",
+"name": "Classic Vafli",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Classic Vafli",
+"Классические вафли",
+"Klassik vafli"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_12296",
+"name": "mavis trubichka choko",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"mavis trubichka choko",
+"Mavis shokoladli trubochka",
+"mavis trubichka choko купить"
+],
+"brand": "Mavis",
+"prio": 12
+},
+{
+"id": "bs_12311",
+"name": "Chipolino chips",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Chipolino chips",
+"Chipolino чипсы",
+"Chipolino chipslari"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_12371",
+"name": "Roshen MinkiBini",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Roshen MinkiBini",
+"Рошен MinkiBini",
+"Roshen Minki Bini konfeti"
+],
+"brand": "Roshen",
+"prio": 12
+},
+{
+"id": "bs_12504",
+"name": "atir propni",
+"cat": "GIGIYENA",
+"queries": [
+"atir propni",
+"Atir, probnik",
+"atir propni купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_12507",
+"name": "suv separ",
+"cat": "UY_BUYUMLARI",
+"queries": [
+"suv separ",
+"Suv separatori",
+"suv separ купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_12606",
+"name": "Evita, ПЭТ бутилка 1,5 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Evita, ПЭТ бутилка 1,5 л",
+"Evita, Пэт бутылка 1,5 л",
+"Evita suvi 1,5 l"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_12645",
+"name": "Suv nasoscha",
+"cat": "UY_BUYUMLARI",
+"queries": [
+"Suv nasoscha",
+"Suv nasosi",
+"Suv nasoscha купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_12664",
+"name": "Evita, пэт бутилка 0,33 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Evita, пэт бутилка 0,33 л",
+"Evita, пэт бутылка 0,33 л",
+"Evita suvi 0,33 l"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_12759",
+"name": "Chuchvara aisha 500g",
+"cat": "GOSHT_KOLBASA",
+"queries": [
+"Chuchvara aisha 500g",
+"Aisha chuchvara 500 g",
+"Chuchvara aisha 500g купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_12800",
+"name": "AKHMEDOV SIROK",
+"cat": "SUT_TUXUM",
+"queries": [
+"AKHMEDOV SIROK",
+"Akhmedov сырок",
+"Axmedov siroki"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_12863",
+"name": "Muzqaymoq Ahmedov zoloto",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Muzqaymoq Ahmedov zoloto",
+"Ahmedov Zoloto muzqaymog'i",
+"Muzqaymoq Ahmedov zoloto купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_12879",
+"name": "туалет когози томчи",
+"cat": "GIGIYENA",
+"queries": [
+"туалет когози томчи",
+"Туалет бумага томчи",
+"Tomchi hojatxona qog'ozi"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_12885",
+"name": "Un 1sort kg",
+"cat": "YORMA_DON",
+"queries": [
+"Un 1sort kg",
+"Мука 1сорт кг",
+"1-nav un"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_13007",
+"name": "Santal, пэт бутилка 0,5 л.",
+"cat": "ICHIMLIK",
+"queries": [
+"Santal, пэт бутилка 0,5 л.",
+"Santal, пэт бутылка 0,5 л",
+"Santal suvi 0,5 l"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_13157",
+"name": "Brinza",
+"cat": "SUT_TUXUM",
+"queries": [
+"Brinza",
+"Brinza pishlog'i",
+"Brinza купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_13405",
+"name": "Gold shokolant",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Gold shokolant",
+"Gold shokoladi",
+"Gold shokolant купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_13444",
+"name": "Чистящее средство GRAS DOS-GEL7 50ml 219275  219175 (мята) 125678",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Чистящее средство GRAS DOS-GEL7 50ml 219275 219175 (мята) 125678",
+"Чистящее средство Грасс DOS-гель7 50 мл 219275 219175 (мята) 125678",
+"Grass Dos-Gel yalpizli tozalash vositasi 750 ml"
+],
+"brand": "Grass",
+"prio": 12
+},
+{
+"id": "bs_13465",
+"name": "СПРИНГ 95 ЧОЙ",
+"cat": "ICHIMLIK",
+"queries": [
+"СПРИНГ 95 ЧОЙ",
+"Spring 95 choyi",
+"СПРИНГ 95 ЧОЙ купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_13757",
+"name": "Rajok Plombir Gazeta",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Rajok Plombir Gazeta",
+"Rajok пломбир Gazeta",
+"Gazeta plombir rojok"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_13762",
+"name": "Мороженое Сюрприз карамель-миндаль 90г",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Мороженое Сюрприз карамель-миндаль 90г",
+"Мороженое Сюрприз карамель-миндаль 90 г",
+"Syurpriz karamel-bodomli muzqaymoq 90 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_13884",
+"name": "MUSA PITZA XAMIR 550gr",
+"cat": "YORMA_DON",
+"queries": [
+"MUSA PITZA XAMIR 550gr",
+"Musa pitsa xamiri 550 g",
+"MUSA PITZA XAMIR 550gr купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_13955",
+"name": "Bolajon манная крупа 400гр",
+"cat": "YORMA_DON",
+"queries": [
+"Bolajon манная крупа 400гр",
+"Bolajon манная крупа 400 г",
+"Bolajon manna yormasi 400 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_13958",
+"name": "аджика 260гр",
+"cat": "YORMA_DON",
+"queries": [
+"аджика 260гр",
+"Аджика 260 г",
+"Adjika 260 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_20016",
+"name": "Cece kinder 90gr",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Cece kinder 90gr",
+"Cece Киндер 90 г",
+"Cece Kinder 90 g"
+],
+"brand": "Kinder",
+"prio": 12
+},
+{
+"id": "bs_20177",
+"name": "Choy qora paketli spring 25tali",
+"cat": "ICHIMLIK",
+"queries": [
+"Choy qora paketli spring 25tali",
+"Spring paketli qora choy, 25 dona",
+"Choy qora paketli spring 25tali купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_20195",
+"name": "Milkool pistachio",
+"cat": "SUT_TUXUM",
+"queries": [
+"Milkool pistachio",
+"Milkool pistali muzqaymoq",
+"Milkool pistachio купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_20199",
+"name": "Мороженое Bubble joy 80г",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Мороженое Bubble joy 80г",
+"Мороженое Bubble joy 80 г",
+"Bubble Joy muzqaymog'i 80 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_20200",
+"name": "Banan morojna",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Banan morojna",
+"Банан мороженое",
+"Bananli muzqaymoq"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_20206",
+"name": "Qopcha imperia 500g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Qopcha imperia 500g",
+"Imperia qopcha muzqaymoq 500 g",
+"Qopcha imperia 500g купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_20223",
+"name": "Dippo cornet dubai",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Dippo cornet dubai",
+"Dippo Dubai konus muzqaymog'i",
+"Dippo cornet dubai купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_20226",
+"name": "Nescafe choco latte and vanilla 14.5gr",
+"cat": "ICHIMLIK",
+"queries": [
+"Nescafe choco latte and vanilla 14.5gr",
+"Nescafe Choco Latte va vanil 14,5 g",
+"Nescafe choco latte and vanilla 14.5gr купить"
+],
+"brand": "Nescafe",
+"prio": 12
+},
+{
+"id": "bs_20250",
+"name": "Taroq2",
+"cat": "UY_BUYUMLARI",
+"queries": [
+"Taroq2",
+"Taroq №2",
+"Taroq2 купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_20266",
+"name": "Chuda qurt",
+"cat": "SUT_TUXUM",
+"queries": [
+"Chuda qurt",
+"Chuda курт",
+"Chuda qurt купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_20283",
+"name": "TARMITA SHATOOT 320ML JB",
+"cat": "ICHIMLIK",
+"queries": [
+"TARMITA SHATOOT 320ML JB",
+"Tarmita Shatoot tut ichimligi, banka 320 ml",
+"TARMITA SHATOOT 320ML JB купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_20387",
+"name": "Sanfor aroma",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Sanfor aroma",
+"Sanfor aroma купить"
+],
+"brand": "Sanfor",
+"prio": 12
+},
+{
+"id": "bs_20532",
+"name": "Совун корейский",
+"cat": "GIGIYENA",
+"queries": [
+"Совун корейский",
+"Мыло корейский",
+"Koreya sovuni"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_20636",
+"name": "Золотая корона масло хлопковое 4,2кг",
+"cat": "YORMA_DON",
+"queries": [
+"Золотая корона масло хлопковое 4,2кг",
+"Золотая корона масло хлопковое 4,2 кг",
+"Zolotaya Korona paxta yog'i 4,2 kg"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_20648",
+"name": "Endless ПЭТ бутилка 1 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Endless ПЭТ бутилка 1 л",
+"Endless Пэт бутылка 1 л",
+"Endless suvi 1 l"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_20653",
+"name": "садаф пачка курут",
+"cat": "SUT_TUXUM",
+"queries": [
+"садаф пачка курут",
+"Садаф пачка курт",
+"Sadaf qurut, pachka"
+],
+"brand": "Sadaf",
+"prio": 12
+},
+{
+"id": "bs_20665",
+"name": "Fax sovun",
+"cat": "GIGIYENA",
+"queries": [
+"Fax sovun",
+"Fax мыло",
+"Fax sovuni"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_20697",
+"name": "Krem bryule",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Krem bryule",
+"Krem-bryule muzqaymog'i",
+"Krem bryule купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_20700",
+"name": "суюк совун хйал 1000мл",
+"cat": "GIGIYENA",
+"queries": [
+"суюк совун хйал 1000мл",
+"Жидкое мыло хйал 1000 мл",
+"Xayal suyuq sovuni 1000 ml"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_20737",
+"name": "doctor-s shampoo 680 ml",
+"cat": "GIGIYENA",
+"queries": [
+"doctor-s shampoo 680 ml",
+"Doctor-s shampoo 680 мл",
+"Doctor-S shampuni 680 ml"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_20738",
+"name": "Шампунь Doctor/Carbon 1.1/1.2л",
+"cat": "GIGIYENA",
+"queries": [
+"Шампунь Doctor/Carbon 1.1/1.2л",
+"Шампунь Doctor/Carbon 1.1/1,2 л",
+"Doctor yoki Carbon shampuni 1,1 l / 1,2 l"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_20759",
+"name": "Зубная щетка Life дет.",
+"cat": "BOLALAR",
+"queries": [
+"Зубная щетка Life дет.",
+"Зубная щетка Life дет",
+"Life bolalar tish cho'tkasi"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_20849",
+"name": "Qopcha 1kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Qopcha 1kg",
+"Пакетик 1 кг",
+"Qopcha muzqaymoq 1 kg"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_20861",
+"name": "Pasta yog 5l",
+"cat": "YORMA_DON",
+"queries": [
+"Pasta yog 5l",
+"Паста масло растительное 5 л",
+"Paxta yog'i 5 l"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_20934",
+"name": "SUV dendi",
+"cat": "ICHIMLIK",
+"queries": [
+"SUV dendi",
+"Dendi suvi",
+"SUV dendi купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_21030",
+"name": "Charos soap",
+"cat": "GIGIYENA",
+"queries": [
+"Charos soap",
+"Charos sovuni",
+"Charos soap купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_21071",
+"name": "Naturel plombir",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Naturel plombir",
+"Naturel пломбир",
+"Naturel plombiri"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_21122",
+"name": "plombir bez saxr",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"plombir bez saxr",
+"Shakarsiz plombir",
+"plombir bez saxr купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_21148",
+"name": "Meva sok Мевали микс 1,0 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Meva sok Мевали микс 1,0 л",
+"Фрукты сок фруктовый микс 1 л",
+"Meva Sok mevali miks sharbati 1 l"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_21207",
+"name": "HALLEY 8 LI 224 GR CARAMEL",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"HALLEY 8 LI 224 GR CARAMEL",
+"Ulker Halley karamelli, 8 dona 224 g",
+"HALLEY 8 LI 224 GR CARAMEL купить"
+],
+"brand": "Halley",
+"prio": 12
+},
+{
+"id": "bs_21213",
+"name": "Dadu ice cream",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Dadu ice cream",
+"Dadu muzqaymog'i",
+"Dadu ice cream купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_21442",
+"name": "Halol tushonka",
+"cat": "YORMA_DON",
+"queries": [
+"Halol tushonka",
+"Halol тушенка",
+"Halol dimlangan go'sht konservasi"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_21471",
+"name": "TIP TOP Апельсин Тетра Пак 0,25 л",
+"cat": "ICHIMLIK",
+"queries": [
+"TIP TOP Апельсин Тетра Пак 0,25 л",
+"Tip Top apelsin sharbati 0,25 l",
+"TIP TOP Апельсин Тетра Пак 0,25 л купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_21627",
+"name": "yogurt molli lulu",
+"cat": "SUT_TUXUM",
+"queries": [
+"yogurt molli lulu",
+"Molli Lulu yogurti",
+"yogurt molli lulu купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_21690",
+"name": "Сырок royal",
+"cat": "SUT_TUXUM",
+"queries": [
+"Сырок royal",
+"Royal siroki",
+"Сырок royal купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_21844",
+"name": "Qand chups",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Qand chups",
+"Qand chupa-chups",
+"Qand chups купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_21882",
+"name": "Дубай кекс Siri 190г",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Дубай кекс Siri 190г",
+"Дубай кекс Siri 190 г",
+"Siri Dubai keksi 190 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "bs_21997",
+"name": "Mentos 30 gr",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Mentos 30 gr",
+"Ментос 30 г",
+"Mentos 30 g"
+],
+"brand": "Mentos",
+"prio": 12
+},
+{
+"id": "zl_10441",
+"name": "Qurut 500",
+"cat": "SUT_TUXUM",
+"queries": [
+"Qurut 500",
+"Курт 500",
+"Qurut 500 купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zl_10840",
+"name": "Черноголовка 1,5 L",
+"cat": "ICHIMLIK",
+"queries": [
+"Черноголовка 1,5 L",
+"Черноголовка 1,5 л",
+"Chernogolovka 1,5 L"
+],
+"brand": "Chernogolovka",
+"prio": 12
+},
+{
+"id": "zl_10844",
+"name": "Черноголовка 2 L",
+"cat": "ICHIMLIK",
+"queries": [
+"Черноголовка 2 L",
+"Черноголовка 2 л",
+"Chernogolovka 2 L"
+],
+"brand": "Chernogolovka",
+"prio": 12
+},
+{
+"id": "zl_10918",
+"name": "Dena,sok",
+"cat": "ICHIMLIK",
+"queries": [
+"Dena,sok",
+"Dena, сок",
+"Dena sharbati"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zl_10949",
+"name": "Meva Juice, олма-олча очартирилган қайта тикланган шарбат Tetra Pak 200 ml",
+"cat": "ICHIMLIK",
+"queries": [
+"Meva Juice, олма-олча очартирилган қайта тикланган шарбат Tetra Pak 200 ml",
+"Meva Juice olma va olcha tindirilgan tiklangan sharbat, Tetra Pak 200 ml",
+"Meva Juice, олма-олча очартирилган қайта тикланган шарбат Tetra Pak 200 ml купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zl_12627",
+"name": "Бест ойнак спре",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Бест ойнак спре",
+"Best oyna tozalash spreyi",
+"Бест ойнак спре купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zl_13053",
+"name": "Krember, шоколад vafli 300 g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Krember, шоколад vafli 300 g",
+"Крембер, шоколад вафли 300 г",
+"Krember shokoladli vafli 300 g"
+],
+"brand": "Krember",
+"prio": 12
+},
+{
+"id": "zl_13790",
+"name": "Isko sandwich qora",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Isko sandwich qora",
+"Иско sandwich черный",
+"Isko qora sendvich"
+],
+"brand": "Isko",
+"prio": 12
+},
+{
+"id": "zl_14371",
+"name": "Lazzat",
+"cat": "GOSHT_KOLBASA",
+"queries": [
+"Lazzat",
+"Лаззат",
+"Lazzat купить"
+],
+"brand": "Lazzat",
+"prio": 12
+},
+{
+"id": "zl_14391",
+"name": "Sir baraka 40% rm",
+"cat": "SUT_TUXUM",
+"queries": [
+"Sir baraka 40% rm",
+"Baraka pishlog'i 40%",
+"Sir baraka 40% rm купить"
+],
+"brand": "Baraka",
+"prio": 12
+},
+{
+"id": "zl_14806",
+"name": "Yangilik shodlik mol",
+"cat": "GOSHT_KOLBASA",
+"queries": [
+"Yangilik shodlik mol",
+"Yangilik Shodlik mol go'shtli",
+"Yangilik shodlik mol купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zl_15498",
+"name": "Черноголовка 1 L",
+"cat": "ICHIMLIK",
+"queries": [
+"Черноголовка 1 L",
+"Черноголовка 1 л",
+"Chernogolovka 1 L"
+],
+"brand": "Chernogolovka",
+"prio": 12
+},
+{
+"id": "zl_15948",
+"name": "Soska",
+"cat": "BOLALAR",
+"queries": [
+"Soska",
+"So'rg'ich",
+"Soska купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zl_16240",
+"name": "Dorco camp",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Dorco camp",
+"Dorco camp купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zl_17339",
+"name": "Kapsula",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Kapsula",
+"Капсулы",
+"Kapsula купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zl_17647",
+"name": "A'lo gel 2 L",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"A'lo gel 2 L",
+"A'lo гель 2 л",
+"A'lo gel 2 L купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zl_18732",
+"name": "Krem Gupkali Renovator",
+"cat": "GIGIYENA",
+"queries": [
+"Krem Gupkali Renovator",
+"Крем Gupkali Renovator",
+"Renovator gubkali krem"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zl_18978",
+"name": "Panda arex",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Panda arex",
+"Panda yong'oqli",
+"Panda arex купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zl_20100",
+"name": "Laila Pansy prokladka 10 dona",
+"cat": "GIGIYENA",
+"queries": [
+"Laila Pansy prokladka 10 dona",
+"Laila Pansy прокладки 10 шт",
+"Laila Pansy prokladkalar 10 dona"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zl_21123",
+"name": "Xalol tushonka arzon",
+"cat": "YORMA_DON",
+"queries": [
+"Xalol tushonka arzon",
+"Halol tushonka, arzon",
+"Xalol tushonka arzon купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zl_21235",
+"name": "Kunjut torburchak",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Kunjut torburchak",
+"Kunjutli to'rtburchak",
+"Kunjut torburchak купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zl_21292",
+"name": "Safo sut muzqaymoq",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Safo sut muzqaymoq",
+"Safo молоко мороженое",
+"Safo sutli muzqaymoq"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zl_21321",
+"name": "Lazzat sirli sosiska",
+"cat": "GOSHT_KOLBASA",
+"queries": [
+"Lazzat sirli sosiska",
+"Лаззат сырная сосиска",
+"Lazzat pishloqli sosiska"
+],
+"brand": "Lazzat",
+"prio": 12
+},
+{
+"id": "zl_21689",
+"name": "Praga muzqaymoq",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Praga muzqaymoq",
+"Praga мороженое",
+"Praga muzqaymog'i"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zl_21745",
+"name": "Bambi 3 li pampers qoy",
+"cat": "BOLALAR",
+"queries": [
+"Bambi 3 li pampers qoy",
+"Bambi 3 taglik",
+"Bambi 3 li pampers qoy купить"
+],
+"brand": "Pampers",
+"prio": 12
+},
+{
+"id": "zl_21844",
+"name": "Sadaf 3.2% qatiq",
+"cat": "SUT_TUXUM",
+"queries": [
+"Sadaf 3.2% qatiq",
+"Садаф 3.2% твердый",
+"Sadaf qatiq 3,2%"
+],
+"brand": "Sadaf",
+"prio": 12
+},
+{
+"id": "zl_21886",
+"name": "Sadaf Sut сметана 20 %, 0,45 kg",
+"cat": "SUT_TUXUM",
+"queries": [
+"Sadaf Sut сметана 20 %, 0,45 kg",
+"Садаф молоко сметана 20 %, 0,45 кг",
+"Sadaf Sut smetana 20% 0,45 kg"
+],
+"brand": "Sadaf",
+"prio": 12
+},
+{
+"id": "zl_21999",
+"name": "Smayl choy 0,5 L",
+"cat": "ICHIMLIK",
+"queries": [
+"Smayl choy 0,5 L",
+"Smayl чай 0,5 л",
+"Smayl choy 0,5 L купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zl_22032",
+"name": "Yess 190 g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Yess 190 g",
+"Yess 190 г",
+"Yess 190 g купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zl_22034",
+"name": "Yess 90 g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Yess 90 g",
+"Yess 90 г",
+"Yess 90 g купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zl_22286",
+"name": "Suzma roxatijon",
+"cat": "SUT_TUXUM",
+"queries": [
+"Suzma roxatijon",
+"Rohatijon suzmasi",
+"Suzma roxatijon купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zl_22293",
+"name": "Perla 1 Mini 10 dona",
+"cat": "BOLALAR",
+"queries": [
+"Perla 1 Mini 10 dona",
+"Перла 1 Mini 10 шт",
+"Perla 1 Mini taglik 10 dona"
+],
+"brand": "Perla",
+"prio": 12
+},
+{
+"id": "zl_22428",
+"name": "Zarqand vanilla 4510-kod",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Zarqand vanilla 4510-kod",
+"Zarqand vanilli 4510",
+"Zarqand vanilla 4510-kod купить"
+],
+"brand": "Zarqand",
+"prio": 12
+},
+{
+"id": "zl_22634",
+"name": "Lactel yogurt 110 g",
+"cat": "SUT_TUXUM",
+"queries": [
+"Lactel yogurt 110 g",
+"Лактель йогурт 110 г",
+"Lactel yogurt 110 g купить"
+],
+"brand": "Lactel",
+"prio": 12
+},
+{
+"id": "zl_22662",
+"name": "Zarqand surpris",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Zarqand surpris",
+"Zarqand Syurpriz",
+"Zarqand surpris купить"
+],
+"brand": "Zarqand",
+"prio": 12
+},
+{
+"id": "zl_22741",
+"name": "Brundo 009 tayoqcha",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Brundo 009 tayoqcha",
+"Brundo 009 tayoqcha купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zl_22875",
+"name": "Naturale gorox 400 g",
+"cat": "YORMA_DON",
+"queries": [
+"Naturale gorox 400 g",
+"Naturale горох 400 г",
+"Naturale no'xat 400 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zl_22935",
+"name": "Кукуруза Нусса, Рара, 100 g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Кукуруза Нусса, Рара, 100 g",
+"Кукуруза Нусса, Рара, 100 г",
+"Nussa Rara makkajo'xori 100 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r1145",
+"name": "Italyano marojna",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Italyano marojna",
+"Italyano мороженое",
+"Italiano muzqaymoq"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r1156",
+"name": "Zapas suska butilka",
+"cat": "BOLALAR",
+"queries": [
+"Zapas suska butilka",
+"So'rg'ichli zaxira butilka",
+"Zapas suska butilka купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r1182",
+"name": "QOP 1KG ICEGOLD",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"QOP 1KG ICEGOLD",
+"Qop 1 кг Icegold",
+"Ice Gold muzqaymoq, qopda 1 kg"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r1214",
+"name": "кардош ун 5 кг",
+"cat": "YORMA_DON",
+"queries": [
+"кардош ун 5 кг",
+"Kardosh un 5 kg",
+"кардош ун 5 кг купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r1273",
+"name": "mini americano caramel mango zarqand 180gr",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"mini americano caramel mango zarqand 180gr",
+"Mini americano карамель манго Зарканд 180 г",
+"Zarqand mini Americano karamel va mangoli 180 g"
+],
+"brand": "Zarqand",
+"prio": 12
+},
+{
+"id": "zn_r1319",
+"name": "Pinal arzon",
+"cat": "YORMA_DON",
+"queries": [
+"Pinal arzon",
+"Pinal, arzon",
+"Pinal arzon купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r1353",
+"name": "Hamroh semichka 180g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Hamroh semichka 180g",
+"Hamroh семечки 180 г",
+"Hamroh kungaboqar pistasi 180 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r1666",
+"name": "ULKER SOVGASI",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"ULKER SOVGASI",
+"Улкер Sovgasi",
+"Ulker sovg'asi"
+],
+"brand": "Ulker",
+"prio": 12
+},
+{
+"id": "zn_r1713",
+"name": "Bamboonee 230g",
+"cat": "YORMA_DON",
+"queries": [
+"Bamboonee 230g",
+"Bamboonee 230 г",
+"Bamboonee 230 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r1961",
+"name": "кекс ширинтой",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"кекс ширинтой",
+"Shirintoy keks",
+"кекс ширинтой купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r2044",
+"name": "SHERIN ESKIMO",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"SHERIN ESKIMO",
+"Шерин эскимо",
+"SHERIN ESKIMO купить"
+],
+"brand": "Sherin",
+"prio": 12
+},
+{
+"id": "zn_r2230",
+"name": "Ruchnoy plisos katta",
+"cat": "YORMA_DON",
+"queries": [
+"Ruchnoy plisos katta",
+"Qo'l plisosi, katta",
+"Ruchnoy plisos katta купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r2361",
+"name": "ays choy mango ramashka 1,25",
+"cat": "ICHIMLIK",
+"queries": [
+"ays choy mango ramashka 1,25",
+"Ays mango va moychechakli choy 1,25 L",
+"ays choy mango ramashka 1,25 купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r2399",
+"name": "Ays choy mango ramashka 0.5",
+"cat": "ICHIMLIK",
+"queries": [
+"Ays choy mango ramashka 0.5",
+"Ays mango va moychechakli choy 0,5 L",
+"Ays choy mango ramashka 0.5 купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r2429",
+"name": "KRUASSAN 45",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"KRUASSAN 45",
+"Круассан 45",
+"KRUASSAN 45 купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r2651",
+"name": "Majun 14",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Majun 14",
+"Majun 14 купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r2713",
+"name": "atlas konus",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"atlas konus",
+"Atlas konus muzqaymoq",
+"atlas konus купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r2774",
+"name": "Tik Tak MOROJNA",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Tik Tak MOROJNA",
+"Tik Tak мороженое",
+"Tik-Tak muzqaymoq"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r2854",
+"name": "BB pudra",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"BB pudra",
+"BB upa",
+"BB pudra купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r2957",
+"name": "pul rezinka",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"pul rezinka",
+"Pul rezinkasi",
+"pul rezinka купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r2981",
+"name": "panda kunjut dumaloq",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"panda kunjut dumaloq",
+"Panda кунжут круглый",
+"Panda kunjutli dumaloq"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r3034",
+"name": "bambil 3",
+"cat": "BOLALAR",
+"queries": [
+"bambil 3",
+"Bambil 3 taglik",
+"bambil 3 купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r3226",
+"name": "Крем-мыло Dove",
+"cat": "GIGIYENA",
+"queries": [
+"Крем-мыло Dove",
+"Крем-мыло Дав",
+"Dove krem-sovuni"
+],
+"brand": "Dove",
+"prio": 12
+},
+{
+"id": "zn_r3257",
+"name": "TAQVO JIZ TANDIR",
+"cat": "NON",
+"queries": [
+"TAQVO JIZ TANDIR",
+"Taqvo tandir jiz",
+"TAQVO JIZ TANDIR купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r3286",
+"name": "Semichka saber tuzsiz",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Semichka saber tuzsiz",
+"Saber tuzsiz kungaboqar pistasi",
+"Semichka saber tuzsiz купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r3452",
+"name": "azelit",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"azelit",
+"Азелит",
+"azelit купить"
+],
+"brand": "Azelit",
+"prio": 12
+},
+{
+"id": "zn_r3480",
+"name": "OLOPKIRAK",
+"cat": "YORMA_DON",
+"queries": [
+"OLOPKIRAK",
+"OLOPKIRAK купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r3577",
+"name": "Рузметов  парвоз тигр пачка",
+"cat": "GOSHT_KOLBASA",
+"queries": [
+"Рузметов парвоз тигр пачка",
+"Ro'zmetov Parvoz Tigr, pachka",
+"Рузметов парвоз тигр пачка купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r36",
+"name": "Gaz bolon pistalet",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Gaz bolon pistalet",
+"Gaz ballonli to'pponcha",
+"Gaz bolon pistalet купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r3606",
+"name": "fox sovun",
+"cat": "GIGIYENA",
+"queries": [
+"fox sovun",
+"Fox мыло",
+"Fox sovuni"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r3644",
+"name": "SHEKR ARZON",
+"cat": "YORMA_DON",
+"queries": [
+"SHEKR ARZON",
+"Shakar, arzon",
+"SHEKR ARZON купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r3745",
+"name": "Sok Kids  tropik fruit 200 ml",
+"cat": "ICHIMLIK",
+"queries": [
+"Sok Kids tropik fruit 200 ml",
+"Kids Tropical Fruit sharbati 200 ml",
+"Sok Kids tropik fruit 200 ml купить"
+],
+"brand": "Tropic",
+"prio": 12
+},
+{
+"id": "zn_r3811",
+"name": "R/z vostochnaya",
+"cat": "GOSHT_KOLBASA",
+"queries": [
+"R/z vostochnaya",
+"Sharq kolbasasi",
+"R/z vostochnaya купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r3944",
+"name": "Obdasta",
+"cat": "YORMA_DON",
+"queries": [
+"Obdasta",
+"Obdasta купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r3953",
+"name": "Питьевой йогурт lactel ЧЕРНОСЛИВ 280гр",
+"cat": "SUT_TUXUM",
+"queries": [
+"Питьевой йогурт lactel ЧЕРНОСЛИВ 280гр",
+"Питьевой йогурт Лактель Чернослив 280 г",
+"Lactel qora olxo'rili ichimlik yogurti 280 g"
+],
+"brand": "Lactel",
+"prio": 12
+},
+{
+"id": "zn_r3961",
+"name": "Сутеево сгущенка с сахаром 500 гр",
+"cat": "SUT_TUXUM",
+"queries": [
+"Сутеево сгущенка с сахаром 500 гр",
+"Сутеево сгущенка с сахаром 500 г",
+"Suteyevo shakarli quyultirilgan sut 500 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r3981",
+"name": "Nice briket katta 140gr",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Nice briket katta 140gr",
+"Nice briket, katta 140 g",
+"Nice briket katta 140gr купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r4090",
+"name": "PANDA PESOCNI",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"PANDA PESOCNI",
+"Panda pesochniy",
+"PANDA PESOCNI купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r4593",
+"name": "American Surpriz biscuit",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"American Surpriz biscuit",
+"American Surprise pechenyesi",
+"American Surpriz biscuit купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r4723",
+"name": "GUBKA lIMON",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"GUBKA lIMON",
+"Губка лимон",
+"Limon gubka"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r4941",
+"name": "Nisholdi",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Nisholdi",
+"Nisholda",
+"Nisholdi купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r4970",
+"name": "OSHKUK",
+"cat": "YORMA_DON",
+"queries": [
+"OSHKUK",
+"Oshko'k",
+"OSHKUK купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r501",
+"name": "Raya anor 05",
+"cat": "UY_BUYUMLARI",
+"queries": [
+"Raya anor 05",
+"Raya гранат 05",
+"Raya anor 0,5 L"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r5022",
+"name": "PAMELA Qizil",
+"cat": "MEVA_SABZAVOT",
+"queries": [
+"PAMELA Qizil",
+"Pamela красный",
+"PAMELA Qizil купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r5110",
+"name": "MUSA jiyan sirok",
+"cat": "SUT_TUXUM",
+"queries": [
+"MUSA jiyan sirok",
+"MUSA jiyan sirok купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r5135",
+"name": "YANGILIK Salom",
+"cat": "GOSHT_KOLBASA",
+"queries": [
+"YANGILIK Salom",
+"Свежесть Salom",
+"Salom Yangilik"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r5178",
+"name": "atlas 85gr",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"atlas 85gr",
+"Atlas 85 г",
+"Atlas muzqaymoq 85 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r5183",
+"name": "нутс марожна 90гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"нутс марожна 90гр",
+"Нутс мороженое 90 г",
+"Nuts muzqaymoq 90 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r5189",
+"name": "BRIKET ORGINAL 136 мл",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"BRIKET ORGINAL 136 мл",
+"Briket original 136 мл",
+"Briket Original muzqaymoq 136 ml"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r519",
+"name": "Rayyan Бальзам 500 мл.",
+"cat": "GIGIYENA",
+"queries": [
+"Rayyan Бальзам 500 мл.",
+"Rayyan Бальзам 500 мл",
+"Rayyan balzami 500 ml"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r5239",
+"name": "Zunnur 4200 г.",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Zunnur 4200 г.",
+"Zunnur 4200 г",
+"Zunnur 4200 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r5255",
+"name": "ANJAN ST PISTA",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"ANJAN ST PISTA",
+"Anjan St фисташки",
+"Anjan pistali muzqaymoq"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r5257",
+"name": "Plombir Rus non 105g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Plombir Rus non 105g",
+"Пломбир русский хлеб 105 г",
+"Rus noni plombir 105 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r5282",
+"name": "Doda marojna",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Doda marojna",
+"Doda мороженое",
+"Doda muzqaymoq"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r5294",
+"name": "Крем брюLE 85 г.130G",
+"cat": "GIGIYENA",
+"queries": [
+"Крем брюLE 85 г.130G",
+"Крем брюLE 85 г.130 г",
+"Krem-bryule muzqaymoq 130 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r5296",
+"name": "анжан 90гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"анжан 90гр",
+"Анжан 90 г",
+"Anjan muzqaymoq 90 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r5299",
+"name": "Rojok an 120g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Rojok an 120g",
+"Rojok An 120 g",
+"Rojok an 120g купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r5313",
+"name": "Nachos 27гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Nachos 27гр",
+"Nachos 27 г",
+"Nachos 27 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r5347",
+"name": "Zarqand пряник 230гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Zarqand пряник 230гр",
+"Зарканд пряник 230 г",
+"Zarqand pryanik 230 g"
+],
+"brand": "Zarqand",
+"prio": 12
+},
+{
+"id": "zn_r537",
+"name": "Стикс jevackA",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Стикс jevackA",
+"Styx saqichi",
+"Стикс jevackA купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r5381",
+"name": "Pulpy 0.45 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Pulpy 0.45 л",
+"Палпи 0,45 л",
+"Pulpy 0,45 L"
+],
+"brand": "Pulpy",
+"prio": 12
+},
+{
+"id": "zn_r5400",
+"name": "Total 75мл",
+"cat": "GIGIYENA",
+"queries": [
+"Total 75мл",
+"Total 75 мл",
+"Colgate Total 75 ml"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r5406",
+"name": "Colgate 100 мл",
+"cat": "GIGIYENA",
+"queries": [
+"Colgate 100 мл",
+"Колгейт 100 мл",
+"Colgate 100 ml"
+],
+"brand": "Colgate",
+"prio": 12
+},
+{
+"id": "zn_r5410",
+"name": "MILLIY OSH TUZI 3 kg",
+"cat": "UY_BUYUMLARI",
+"queries": [
+"MILLIY OSH TUZI 3 kg",
+"Миллий поваренная соль 3 кг",
+"MILLIY OSH TUZI 3 kg купить"
+],
+"brand": "Milliy",
+"prio": 12
+},
+{
+"id": "zn_r5423",
+"name": "LYUKS",
+"cat": "YORMA_DON",
+"queries": [
+"LYUKS",
+"LYUKS купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r5432",
+"name": "Nivea 50 мл",
+"cat": "GIGIYENA",
+"queries": [
+"Nivea 50 мл",
+"Нивея 50 мл",
+"Nivea 50 ml"
+],
+"brand": "Nivea",
+"prio": 12
+},
+{
+"id": "zn_r5502",
+"name": "Adrenaline  0,449 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Adrenaline 0,449 л",
+"Адреналин 0,449 л",
+"Adrenaline 0,449 L"
+],
+"brand": "Adrenaline",
+"prio": 12
+},
+{
+"id": "zn_r5522",
+"name": "SABER  0,45 л",
+"cat": "ICHIMLIK",
+"queries": [
+"SABER 0,45 л",
+"Saber 0,45 L",
+"SABER 0,45 л купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r5571",
+"name": "Малютка Gold 350гр",
+"cat": "YORMA_DON",
+"queries": [
+"Малютка Gold 350гр",
+"Малютка Gold 350 г",
+"Malyutka Gold aralashmasi 350 g"
+],
+"brand": "Malyutka",
+"prio": 12
+},
+{
+"id": "zn_r5621",
+"name": "Kaktuz",
+"cat": "YORMA_DON",
+"queries": [
+"Kaktuz",
+"Kaktus",
+"Kaktuz купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r5761",
+"name": "SABER, COLA 1 л",
+"cat": "ICHIMLIK",
+"queries": [
+"SABER, COLA 1 л",
+"Saber Cola 1 L",
+"SABER, COLA 1 л купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r5793",
+"name": "Ессентуки, 0,45 л",
+"cat": "ICHIMLIK",
+"queries": [
+"Ессентуки, 0,45 л",
+"Yessentuki 0,45 L",
+"Ессентуки, 0,45 л купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r5801",
+"name": "\"Роллтон\"90г",
+"cat": "YORMA_DON",
+"queries": [
+"\"Роллтон\"90г",
+"\"Роллтон\"90 г",
+"Rollton lapsha 90 g"
+],
+"brand": "Rollton",
+"prio": 12
+},
+{
+"id": "zn_r5906",
+"name": "крики 100мл",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"крики 100мл",
+"Крики 100 мл",
+"Kriki 100 ml"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r5909",
+"name": "Духи Блуе Дубаи 100 мл",
+"cat": "GIGIYENA",
+"queries": [
+"Духи Блуе Дубаи 100 мл",
+"Blue Dubai atiri 100 ml",
+"Духи Блуе Дубаи 100 мл купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r5939",
+"name": "мажик кушон пудра",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"мажик кушон пудра",
+"Magic Cushion upa",
+"мажик кушон пудра купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r599",
+"name": "Tala Lux Kandisaner",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Tala Lux Kandisaner",
+"Tala Lux konditsioneri",
+"Tala Lux Kandisaner купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r6121",
+"name": "Ruchnoy plisos",
+"cat": "YORMA_DON",
+"queries": [
+"Ruchnoy plisos",
+"Qo'l plisosi",
+"Ruchnoy plisos купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r6202",
+"name": "супер суба сичкон",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"супер суба сичкон",
+"Super Suba sichqon yelimi",
+"супер суба сичкон купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r6310",
+"name": "Traynik",
+"cat": "UY_BUYUMLARI",
+"queries": [
+"Traynik",
+"Choynak",
+"Traynik купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r6580",
+"name": "Янги чой 8810 350гр",
+"cat": "ICHIMLIK",
+"queries": [
+"Янги чой 8810 350гр",
+"Свежий чай 8810 350 г",
+"8810 yangi choy 350 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r6653",
+"name": "Чай зелен Байжэ финест, 100шт",
+"cat": "ICHIMLIK",
+"queries": [
+"Чай зелен Байжэ финест, 100шт",
+"Чай зелен Байжэ финест, 100 шт",
+"Beta Finest yashil choy 100 dona"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r6676",
+"name": "спринг маожиан 400 гр",
+"cat": "ICHIMLIK",
+"queries": [
+"спринг маожиан 400 гр",
+"Спринг маожиан 400 г",
+"Spring Maojian choyi 400 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r6786",
+"name": "Banner",
+"cat": "YORMA_DON",
+"queries": [
+"Banner",
+"Banner купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r6940",
+"name": "Снеки кукурузные Чиитос 80гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Снеки кукурузные Чиитос 80гр",
+"Снеки кукурузные Чиитос 80 г",
+"Cheetos makkajo'xori sneklari 80 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r7000",
+"name": "Вермишель Макиз, 1000гр",
+"cat": "YORMA_DON",
+"queries": [
+"Вермишель Макиз, 1000гр",
+"Вермишель Макиз, 1000 г",
+"Makiz vermishel 1000 g"
+],
+"brand": "Makiz",
+"prio": 12
+},
+{
+"id": "zn_r731",
+"name": "Dxlafos Guard ultra",
+"cat": "MAISHIY_KIMYO",
+"queries": [
+"Dxlafos Guard ultra",
+"Guard Ultra dixlofos",
+"Dxlafos Guard ultra купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r7368",
+"name": "Nutrilak 1c 600 гр",
+"cat": "YORMA_DON",
+"queries": [
+"Nutrilak 1c 600 гр",
+"Нутрилак 1c 600 г",
+"Nutrilak 1 600 g"
+],
+"brand": "Nutrilak",
+"prio": 12
+},
+{
+"id": "zn_r7372",
+"name": "Nutrilak 300 гр",
+"cat": "YORMA_DON",
+"queries": [
+"Nutrilak 300 гр",
+"Нутрилак 300 г",
+"Nutrilak 300 g"
+],
+"brand": "Nutrilak",
+"prio": 12
+},
+{
+"id": "zn_r7399",
+"name": "Восточный Сад",
+"cat": "ICHIMLIK",
+"queries": [
+"Восточный Сад",
+"Vostochniy Sad",
+"Восточный Сад купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r7431",
+"name": "Россия plitkalar",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Россия plitkalar",
+"Российская плитка",
+"Rossiya plitkalari"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r7483",
+"name": "Krember 150 г",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Krember 150 г",
+"Крембер 150 г",
+"Krember 150 g"
+],
+"brand": "Krember",
+"prio": 12
+},
+{
+"id": "zn_r7531",
+"name": "Munis Xurmo qizil 600gr",
+"cat": "MEVA_SABZAVOT",
+"queries": [
+"Munis Xurmo qizil 600gr",
+"Munis Xurmo красный 600 г",
+"Munis qizil xurmo 600 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r7541",
+"name": "Garnier , Fructis  250мл",
+"cat": "GIGIYENA",
+"queries": [
+"Garnier , Fructis 250мл",
+"Гарньер, Фруктис 250 мл",
+"Garnier Fructis 250 ml"
+],
+"brand": "Garnier",
+"prio": 12
+},
+{
+"id": "zn_r7544",
+"name": "Garnier , Fructis  400мл",
+"cat": "GIGIYENA",
+"queries": [
+"Garnier , Fructis 400мл",
+"Гарньер, Фруктис 400 мл",
+"Garnier Fructis 400 ml"
+],
+"brand": "Garnier",
+"prio": 12
+},
+{
+"id": "zn_r755",
+"name": "LAYS 105г/g",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"LAYS 105г/g",
+"Лейс 105 г/g",
+"Lay's 105 g"
+],
+"brand": "Lay's",
+"prio": 12
+},
+{
+"id": "zn_r7601",
+"name": "Schauma Citrus",
+"cat": "GIGIYENA",
+"queries": [
+"Schauma Citrus",
+"Schauma Citrus купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r775",
+"name": "Omaf газланмаган ПЭТ бутилка 0,5 л.",
+"cat": "ICHIMLIK",
+"queries": [
+"Omaf газланмаган ПЭТ бутилка 0,5 л.",
+"Omaf негазированная Пэт бутылка 0,5 л",
+"Omaf gazsiz, PET butilka 0,5 L"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r7776",
+"name": "Jandu 1L",
+"cat": "YORMA_DON",
+"queries": [
+"Jandu 1L",
+"Jandu 1 л",
+"Jandu 1 L"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r7801",
+"name": "Nataxtari0.5",
+"cat": "ICHIMLIK",
+"queries": [
+"Nataxtari0.5",
+"Natakhtari 0,5 L",
+"Nataxtari0.5 купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r8102",
+"name": "Аленка фундук 165.г",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Аленка фундук 165.г",
+"Alyonka fundukli shokolad 165 g",
+"Аленка фундук 165.г купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r8165",
+"name": "Extra olive oil 1l",
+"cat": "YORMA_DON",
+"queries": [
+"Extra olive oil 1l",
+"Extra zaytun moyi 1 L",
+"Extra olive oil 1l купить"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "zn_r8185",
+"name": "Барни 150 гр.",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Барни 150 гр.",
+"Барни 150 г",
+"Barni 150 g"
+],
+"brand": "Barni",
+"prio": 12
+},
+{
+"id": "zn_r8198",
+"name": "7Days 300гр",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"7Days 300гр",
+"7Days 300 г",
+"7 Days kruassan 300 g"
+],
+"brand": "",
+"prio": 12
+},
+{
+"id": "p_023e85b7ff7e4407bfc7",
+"name": "Ximalaya shampun 200 g",
+"cat": "GIGIYENA",
+"queries": [
+"Ximalaya shampun 200 g",
+"Ximalaya shampun 200 g купить"
+],
+"brand": "",
+"prio": 11
+},
+{
+"id": "p_04b0f62939c948208b64",
+"name": "Vlajniy salfetka qimmat 70",
+"cat": "GIGIYENA",
+"queries": [
+"Vlajniy salfetka qimmat 70",
+"Vlajniy salfetka qimmat 70 купить"
+],
+"brand": "",
+"prio": 11
+},
+{
+"id": "p_0c9f220bff1645ffa98c",
+"name": "Xyal sovun 150 g",
+"cat": "GIGIYENA",
+"queries": [
+"Xyal sovun 150 g",
+"Xyal мыло 150 г",
+"Xyal sovun 150 g купить"
+],
+"brand": "",
+"prio": 11
+},
+{
+"id": "p_11adf43a330a4768a2b5",
+"name": "Ximalaya detiskiy krem 100 g",
+"cat": "GIGIYENA",
+"queries": [
+"Ximalaya detiskiy krem 100 g",
+"Ximalaya detiskiy krem 100 g купить"
+],
+"brand": "",
+"prio": 11
+},
+{
+"id": "p_21a44f7f99114dc78cc7",
+"name": "Yeso aloa shampun 855 g karea",
+"cat": "GIGIYENA",
+"queries": [
+"Yeso aloa shampun 855 g karea",
+"Yeso aloa shampun 855 g karea купить"
+],
+"brand": "",
+"prio": 11
+},
+{
+"id": "p_331d6fd791d243ab8968",
+"name": "Xitoy sovun 200 g sumkachali",
+"cat": "GIGIYENA",
+"queries": [
+"Xitoy sovun 200 g sumkachali",
+"Xitoy sovun 200 g sumkachali купить"
+],
+"brand": "",
+"prio": 11
+},
+{
+"id": "p_479389e37c8a47529391",
+"name": "Xyal shampun 475 ml",
+"cat": "GIGIYENA",
+"queries": [
+"Xyal shampun 475 ml",
+"Xyal шампунь 475 мл",
+"Xyal shampun 475 ml купить"
+],
+"brand": "",
+"prio": 11
+},
+{
+"id": "p_615ec8dd22ba44829fa3",
+"name": "Yus tozalaydigan bio 120 ml",
+"cat": "GIGIYENA",
+"queries": [
+"Yus tozalaydigan bio 120 ml",
+"Yus tozalaydigan bio 120 ml купить"
+],
+"brand": "",
+"prio": 11
+},
+{
+"id": "p_721547e334a84e54b032",
+"name": "Xitoy shampun bv 750 ml",
+"cat": "GIGIYENA",
+"queries": [
+"Xitoy shampun bv 750 ml",
+"Xitoy shampun bv 750 ml купить"
+],
+"brand": "",
+"prio": 11
+},
+{
+"id": "p_77990a72da3547479b1d",
+"name": "Xiyal vital balzam 900 g",
+"cat": "GIGIYENA",
+"queries": [
+"Xiyal vital balzam 900 g",
+"Xiyal vital balzam 900 g купить"
+],
+"brand": "",
+"prio": 11
+},
+{
+"id": "p_78c5f52199dc4feebd85",
+"name": "Yexsite 100 ml",
+"cat": "GIGIYENA",
+"queries": [
+"Yexsite 100 ml",
+"Yexsite 100 мл",
+"Yexsite 100 ml купить"
+],
+"brand": "",
+"prio": 11
+},
+{
+"id": "p_8ce6058abc7841438e25",
+"name": "Yeleganse atir 110 ml",
+"cat": "GIGIYENA",
+"queries": [
+"Yeleganse atir 110 ml",
+"Yeleganse atir 110 ml купить"
+],
+"brand": "",
+"prio": 11
+},
+{
+"id": "p_8dc462005f5249e7aabf",
+"name": "Xayati lattafa 100 ml",
+"cat": "GIGIYENA",
+"queries": [
+"Xayati lattafa 100 ml",
+"Xayati lattafa 100 ml купить"
+],
+"brand": "",
+"prio": 11
+},
+{
+"id": "p_b0c6e05112ee40818fe5",
+"name": "Vlajniy salfetka 17",
+"cat": "GIGIYENA",
+"queries": [
+"Vlajniy salfetka 17",
+"Vlajniy salfetka 17 купить"
+],
+"brand": "",
+"prio": 11
+},
+{
+"id": "p_bd6de79a5b834665b97b",
+"name": "Yekstra-xl shampun 1 L old sppike",
+"cat": "GIGIYENA",
+"queries": [
+"Yekstra-xl shampun 1 L old sppike",
+"Yekstra-xl shampun 1 L old sppike купить"
+],
+"brand": "",
+"prio": 11
+},
+{
+"id": "p_e8d0ef158f5846c39228",
+"name": "Xyal shampun 750 g",
+"cat": "GIGIYENA",
+"queries": [
+"Xyal shampun 750 g",
+"Xyal шампунь 750 г",
+"Xyal shampun 750 g купить"
+],
+"brand": "",
+"prio": 11
+},
+{
+"id": "zl_22016",
+"name": "Xalades Kg",
+"cat": "GOSHT_KOLBASA",
+"queries": [
+"Xalades Kg",
+"Xalades кг",
+"Xalades, kg"
+],
+"brand": "",
+"prio": 5
+},
+{
+"id": "zl_14855",
+"name": "Impra qora choy kg",
+"cat": "ICHIMLIK",
+"queries": [
+"Impra qora choy kg",
+"Импра черный чай кг",
+"Impra qora choy, kg"
+],
+"brand": "Impra",
+"prio": 4
+},
+{
+"id": "zn_r4979",
+"name": "REDISKA KG",
+"cat": "MEVA_SABZAVOT",
+"queries": [
+"REDISKA KG",
+"Rediska кг",
+"Rediska, kg"
+],
+"brand": "",
+"prio": 4
+},
+{
+"id": "an_15386",
+"name": "Zarqand zagadka kunjut kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Zarqand zagadka kunjut kg",
+"Zarqand Zagadka kunjutli",
+"Zarqand zagadka kunjut kg купить"
+],
+"brand": "Zarqand",
+"prio": 3
+},
+{
+"id": "an_16900",
+"name": "Parvoz dlya zavtrik kg",
+"cat": "YORMA_DON",
+"queries": [
+"Parvoz dlya zavtrik kg",
+"Parvoz nonushta uchun",
+"Parvoz dlya zavtrik kg купить"
+],
+"brand": "",
+"prio": 3
+},
+{
+"id": "zl_13089",
+"name": "Sato kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Sato kg",
+"Sato кг",
+"Sato, kg"
+],
+"brand": "",
+"prio": 3
+},
+{
+"id": "zl_18812",
+"name": "Choka Palochka kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Choka Palochka kg",
+"Choka палочки кг",
+"Choka tayoqcha, kg"
+],
+"brand": "",
+"prio": 3
+},
+{
+"id": "zn_r448",
+"name": "krafers karamel kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"krafers karamel kg",
+"Краферс карамель кг",
+"Krafers karamel, kg"
+],
+"brand": "Krafers",
+"prio": 3
+},
+{
+"id": "zn_r5642",
+"name": "IDA YOG' kg",
+"cat": "YORMA_DON",
+"queries": [
+"IDA YOG' kg",
+"Ida масло растительное кг",
+"Ida o'simlik yog'i, kg"
+],
+"brand": "",
+"prio": 3
+},
+{
+"id": "zn_r7025",
+"name": "Mobilka sfad kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Mobilka sfad kg",
+"Mobilka Sfad, kg",
+"Mobilka sfad kg купить"
+],
+"brand": "",
+"prio": 3
+},
+{
+"id": "zn_r7515",
+"name": "Muzafati xurmo kg",
+"cat": "MEVA_SABZAVOT",
+"queries": [
+"Muzafati xurmo kg",
+"Mazafati xurmo, kg",
+"Muzafati xurmo kg купить"
+],
+"brand": "",
+"prio": 3
+},
+{
+"id": "an_10136",
+"name": "ROSHEN DUSHES KG",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"ROSHEN DUSHES KG",
+"Рошен Dyushes",
+"Roshen Dyushes"
+],
+"brand": "Roshen",
+"prio": 2
+},
+{
+"id": "an_10597",
+"name": "SFAD POCHEMUSHKA  KG",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"SFAD POCHEMUSHKA KG",
+"Sfad Pochemushka",
+"SFAD POCHEMUSHKA KG купить"
+],
+"brand": "",
+"prio": 2
+},
+{
+"id": "an_10604",
+"name": "ISKO OQ OLTIN KG",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"ISKO OQ OLTIN KG",
+"Иско белый золотой",
+"Isko Oq Oltin"
+],
+"brand": "Isko",
+"prio": 2
+},
+{
+"id": "an_11757",
+"name": "QORA CHOY YIRIK  kg",
+"cat": "ICHIMLIK",
+"queries": [
+"QORA CHOY YIRIK kg",
+"Крупный черный чай",
+"Yirik qora choy"
+],
+"brand": "",
+"prio": 2
+},
+{
+"id": "an_11834",
+"name": "ERON QORA CHOY kg",
+"cat": "ICHIMLIK",
+"queries": [
+"ERON QORA CHOY kg",
+"Eron черный чай",
+"Eron qora choyi"
+],
+"brand": "",
+"prio": 2
+},
+{
+"id": "an_14062",
+"name": "ASL OMAD YANGILIK GUSHT  KG",
+"cat": "GOSHT_KOLBASA",
+"queries": [
+"ASL OMAD YANGILIK GUSHT KG",
+"Asl Omad свежесть мясо",
+"Asl Omad yangilik go'shti"
+],
+"brand": "",
+"prio": 2
+},
+{
+"id": "an_14091",
+"name": "BRANDO CHOKO  PECHONNISI  KG",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"BRANDO CHOKO PECHONNISI KG",
+"Brando шоколадное печенье",
+"Brando shokoladli pechenye"
+],
+"brand": "",
+"prio": 2
+},
+{
+"id": "an_14358",
+"name": "VAFLI KLASSIK OQ+QORA KG",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"VAFLI KLASSIK OQ+QORA KG",
+"Классические вафли, белый и черный",
+"Klassik vafli, oq va qora"
+],
+"brand": "",
+"prio": 2
+},
+{
+"id": "an_14359",
+"name": "PANDA limonli KG",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"PANDA limonli KG",
+"Panda лимонный",
+"Panda limonli"
+],
+"brand": "",
+"prio": 2
+},
+{
+"id": "an_14481",
+"name": "QUDDUS PIE kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"QUDDUS PIE kg",
+"Quddus Pie",
+"QUDDUS PIE kg купить"
+],
+"brand": "",
+"prio": 2
+},
+{
+"id": "an_14609",
+"name": "PANDA VAFLI TANGO SHOKO KG",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"PANDA VAFLI TANGO SHOKO KG",
+"Panda Tango шоколадные вафли",
+"Panda Tango shokoladli vafli"
+],
+"brand": "",
+"prio": 2
+},
+{
+"id": "an_14615",
+"name": "SIR BO'STON KALBASNIY KG",
+"cat": "SUT_TUXUM",
+"queries": [
+"SIR BO'STON KALBASNIY KG",
+"Bo'ston kolbasa pishlog'i",
+"SIR BO'STON KALBASNIY KG купить"
+],
+"brand": "",
+"prio": 2
+},
+{
+"id": "an_14654",
+"name": "MANDARIN KG",
+"cat": "MEVA_SABZAVOT",
+"queries": [
+"MANDARIN KG",
+"Мандарин",
+"Mandarin"
+],
+"brand": "",
+"prio": 2
+},
+{
+"id": "an_14734",
+"name": "SHIRMON OY KUNJUTLI PICHONNI KG",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"SHIRMON OY KUNJUTLI PICHONNI KG",
+"Shirmon Oy kunjutli pechenye",
+"SHIRMON OY KUNJUTLI PICHONNI KG купить"
+],
+"brand": "",
+"prio": 2
+},
+{
+"id": "an_14784",
+"name": "GOLDEN KG",
+"cat": "GOSHT_KOLBASA",
+"queries": [
+"GOLDEN KG",
+"Golden",
+"GOLDEN KG купить"
+],
+"brand": "",
+"prio": 2
+},
+{
+"id": "an_14989",
+"name": "PANDA KUNJUTLI PICHONNI CHOKO KG",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"PANDA KUNJUTLI PICHONNI CHOKO KG",
+"Panda kunjutli shokoladli pechenye",
+"PANDA KUNJUTLI PICHONNI CHOKO KG купить"
+],
+"brand": "",
+"prio": 2
+},
+{
+"id": "an_15068",
+"name": "panda pechonni yumaloq kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"panda pechonni yumaloq kg",
+"Panda yumaloq pechenye",
+"panda pechonni yumaloq kg купить"
+],
+"brand": "",
+"prio": 2
+},
+{
+"id": "an_15069",
+"name": "panda pechonni turtburchak kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"panda pechonni turtburchak kg",
+"Panda to'rtburchak pechenye",
+"panda pechonni turtburchak kg купить"
+],
+"brand": "",
+"prio": 2
+},
+{
+"id": "an_15093",
+"name": "Visol love pechonni kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Visol love pechonni kg",
+"Visol Love печенье",
+"Visol Love pechenye"
+],
+"brand": "",
+"prio": 2
+},
+{
+"id": "an_15166",
+"name": "AFSONAI VAFLI kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"AFSONAI VAFLI kg",
+"Afsonai вафли",
+"Afsonai vafli"
+],
+"brand": "",
+"prio": 2
+},
+{
+"id": "an_15198",
+"name": "QUDDUS масло сливочные кг",
+"cat": "SUT_TUXUM",
+"queries": [
+"QUDDUS масло сливочные кг",
+"Quddus масло сливочное",
+"Quddus sariyog'"
+],
+"brand": "",
+"prio": 2
+},
+{
+"id": "an_15199",
+"name": "QUDDUS масло шоколадные кг",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"QUDDUS масло шоколадные кг",
+"Quddus шоколадное масло сливочное",
+"Quddus shokoladli sariyog'"
+],
+"brand": "",
+"prio": 2
+},
+{
+"id": "an_15288",
+"name": "N'MEDOV pechonni kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"N'MEDOV pechonni kg",
+"N.Medov печенье",
+"N.Medov pechenye"
+],
+"brand": "",
+"prio": 2
+},
+{
+"id": "an_15719",
+"name": "ИХЛОС ПУКОН  КГ",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"ИХЛОС ПУКОН КГ",
+"Ixlos pukon",
+"ИХЛОС ПУКОН КГ купить"
+],
+"brand": "",
+"prio": 2
+},
+{
+"id": "an_15834",
+"name": "Panda Mukarram vafli kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Panda Mukarram vafli kg",
+"Panda Mukarram вафли",
+"Panda Mukarram vafli"
+],
+"brand": "",
+"prio": 2
+},
+{
+"id": "an_15900",
+"name": "Roshen jus mix kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Roshen jus mix kg",
+"Рошен Jus Mix",
+"Roshen Jus Mix"
+],
+"brand": "Roshen",
+"prio": 2
+},
+{
+"id": "an_15923",
+"name": "Pranni Raduga kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Pranni Raduga kg",
+"Радуга пряник",
+"Raduga pryanik"
+],
+"brand": "Raduga",
+"prio": 2
+},
+{
+"id": "an_16006",
+"name": "panda vafli c kakao mini kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"panda vafli c kakao mini kg",
+"Panda с какао mini вафли",
+"Panda kakaoli mini vafli"
+],
+"brand": "",
+"prio": 2
+},
+{
+"id": "an_16124",
+"name": "Svet pay kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Svet pay kg",
+"Svet pay",
+"Svet pay kg купить"
+],
+"brand": "",
+"prio": 2
+},
+{
+"id": "an_16523",
+"name": "Toxtaniyoz Lyubimaya kg",
+"cat": "GOSHT_KOLBASA",
+"queries": [
+"Toxtaniyoz Lyubimaya kg",
+"To'xtaniyoz Ota lyubimaya kolbasa",
+"Toxtaniyoz Lyubimaya kg купить"
+],
+"brand": "",
+"prio": 2
+},
+{
+"id": "an_16681",
+"name": "Muborak kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Muborak kg",
+"Muborak",
+"Muborak kg купить"
+],
+"brand": "",
+"prio": 2
+},
+{
+"id": "an_16774",
+"name": "Panda prannik shokolad kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Panda prannik shokolad kg",
+"Panda шоколадный пряник",
+"Panda shokoladli pryanik"
+],
+"brand": "",
+"prio": 2
+},
+{
+"id": "an_17963",
+"name": "Tohtaniyoz ota maskovskaya kg",
+"cat": "GOSHT_KOLBASA",
+"queries": [
+"Tohtaniyoz ota maskovskaya kg",
+"To'xtaniyoz Ota moskovskaya kolbasa",
+"Tohtaniyoz ota maskovskaya kg купить"
+],
+"brand": "",
+"prio": 2
+},
+{
+"id": "an_18709",
+"name": "lazzat dorojnaya kg",
+"cat": "GOSHT_KOLBASA",
+"queries": [
+"lazzat dorojnaya kg",
+"Lazzat dorojnaya kolbasa",
+"lazzat dorojnaya kg купить"
+],
+"brand": "Lazzat",
+"prio": 2
+},
+{
+"id": "an_23904",
+"name": "Isko fensi kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Isko fensi kg",
+"Иско Fensi",
+"Isko Fensi"
+],
+"brand": "Isko",
+"prio": 2
+},
+{
+"id": "an_24154",
+"name": "Lexus shok kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Lexus shok kg",
+"Lexus шоколад",
+"Lexus shokolad"
+],
+"brand": "",
+"prio": 2
+},
+{
+"id": "bs_12269",
+"name": "Grenki kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Grenki kg",
+"Grenki кг",
+"Grenkalar"
+],
+"brand": "",
+"prio": 2
+},
+{
+"id": "bs_12337",
+"name": "Oq qand mayda kg",
+"cat": "YORMA_DON",
+"queries": [
+"Oq qand mayda kg",
+"Белый рафинад мелкий кг",
+"Mayda oq qand"
+],
+"brand": "",
+"prio": 2
+},
+{
+"id": "zl_15125",
+"name": "Brunduchok kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Brunduchok kg",
+"Brunduchok кг",
+"Brunduchok, kg"
+],
+"brand": "",
+"prio": 2
+},
+{
+"id": "zl_21579",
+"name": "Pechenyush kg",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Pechenyush kg",
+"Pechenyush кг",
+"Pechenyush, kg"
+],
+"brand": "",
+"prio": 2
+},
+{
+"id": "zn_r1082",
+"name": "G'ora KG",
+"cat": "UY_BUYUMLARI",
+"queries": [
+"G'ora KG",
+"G'ora кг",
+"G'ora, kg"
+],
+"brand": "",
+"prio": 2
+},
+{
+"id": "zn_r4943",
+"name": "Krember Vafli KG",
+"cat": "SHIRINLIK_GAZAK",
+"queries": [
+"Krember Vafli KG",
+"Крембер вафли кг",
+"Krember vafli, kg"
+],
+"brand": "Krember",
+"prio": 2
+}
+]
