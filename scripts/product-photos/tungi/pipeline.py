@@ -478,11 +478,87 @@ def run_process(job):
     print('process done', len(done), 'failed', failed, flush=True)
 
 
+OFF_DUMP = 'https://static.openfoodfacts.org/data/en.openfoodfacts.org.products.csv.gz'
+
+
+def run_offdump(job):
+    """Open Food Facts from its full data export: one download, then every barcode
+    of the queue is looked up locally (no per-product API calls, no rate limit)."""
+    import csv
+    import subprocess
+    queue = json.load(open(os.path.join(HERE, job.get('queue', 'queue.json'))))
+    items = queue[job.get('start', 0):job.get('end', len(queue))]
+    bdir = os.path.join(HERE, 'batches', job['batch'])
+    cdir = os.path.join('/tmp', 'tungi_cands')
+    os.makedirs(bdir, exist_ok=True)
+    os.makedirs(cdir, exist_ok=True)
+    want = {}
+    for it in items:
+        bc = str(it.get('bc') or '').strip()
+        if not bc.isdigit():
+            continue
+        for v in {bc, bc.lstrip('0'), bc.zfill(13), bc.lstrip('0').zfill(13)}:
+            want.setdefault(v, []).append(it)
+    codes = '/tmp/off_codes.txt'
+    open(codes, 'w').write('\n'.join(want) + '\n')
+    hits = '/tmp/off_hits.tsv'
+    cmd = ("curl -sL --retry 3 '%s' | gzip -dc | "
+           "awk -F'\\t' 'NR==FNR{a[$1];next} FNR==1||($1 in a)' %s - > %s") % (OFF_DUMP, codes, hits)
+    t = time.time()
+    subprocess.run(['bash', '-o', 'pipefail', '-c', cmd], check=False)
+    print('dump filtered in', int(time.time() - t), 's', flush=True)
+    csv.field_size_limit(10 ** 8)
+    rows = list(csv.reader(open(hits, encoding='utf8', errors='ignore'), delimiter='\t', quoting=csv.QUOTE_NONE))
+    if not rows:
+        print('no dump rows', flush=True)
+        return
+    head = rows[0]
+    col = {k: i for i, k in enumerate(head)}
+    def g(r, k):
+        i = col.get(k)
+        return r[i] if i is not None and i < len(r) else ''
+    found = {}
+    for r in rows[1:]:
+        code = g(r, 'code')
+        for it in want.get(code, []):
+            img = g(r, 'image_url') or g(r, 'image_front_url')
+            OFF_INFO[it['bc']] = {'product_name': g(r, 'product_name'), 'product_name_ru': None,
+                                  'brands': g(r, 'brands'), 'quantity': g(r, 'quantity')}
+            STATS['off'] = STATS.get('off', 0) + 1
+            if img:
+                found[it['id']] = img.replace('.400.jpg', '.full.jpg').replace('.200.jpg', '.full.jpg')
+    print('dump hits', len(OFF_INFO), 'with image', len(found), flush=True)
+    cands = {}
+    def dl(z):
+        u = found[z]
+        f = os.path.join(cdir, hashlib.md5(u.encode()).hexdigest()[:12] + '.jpg')
+        size = download(u, f)
+        bc = next(it['bc'] for it in items if it['id'] == z)
+        if size:
+            return z, [{'img': u, 'page': 'https://world.openfoodfacts.org/product/%s' % bc,
+                        'title': 'Open Food Facts', 'score': 99,
+                        'license': 'CC-BY-SA, Open Food Facts contributors',
+                        'file': os.path.basename(f), 'size': list(size)}]
+        return z, None
+    with ThreadPoolExecutor(4) as ex:
+        for z, c in ex.map(dl, list(found)):
+            if c:
+                cands[z] = c
+    shown = [it for it in items if cands.get(it['id'])]
+    n = draw_sheets(shown, cands, cdir, bdir)
+    json.dump({'job': job, 'stats': STATS, 'cands': cands, 'off_info': OFF_INFO,
+               'no_candidates': [], 'not_reached': []},
+              open(os.path.join(bdir, 'cands.json'), 'w'), ensure_ascii=False, indent=0)
+    print('offdump done', job['batch'], len(items), 'with photos', len(shown), 'sheets', n, flush=True)
+
+
 def main(job):
     if job['mode'] == 'search':
         run_search(job)
     elif job['mode'] == 'off':
         run_off(job)
+    elif job['mode'] == 'offdump':
+        run_offdump(job)
     elif job['mode'] == 'process':
         run_process(job)
     elif job['mode'] == 'both':
