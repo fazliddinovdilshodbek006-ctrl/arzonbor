@@ -164,7 +164,7 @@ def off_lookup(bc):
     try:
         d = json.loads(fetch(url, timeout=12, headers={'User-Agent': 'ArzonBor-photo-helper/1.0'}))
     except Exception:
-        STATS['errors'] += 1
+        STATS['off_miss'] = STATS.get('off_miss', 0) + 1
         return []
     if d.get('status') != 1:
         return []
@@ -193,20 +193,29 @@ def search_one(item, cdir):
             if c['img'] not in seen:
                 seen.add(c['img'])
                 found.append(c)
+    name_keys = [w for w in norm_words(item.get('name') or '') if not w.isdigit() and len(w) > 2]
     for q in queries:
         res = yandex(q)
         if not res:
             res = bing(q)
+        by_code = bool(item.get('bc')) and q == item['bc']
         for img, pg, t in res:
             if not img.startswith('http') or img in seen:
                 continue
             if any(s in host(img) or s in host(pg) for s in SKIP_HOSTS):
                 continue
-            seen.add(img)
             txt = (img + ' ' + pg + ' ' + t).lower()
             score = sum(k in txt for k in keys)
+            if by_code:
+                # A web search for the bare number returns any product that shares
+                # digits; keep a result only when its page also names this product.
+                hits = sum(k in txt for k in name_keys)
+                if not (score or hits >= 2):
+                    continue
+                score += 2
+            seen.add(img)
             found.append({'img': img, 'page': pg, 'title': t[:120], 'score': score})
-        if len(found) >= 16:
+        if len(found) >= 16 and not (item.get('bc') and q == item['bc']):
             break
         time.sleep(0.5)
     found.sort(key=lambda c: -c['score'])
