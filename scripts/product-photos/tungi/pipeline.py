@@ -25,6 +25,7 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -161,9 +162,21 @@ OFF_INFO = {}
 def off_lookup(bc):
     url = ('https://world.openfoodfacts.org/api/v2/product/%s.json?fields='
            'product_name,product_name_ru,brands,quantity,image_front_url,image_url,selected_images' % bc)
-    try:
-        d = json.loads(fetch(url, timeout=12, headers={'User-Agent': 'ArzonBor-photo-helper/1.0'}))
-    except Exception:
+    d = None
+    for wait in (0, 3, 10, 30):
+        if wait:
+            time.sleep(wait)
+        try:
+            d = json.loads(fetch(url, timeout=15, headers={'User-Agent': 'ArzonBor-photo-helper/1.0'}))
+            break
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                STATS['off_none'] = STATS.get('off_none', 0) + 1
+                return []
+            STATS['off_retry'] = STATS.get('off_retry', 0) + 1
+        except Exception:
+            STATS['off_retry'] = STATS.get('off_retry', 0) + 1
+    if d is None:
         STATS['off_miss'] = STATS.get('off_miss', 0) + 1
         return []
     if d.get('status') != 1:
@@ -325,7 +338,7 @@ def run_off(job):
                     picks.append(c)
             if picks:
                 cands[it['id']] = picks
-        time.sleep(max(0, 0.68 - (time.time() - t)))
+        time.sleep(max(0, job.get('gap', 1.0) - (time.time() - t)))
     shown = [it for it in items if cands.get(it['id'])]
     n = draw_sheets(shown, cands, cdir, bdir)
     json.dump({'job': job, 'stats': STATS, 'cands': cands, 'off_info': OFF_INFO,
