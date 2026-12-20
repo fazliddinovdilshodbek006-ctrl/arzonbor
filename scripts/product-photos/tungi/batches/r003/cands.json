@@ -7,134 +7,7661 @@
 "queue": "queue_name_r.json"
 },
 "stats": {
-"yandex": 0,
+"yandex": 120,
 "yandex_captcha": 0,
 "bing": 0,
-"errors": 0
+"errors": 0,
+"off": 57,
+"off_none": 49,
+"off_retry": 140,
+"off_miss": 14
 },
-"cands": {},
-"off_info": {},
-"no_candidates": [],
-"not_reached": [
-"p_90460828b0fc4749afba",
-"p_90a8fd260d0344da8fa9",
-"p_90ab11619b71416a9422",
-"p_90cd92729cb346a3b1c7",
-"p_90ce4653967d4d699ccd",
-"p_90f4e093d10445dba221",
-"p_9129e2d9014d46aaa235",
-"p_919acd180f68423caf7f",
-"p_91a0c1e3ecd940ce9f03",
-"p_91a1d7b4fa0f4c378a3c",
-"p_91a70058494349d59587",
-"p_91ba936da5164581b526",
-"p_922a1d6caaa444f8b86d",
-"p_928be371023f4dfeb573",
-"p_92b5bcdd955d4d869a03",
-"p_92e0f0255b3649f7ad30",
-"p_930f08cb24e94032ab06",
-"p_9332087c6887412da1d9",
-"p_93fa9b542af24bca80ed",
-"p_94661856c53e4456a2a6",
-"p_949395d4f8cf4cd39c26",
-"p_94afc8d1106f4ccfb189",
-"p_95022b3d64ef4e8fa5e5",
-"p_952bb5c361d040879026",
-"p_956d5590d1424f7ca865",
-"p_9583170d94dc4e3b8a6f",
-"p_95965f2c137f4dc38248",
-"p_95991143cca74be8a146",
-"p_95a64090fb954d1fa0a9",
-"p_95c9fce88d0948dda071",
-"p_95d1d67f29454c27a2b0",
-"p_95fca98da0a84a6dadc3",
-"p_962ce2e179b64114a04d",
-"p_96e26227cbbe486f9b15",
-"p_97d53e4e2e0e46418431",
-"p_97ed1051dc904544bc19",
-"p_9839eb90cc3542e98fe6",
-"p_9846b979b9454878a04b",
-"p_9877b5f93db14edd8000",
-"p_98a06995d18a4f6d85ed",
-"p_98ce778a1d47489eb30e",
-"p_98e871f49fc24dcba1bc",
-"p_992247afd92741e3880f",
-"p_993aab29adb8482db00d",
-"p_99c298646a4f4d118ab1",
-"p_99d0ad086cf74fa98254",
-"p_9a084e99597a4a94bca7",
-"p_9a348c4e6571442f9073",
-"p_9a84a306714446acb112",
-"p_9aa17a9956c64dfcaa8f",
-"p_9ae0b3e8d7784ba4a285",
-"p_9aedbe78a6e64564a1d7",
-"p_9b62ae33eb2143a38d57",
-"p_9c34419e51754bf5a724",
-"p_9c6eed15b8f74d5d963d",
-"p_9c9aa2e575844de6be62",
-"p_9d3c79906c304be3898f",
-"p_9daefe39a371440caa14",
-"p_9dbf8ccded934aed8e2b",
-"p_9dcfc1aa8d92499d9f5e",
-"p_9dedcee75a33462ab4fc",
-"p_9e32c511f78e4b9eaf87",
-"p_9e7bd09801f844dd8a1f",
-"p_9e83a3571f3d401a9086",
-"p_9ea258ed0cd440baa49a",
-"p_9ee16034b2854498a59d",
-"p_9ee244ebf87143ab9a5c",
-"p_9ef8c417a54e414e835c",
-"p_9f2edfad5eb645b8afaa",
-"p_9f5b6e37048048db9cb0",
-"p_9f782a67e9944886b9d7",
-"p_9f938e75f4ac46ab9bd7",
-"p_9fb2c9dcc1194cd1a182",
-"p_a003bf42e3f24b57b049",
-"p_a018554cbcd348e59e99",
-"p_a04539324d1142c2802f",
-"p_a050cc3e43b546b2a3df",
-"p_a058fd7887464f2d9191",
-"p_a06a8d3668b548cea6c5",
-"p_a08278724f444411bcec",
-"p_a08739213045426bab3a",
-"p_a09ce8b12d0844149a3c",
-"p_a09f4f539a464dfbab3d",
-"p_a10742e41b974bc88ee2",
-"p_a112228764764958a869",
-"p_a1727ea9533d4a9cacb1",
-"p_a230fc52b9c5499694e7",
-"p_a232665a6f4f4f62b626",
-"p_a2376f88642147eda9f8",
-"p_a26c9dfe1d21419092b3",
-"p_a2edc691449f413390fb",
-"p_a2fc3e78c20341509e8b",
-"p_a3416749211949418f68",
-"p_a34e3231c5d6458d821c",
-"p_a35b517eafdb489099c1",
-"p_a39315fa064741659fa5",
-"p_a3bb58adf6bd483f897d",
-"p_a3fa51afac0b4994af50",
-"p_a5536c0e3f724c459f28",
-"p_a5627fb4dfa843398729",
-"p_a5b33bc45db147dfa5fd",
-"p_a5c9a3a3aeb844c9838e",
-"p_a663b9f7e8c74151b6c4",
-"p_a6f2dadb6f074861976f",
-"p_a6f4f0b16ff241589f7e",
-"p_a7252be5d89041e58aac",
-"p_a72bdd7d0f1440a6a53e",
-"p_a74744076c0e405e8b23",
-"p_a758f91a15a24866882a",
-"p_a7641b0dee5c4f20b6f3",
-"p_a76f0649c8c24e74b3a5",
-"p_a798edba4b73489793a0",
-"p_a7a5d95786cd477e8714",
-"p_a7cde43fbd604393a4cb",
-"p_a7e5d7332fb149a0aee7",
-"p_a830d95a9d974fda8007",
-"p_a83f3437f3024f43b92e",
-"p_a895cc71d9a849358f63",
-"p_a89ee0baaf9b4e1694be",
-"p_a96c3a8f19c84f9f9f4c"
+"cands": {
+"p_90460828b0fc4749afba": [
+{
+"img": "https://i.pinimg.com/originals/9a/4c/d2/9a4cd2ef756a1d79e417a154bb5d5dad.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "3fbd6b007b84.jpg",
+"size": [
+1280,
+720
 ]
+},
+{
+"img": "https://main-cdn.sbermegamarket.ru/big1/hlr-system/165/593/207/171/795/9/100056573071b0.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "610c0ff8cee8.jpg",
+"size": [
+1500,
+1000
+]
+},
+{
+"img": "https://www.carmar.com.tr/idea/ei/75/myassets/products/180/hanuta-2li-44-gr-11422482.png?revision=1729941322",
+"page": "",
+"title": "",
+"score": 0,
+"file": "484f046f678b.jpg",
+"size": [
+1500,
+1500
+]
+}
+],
+"p_90a8fd260d0344da8fa9": [
+{
+"img": "https://mdkprod.ru/thumb/2/pNPrXJf2W2mKwXmMhg8oYw/r/d/five_svejaya_myata_824232.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "7cb78fd8558c.jpg",
+"size": [
+1116,
+968
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/330684/AxWL31nAs69lAi8OHpPo1A.JPG",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c0386a68717c.jpg",
+"size": [
+1678,
+1200
+]
+},
+{
+"img": "https://images.av.ru/av.ru/product/hed/hff/9874064179230.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "32bad78e0b05.jpg",
+"size": [
+1000,
+1020
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/330684/jdrfXldXpEmILvt3Gggn0Q.JPG",
+"page": "",
+"title": "",
+"score": 0,
+"file": "dc82fb5517a4.jpg",
+"size": [
+1805,
+1200
+]
+},
+{
+"img": "https://basket-25.wbbasket.ru/vol4385/part438531/438531454/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "9a189681c5bf.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://goods-photos.static1-sima-land.com/items/4293516/1/1600.jpg?v=1586359667",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d8d8271ffc64.jpg",
+"size": [
+1600,
+1600
+]
+}
+],
+"p_90ab11619b71416a9422": [
+{
+"img": "https://images.openfoodfacts.org/images/products/869/050/406/5814/front_en.26.full.jpg",
+"page": "https://world.openfoodfacts.org/product/8690504065814",
+"title": "Open Food Facts Юлкер олала гофрета",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "afac96fc522b.jpg",
+"size": [
+802,
+329
+]
+},
+{
+"img": "https://images.openfoodfacts.org/images/products/869/050/406/5814/front_ar.24.full.jpg",
+"page": "https://world.openfoodfacts.org/product/8690504065814",
+"title": "Open Food Facts Юлкер олала гофрета",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "3a8a3a652767.jpg",
+"size": [
+802,
+329
+]
+},
+{
+"img": "https://images.migrosone.com/macrocenter/product/5106706/05106706-b0ded9-b0ded9-1650x1650.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "6b2824331d4f.jpg",
+"size": [
+1650,
+1650
+]
+},
+{
+"img": "https://main-cdn.sbermegamarket.ru/big2/hlr-system/-14/441/826/881/115/225/8/100045196709b0.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "5bd784cb8147.jpg",
+"size": [
+1214,
+1214
+]
+},
+{
+"img": "https://sc04.alicdn.com/kf/A7dc53a08a3394708a324d2fc199ffee6i/Ulker-O'lala-Small-Waffle-Cake-Turkey-Fresh-Egg-Chocolate-Banana-Cream-70gr-X12-Premium-Semi-Soft-Box-Bag-Packaging-12-Day-Shelf.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d87127265bd1.jpg",
+"size": [
+1920,
+800
+]
+},
+{
+"img": "https://image01.idefix.com/resize/1200/0/product/2019111/ulker-olala-waffle-muzlu-ve-cikolata-kek-70-gr-66c268e1517e9.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "de89ba0b9bbd.jpg",
+"size": [
+1200,
+539
+]
+}
+],
+"p_90cd92729cb346a3b1c7": [
+{
+"img": "https://images.openfoodfacts.org/images/products/762/220/225/7599/front_de.30.full.jpg",
+"page": "https://world.openfoodfacts.org/product/7622202257599",
+"title": "Open Food Facts Milka Haselnuss Ganze Nuss",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "5e9a7f587cf9.jpg",
+"size": [
+1728,
+1222
+]
+},
+{
+"img": "https://resources.cdn-kaspi.kz/img/m/p/h9b/h58/87353696387102.jpg?format=gallery-large",
+"page": "",
+"title": "",
+"score": 0,
+"file": "e6393251aede.jpg",
+"size": [
+800,
+354
+]
+},
+{
+"img": "https://i.pinimg.com/736x/3c/11/73/3c11737cd1aed08da112ee674fefaa8b.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f6069563b78f.jpg",
+"size": [
+736,
+736
+]
+},
+{
+"img": "https://ispanstil.ru/upload/shop/product_photo/01_re/resize/milka-tafel-ganze-haseln-sse-100g_101579_100911_900x900_0.png?76aba9bf7eb579ed053688ffc6f7129d94326f82",
+"page": "",
+"title": "",
+"score": 0,
+"file": "35a14566e635.jpg",
+"size": [
+900,
+900
+]
+},
+{
+"img": "https://i.ebayimg.com/images/g/0zIAAOSwmGBnkieL/s-l1600.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "8e3948eb1463.jpg",
+"size": [
+1500,
+1500
+]
+},
+{
+"img": "https://d2j6dbq0eux0bg.cloudfront.net/images/29212013/5332176309.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "409019428580.jpg",
+"size": [
+1500,
+1125
+]
+}
+],
+"p_90ce4653967d4d699ccd": [
+{
+"img": "https://images.openfoodfacts.org/images/products/762/230/029/2508/front_fr.195.full.jpg",
+"page": "https://world.openfoodfacts.org/product/7622300292508",
+"title": "Open Food Facts Choco SUPRÊME",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "f1f166085819.jpg",
+"size": [
+3507,
+1248
+]
+},
+{
+"img": "https://imgproxy.kuper.ru/imgproxy/size-680-680/czM6Ly9zYi1vYnMtcHJvZC1jb250ZW50LWltYWdlczAxL3Byb2R1Y3RzLzI1OTQ3OS9vcmlnaW5hbC8xLzIwMjItMDgtMjNUMjMlM0EwOCUzQTUwLjQ5MjAwMCUyQjAwJTNBMDAvMjU5NDc5XzEucG5n",
+"page": "",
+"title": "",
+"score": 0,
+"file": "25b5a940c675.jpg",
+"size": [
+680,
+680
+]
+},
+{
+"img": "https://s.optlist.ru/i/63/81/153ff76edcdb064a-6381-1.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "2d03a891aea1.jpg",
+"size": [
+800,
+800
+]
+},
+{
+"img": "https://i.pinimg.com/originals/8f/f0/b7/8ff0b7ca3aa8873137c20029fd272f72.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "095044836170.jpg",
+"size": [
+750,
+750
+]
+},
+{
+"img": "https://i.pinimg.com/736x/ff/d2/77/ffd277b2cf5a46bff4823e3026496f02.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d74c31640679.jpg",
+"size": [
+700,
+700
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/943845/gveGNFJLTcmfoY4DAuazOw.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "346d82e2c500.jpg",
+"size": [
+1600,
+1200
+]
+}
+],
+"p_90f4e093d10445dba221": [
+{
+"img": "https://images.openfoodfacts.org/images/products/590/237/901/0831/front_en.3.full.jpg",
+"page": "https://world.openfoodfacts.org/product/5902379010831",
+"title": "Open Food Facts ",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "fc204b499310.jpg",
+"size": [
+915,
+551
+]
+},
+{
+"img": "https://i.ebayimg.com/images/g/o8AAAOSw43FmNSjp/s-l1600.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "9e239f0509de.jpg",
+"size": [
+1200,
+1200
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/3912211/img_id7934923579261599464.jpeg/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "9447fa052bb0.jpg",
+"size": [
+1500,
+1500
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-l/6721095549.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ef5b2791f6ed.jpg",
+"size": [
+2086,
+1009
+]
+},
+{
+"img": "https://image.ibood.io/image/w3840a4-3/Z3M6Ly9pYm9vZC1nby1wcm9kdWN0aW9uLWdjcy1zdG9yYWdlL2ltYWdlcy9zb3VyY2UvMjI0NTg3Ni5wbmc",
+"page": "",
+"title": "",
+"score": 0,
+"file": "cb4abcf0afcc.jpg",
+"size": [
+1600,
+1200
+]
+},
+{
+"img": "https://basket-37.wbbasket.ru/vol8155/part815567/815567326/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "29fd5bad1823.jpg",
+"size": [
+900,
+1200
+]
+}
+],
+"p_9129e2d9014d46aaa235": [
+{
+"img": "https://io.activecloud.com/static-green-market/1400x1400-1432118-1628802220653.jpg?id=23711&version=1",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f2f42be298e2.jpg",
+"size": [
+1400,
+1400
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/329735/qnwPydYtMEylRMlxsmw5bg.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "6259faab2310.jpg",
+"size": [
+1600,
+1200
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/1963715/46TIbfPhCPRxGezRyRosQ.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "34a4bbe47701.jpg",
+"size": [
+1600,
+1200
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/2556001/kxSHuty4rtEoMlHdUrVkyA.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "813e6d4a93f5.jpg",
+"size": [
+1200,
+1200
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/2747186/QkJMRAMYBL9eTycOztLJ0g.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "8923ab6c6f02.jpg",
+"size": [
+1877,
+1200
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/1122849/H1VKHIYvDsehdImuHv0w.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "247ddb0fa963.jpg",
+"size": [
+1174,
+1200
+]
+}
+],
+"p_919acd180f68423caf7f": [
+{
+"img": "https://images.uzum.uz/ct271nlpq3ggq63fa2k0/t_product_540_high.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "155abc1588db.jpg",
+"size": [
+540,
+720
+]
+},
+{
+"img": "https://images.uzum.uz/ct270bb4nkdilc6cpgtg/t_product_540_high.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "0e67eb7aa404.jpg",
+"size": [
+540,
+720
+]
+},
+{
+"img": "https://images.uzum.uz/ct26pmdpq3ggq63f9u2g/t_product_540_high.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "15ea6730eaa3.jpg",
+"size": [
+540,
+720
+]
+},
+{
+"img": "https://strgimgr.umico.az/img/product/1680/953d7eaa-517b-4c55-ab3e-628a80ec4c48.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "e3b2a0ed184e.jpg",
+"size": [
+1680,
+1296
+]
+},
+{
+"img": "https://images.uzum.uz/ct26ovj4nkdilc6cpc9g/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "6996a5e4e06d.jpg",
+"size": [
+1080,
+1440
+]
+}
+],
+"p_91a0c1e3ecd940ce9f03": [
+{
+"img": "https://images.openfoodfacts.org/images/products/869/914/101/3158/front_en.8.full.jpg",
+"page": "https://world.openfoodfacts.org/product/8699141013158",
+"title": "Open Food Facts Luppo Mini Brown Chocolate",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "055a7ce5553f.jpg",
+"size": [
+1722,
+3264
+]
+},
+{
+"img": "https://m.media-amazon.com/images/I/51eoEP7bjSL.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "05f682ca4d63.jpg",
+"size": [
+1500,
+876
+]
+},
+{
+"img": "https://vsrm-cdn.erp.getirapi.com/docs/20260504120510955_1337-Luppo-Mini-brwnie-_1_.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "183275707ea0.jpg",
+"size": [
+2000,
+2000
+]
+},
+{
+"img": "https://api.technodom.kz/f3/api/v1/images/800/800/af_d137de4d0c51f9697e0b490dc404a329.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "969e3cc5bf9b.jpg",
+"size": [
+800,
+800
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-e/c1000/14987055038.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "6a607e8044f5.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://vsrm-cdn.erp.getirapi.com/docs/20260504120511928_1337-Luppo-Mini-brwniarka---Kopya.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a198349c9164.jpg",
+"size": [
+2000,
+2000
+]
+}
+],
+"p_91a1d7b4fa0f4c378a3c": [
+{
+"img": "https://images.openfoodfacts.org/images/products/869/458/715/0764/front_en.6.full.jpg",
+"page": "https://world.openfoodfacts.org/product/8694587150764",
+"title": "Open Food Facts Hazelnut Cream with Cocoa",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "1eed3ef447a2.jpg",
+"size": [
+839,
+1200
+]
+},
+{
+"img": "https://images.uzum.uz/dad9i71e6phbsqqnaf60/t_product_540_high.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "06c4b1f5920a.jpg",
+"size": [
+540,
+720
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-s/6720624244.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "2de64fe35e6e.jpg",
+"size": [
+1600,
+1600
+]
+},
+{
+"img": "https://images.uzum.uz/cv576nbvgbkm5ehii9f0/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "909b6bc507cf.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://cdn1.ozone.ru/s3/multimedia-8/6720538508.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "6e50448e5fc3.jpg",
+"size": [
+1600,
+1600
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-f/6704145231.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "7c0963a8567b.jpg",
+"size": [
+1779,
+1779
+]
+}
+],
+"p_91a70058494349d59587": [
+{
+"img": "https://i0.wp.com/yadkite.com/wp-content/uploads/2020/02/ulker-cikolata-bitter-fistikli-kare-70gr-1120-jpg.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c342c04851ee.jpg",
+"size": [
+1017,
+1024
+]
+},
+{
+"img": "https://images.migrosone.com/sanalmarket/product/07032896/07032896_1-22dbe5-1650x1650.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "0e25eff65b25.jpg",
+"size": [
+1650,
+1650
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-eda/14835768/34bbc83dd2a487ffee926d07abb70d83/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c79712e5baf3.jpg",
+"size": [
+2000,
+2000
+]
+},
+{
+"img": "https://images.migrosone.com/sanalmarket/product/07037878/07037878-448799-1650x1650.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "73d60181d33f.jpg",
+"size": [
+1650,
+1650
+]
+},
+{
+"img": "https://sevkarapuz.ru/wp-content/uploads/2023/12/ulker-shokolad-cherniy-60-kakao-60-gr0118210.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "10a27b0a6927.jpg",
+"size": [
+480,
+480
+]
+},
+{
+"img": "https://image01.idefix.com/resize/1500/0/product/1840816/ulker-sutlu-kare-cikolata-60-g-x-6-adet-66c3032bacfe3.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a9ee246a3c05.jpg",
+"size": [
+1500,
+1649
+]
+}
+],
+"p_91ba936da5164581b526": [
+{
+"img": "https://yemeksepeti.dhmedia.io/image/product-information-management/68bec0064764ddf7aba525c5.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "979cc3334044.jpg",
+"size": [
+2560,
+1440
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-c/7427107668.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f10fc2b16512.jpg",
+"size": [
+2640,
+3520
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-v/7955506651.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "bc94bc70a10c.jpg",
+"size": [
+1650,
+1650
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-n/14136047447.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "05efed7f74d7.jpg",
+"size": [
+1200,
+1800
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-e/6844985762.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "2019391bcd34.jpg",
+"size": [
+1200,
+1600
+]
+}
+],
+"p_922a1d6caaa444f8b86d": [
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-p/10081685221.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "e16b311b616c.jpg",
+"size": [
+1800,
+2400
+]
+},
+{
+"img": "https://www.brauberg-rus.ru/image/catalog/goods/625022/119be81c6aa01dadcfb81571059551bd_xl.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "0854a4e5fcb9.jpg",
+"size": [
+1500,
+1500
+]
+},
+{
+"img": "https://www.brauberg-rus.ru/image/catalog/goods/625022/c1383e1bcf6d8244a113e60071bb1a8d_xl.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "53f93bb7ac60.jpg",
+"size": [
+1500,
+1500
+]
+},
+{
+"img": "https://s3.ibta.ru/goods/625022/5b79e4bad2abaecb6b0555bb1cea434d_xl.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f42998309203.jpg",
+"size": [
+1500,
+1500
+]
+},
+{
+"img": "https://cdn.insales-shop.ru/images/products/1/2233/3165046969/00-00012867.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "afccbf284bd0.jpg",
+"size": [
+800,
+800
+]
+},
+{
+"img": "https://basket-40.wbbasket.ru/vol9434/part943420/943420182/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c326f3beeff9.jpg",
+"size": [
+900,
+1200
+]
+}
+],
+"p_928be371023f4dfeb573": [
+{
+"img": "https://images.openfoodfacts.org/images/products/460/049/550/6191/front_ru.3.full.jpg",
+"page": "https://world.openfoodfacts.org/product/4600495506191",
+"title": "Open Food Facts Конти конфеты в коробке ассорти фиолетовая",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "230a981dbda9.jpg",
+"size": [
+1404,
+2560
+]
+},
+{
+"img": "https://metropolis-online.ru/upload/iblock/256/g37odvpppcw5p60xcajuh3340jw71fz8.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "79ec5e6b744e.jpg",
+"size": [
+1317,
+901
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-eda/3525402/56d102e021892bcf382cbf37cfd08bb1/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "568d3e2ab227.jpg",
+"size": [
+1500,
+1500
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-e/6674675630.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "b5c92430c923.jpg",
+"size": [
+800,
+800
+]
+},
+{
+"img": "https://ryadom-market.ru/_next/image?url=https%3A%2F%2Fryadom-app.ru%2Fmedia%2Fproducts%2F2026%2F05%2F08%2F000001_ZguFpJC.jpg&w=3840&q=75",
+"page": "",
+"title": "",
+"score": 0,
+"file": "2fdc451e6c21.jpg",
+"size": [
+2048,
+2048
+]
+},
+{
+"img": "https://puddostavka.ru/upload/iblock/0bf/3gz4caqpjf1q1los4mizp7crb1i6cv1y.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a3453837530b.jpg",
+"size": [
+1000,
+1000
+]
+}
+],
+"p_92b5bcdd955d4d869a03": [
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-9/9323009073.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d4a877fb3cb4.jpg",
+"size": [
+1308,
+2763
+]
+},
+{
+"img": "https://io.activecloud.com/static-green-market/1400x1400-1600095-1753917012639.png?id=113463&version=1",
+"page": "",
+"title": "",
+"score": 0,
+"file": "27e58a468060.jpg",
+"size": [
+1400,
+1400
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/1766275/xOiH8XUYL6uyZacHQyr4dg.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "298b08fd264e.jpg",
+"size": [
+901,
+1200
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/3313939/z8mspAW13vhjZ1kqKQg.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d5a6a5152bf2.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://cdn-irec.r-99.com/sites/default/files/imagecache/copyright1/user-images/1548250/9Mu1T4JX5qDW37l8Gz6ZhQ.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "20c97d075fe9.jpg",
+"size": [
+1259,
+1200
+]
+},
+{
+"img": "https://ataev-market.ru/wa-data/public/shop/products/09/16/91609/images/21972/21972.970.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "16171b8fa58c.jpg",
+"size": [
+970,
+970
+]
+}
+],
+"p_92e0f0255b3649f7ad30": [
+{
+"img": "https://sladko-vsem.ru/image/cache/catalog/import_yml/109/760/215/2/pic-32bebe57f0ef7af-1500x980-webp-1000x1000.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a13b7a3fb281.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://sladko-vsem.ru/image/cache/catalog/import_yml/109/390/900/5/pic-5bc5af673439e08-1500x980-webp-1000x1000.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "3df3f47f25ae.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/103959/SRSjYFNYJdQePRQf701DAA.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "82909317c918.jpg",
+"size": [
+1440,
+860
+]
+},
+{
+"img": "https://dobryanka-rus.ru/storage/goods/136431_1_700x700.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "0dbcdc717f3d.jpg",
+"size": [
+700,
+700
+]
+},
+{
+"img": "https://market.yandex.ru/card-og-image/mpic/1901647/img_id4501929326307037682.png/9hq",
+"page": "",
+"title": "",
+"score": 0,
+"file": "52872d2cee08.jpg",
+"size": [
+500,
+575
+]
+}
+],
+"p_930f08cb24e94032ab06": [
+{
+"img": "https://images.openfoodfacts.org/images/products/487/020/974/1778/front_ru.3.full.jpg",
+"page": "https://world.openfoodfacts.org/product/4870209741778",
+"title": "Open Food Facts BIG BOB ARAHIS SOLENIY",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "fb8fe31bd19f.jpg",
+"size": [
+2126,
+4000
+]
+},
+{
+"img": "https://images.uzum.uz/cnmu2r4u2hhlb05hf4p0/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "69a18eec371c.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-eda/18208126/6f93b5c9c55a6132af9ad3082e586b5f/1200x1200nocrop",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d1be77929ae2.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://yastatic.net/avatars/get-grocery-goods-b2b/13323240/d7e77100-442b-46ac-b0b2-5fcd16e3e996/500x500-orig?webp=true",
+"page": "",
+"title": "",
+"score": 0,
+"file": "962877bb6357.jpg",
+"size": [
+500,
+500
+]
+},
+{
+"img": "https://resources.cdn-kaspi.kz/img/m/p/h3e/hcd/86242360393758.jpg?format=gallery-large",
+"page": "",
+"title": "",
+"score": 0,
+"file": "5043904e74d6.jpg",
+"size": [
+553,
+807
+]
+},
+{
+"img": "https://basket-27.wbbasket.ru/vol4932/part493225/493225446/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "31bc66c6e259.jpg",
+"size": [
+900,
+1200
+]
+}
+],
+"p_9332087c6887412da1d9": [
+{
+"img": "https://ir.ozone.ru/s3/multimedia-4/6827642860.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "fd6f2c156440.jpg",
+"size": [
+1000,
+1210
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/5217690/img_id6159148916797879732.jpeg/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "0b17bee905e4.jpg",
+"size": [
+917,
+662
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/261109/PXL59O5E3SIR3C2wcwDSg.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "58d9933d0d52.jpg",
+"size": [
+463,
+675
+]
+},
+{
+"img": "https://candy-box.ru/wp-content/uploads/2020/10/kinder-maxi-mix.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "5eff80e8826e.jpg",
+"size": [
+700,
+700
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-w/6846153368.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "6b904b945576.jpg",
+"size": [
+2002,
+2000
+]
+}
+],
+"p_93fa9b542af24bca80ed": [
+{
+"img": "https://fsd.multiurok.ru/viewImage.php?image=http://img1.liveinternet.ru/images/attach/d/0/140/173/140173585_11.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d79be6448ec9.jpg",
+"size": [
+600,
+447
+]
+},
+{
+"img": "https://i.pinimg.com/736x/12/0d/1c/120d1c1379eee5026da459ae035283df.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "215fc9500ae6.jpg",
+"size": [
+650,
+529
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-x/7433362149.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "bd2d4f569ecc.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://iv.okcdn.ru/i?r=BEH7dJIjJJO0pjyIf46vcZ9AaGYk3rgFwDGhGjwuzi7lpjFjp8ryXlJfp-exgf5jUB65CqdNleAEysdLnA60zUgQ&fn=external_8",
+"page": "",
+"title": "",
+"score": 0,
+"file": "162759f75df3.jpg",
+"size": [
+720,
+405
+]
+},
+{
+"img": "https://sc03.alicdn.com/kf/U1b17d41805574e0e8b98fcce8374df606.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "4a3595669711.jpg",
+"size": [
+1544,
+1544
+]
+}
+],
+"p_94661856c53e4456a2a6": [
+{
+"img": "https://xn--80aafg6adnh.xn--p1ai/storage/photo/resized/xy_1732x1732/g/awvak6s5zmav7yv_8f18a658.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "31bfed4f9a4c.jpg",
+"size": [
+1600,
+1600
+]
+},
+{
+"img": "https://cdn.metro-cc.ru/ru/ru_pim_9305001005_01.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "69cf3d779bf7.jpg",
+"size": [
+1200,
+1096
+]
+},
+{
+"img": "https://mdkprod.ru/thumb/2/sGRJTNqzLJpvNKWLxfxzLA/r/d/mentos_myata.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d9722e8194a9.jpg",
+"size": [
+1324,
+1334
+]
+},
+{
+"img": "https://imageproxy.wolt.com/assets/6823025b2d144b8e648fb6c2",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d7230074200f.jpg",
+"size": [
+1200,
+675
+]
+},
+{
+"img": "https://static.onlinetrade.ru/img/users_images/241962/b/zhevatelnye_drazhe_mentos_quot_myata_quot_20_sht_1562877354_1.JPG",
+"page": "",
+"title": "",
+"score": 0,
+"file": "fb42d1f4df1f.jpg",
+"size": [
+1980,
+1320
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-p/8926759429.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "083d97932c61.jpg",
+"size": [
+2214,
+1200
+]
+}
+],
+"p_949395d4f8cf4cd39c26": [
+{
+"img": "https://images.av.ru/av.ru/product/hd5/h50/9841614815262.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d80e4b01859a.jpg",
+"size": [
+1000,
+1020
+]
+},
+{
+"img": "https://images-foodtech.magnit.ru/T6KbQT4_6dbVLjOuoMwsanjmqNDlQX2eK1rfSd38XEE/rs:fit:1600:1600/plain/s3:/img-dostavka/catalog/uf/29d/29df690c0999e201314703d59bb44eb1/fe42508fd2c6428bbfc24b8259bab608.jpeg@webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "0eafc8243961.jpg",
+"size": [
+1600,
+1600
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-l/7349611269.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ffbac34f9048.jpg",
+"size": [
+3734,
+1750
+]
+},
+{
+"img": "https://imgproxy.kuper.ru/imgproxy/width-auto/czM6Ly9jb250ZW50LWltYWdlcy1wcm9kL3Byb2R1Y3RzLzI0MDQzNzk4L29yaWdpbmFsLzEvMjAyNC0wNS0yMVQwNyUzQTEzJTNBMzguNjg0NjMxJTJCMDAlM0EwMC8yNDA0Mzc5OF8xLmpwZw==.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "351911ca19eb.jpg",
+"size": [
+1455,
+1455
+]
+},
+{
+"img": "https://cdn-irec.r-99.com/sites/default/files/product-images/2940547/QATYccb1w3MibD1KwGcyxQ.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "752221367855.jpg",
+"size": [
+1125,
+1121
+]
+}
+],
+"p_94afc8d1106f4ccfb189": [
+{
+"img": "https://danielyanllc.am/upload/9c8/bb5/p7v1xt5dcn89rr424qoqinif97u6j247.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "866a490192a0.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://cdn.dsmcdn.com/mnresize/620/920/ty1693/prod/QC_PREP/20250616/16/80b1b0b8-316d-39bd-97b4-641c9e8d86fe/1_org_zoom.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "1801f2e7a2a7.jpg",
+"size": [
+621,
+931
+]
+},
+{
+"img": "https://eshop.tavlisa.cz/files/prod_images/temp_big/-6ccfc2fc-c1de-4daf-a00c-8a81a17474c5-_v.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f53dbe07fa71.jpg",
+"size": [
+900,
+900
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/17667404/2a0000019cd8b58c4134c689b4c35f68f62c/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "484ca265bded.jpg",
+"size": [
+1064,
+1130
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/16434629/2a0000019c85c2b1404ba60dd32cb55866e1/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "96cc04e3ab0f.jpg",
+"size": [
+1080,
+1440
+]
+}
+],
+"p_95022b3d64ef4e8fa5e5": [
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-m/c1000/6991927330.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "34e612d66264.jpg",
+"size": [
+750,
+1000
+]
+},
+{
+"img": "https://basket-02.wbbasket.ru/vol159/part15910/15910932/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "086403356ebd.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://www.bona-company.ru/upload/iblock/87b/cwiuq7b3tgjdimpzelwb2cbt527e02cv.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c614886a3747.jpg",
+"size": [
+966,
+1355
+]
+},
+{
+"img": "https://pozitkaren.sk/uploads/384.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "2cc1ff90cfa9.jpg",
+"size": [
+2560,
+1709
+]
+}
+],
+"p_952bb5c361d040879026": [
+{
+"img": "https://images.openfoodfacts.org/images/products/762/220/145/9826/front_en.24.full.jpg",
+"page": "https://world.openfoodfacts.org/product/7622201459826",
+"title": "Open Food Facts Ореховая паста",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "b15d2031a0fa.jpg",
+"size": [
+517,
+769
+]
+},
+{
+"img": "https://images.openfoodfacts.org/images/products/762/220/145/9826/front_de.23.full.jpg",
+"page": "https://world.openfoodfacts.org/product/7622201459826",
+"title": "Open Food Facts Ореховая паста",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "3be66f1f8083.jpg",
+"size": [
+517,
+769
+]
+},
+{
+"img": "https://komsomolsk-na-amure.e-sweets.ru/wa-data/public/shop/products/20/10/1020/images/2720/2720.970.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "300e67f8135e.jpg",
+"size": [
+670,
+969
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-b/6597181631.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c75c0d8058d9.jpg",
+"size": [
+2000,
+2000
+]
+}
+],
+"p_956d5590d1424f7ca865": [
+{
+"img": "https://images.openfoodfacts.org/images/products/880/928/863/6473/front_ru.3.full.jpg",
+"page": "https://world.openfoodfacts.org/product/8809288636473",
+"title": "Open Food Facts Milky Soda Peach Yogurt",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "84203d150aac.jpg",
+"size": [
+1284,
+2584
+]
+},
+{
+"img": "https://vitamir.kz/upload/iblock/891/ziry14qtj7o14sshfdgh17kqtiko2kbq.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "387ace9b387e.jpg",
+"size": [
+1204,
+1928
+]
+},
+{
+"img": "https://basket-34.wbbasket.ru/vol7175/part717507/717507883/images/big/1.webp?picsUpdate=0",
+"page": "",
+"title": "",
+"score": 0,
+"file": "bb87bbf9dd6d.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://image.globus.ru/web/55/48/4445548.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ff95a884a893.jpg",
+"size": [
+604,
+1111
+]
+},
+{
+"img": "https://basket-41.wbbasket.ru/vol10260/part1026026/1026026473/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ba28dc08f9e3.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://basket-44.wbbasket.ru/vol12128/part1212891/1212891796/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ee6a14ae80fb.jpg",
+"size": [
+900,
+1200
+]
+}
+],
+"p_9583170d94dc4e3b8a6f": [
+{
+"img": "https://images.openfoodfacts.org/images/products/869/050/408/1661/front_en.49.full.jpg",
+"page": "https://world.openfoodfacts.org/product/8690504081661",
+"title": "Open Food Facts ОЛАЛА МИНИ СУФЛЕ",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "0013b4223f67.jpg",
+"size": [
+770,
+546
+]
+},
+{
+"img": "https://images.openfoodfacts.org/images/products/869/050/408/1661/front_bg.53.full.jpg",
+"page": "https://world.openfoodfacts.org/product/8690504081661",
+"title": "Open Food Facts ОЛАЛА МИНИ СУФЛЕ",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "40b9e7eee354.jpg",
+"size": [
+2166,
+4080
+]
+},
+{
+"img": "https://images.migrosone.com/macrocenter/product/05106701/o-lala-sufle-mini-162gr-139714-1650x1650.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "217f34d2ddce.jpg",
+"size": [
+1650,
+1650
+]
+},
+{
+"img": "https://basket-19.wbbasket.ru/vol3180/part318004/318004593/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "bc0a6b7f2a94.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://medias.byersoft.com/ecom/resource/org/org_ULKER-OLALA-162GR-SUFLE-MINI.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "0bfebd97d8f8.jpg",
+"size": [
+1200,
+1200
+]
+},
+{
+"img": "https://m.media-amazon.com/images/I/81xkoDQ+C3L._AC_SL1500_.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "355ebd18538c.jpg",
+"size": [
+1500,
+870
+]
+}
+],
+"p_95965f2c137f4dc38248": [
+{
+"img": "https://i0.wp.com/cdn.dsmcdn.com/ty1681/prod/QC/20250517/19/32c515d7-13d2-30f7-bfd5-9d7513ec2ec9/1_org_zoom.jpg?ssl=1",
+"page": "",
+"title": "",
+"score": 0,
+"file": "6c6b6d62c12b.jpg",
+"size": [
+1200,
+1800
+]
+},
+{
+"img": "https://productimages.hepsiburada.net/s/777/424-600/110002069125907.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "fe59dde03f7a.jpg",
+"size": [
+424,
+600
+]
+},
+{
+"img": "https://alnikor.com/wp-content/uploads/2022/12/iriska-vysoko.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "24fdf135c1cf.jpg",
+"size": [
+1934,
+2560
+]
+},
+{
+"img": "https://korshop.ru/upload/iblock/74a/yz20gprt253bx2s1hpcjye8f2eq1nsx3/molochnye_iriski_s_zheleynoy_nachinkoy_lichi_my_chewy_kitay_360_g_2.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "8b18d188d284.jpg",
+"size": [
+990,
+990
+]
+},
+{
+"img": "https://nashonline.nl/image/cache/catalog/Iriska_milk%20(2)%20(1)-1000x1000.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "be85f4a69218.jpg",
+"size": [
+1000,
+1000
+]
+}
+],
+"p_95991143cca74be8a146": [
+{
+"img": "https://images-foodtech.magnit.ru/CPZwUk5LkZ-53KBcRFACcRHLCdIjXCjGkhsKSaojLLY/rs:fit:1600:1600/plain/s3:/img-dostavka/catalog/uf/4c0/4c0eb34dce27a1efb2459f9d9996dec5/786bc7c2cdacd8e4b88e9f4d8cb00753.jpeg@webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "957c4f9480ee.jpg",
+"size": [
+1600,
+1600
+]
+},
+{
+"img": "https://www.lubyatovo.ru/upload/iblock/00a/jzy2z1l2c65bgk7obfdjdxig685ygly3.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "033a776c34a6.jpg",
+"size": [
+4096,
+2101
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-r/8968324671.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "4710a09c4de3.jpg",
+"size": [
+1284,
+926
+]
+},
+{
+"img": "https://sovel-trade.ru/upload/iblock/ef3/0vzwckshc51p4odycosrm2demduf1x8t.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d9e35eaaf174.jpg",
+"size": [
+4961,
+2545
+]
+},
+{
+"img": "https://cdn.api.lenta.com/resample/webp/900x900/photo/770278/catalog-image/b302830f-e94d-40d8-ba29-82e550fd210b.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a664745d69b9.jpg",
+"size": [
+900,
+312
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-j/11896342687.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a90f22faa4b9.jpg",
+"size": [
+1482,
+1976
+]
+}
+],
+"p_95a64090fb954d1fa0a9": [
+{
+"img": "https://i2019.otzovik.com/2019/05/19/8216492/img/772226_10730952.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "dbd61472226e.jpg",
+"size": [
+600,
+1066
+]
+},
+{
+"img": "http://evroasia.ru/uploads/product/5502/er_00036421_thumb.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f8a76eef129a.jpg",
+"size": [
+330,
+306
+]
+},
+{
+"img": "https://i2020.otzovik.com/2020/09/07/10604054/img/772226_78961210.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "877b78dd5c08.jpg",
+"size": [
+600,
+800
+]
+},
+{
+"img": "https://i2024.otzovik.com/2024/05/25/16154194/img/772226_23173804.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "09c6cd5c7666.jpg",
+"size": [
+600,
+789
+]
+}
+],
+"p_95c9fce88d0948dda071": [
+{
+"img": "https://images.uzum.uz/cfl3s25ennt3ujbs8040/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "8bb9a94464ec.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://images.uzum.uz/cfl2g1dennt3ujbs7ke0/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "baed93e0d283.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://images.uzum.uz/cfl3s27hgiopn8lc91kg/t_product_540_high.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "61929163bd86.jpg",
+"size": [
+540,
+720
+]
+},
+{
+"img": "https://images.uzum.uz/cfl2g1fhgiopn8lc8lr0/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "e99fd040162b.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://images.uzum.uz/cfl3s6dennt3ujbs805g/t_product_540_high.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "7c6ad3749348.jpg",
+"size": [
+540,
+720
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-v/14987053183.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "73d92963d14b.jpg",
+"size": [
+1200,
+1200
+]
+}
+],
+"p_95d1d67f29454c27a2b0": [
+{
+"img": "https://basket-01.wbbasket.ru/vol100/part10010/10010692/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "2aff9c05dd4a.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://basket-31.wbbasket.ru/vol6132/part613229/613229716/images/big/1.webp?picsUpdate=0",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c3066a8c2e62.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://basket-31.wbbasket.ru/vol6132/part613230/613230645/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "de14fd914271.jpg",
+"size": [
+900,
+1200
+]
+}
+],
+"p_95fca98da0a84a6dadc3": [
+{
+"img": "https://i.pinimg.com/originals/cd/70/f8/cd70f8f0b35d874584b054129a732201.jpg?nii=t",
+"page": "",
+"title": "",
+"score": 0,
+"file": "45aebbc06a31.jpg",
+"size": [
+1444,
+1444
+]
+},
+{
+"img": "https://www.audio-technica.co.jp/always-listening/wp/wp-content/uploads/2020/03/AL-2-1920x1815-1-1.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "379d7e289c31.jpg",
+"size": [
+1920,
+1815
+]
+}
+],
+"p_962ce2e179b64114a04d": [
+{
+"img": "https://media.ecom.md/swift/v1/AUTH_e78b75cf5be94082a583fedd6afb6222/ecom_prod/media/media/58/1291496/Dare_Baton_cu_ciocolata_cu_lapte__cocos_28g__NEW.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "3c0695539cf5.jpg",
+"size": [
+739,
+414
+]
+},
+{
+"img": "https://www.tablicakalorijnosti.ru/file/image/foodstuff/fc42d4c747b84a2ab933c21c20578a19/7df579772c5741eea9d017b4ee255dcb",
+"page": "",
+"title": "",
+"score": 0,
+"file": "4907854fa7d2.jpg",
+"size": [
+1260,
+450
+]
+},
+{
+"img": "https://www.tablicakalorijnosti.ru/file/image/foodstuff/f4ae879654854d20b37ebb9a8df4e47a/6ac5580e68eb4500b5779fe7d2022f17?w=300",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f1e965c26063.jpg",
+"size": [
+1260,
+540
+]
+},
+{
+"img": "https://cdn.sanity.io/images/b5tdibwp/production/4307404eadb8da96c4eadda6976fca393316a43b-742x582.webp?auto=format&fit=max&w=1200&q=75",
+"page": "",
+"title": "",
+"score": 0,
+"file": "3a4ac89d5544.jpg",
+"size": [
+742,
+582
+]
+},
+{
+"img": "https://a.allegroimg.com/s720/050002/5391cf844f68a45fca51c91bd579/Dare-Baton-karmelowy-w-mlecznej-czekoladzie-28g",
+"page": "",
+"title": "",
+"score": 0,
+"file": "31fdfe8c43e4.jpg",
+"size": [
+720,
+720
+]
+},
+{
+"img": "https://a.allegroimg.com/original/115972/77ab3d624548bccf31b00c22ecda/Ciastka-Dare-z-czekolada-i-prazonym-kokosem-44-5g",
+"page": "",
+"title": "",
+"score": 0,
+"file": "2e8af5cfb22d.jpg",
+"size": [
+2365,
+2365
+]
+}
+],
+"p_96e26227cbbe486f9b15": [
+{
+"img": "https://images.openfoodfacts.org/images/products/482/307/764/3798/front_ru.8.full.jpg",
+"page": "https://world.openfoodfacts.org/product/4823077643798",
+"title": "Open Food Facts бери",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "e46efce54dfb.jpg",
+"size": [
+2174,
+4080
+]
+},
+{
+"img": "https://soyztm.kz/wp-content/uploads/2023/04/roshen-beri-1kg.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ebb30e38a150.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://cdn1.ozone.ru/s3/multimedia-8/6026810468.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f0d75bf68fca.jpg",
+"size": [
+750,
+750
+]
+},
+{
+"img": "https://images.uzum.uz/cf1rd8avtie1lhbgrbrg/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a7a8109b3430.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://images.uzum.uz/cjmq5akjvf2ofbh8c3q0/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "8f836edbd254.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://i.ebayimg.com/images/g/vIcAAeSwkkxn7ljD/s-l1600.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "697abe1e128a.jpg",
+"size": [
+1600,
+1600
+]
+}
+],
+"p_97d53e4e2e0e46418431": [
+{
+"img": "https://imageproxy.wolt.com/menu/menu-images/633aa9f12d78c4c23a6ae739/091c83ca-6c3e-11ef-896e-f6be049aed04_8690504037279.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "976b53665baa.jpg",
+"size": [
+1000,
+563
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-grocery-goods/2998515/e1f19dd6-55f3-48b6-863b-5f2dd13d22ac/500x500-orig?webp=true",
+"page": "",
+"title": "",
+"score": 0,
+"file": "7c2ed5ad4d99.jpg",
+"size": [
+500,
+500
+]
+},
+{
+"img": "https://img.oe.kz/bitrix-catalog/97330/1772021432-walezn81furc081unqqproprfuqvrm3z.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "238c8c2827f9.jpg",
+"size": [
+1080,
+1080
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/639614/b5rb0wz0G5nVYOAp8TG3w.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "995e7c472573.jpg",
+"size": [
+1219,
+1200
+]
+},
+{
+"img": "https://strgimgr.umico.az/img/product/1680/00d9e9cf-706f-4798-9929-667eaabe8b9e.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "59e29d763177.jpg",
+"size": [
+1080,
+1080
+]
+}
+],
+"p_97ed1051dc904544bc19": [
+{
+"img": "https://images.openfoodfacts.org/images/products/000/008/013/5890/front_fr.22.full.jpg",
+"page": "https://world.openfoodfacts.org/product/80135890",
+"title": "Open Food Facts Kinder joy boy",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "cae5482cf073.jpg",
+"size": [
+2182,
+4064
+]
+},
+{
+"img": "https://a.allegroimg.com/original/113cd1/d984cf8d4599a325aa675b481fc5/Kinder-Joy-Wielkanocny-zestaw-2-sztuk-2x20g-z-DE",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ee28043b9db3.jpg",
+"size": [
+1500,
+1500
+]
+},
+{
+"img": "https://basket-53.wbbasket.ru/vol19320/part1932016/1932016048/images/big/1.webp?picsUpdate=0",
+"page": "",
+"title": "",
+"score": 0,
+"file": "25c728b64d95.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-7/7355062771.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "7c7eff54028f.jpg",
+"size": [
+1413,
+1890
+]
+},
+{
+"img": "https://static.auction.ru/offer_images/2015/08/25/05/big/K/ks7RkhsuE2i/kinder_joy_rio_2_rio_2_novyj_s_vkladyshem.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "aff60b06da6d.jpg",
+"size": [
+1024,
+768
+]
+}
+],
+"p_9839eb90cc3542e98fe6": [
+{
+"img": "https://allkanz.ru/image/cache/catalog/i/in/lo/db60aabc14bcda311e44cb5dfb2887e0-700x500.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ead838e45a76.jpg",
+"size": [
+700,
+500
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-z/6459792935.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "cfbf9e0c410e.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://s3.ibta.ru/goods/620981/7ba4ccd93b4677540f153358b550cdb2_xl.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f76c2a35f9d9.jpg",
+"size": [
+1500,
+1500
+]
+},
+{
+"img": "https://alania-market.ru/image/cache/catalog/konditerskie-izdeliya/pechenya-vafli-pryaniki/11/87461191-1-1200x1200.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "948a30c92894.jpg",
+"size": [
+1200,
+1200
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/6342941/2a000001958a6230bbfdd73d4b36b171b8f0/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "5919fac50685.jpg",
+"size": [
+622,
+900
+]
+}
+],
+"p_9846b979b9454878a04b": [
+{
+"img": "https://images.openfoodfacts.org/images/products/460/045/202/2665/front_de.3.full.jpg",
+"page": "https://world.openfoodfacts.org/product/4600452022665",
+"title": "Open Food Facts Konfekt Fruktovichi / KURAGA, MANDEL",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "01f6946f37c4.jpg",
+"size": [
+640,
+480
+]
+},
+{
+"img": "https://www.brauberg-rus.ru/image/catalog/goods/622524/470d1b14d9128a79e0980f18d81a5bf8_xl.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "9d2f8022dc5b.jpg",
+"size": [
+1500,
+1500
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/4785755/2a00000196066a956e0130275da98bff9a2e/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d6303628d9b4.jpg",
+"size": [
+923,
+2000
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-marketpic/1886598/picf7a450ea84099460b21999d563b289fe/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ff1ed2a1f110.jpg",
+"size": [
+800,
+800
+]
+},
+{
+"img": "https://veganrussian.ru/content/images/size/w2000/2022/11/Sweets-with-almonds-in-chocolate-glaze-Dried-apricots-Petrovna-Fruitovichi.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "fc5511e26b91.jpg",
+"size": [
+1920,
+1920
+]
+},
+{
+"img": "https://gipermix.ru/upload/iblock/fad/5pydmqd8ol4r62ozm95dggxo10v9bkop.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "e06e807af372.jpg",
+"size": [
+1500,
+1500
+]
+}
+],
+"p_9877b5f93db14edd8000": [
+{
+"img": "https://www.albazaarmarket.com/wp-content/uploads/2023/09/ulker-halley-300g.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "980308349c0b.jpg",
+"size": [
+1024,
+1024
+]
+},
+{
+"img": "https://images.migrosone.com/sanalmarket/product/07018233/ulker-halley-10-lu-300-gr-8138f6-1650x1650.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "820f47c9dd15.jpg",
+"size": [
+1650,
+1650
+]
+},
+{
+"img": "https://basket-04.wbbasket.ru/vol471/part47135/47135379/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "37e259d65513.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://bf1af2.akinoncloudcdn.com/products/2024/09/09/74654/661572b0-ba83-4244-860d-075a59a550e3_size3840_cropCenter.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "bb885b2d31c7.jpg",
+"size": [
+1920,
+1920
+]
+},
+{
+"img": "https://damassupermarket.com/1797-large_default/ulker-halley-jumbo.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ca19762a9fd9.jpg",
+"size": [
+800,
+800
+]
+},
+{
+"img": "https://telegra.ph/file/37d2e67166ab9c100caa0.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "28c12b6bb68d.jpg",
+"size": [
+900,
+900
+]
+}
+],
+"p_98a06995d18a4f6d85ed": [
+{
+"img": "https://images.uzum.uz/cge7b2nhgiov1qifb1vg/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "4db68eecb18d.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://www.yashar.kg/files/resized/products/1339-vafli-3kg.1200x1200w.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "e21b25839769.jpg",
+"size": [
+829,
+549
+]
+},
+{
+"img": "https://images.uzum.uz/cge7amng49devoabf8tg/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ab72971fb694.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://images.uzum.uz/cge7atng49devoabf8v0/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "0ac50870f7df.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://o12nutrition.com/upload/iblock/b8d/vff6gqqml5eqi7gteikpvq5x5qbjy89b/assorti-na-sai_t.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ec1ec6c50799.jpg",
+"size": [
+2000,
+1176
+]
+}
+],
+"p_98ce778a1d47489eb30e": [
+{
+"img": "https://images.openfoodfacts.org/images/products/590/637/227/7499/front_fr.19.full.jpg",
+"page": "https://world.openfoodfacts.org/product/5906372277499",
+"title": "Open Food Facts Biscuits Dr Gerard Magic Choco Double Sandwich",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "6a58f7e5e467.jpg",
+"size": [
+1198,
+434
+]
+},
+{
+"img": "https://res.cloudinary.com/dj484tw6k/image/upload/v1608853617/131205_8.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "09a4e81d43a2.jpg",
+"size": [
+800,
+800
+]
+},
+{
+"img": "https://res.cloudinary.com/dj484tw6k/image/upload/v1610581590/131203.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "3662116affd9.jpg",
+"size": [
+800,
+800
+]
+},
+{
+"img": "https://images.uzum.uz/cf0i3j2vtie1lhbgodcg/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f3ce14ea36d0.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://a.allegroimg.com/original/1175d6/0055d1ae4312bd79078cb930907b/DR-GERARD-HERBATNIKI-CIASTKA-MAFIJNE-LEMON-216G",
+"page": "",
+"title": "",
+"score": 0,
+"file": "360f643bb285.jpg",
+"size": [
+2332,
+2350
+]
+}
+],
+"p_98e871f49fc24dcba1bc": [
+{
+"img": "https://images.uzum.uz/ck8q114vutv5dskq2d90/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "da6a34f0c1c1.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://frankfurt.apollo.olxcdn.com/v1/files/xbgv21tw45wz1-UZ/image;s=1080x1440",
+"page": "",
+"title": "",
+"score": 0,
+"file": "873323adadc0.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://cs13.pikabu.ru/video/2024/10/11/172863775727510418_16d5651e_1280x768.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "33ea833d779f.jpg",
+"size": [
+1280,
+768
+]
+},
+{
+"img": "https://scitechvista.nat.gov.tw/UploadPlugin?file=J3k1umik85MGDLp27C2jTMOdpLwDVlNV%2FfkGcKHSiJsTOifGMkP%2BuSpYmOHyf260tjZpKhMZdFqwaxxZPdkDmg%3D%3D",
+"page": "",
+"title": "",
+"score": 0,
+"file": "71fba3143ec2.jpg",
+"size": [
+2048,
+1371
+]
+},
+{
+"img": "https://cs7.pikabu.ru/post_img/2014/06/13/9/1402667158_1400600532.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "999a8395d8bf.jpg",
+"size": [
+600,
+413
+]
+},
+{
+"img": "https://frankfurt.apollo.olxcdn.com/v1/files/wb0b0n578uka3-UZ/image",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d7d5823cf37b.jpg",
+"size": [
+323,
+699
+]
+}
+],
+"p_992247afd92741e3880f": [
+{
+"img": "https://images.openfoodfacts.org/images/products/880/928/863/6619/front_en.3.full.jpg",
+"page": "https://world.openfoodfacts.org/product/8809288636619",
+"title": "Open Food Facts Milky Soda Blueberry Yougart",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "f5be03f03198.jpg",
+"size": [
+824,
+1680
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/2941956/N3iZptpT9VFXXzyoF1UuBA.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "937c9d7528f5.jpg",
+"size": [
+750,
+1000
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/1968408/2R8Lsr2amsfQstfp0yWKQ.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d62477c0823d.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://basket-40.wbbasket.ru/vol9329/part932989/932989883/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "457680243ea1.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://cdn-irec.r-99.com/sites/default/files/imagecache/copyright1/user-images/2941956/UNKWQhcfpjx4okMnP6g.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "687d683c4f97.jpg",
+"size": [
+750,
+1000
+]
+},
+{
+"img": "https://simg.marwin.kz/media/catalog/product/b/a/baskin_robbins_gazirovannyy_na_1.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "e673dc767d13.jpg",
+"size": [
+1200,
+1200
+]
+}
+],
+"p_993aab29adb8482db00d": [
+{
+"img": "https://images.openfoodfacts.org/images/products/869/050/406/6835/front_tr.4.full.jpg",
+"page": "https://world.openfoodfacts.org/product/8690504066835",
+"title": "Open Food Facts ",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "b052e47f4219.jpg",
+"size": [
+755,
+403
+]
+},
+{
+"img": "https://vsrm-cdn.erp.getirapi.com/docs/20260513064510401_DK_YAS_PASTA_3D_04_ON.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c5cf1a35af01.jpg",
+"size": [
+2000,
+2000
+]
+},
+{
+"img": "https://cdn.dsmcdn.com/ty1906/prod/QC_PREP/20260606/11/ad463887-117c-312d-9882-26f849bc0a9b/1_org_zoom.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "857bdca63c4a.jpg",
+"size": [
+1200,
+1800
+]
+},
+{
+"img": "https://cdn.dsmcdn.com/ty1000412/product/media/images/prod/PIM/20260706/11/55b4468c-abc7-41b2-9d6e-169b3aed468b/1_org_zoom.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "19f1624cf20b.jpg",
+"size": [
+1200,
+1800
+]
+},
+{
+"img": "https://iis-akakce.akamaized.net/p.z?https%3A%2F%2Fimg.pzrmcdn.com%2Fasset%2F2033070314461%2Fimages%2Flkerdankekkaraormanyapasta245g-16241e128-2f3c-4eeb-9134-144aeae6bc5c.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "e32d5ccaf5cc.jpg",
+"size": [
+1200,
+1200
+]
+},
+{
+"img": "https://cdn.dsmcdn.com/ty1917/prod/QC_PREP/20260608/22/a2b763ff-a015-34ed-94ca-98cd394c5c99/1_org_zoom.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "e6a6986ddb0d.jpg",
+"size": [
+1200,
+1800
+]
+}
+],
+"p_99c298646a4f4d118ab1": [
+{
+"img": "https://cdn.b-catalog.ru/bcbucket/public/a/1910/2021/10/0/141051c3-8ddf-4b86-8b41-3c9a994fe981",
+"page": "",
+"title": "",
+"score": 0,
+"file": "5f8079827c5e.jpg",
+"size": [
+1900,
+1900
+]
+},
+{
+"img": "https://5armia.ru/pic/95282871938af7fd6a2c9c140a18ee3a.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "1b3b144bd2ca.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://basket-24.wbbasket.ru/vol4213/part421364/421364130/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "7e94ad1e34c8.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/6269810/img_id7524198367538445032.jpeg/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "0a8d94b6bf1a.jpg",
+"size": [
+484,
+921
+]
+}
+],
+"p_99d0ad086cf74fa98254": [
+{
+"img": "https://cdn-irec.r-99.com/sites/default/files/product-images/1436374/N64F0ZgWwuufCDCI8CKWtg.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c6ffadaad6a1.jpg",
+"size": [
+974,
+1440
+]
+},
+{
+"img": "https://i2020.otzovik.com/2020/06/12/10191164/img/783549_81108504.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "5a90052cb89b.jpg",
+"size": [
+600,
+800
+]
+},
+{
+"img": "https://i2023.otzovik.com/2023/12/13/15550242/img/2347660_62099322.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "7cdaa30b7746.jpg",
+"size": [
+600,
+800
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/product-images/2405839/BpmqNmTzbwOGY2K8VLd2Hw.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "3c658d963bc6.jpg",
+"size": [
+838,
+1500
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/1917492/IeZFVsOFhKjexCLfMiwsw.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "44f58405fc15.jpg",
+"size": [
+981,
+1200
+]
+},
+{
+"img": "https://basket-37.wbbasket.ru/vol8135/part813524/813524887/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f00ea42155cd.jpg",
+"size": [
+900,
+1200
+]
+}
+],
+"p_9a084e99597a4a94bca7": [
+{
+"img": "https://goods-photos.static1-sima-land.com/items/1544199/0/1600.jpg?v=0",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a7a14c114a72.jpg",
+"size": [
+1600,
+1600
+]
+},
+{
+"img": "https://leonardo.edadeal.io/dyn/re/get-edadeal/1677212/17feaec6cff318dcb36ae7e0f135e387/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c4769a4a76f5.jpg",
+"size": [
+282,
+300
+]
+},
+{
+"img": "https://s3.ibta.ru/goods/624243/411ea8b0886b5b106201492d7f2aeec8_xl.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "90af3cbc0930.jpg",
+"size": [
+1500,
+1500
+]
+},
+{
+"img": "https://img.oe.kz/bitrix-catalog/8638/1720293452-lno9eji9amefctjp13093fk6jfitl3i7.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "45e51742ddeb.jpg",
+"size": [
+1080,
+1080
+]
+}
+],
+"p_9a348c4e6571442f9073": [
+{
+"img": "https://images.uzum.uz/ckrl55vn7c6qm23g8680/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "bf706558b651.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://i.otzovik.com/objects/b/380000/370097.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "90ddb6731376.jpg",
+"size": [
+250,
+250
+]
+},
+{
+"img": "https://images.uzum.uz/ckr5e23k9fq6u2te8h30/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ccf153023833.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://simg.marwin.kz/media/catalog/product/5/0/pobeda_shokolad_molochnyy_s_orehom_i_izyumom_32_kakao_250gr.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "0439dfe8fc2b.jpg",
+"size": [
+800,
+264
+]
+},
+{
+"img": "https://i2026.otzovik.com/2026/01/15/18023556/img/370097_23903223.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "1b7080b9629d.jpg",
+"size": [
+600,
+800
+]
+},
+{
+"img": "https://i2018.otzovik.com/2018/09/30/7030439/img/46940191.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "1ce808d2863d.jpg",
+"size": [
+600,
+899
+]
+}
+],
+"p_9a84a306714446acb112": [
+{
+"img": "https://simg.marwin.kz/media/catalog/product/9/2/pobeda_shokolad_molochnyy_extra_cremy_30_kakao_250gr.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "12b5c30964c0.jpg",
+"size": [
+742,
+251
+]
+},
+{
+"img": "https://images.uzum.uz/ckr5nu4vutv0hrtegml0/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "daa120c84ca0.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/211075/GsDrqOk7xtOkyGZrAARsA.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "004fc037fd07.jpg",
+"size": [
+2000,
+1124
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/703216/7Cd2RIeOMtwYp1t0OPWUJA.JPG",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c75525655639.jpg",
+"size": [
+1099,
+1200
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/703216/us5kOzZFjsNW4CaUHlwNNQ.JPG",
+"page": "",
+"title": "",
+"score": 0,
+"file": "bbebddad2dcf.jpg",
+"size": [
+1574,
+1200
+]
+}
+],
+"p_9aa17a9956c64dfcaa8f": [
+{
+"img": "https://images.openfoodfacts.org/images/products/482/307/760/4317/front_ro.7.full.jpg",
+"page": "https://world.openfoodfacts.org/product/4823077604317",
+"title": "Open Food Facts 4823077604317",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "33d33952760a.jpg",
+"size": [
+2182,
+4064
+]
+},
+{
+"img": "https://www.kuri.com.pl/img/products/19/50/9.jpg?v=1727252019",
+"page": "",
+"title": "",
+"score": 0,
+"file": "be5d4de8284f.jpg",
+"size": [
+251,
+400
+]
+},
+{
+"img": "https://www.kuri.com.pl/img/products/19/50/11.jpg?v=1727252019",
+"page": "",
+"title": "",
+"score": 0,
+"file": "e0c73adba8a9.jpg",
+"size": [
+348,
+400
+]
+},
+{
+"img": "https://a.allegroimg.com/original/110e31/fc03ca9d4be4baac556f2bc10b3a/Roshen-Juice-cukierki-landrynki-z-nadzieniem-1kg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "bc3d8f50a9b8.jpg",
+"size": [
+1350,
+1350
+]
+},
+{
+"img": "https://a.allegroimg.com/original/1102d2/32c0da3740fe8db458a8d13a2e51/Roshen-Juice-cukierki-landrynki-z-nadzieniem-1kg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "b968dd4cf397.jpg",
+"size": [
+1342,
+2047
+]
+},
+{
+"img": "https://i.ebayimg.com/images/g/ln0AAeSw5qJpm-6M/s-l1600.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a4d692e61cca.jpg",
+"size": [
+1474,
+1226
+]
+}
+],
+"p_9ae0b3e8d7784ba4a285": [
+{
+"img": "https://images.openfoodfacts.org/images/products/460/030/008/8867/front_ru.7.full.jpg",
+"page": "https://world.openfoodfacts.org/product/4600300088867",
+"title": "Open Food Facts ",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "7c7a549838d2.jpg",
+"size": [
+2086,
+4319
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-grocery-goods/2791769/6d596eaa-7f0e-4c99-bf10-df19206629cf/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "5507660f18dd.jpg",
+"size": [
+1200,
+1200
+]
+},
+{
+"img": "https://0d314c86-f76b-45cc-874e-45816116a667.selcdn.net/023435c0-cc09-447b-a03c-08ef1370b6c6.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "2772fb9e9d7f.jpg",
+"size": [
+1528,
+950
+]
+},
+{
+"img": "https://cdn1.ozone.ru/s3/multimedia-s/6738878728.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a8a0b2702db5.jpg",
+"size": [
+1200,
+1200
+]
+},
+{
+"img": "https://basket-15.wbbasket.ru/vol2355/part235541/235541169/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "caa1418d8e93.jpg",
+"size": [
+900,
+1200
+]
+}
+],
+"p_9aedbe78a6e64564a1d7": [
+{
+"img": "https://images.openfoodfacts.org/images/products/761/303/549/9768/front_de.18.full.jpg",
+"page": "https://world.openfoodfacts.org/product/7613035499768",
+"title": "Open Food Facts Choclait Chips Classic",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "19b97b7fde25.jpg",
+"size": [
+1490,
+2980
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/5231998/2a000001937cf99851104b5c3e89151b13de/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "b9b800add351.jpg",
+"size": [
+1200,
+1200
+]
+},
+{
+"img": "https://user95192.clients-cdnnow.ru/upload/iblock/40b/hipmwe6b4vphtytpathrsauv3ejt94to.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "26407389c4b5.jpg",
+"size": [
+700,
+700
+]
+},
+{
+"img": "https://delikator.com/wp-content/uploads/CHOCHIWEI.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ac81382ca30d.jpg",
+"size": [
+600,
+600
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-j/6029497015.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "524553991b6e.jpg",
+"size": [
+1400,
+1400
+]
+}
+],
+"p_9b62ae33eb2143a38d57": [
+{
+"img": "https://images.openfoodfacts.org/images/products/482/307/762/6241/front_en.63.full.jpg",
+"page": "https://world.openfoodfacts.org/product/4823077626241",
+"title": "Open Food Facts Roshen aerated caramel chocolate",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "ed4af5c64516.jpg",
+"size": [
+3127,
+1341
+]
+},
+{
+"img": "https://images.openfoodfacts.org/images/products/482/307/762/6241/front_bg.38.full.jpg",
+"page": "https://world.openfoodfacts.org/product/4823077626241",
+"title": "Open Food Facts Roshen aerated caramel chocolate",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "6b31967fe575.jpg",
+"size": [
+3970,
+2072
+]
+},
+{
+"img": "https://cdn11.bigcommerce.com/s-a9hez161km/images/stencil/1280x1280/products/316/2426/200b797d-f5d4-45bd-91d1-83ac1b4956fe__90219.1700868514.png?c=1",
+"page": "",
+"title": "",
+"score": 0,
+"file": "03c273da2659.jpg",
+"size": [
+800,
+533
+]
+},
+{
+"img": "https://rimibaltic-res.cloudinary.com/image/upload/b_white,c_limit,dpr_auto,f_webp,q_auto:low,w_auto/d_ecommerce:backend-fallback.png/MAT_1022024_PCE_LV",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f3d6e6bb5822.jpg",
+"size": [
+1500,
+1500
+]
+},
+{
+"img": "https://images.uzum.uz/cf1t81avtie1lhbgrj2g/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "215df41de4c1.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://images.uzum.uz/cv74346i4n36ls3tu95g/feedback_40.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a1f381ddc66d.jpg",
+"size": [
+3000,
+4000
+]
+}
+],
+"p_9c34419e51754bf5a724": [
+{
+"img": "https://images.openfoodfacts.org/images/products/401/710/011/6773/front_fr.3.full.jpg",
+"page": "https://world.openfoodfacts.org/product/4017100116773",
+"title": "Open Food Facts Wholemeal biscuit",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "9c87d800b496.jpg",
+"size": [
+302,
+1200
+]
+},
+{
+"img": "https://cdn.greenbox-online.com/gte-prod-bucket/variant_image_1680_331",
+"page": "",
+"title": "",
+"score": 0,
+"file": "bfc27aa5a51f.jpg",
+"size": [
+2083,
+2083
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/4353087/img_id2153193998324313274.jpeg/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "384654652440.jpg",
+"size": [
+500,
+500
+]
+},
+{
+"img": "https://m.media-amazon.com/images/I/81uQlICJ0iL._SL1500_.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "2645b2da18af.jpg",
+"size": [
+1500,
+784
+]
+},
+{
+"img": "https://res.cloudinary.com/nassau-candy/image/upload/c_fit,w_1000,h_1000,f_auto/v1579734063/958222.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "52cd1c78e9cc.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://basket-11.wbbasket.ru/vol1638/part163841/163841040/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a5ffd47f7cc4.jpg",
+"size": [
+900,
+1200
+]
+}
+],
+"p_9c6eed15b8f74d5d963d": [
+{
+"img": "https://justfresh.ru/wp-content/uploads/2020/02/dsc3692.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "5a16f1d31546.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://basket-38.wbbasket.ru/vol8508/part850873/850873728/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "fe6923f37b87.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/5222239/2a00000193034c4bc9abdf691eb443cd8206/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "898d3b456e92.jpg",
+"size": [
+1300,
+900
+]
+},
+{
+"img": "https://goods-photos.static1-sima-land.com/items/3276008/0/1600.jpg?v=1533127596",
+"page": "",
+"title": "",
+"score": 0,
+"file": "6eef6642c0a9.jpg",
+"size": [
+1600,
+1600
+]
+},
+{
+"img": "https://basket-21.wbbasket.ru/vol3538/part353889/353889610/images/big/1.webp?picsUpdate=0",
+"page": "",
+"title": "",
+"score": 0,
+"file": "76e329336c6f.jpg",
+"size": [
+900,
+1200
+]
+}
+],
+"p_9c9aa2e575844de6be62": [
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/4343007/2a000001932a2a04f312fc962c9107d57fc5/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "7cf3f6427288.jpg",
+"size": [
+1200,
+1200
+]
+},
+{
+"img": "https://basket-15.wbbasket.ru/vol2355/part235543/235543211/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "25555a8faa58.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/16447100/2a0000019a9759ae665e3df10b78a3f6e614/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "6c4e75f2b9f0.jpg",
+"size": [
+1000,
+1300
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-w/7506261608.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "104ab02cfaea.jpg",
+"size": [
+1492,
+1492
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/4120716/img_id6088173582702272902.jpeg/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "7f93026a6787.jpg",
+"size": [
+2000,
+1451
+]
+},
+{
+"img": "https://basket-04.wbbasket.ru/vol456/part45679/45679015/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ee0542e871a7.jpg",
+"size": [
+900,
+1200
+]
+}
+],
+"p_9d3c79906c304be3898f": [
+{
+"img": "https://images.openfoodfacts.org/images/products/400/689/451/2304/front_de.20.full.jpg",
+"page": "https://world.openfoodfacts.org/product/4006894512304",
+"title": "Open Food Facts Composition",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "f8d450909e88.jpg",
+"size": [
+862,
+1200
+]
+},
+{
+"img": "https://i2020.otzovik.com/2020/01/09/9287068/img/254616_10709930.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "027207064456.jpg",
+"size": [
+600,
+800
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/13432/elLjStNt05IdYlSGVazQcg.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "b5c074ff4fe2.jpg",
+"size": [
+1200,
+1200
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/287947/kY9cxdAyHsOJc4Iof7gOtA.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "4a656529a438.jpg",
+"size": [
+1024,
+706
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/341753/GneOoBXaiVyeu73SheN2Q.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "bf0922f898e8.jpg",
+"size": [
+1002,
+1200
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/1715821/Nvl8HCVuQat6zUTVjreGXw.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "37e99c51a373.jpg",
+"size": [
+900,
+1200
+]
+}
+],
+"p_9daefe39a371440caa14": [
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-z/9132976799.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f4250376c448.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://cdn.api.lenta.com/resample/webp/900x900/photo/770257/catalog-image/381e25f8-8dbf-45c4-a909-2bfb769fbdce.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "0a845da887bd.jpg",
+"size": [
+900,
+300
+]
+},
+{
+"img": "https://www.lubyatovo.ru/upload/iblock/6f9/18mh40x6m195x5xpu8l9bj1ck2zbmsi1.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "e8474e7af4a0.jpg",
+"size": [
+4096,
+2101
+]
+},
+{
+"img": "https://images-foodtech.magnit.ru/sXD4UClI-rWUzzEzYzjcVfj9eSZ8j8EfWzG1ZDUY1BE/rs:fit:1600:1600/plain/s3:/img-dostavka/catalog/uf/010/010096a9ae28b08e5c8543f0e891a4e6/43bfb7c64bc163f038ab7b1fe465f5da.jpeg@webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "dace84ed4d53.jpg",
+"size": [
+1600,
+1600
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-p/10049830009.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ec6cf246d8ad.jpg",
+"size": [
+1044,
+1186
+]
+}
+],
+"p_9dbf8ccded934aed8e2b": [
+{
+"img": "https://cdn.myikas.com/images/ef10548d-df62-494e-b47d-ba6b6e4756e4/7f7e1c76-6064-4790-a239-b30d7624aed4/image_1080.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "8ed8503fb9bc.jpg",
+"size": [
+1080,
+720
+]
+},
+{
+"img": "http://cdn.dsmcdn.com/mnresize/420/620/ty1821/prod/QC_PREP/20260206/15/769042a4-ba30-3aea-8e57-56accd7ee2ae/1_org_zoom.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "8dd0982b45c3.jpg",
+"size": [
+420,
+630
+]
+},
+{
+"img": "https://d2j6dbq0eux0bg.cloudfront.net/images/14151233/4049823867.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "28e5e874188b.jpg",
+"size": [
+1126,
+1500
+]
+},
+{
+"img": "https://cdn.dsmcdn.com/ty1279/product/media/images/prod/SPM/PIM/20240427/21/6ab6f607-c2d6-327e-aefa-f57e1ed37308/1_org_zoom.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "e72522c317f2.jpg",
+"size": [
+1200,
+1800
+]
+},
+{
+"img": "https://cdn.myikas.com/images/ef10548d-df62-494e-b47d-ba6b6e4756e4/0c6bd090-d5e3-4cf5-bd4e-968553554451/image_1080.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "88240ddb8fda.jpg",
+"size": [
+1080,
+1390
+]
+}
+],
+"p_9dcfc1aa8d92499d9f5e": [
+{
+"img": "https://zira.uz/wp-content/uploads/2018/03/chocotella-1.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "641c4d1c0013.jpg",
+"size": [
+1200,
+800
+]
+},
+{
+"img": "https://zira.uz/wp-content/uploads/2018/03/chocotella-3.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ebcceeefdd7b.jpg",
+"size": [
+1200,
+800
+]
+},
+{
+"img": "https://zira.uz/wp-content/uploads/2018/03/chocotella-5-768x512.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "535cfd3b3e6c.jpg",
+"size": [
+768,
+512
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/product-images/41686/foto269_3.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "db6d2114df0e.jpg",
+"size": [
+450,
+600
+]
+},
+{
+"img": "https://i2020.otzovik.com/2020/01/06/9269125/img/1583226_47041028.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "660be6bf207c.jpg",
+"size": [
+600,
+800
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/41686/foto289_2.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "28ee18941be1.jpg",
+"size": [
+450,
+600
+]
+}
+],
+"p_9dedcee75a33462ab4fc": [
+{
+"img": "https://cdn-irec.r-99.com/sites/default/files/imagecache/copyright1/user-images/655796/9EunJKhsDpywxS8fMCIQ.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "72684037d9b5.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/811899/XmixZRlrUv903LJU2Ja8ew.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "58e622c3a953.jpg",
+"size": [
+1763,
+1200
+]
+},
+{
+"img": "https://gfc-russia.ru/storage/sync/catalog/product/f4a/f4a2486d25791b4d14a0cb0212f95b49ecb0ce2d-600.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "233840f845e7.jpg",
+"size": [
+600,
+600
+]
+},
+{
+"img": "https://io.activecloud.com/static-green-market/1400x1400-1609676-1764800626131.png?id=127190&version=1",
+"page": "",
+"title": "",
+"score": 0,
+"file": "1bc799f8d35c.jpg",
+"size": [
+1400,
+1400
+]
+},
+{
+"img": "https://imageproxy.wolt.com/menu/menu-images/665f3a1657e1afd737504d6d/d64c2f24-0f9c-11f0-9297-c23bf0ba9b1d_2b5aee4b_2a38_48f8_ba37_0fb35dc5a75e.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "2205b8d4fbe1.jpg",
+"size": [
+1000,
+600
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-eda/3529908/05bfa0247d2b21659ff8c4afa0914f28/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "7782a4e93d6f.jpg",
+"size": [
+1199,
+1000
+]
+}
+],
+"p_9e32c511f78e4b9eaf87": [
+{
+"img": "https://images.partyking.org/fit-in/1300x0/products/original/kit-kat-chunky-1.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "cf76a978e699.jpg",
+"size": [
+1300,
+1300
+]
+},
+{
+"img": "https://sc04.alicdn.com/kf/A332f3e319548486ea4830d9b24d96326a/Bulk-Offer-KitKat-Chocolate-Bars-Available-Now-for-High-Volume-Sales-Through-Supermarkets-and-Snack-Wholesalers.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "19a5ce3bd3aa.jpg",
+"size": [
+1772,
+1772
+]
+},
+{
+"img": "https://basket-16.wbbasket.ru/vol2543/part254388/254388427/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "fcdd395528e2.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/1191529/egBojsrnXOp3WqZNVDKjng.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "7777b9b0a410.jpg",
+"size": [
+1196,
+862
+]
+},
+{
+"img": "https://a.allegroimg.com/original/055ce1/45f4ecce4cd9a4890a26fe6da70f/Nestle-Kit-Kat-Chunky-Peanut-Butter-w-Ml-Czek-40g",
+"page": "",
+"title": "",
+"score": 0,
+"file": "12aad9083a5a.jpg",
+"size": [
+2560,
+830
+]
+}
+],
+"p_9e7bd09801f844dd8a1f": [
+{
+"img": "https://produkttester-plattform-prod.s3.amazonaws.com/media/public/campaign_images/08720ebfe59d4d13a75e1afa14490d75.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "4dd540627e2d.jpg",
+"size": [
+1500,
+481
+]
+},
+{
+"img": "https://cdn-irec.r-99.com/sites/default/files/imagecache/copyright1/user-images/2556001/ePBMFuscY0jEFJg5AGQAsg.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "dc52fed76976.jpg",
+"size": [
+1432,
+1200
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/2556001/hJJGtRMVntpVmsNNE0r5fA.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "22955976ed81.jpg",
+"size": [
+1397,
+1200
+]
+},
+{
+"img": "https://cdn-irec.r-99.com/sites/default/files/imagecache/copyright1/user-images/2556001/gSSlRelRa6SpxmIJTDqjiA.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f19b226db1d2.jpg",
+"size": [
+1200,
+1200
+]
+},
+{
+"img": "https://cdn-irec.r-99.com/sites/default/files/imagecache/copyright1/user-images/518145/9XXVeOzXFILHyYLH8kUQ.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "db4d72a6f7e8.jpg",
+"size": [
+1598,
+1200
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/2556001/NjtM5Vbhm6HCJ2soRMFA.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "1a6253c9ecd3.jpg",
+"size": [
+1749,
+1200
+]
+}
+],
+"p_9e83a3571f3d401a9086": [
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/10637301/2a0000018adde367b04a89f1952f8c995bc1/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "35f26f4ab344.jpg",
+"size": [
+1414,
+2000
+]
+},
+{
+"img": "https://kalinkatenerife.com/wp-content/uploads/2022/12/1000332.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "3e722a8cb524.jpg",
+"size": [
+800,
+800
+]
+},
+{
+"img": "https://xn----8sbafhjsi5ap9a4j.xn--p1ai/image/cache/sellers/99/%D1%8E-1100x1100.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "6377c9569205.jpg",
+"size": [
+1100,
+1100
+]
+},
+{
+"img": "https://basket-10.wbbasket.ru/vol1477/part147730/147730481/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "6f16f0335366.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://i2024.otzovik.com/2024/09/27/16569244/img/1218614_62789447.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ed3524a7293f.jpg",
+"size": [
+600,
+800
+]
+}
+],
+"p_9ea258ed0cd440baa49a": [
+{
+"img": "https://static.tildacdn.pro/stor6437-3265-4062-b064-663362623439/65637242.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "07ede3f7f1e9.jpg",
+"size": [
+1280,
+1280
+]
+},
+{
+"img": "https://semeiniy.kz/wa-data/public/shop/products/15/90/69015/images/20506/20506.970.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "2da8adce3a38.jpg",
+"size": [
+970,
+970
+]
+},
+{
+"img": "https://basket-38.wbbasket.ru/vol8464/part846464/846464366/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "030093e4502d.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://basket-16.wbbasket.ru/vol2605/part260541/260541786/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "3d87f0b26187.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://xn--n1aacmla.xn--p1ai/wa-data/public/shop/products/12/42/124212/images/125096/125096.970x0.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "64341f662595.jpg",
+"size": [
+864,
+864
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-p/10418838685.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "8560631add5d.jpg",
+"size": [
+1086,
+1448
+]
+}
+],
+"p_9ee16034b2854498a59d": [
+{
+"img": "https://images.openfoodfacts.org/images/products/000/004/620/2659/front_ru.8.full.jpg",
+"page": "https://world.openfoodfacts.org/product/46202659",
+"title": "Open Food Facts fruit-tella мини",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "fb8baa4d065c.jpg",
+"size": [
+2340,
+4574
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-a/10709847370.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "603307af41fa.jpg",
+"size": [
+1646,
+1646
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/product-images/1910496/up1vNCLRYkaf0mCRji1ivQ.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "abe3b27f35f6.jpg",
+"size": [
+1170,
+1127
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-goods_pic/11275291/hat455da88fcfb185232a6d7ee4e8f2ca85/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "cfdb73e67a6c.jpg",
+"size": [
+2000,
+1715
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-f/7081827351.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "0bd3bc8f5d78.jpg",
+"size": [
+1062,
+1062
+]
+}
+],
+"p_9ee244ebf87143ab9a5c": [
+{
+"img": "https://eviza.com.tr/wp-content/uploads/2021/07/J004-768x768.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "e05dff54f330.jpg",
+"size": [
+768,
+768
+]
+},
+{
+"img": "https://eviza.com.tr/wp-content/uploads/2021/07/162C-1.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "1076e5a31393.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/12382441/2a0000019625141a4e132728ab1cdcea17a5/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c7ddd0049fa1.jpg",
+"size": [
+1500,
+1142
+]
+},
+{
+"img": "https://eviza.com.tr/wp-content/uploads/2021/07/501.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "b1514a622ba1.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/16857451/2a0000019a7303c9aac46b22b9efe0821937/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ac2291b2b3ef.jpg",
+"size": [
+900,
+1200
+]
+}
+],
+"p_9ef8c417a54e414e835c": [
+{
+"img": "https://images.openfoodfacts.org/images/products/462/000/425/1190/front_ru.3.full.jpg",
+"page": "https://world.openfoodfacts.org/product/4620004251190",
+"title": "Open Food Facts Халва диабет",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "dec964f6fdf0.jpg",
+"size": [
+2286,
+4160
+]
+},
+{
+"img": "https://kupivsp.ru/sp/photos/b/51/51dc75b3074049f3c098a3c364e.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "546496579e6d.jpg",
+"size": [
+1200,
+1200
+]
+},
+{
+"img": "https://basket-16.wbbasket.ru/vol2490/part249080/249080405/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "42a0b6ba6258.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://alania-market.ru/image/cache/catalog/konditerskie-izdeliya/vostochnye-sladosti/4/55108750-1-1200x1200.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "3849d54aeafe.jpg",
+"size": [
+1200,
+1200
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-a/6725225278.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a22ad7a8c7fa.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://basket-48.wbbasket.ru/vol15036/part1503694/1503694781/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "17d8535d6a30.jpg",
+"size": [
+900,
+1200
+]
+}
+],
+"p_9f2edfad5eb645b8afaa": [
+{
+"img": "https://ir.ozone.ru/multimedia/1014880423.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ac3010bc1569.jpg",
+"size": [
+1200,
+389
+]
+},
+{
+"img": "https://basket-17.wbbasket.ru/vol2677/part267780/267780029/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "7b72842f493f.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://main-cdn.sbermegamarket.ru/big2/hlr-system/-11/694/010/792/241/254/100074139841b1.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d0595e4adae7.jpg",
+"size": [
+868,
+868
+]
+},
+{
+"img": "https://usmall.ru/image/1630/73/83/2b42cd507fc9920309e2b5b672f95ccf.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "dbcacda5c4cf.jpg",
+"size": [
+1600,
+1600
+]
+}
+],
+"p_9f5b6e37048048db9cb0": [
+{
+"img": "https://images.openfoodfacts.org/images/products/004/000/049/7547/front_en.41.full.jpg",
+"page": "https://world.openfoodfacts.org/product/040000497547",
+"title": "Open Food Facts peanut m&m's chocolate candies",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "f32ea5f78085.jpg",
+"size": [
+1275,
+733
+]
+},
+{
+"img": "https://i.ebayimg.com/images/g/hmoAAOSwxIldssbF/s-l1600.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "0bf98978ec6e.jpg",
+"size": [
+1400,
+1400
+]
+},
+{
+"img": "https://i.ebayimg.com/images/g/vUUAAOSwfOBdssan/s-l1600.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "07d28b68a5b3.jpg",
+"size": [
+1400,
+1400
+]
+},
+{
+"img": "https://i5.walmartimages.com/seo/M-M-s-Milk-Chocolate-Candy-Theater-Box-3-1-oz-Box_3f035802-153b-462c-b7b0-05d047e847ee.6071359af531cfbdaf54ca9a77ced3cf.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "de58d071ba67.jpg",
+"size": [
+1500,
+1500
+]
+},
+{
+"img": "https://cdn.shopify.com/s/files/1/0972/7116/products/peanutm_mtheaterbox3.1oz_2048x.jpg?v=1650553610",
+"page": "",
+"title": "",
+"score": 0,
+"file": "850c748cd43c.jpg",
+"size": [
+2048,
+2048
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/5151433/img_id7756454457965625044.jpeg/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c77e78836a62.jpg",
+"size": [
+2000,
+1175
+]
+}
+],
+"p_9f782a67e9944886b9d7": [
+{
+"img": "https://images.openfoodfacts.org/images/products/762/230/067/5981/front_es.45.full.jpg",
+"page": "https://world.openfoodfacts.org/product/7622300675981",
+"title": "Open Food Facts Choco wafer",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "6ab48c4166c4.jpg",
+"size": [
+1200,
+401
+]
+},
+{
+"img": "https://img.brandshop.ru/cache/products/v/vafli-milka-choco-wafer-180g-1_1104x1104.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c91d72d84327.jpg",
+"size": [
+1104,
+1104
+]
+},
+{
+"img": "https://img.brandshop.ru/cache/products/v/vafli-milka-choco-wafer-180g-0_1104x1104.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a105a0b55e49.jpg",
+"size": [
+1104,
+1104
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-5/6961869041.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d02e3f6d1a5b.jpg",
+"size": [
+1200,
+1200
+]
+},
+{
+"img": "https://nimbusimports.com/wp-content/uploads/2025/03/Milka-Choco-Wafer-180g-18ct.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "460bc7dbf36f.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://basket-19.wbbasket.ru/vol3238/part323857/323857185/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c62d3235ac47.jpg",
+"size": [
+900,
+1200
+]
+}
+],
+"p_9f938e75f4ac46ab9bd7": [
+{
+"img": "https://images.openfoodfacts.org/images/products/869/076/611/8600/front_en.28.full.jpg",
+"page": "https://world.openfoodfacts.org/product/8690766118600",
+"title": "Open Food Facts Hanımeller",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "3aa26e866183.jpg",
+"size": [
+801,
+273
+]
+},
+{
+"img": "https://images.openfoodfacts.org/images/products/869/076/611/8600/front_de.27.full.jpg",
+"page": "https://world.openfoodfacts.org/product/8690766118600",
+"title": "Open Food Facts Hanımeller",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "90a21afbf410.jpg",
+"size": [
+801,
+273
+]
+},
+{
+"img": "https://cdn.dsmcdn.com/ty105/product/media/images/20210420/4/81441350/165494187/0/0_org_zoom.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "eba53c1435f2.jpg",
+"size": [
+1200,
+1800
+]
+},
+{
+"img": "https://cf.kizlarsoruyor.com/q19098755/primary-share.png?38",
+"page": "",
+"title": "",
+"score": 0,
+"file": "189a09cd854f.jpg",
+"size": [
+1200,
+630
+]
+},
+{
+"img": "https://turcamart.com/cdn/shop/files/Ulker_Hanimeller_Coconut_and_Chocolate_Cookie_4.8_oz_138_g__1_yux63l.jpg?v=1764321968&width=1650",
+"page": "",
+"title": "",
+"score": 0,
+"file": "eeeccdc675b1.jpg",
+"size": [
+1650,
+1650
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/1958546/WqmYObDRHxi3f7NgGi8EGw.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "90fbd504079b.jpg",
+"size": [
+2000,
+939
+]
+}
+],
+"p_9fb2c9dcc1194cd1a182": [
+{
+"img": "https://a.allegroimg.com/original/11596d/077aea3949d080d243825330810e/Lindt-bombonierka-praliny-szwajcarskich-czekoladek-500g-Dzien-Ojca",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c3d935c047ad.jpg",
+"size": [
+1084,
+2320
+]
+},
+{
+"img": "https://deutschermarkt.ro/wp-content/uploads/2021/04/praline-lindt-cu-lapte-500-g.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "69a79fdb6bdb.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/1789859/xMwPM55zLrxjRwpT8cQ9Vg.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "055e027b777c.jpg",
+"size": [
+2000,
+1197
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/3059554/gy8OgtTo4zu9m7boUbzHw.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "8541632cb401.jpg",
+"size": [
+2000,
+949
+]
+},
+{
+"img": "https://basket-48.wbbasket.ru/vol15154/part1515403/1515403648/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "fc14e7799cb6.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/1789859/35CdVRqTbAQC0NM0I6ZcQ.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a4ac18eccfdb.jpg",
+"size": [
+1200,
+1200
+]
+}
+],
+"p_a003bf42e3f24b57b049": [
+{
+"img": "https://cf.shopee.co.id/file/sg-11134201-7rdvx-ly3iz359xzw748",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d6199134eb59.jpg",
+"size": [
+800,
+800
+]
+},
+{
+"img": "https://i.ebayimg.com/images/g/suEAAOSwtdVm2Aee/s-l1600.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "30f6b484a90c.jpg",
+"size": [
+1200,
+1200
+]
+},
+{
+"img": "https://moda-europa.com/upload/shop/product_photo/23_euro/data/mx/dutyfree/resize/m-amp-m-s-maxi-pouch-crispy-340g_98374_102027_900x900_0.jpg?e0e57b1370ad3e68c3846de6342279b179d0a376",
+"page": "",
+"title": "",
+"score": 0,
+"file": "96037c8af0b7.jpg",
+"size": [
+750,
+900
+]
+}
+],
+"p_a018554cbcd348e59e99": [
+{
+"img": "https://images.openfoodfacts.org/images/products/000/004/014/4016/front_ca.75.full.jpg",
+"page": "https://world.openfoodfacts.org/product/40144016",
+"title": "Open Food Facts ",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "ee91626df58a.jpg",
+"size": [
+2340,
+4574
+]
+},
+{
+"img": "https://yemeksepeti.dhmedia.io/image/product-information-management/63365880174111c0d8ae8e4b.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "60e3d1e0a5b9.jpg",
+"size": [
+2560,
+1440
+]
+},
+{
+"img": "https://shopoboomshop.eu/wp-content/uploads/2024/02/konfety-werthers-original-cream-candies-1kg-2.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c47409b90398.jpg",
+"size": [
+1200,
+1200
+]
+},
+{
+"img": "https://images-foodtech.magnit.ru/xQIKRhHURqKZ5zaWoJfgyrdFTp8d0nMZ5rEj6KpSesA/rs:fit:1600:1600/plain/s3:/img-dostavka/catalog/uf/a63/a63efd71416d2f590724ffae79f3e730/317f7550647031c4a97cac8a894539dc.jpeg@webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "b9182466fab6.jpg",
+"size": [
+1600,
+1600
+]
+},
+{
+"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/An_Open_Bag_of_Werther%27s_Original.jpg/960px-An_Open_Bag_of_Werther%27s_Original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "2afe6e14c995.jpg",
+"size": [
+960,
+640
+]
+},
+{
+"img": "https://i.ebayimg.com/images/g/Cf8AAOSwLO9lG7W-/s-l1600.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "6b21067364b2.jpg",
+"size": [
+1200,
+1200
+]
+}
+],
+"p_a04539324d1142c2802f": [
+{
+"img": "https://i2020.otzovik.com/2020/07/19/10369358/img/1342472_57817881.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "dda74d0e11d1.jpg",
+"size": [
+600,
+800
+]
+},
+{
+"img": "https://i2020.otzovik.com/2020/07/19/10369358/img/1342472_38051619.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "26d5263410c7.jpg",
+"size": [
+600,
+800
+]
+},
+{
+"img": "https://i2024.otzovik.com/2024/12/18/16850117/img/1342472_77963536.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "4a8977d22a42.jpg",
+"size": [
+600,
+450
+]
+}
+],
+"p_a050cc3e43b546b2a3df": [
+{
+"img": "https://evromedbg.com/wp-content/uploads/2025/06/pixel-toren-1000x1000.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "28f321f6f39d.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-yastore/20811730/4f5sw8x8xwvnsfhj7tslr2kqfxcb8dt5/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "b918e41ead32.jpg",
+"size": [
+1170,
+936
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-yastore/18764786/xn7tc5wmv8xmbsgqnbd9cmlj44gxt45g/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "4b9d6e466b77.jpg",
+"size": [
+1400,
+1012
+]
+},
+{
+"img": "https://www.thekandyking.co.uk/wp-content/uploads/2025/05/Mr.-Bite-Pixel-Black-White-With-Milk-and-Hazzelnut-Cream-24-x-30g.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "05e752c6c46b.jpg",
+"size": [
+1080,
+1080
+]
+},
+{
+"img": "https://www.thekandyking.co.uk/wp-content/uploads/2025/05/Mr.-Bite-Pixel-With-Milk-and-Hazelnut-Cream-24-x-30g.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "9182f44f9cdc.jpg",
+"size": [
+1080,
+1080
+]
+},
+{
+"img": "https://prestigeconceptus.com/site/assets/files/0/07/621/akakol.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "75b1cfb24c5a.jpg",
+"size": [
+2640,
+2000
+]
+}
+],
+"p_a058fd7887464f2d9191": [
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-8/7042787168.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f3c7703d54ec.jpg",
+"size": [
+2091,
+2500
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-eda/17689586/ec91097c97e3ba644509707ecb2f1097/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "480ca3009483.jpg",
+"size": [
+620,
+1533
+]
+},
+{
+"img": "https://i2023.otzovik.com/2023/08/31/15144486/img/2300912_32591073.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "3540c3867ce0.jpg",
+"size": [
+600,
+800
+]
+},
+{
+"img": "https://media.vprok.ru/products/x700/fu/az/mvix6n5ffkrzmxyir4db5rsuwexhazfu.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "b9cddbe5db88.jpg",
+"size": [
+700,
+700
+]
+},
+{
+"img": "https://media.vprok.ru/products/x700/np/sa/ycfvg3m32zjpymzkbex6uwrthysvsanp.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "4b7d486b39ec.jpg",
+"size": [
+700,
+700
+]
+},
+{
+"img": "https://media.vprok.ru/products/x700/hh/wz/ht2bceh4loma5pu5wtjv33yvqheawzhh.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "b0984d9bc2ac.jpg",
+"size": [
+700,
+700
+]
+}
+],
+"p_a06a8d3668b548cea6c5": [
+{
+"img": "https://images.openfoodfacts.org/images/products/869/121/610/6604/front_en.7.full.jpg",
+"page": "https://world.openfoodfacts.org/product/8691216106604",
+"title": "Open Food Facts Chamallows",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "421438319fc7.jpg",
+"size": [
+1740,
+3264
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/product-images/921370/L7fbVJBLAtyMAXhlW0eWw.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "55424fc9ff00.jpg",
+"size": [
+554,
+554
+]
+},
+{
+"img": "https://cdn.api.lenta.com/resample/webp/900x900/photo/747077/catalog-image/266f32b3-372c-49d9-b1d7-84dacb60135e.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "792d8e5cfb1b.jpg",
+"size": [
+689,
+900
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/921370/iYwPC8MIt7KG4crkZHA.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "72ba9808537a.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://basket-27.wbbasket.ru/vol5024/part502476/502476502/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c60171c54bfe.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-g/14126816824.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "1f35030a20bf.jpg",
+"size": [
+700,
+700
+]
+}
+],
+"p_a08278724f444411bcec": [
+{
+"img": "https://images.openfoodfacts.org/images/products/505/635/791/2447/front_en.14.full.jpg",
+"page": "https://world.openfoodfacts.org/product/5056357912447",
+"title": "Open Food Facts Fudge",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "ddeb367cf045.jpg",
+"size": [
+2240,
+4080
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/1627578/caP76J1qyOlOm6Jdj9ySIw.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d28184357b0d.jpg",
+"size": [
+1200,
+1200
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/1627578/RGDYXZeiefMYpev1w9UIbA.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "29cf87a85d5e.jpg",
+"size": [
+1200,
+1200
+]
+},
+{
+"img": "https://cdn-irec.r-99.com/sites/default/files/imagecache/copyright1/user-images/2352785/vAiUAjUyeQbzIBbbzhdWA.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "3c89b13edc6d.jpg",
+"size": [
+2000,
+862
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/1727974/Eq3sPpx0mZkp2dGzAG47g.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "2bb614f2a831.jpg",
+"size": [
+1600,
+1200
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/455987/OKgmLpWdsnHeQvNd0jpw.JPG",
+"page": "",
+"title": "",
+"score": 0,
+"file": "cbef1023e9ab.jpg",
+"size": [
+1800,
+1200
+]
+}
+],
+"p_a08739213045426bab3a": [
+{
+"img": "https://alania-market.ru/image/cache/catalog/konditerskie-izdeliya/konfety/7/35312182-1-1200x1200.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "19fde2cab9c4.jpg",
+"size": [
+1200,
+1200
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/154492/PIxOCYwEmddu73JI5bJcFg.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "09f6df2602e8.jpg",
+"size": [
+1999,
+1125
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/1079817/cAONfia4WumPyfa81v6w.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a03070eac526.jpg",
+"size": [
+1600,
+1200
+]
+},
+{
+"img": "https://laprincesse.ru/upload/images/55325511/14a23a3f42ea46a288e09f4c48951390.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "e5d09ccccbcf.jpg",
+"size": [
+800,
+800
+]
+}
+],
+"p_a09ce8b12d0844149a3c": [
+{
+"img": "https://cdn1.ozone.ru/s3/multimedia-1-4/7583341252.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "799a539abfc3.jpg",
+"size": [
+1190,
+2155
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-h/c600/6532636469.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f856b50197b3.jpg",
+"size": [
+600,
+600
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-3/6200774271.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ec5dc1206e38.jpg",
+"size": [
+1270,
+1908
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-0/6304533720.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c6b9d6f06bee.jpg",
+"size": [
+1200,
+2700
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-7/7041122467.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "dc8bcb0a4ca5.jpg",
+"size": [
+1079,
+1435
+]
+}
+],
+"p_a09f4f539a464dfbab3d": [
+{
+"img": "https://basket-06.wbbasket.ru/vol1026/part102624/102624616/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "afc43d6a86d4.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/195928/TavdyYek71oxI3CX9yUVWg.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "58a69a7453b1.jpg",
+"size": [
+1756,
+1200
+]
+},
+{
+"img": "https://i2024.otzovik.com/2024/04/24/16052422/img/174193_71834308.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c96e88e7f4e8.jpg",
+"size": [
+600,
+1066
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/122018/9cP1kuEF5f90QeknkoKjGQ.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "015095e8da0c.jpg",
+"size": [
+1200,
+900
+]
+}
+],
+"p_a10742e41b974bc88ee2": [
+{
+"img": "https://cf.shopee.com.my/file/e76de84efa43605c4868ae513515103b",
+"page": "",
+"title": "",
+"score": 0,
+"file": "b95195494091.jpg",
+"size": [
+778,
+778
+]
+},
+{
+"img": "https://santaluzia.vtexassets.com/arquivos/ids/981800/1065955.jpg?v=637902549882270000",
+"page": "",
+"title": "",
+"score": 0,
+"file": "fec530c66c71.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://aeoncambodia.sgp1.digitaloceanspaces.com/image/products/20230107/hnsJlVbT3zYt0iGdUTT67y5NHIj3hKKhjlo0l4T9.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d52a2d6bc68b.jpg",
+"size": [
+530,
+530
+]
+},
+{
+"img": "https://i.pinimg.com/originals/08/3d/f9/083df986216c9f2fa577ea006725c1c7.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "90889d57b33d.jpg",
+"size": [
+1500,
+1424
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/16289161/2a0000019a300bc25442893218d15cf285da/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "dfc694f53073.jpg",
+"size": [
+1500,
+2000
+]
+}
+],
+"p_a112228764764958a869": [
+{
+"img": "https://pimg1.supl.biz/media/proposals/ee/4a/supl_ee4a0dbc-ba45-470a-bfd5-b93885ca4340.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "5d4e97aafddc.jpg",
+"size": [
+1707,
+2000
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-r/6911451387.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "8eec6a10b926.jpg",
+"size": [
+1080,
+1080
+]
+},
+{
+"img": "https://basket-33.wbbasket.ru/vol7044/part704495/704495846/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "bf5a74eddea1.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/20973654/picdd695ccdaa948fef8d777595fa3d92f7/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "6cbfc4ae25ee.jpg",
+"size": [
+811,
+781
+]
+}
+],
+"p_a1727ea9533d4a9cacb1": [
+{
+"img": "https://media.vprok.ru/products/x700/cu/ya/uieolasp6bqztiqsr6k4sdfg7ugeyacu.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "0ca79206a3ac.jpg",
+"size": [
+700,
+568
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-f/8347154487.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "253bfb8d9156.jpg",
+"size": [
+2400,
+3200
+]
+},
+{
+"img": "https://novex-images.storage.yandexcloud.net/uploads/products/150369/a0424437002d312ee9fecafdab35f0cc.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "7f525e72371d.jpg",
+"size": [
+2772,
+2546
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-d/9128614225.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "6fa57e7c959e.jpg",
+"size": [
+1800,
+2400
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/4450422/img_id6562890613219106617.jpeg/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "1bad9ca2f5c0.jpg",
+"size": [
+1000,
+856
+]
+}
+],
+"p_a230fc52b9c5499694e7": [
+{
+"img": "https://tornado.shop/images/detailed/8/P1108329.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "e80ee8387f24.jpg",
+"size": [
+2048,
+2048
+]
+},
+{
+"img": "https://i512.63pokupki.ru/item/x512/2f7263a80fbc26914b35bc95de7450cb2flixtprwomg5725zn.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "8e317e7b39e2.jpg",
+"size": [
+512,
+512
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/4525599/img_id7693363182339063287.jpeg/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d6787dc1ab29.jpg",
+"size": [
+1374,
+839
+]
+},
+{
+"img": "https://mgurman.ru/images/thumbs/0008679_1965-okolad-90-g-pobeda-vkusa-molonyj-s-orehom-i-izmom-bumup_550.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f66221c4c07d.jpg",
+"size": [
+489,
+550
+]
+},
+{
+"img": "https://www.aptekaf.ru/catalog/i/item/0e/0e/685a673f40e0e.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "14b6e0e873a4.jpg",
+"size": [
+900,
+1200
+]
+}
+],
+"p_a232665a6f4f4f62b626": [
+{
+"img": "https://images.openfoodfacts.org/images/products/476/001/340/3620/front_en.4.full.jpg",
+"page": "https://world.openfoodfacts.org/product/4760013403620",
+"title": "Open Food Facts sladok vafli şokolad",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "3c485e9b2dfa.jpg",
+"size": [
+2224,
+4096
+]
+},
+{
+"img": "https://www.tablicakalorijnosti.ru/file/image/foodstuff/3b877e52061f47e3b926bde77289c3a4/770c1b50386947409e5df0093b47c0fd?w=300",
+"page": "",
+"title": "",
+"score": 0,
+"file": "50d765572535.jpg",
+"size": [
+1280,
+960
+]
+},
+{
+"img": "https://b7x9kq.arazmarket.az/storage/products/1000015958.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "bf363d54fb92.jpg",
+"size": [
+1200,
+675
+]
+},
+{
+"img": "https://imageproxy.wolt.com/menu/menu-images/shared/9261ba18-2fa5-11ef-862e-5214f88c4769_image_photoroom___2024_06_21t120922.139.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ea8c2dd47093.jpg",
+"size": [
+1000,
+700
+]
+}
+],
+"p_a2376f88642147eda9f8": [
+{
+"img": "https://contestdistribution.com/images/products/original/eskimo-vanilla-1000-ml.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "3f65cdb2dda5.jpg",
+"size": [
+1010,
+1010
+]
+},
+{
+"img": "https://www.bul-market.eu/UserFiles/products/1526C564-3049-ED5F-DCAD-8A2B4471CE87.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "719b030c825c.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://contestdistribution.com/images/products/medium/eskimo-gold-vanilla-with-milky-coating-220ml.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d042b0c8ba42.jpg",
+"size": [
+600,
+600
+]
+},
+{
+"img": "https://vladalina.md/cron/images/1061100013.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "5d349bbf9f5e.jpg",
+"size": [
+274,
+624
+]
+},
+{
+"img": "https://eu-central-1-droetker.graphassets.com/AVtdz8Pl3QxerK0kYX32fz/resize=fit:clip,height:662,width:662/cmjxk8guphw8i07uoz1vpdegm",
+"page": "",
+"title": "",
+"score": 0,
+"file": "3b8b9e15d12e.jpg",
+"size": [
+383,
+662
+]
+}
+],
+"p_a26c9dfe1d21419092b3": [
+{
+"img": "https://images.openfoodfacts.org/images/products/460/704/318/1190/front_ru.3.full.jpg",
+"page": "https://world.openfoodfacts.org/product/4607043181190",
+"title": "Open Food Facts Вафли какое шоколадные",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "04096cccb824.jpg",
+"size": [
+4000,
+2128
+]
+},
+{
+"img": "https://media.ovkuse.ru/images/comment_attachments/315f1d4d-7be4-4f16-823a-c46de00a8d73/315f1d4d-7be4-4f16-823a-c46de00a8d73_840_840.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "e10be3c6ecd5.jpg",
+"size": [
+840,
+840
+]
+},
+{
+"img": "https://static.1000.menu/files/user-v2/a7/d1/866563/foto/f_17-07-2025-04-51-12.1752771075.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "8ce7360ce1c0.jpg",
+"size": [
+1440,
+1080
+]
+},
+{
+"img": "https://static.1000.menu/img/content-v2/02/68/95021/vafli-bez-glutena-i-saxara-v-vafelnice_1737543229_2_ou339f3_max.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f0fb32d95e95.jpg",
+"size": [
+1440,
+960
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/243248/9L4QgMuXkqQNlYscU5Af8Q.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "cc2d3a15d20a.jpg",
+"size": [
+1600,
+1200
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-c/9054694416.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "3bd5363cb922.jpg",
+"size": [
+900,
+1200
+]
+}
+],
+"p_a2edc691449f413390fb": [
+{
+"img": "https://images.openfoodfacts.org/images/products/869/050/415/7670/front_tr.6.full.jpg",
+"page": "https://world.openfoodfacts.org/product/8690504157670",
+"title": "Open Food Facts ",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "6ebf53936623.jpg",
+"size": [
+530,
+770
+]
+},
+{
+"img": "https://images.migrosone.com/hemen/product/07032967/7032967-7fba83-1650x1650.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "069cebad846e.jpg",
+"size": [
+1650,
+1650
+]
+},
+{
+"img": "https://i2015.otzovik.com/2015/05/20/2106472/img/1058105.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d8279f889e05.jpg",
+"size": [
+600,
+1003
+]
+},
+{
+"img": "https://i2018.otzovik.com/2018/04/18/6363217/img/77251518.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "e9dea9bf1128.jpg",
+"size": [
+600,
+450
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-f/7156367619.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "40edbe55d20b.jpg",
+"size": [
+1500,
+1500
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/247671/AtUYNQt4SqCMzS4yCE56A.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ed8387dafe54.jpg",
+"size": [
+1783,
+1200
+]
+}
+],
+"p_a2fc3e78c20341509e8b": [
+{
+"img": "https://basket-04.wbbasket.ru/vol453/part45331/45331834/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "e3ac37c7d2a6.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://vostorg.buzz/photo/uploads/posts/2023-04/1680625587_vostorg-buzz-p-mishki-barni-34.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "46604bce2f8c.jpg",
+"size": [
+2345,
+820
+]
+},
+{
+"img": "https://cdn-yc.100sp.ru/pictures/714870326.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a17d2d2e93fb.jpg",
+"size": [
+600,
+600
+]
+},
+{
+"img": "https://i2021.otzovik.com/2021/11/27/12728377/img/2008226_5942623.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "743472836a2b.jpg",
+"size": [
+600,
+871
+]
+},
+{
+"img": "https://main-cdn.sbermegamarket.ru/upload/reviews/images/347408/cf-84/61-4c/e5-98/c8-8f/89e69/deb1b/347408cf-8461-4ce5-98c8-8f89e69deb1b_0.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "afa5ac3675a1.jpg",
+"size": [
+2048,
+1536
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/1165103/QGnGBPGtgGXSvxhIByQqNw.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "459163fbbcfb.jpg",
+"size": [
+1800,
+1200
+]
+}
+],
+"p_a3416749211949418f68": [
+{
+"img": "https://novosibirsk.magazinmayak.ru/upload/catalog/ru/0_51905200_1624006112.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "fb72928228c2.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://resources.maxi-retail.ru/with-size/f33da3f3-2cf3-43a5-979e-9c2c1049c9d8.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f7aeb54751ea.jpg",
+"size": [
+600,
+600
+]
+},
+{
+"img": "https://puddostavka.ru/upload/iblock/8bf/pgrczf8l3se3ojd36o7kq573m5pntztg.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "3a280156d405.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://tornado.shop/images/detailed/89/P1836782.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "89d340239e63.jpg",
+"size": [
+2048,
+2048
+]
+}
+],
+"p_a34e3231c5d6458d821c": [
+{
+"img": "https://resources.cdn-kaspi.kz/img/m/p/he9/h9b/64629840183326.jpg?format=gallery-large",
+"page": "",
+"title": "",
+"score": 0,
+"file": "3152d786d02c.jpg",
+"size": [
+789,
+1920
+]
+},
+{
+"img": "https://i2025.otzovik.com/2025/07/28/17555674/img/1474838_39428120.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f9c14f0d0c1c.jpg",
+"size": [
+600,
+946
+]
+},
+{
+"img": "https://bliznetsy24.ru/upload/iblock/25b/anhpfri736b4qhm77ad74hrj2cd200ww.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "39dedc83dd0d.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://resources.cdn-kaspi.kz/img/m/p/he1/h25/86841216106526.jpg?format=gallery-large",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a5dfb8dfdefe.jpg",
+"size": [
+650,
+1181
+]
+}
+],
+"p_a35b517eafdb489099c1": [
+{
+"img": "https://images.openfoodfacts.org/images/products/868/341/700/2595/front_tr.3.full.jpg",
+"page": "https://world.openfoodfacts.org/product/8683417002595",
+"title": "Open Food Facts Antep Fıstıklı Çikolata",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "51f5f7458155.jpg",
+"size": [
+1275,
+1698
+]
+},
+{
+"img": "https://images.migrosone.com/macrocenter/product/07030629/07030629-c7f969.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "006bae3c2671.jpg",
+"size": [
+1650,
+1650
+]
+},
+{
+"img": "https://www.tadelle.com/wp-content/uploads/2023/12/Tadelle-Kare-Tablet-Cikolata-Bitter-30gr.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "fdad5b0fa33e.jpg",
+"size": [
+900,
+900
+]
+},
+{
+"img": "https://images.migrosone.com/sanalmarket/product/07030617/7030617-3ac16d-1650x1650.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "01eec2b27208.jpg",
+"size": [
+1650,
+1650
+]
+},
+{
+"img": "https://i.pinimg.com/originals/23/d0/a3/23d0a3c497b1b6e560ff1ac3d838f743.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "e75d03cb42e9.jpg",
+"size": [
+1650,
+1650
+]
+},
+{
+"img": "https://cdn.dsmcdn.com/ty570/product/media/images/20221019/12/197140515/600504547/1/1_org_zoom.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "81a473b3c6c0.jpg",
+"size": [
+1200,
+1800
+]
+}
+],
+"p_a39315fa064741659fa5": [
+{
+"img": "https://images.openfoodfacts.org/images/products/800/050/034/6044/front_fr.3.full.jpg",
+"page": "https://world.openfoodfacts.org/product/8000500346044",
+"title": "Open Food Facts hazelnut",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "96e2ae98d7c0.jpg",
+"size": [
+805,
+1110
+]
+},
+{
+"img": "https://mobec.ee/wp-content/uploads/2025/12/6474-scaled.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "7cd6457681e6.jpg",
+"size": [
+2560,
+2144
+]
+},
+{
+"img": "https://www.sas.am/upload/iblock/899/339040.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "352e469c29f4.jpg",
+"size": [
+1039,
+1200
+]
+},
+{
+"img": "https://www.sas.am/upload/Sh/imageCache/871/272/2724271568927130.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "32e686ccfa3a.jpg",
+"size": [
+641,
+1000
+]
+},
+{
+"img": "https://www.sas.am/upload/iblock/e43/339041.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c75a5500fc75.jpg",
+"size": [
+924,
+1200
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/18760672/2a0000019f765323e7a83145a13021d0b6c0/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "7cc36260298b.jpg",
+"size": [
+900,
+1200
+]
+}
+],
+"p_a3bb58adf6bd483f897d": [
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/20053/Uc1nQhmuThFCCHsUGW0ng.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "bbf14f90a901.jpg",
+"size": [
+1600,
+1200
+]
+},
+{
+"img": "https://i2024.otzovik.com/2024/08/02/16384946/img/2420934_51793638.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c182aee1306a.jpg",
+"size": [
+600,
+800
+]
+},
+{
+"img": "https://finzakaz.cdn.webasyst.cloud/wa-data/public/shop/products/49/63/26349/images/50782/fazer-milk-chocolate-with-crunchy-pretzel-pieces-tablet-180g.970.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "e42e5b9cb56a.jpg",
+"size": [
+970,
+970
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-w/6797756408.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d8df1b55829b.jpg",
+"size": [
+3123,
+1802
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/2984296/OYFZPDPyLpOFKMdQyTYtjQ.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "692b098f70d7.jpg",
+"size": [
+1172,
+1200
+]
+},
+{
+"img": "https://i2015.otzovik.com/2015/12/14/2720088/img/56550572.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "895c29a4f59a.jpg",
+"size": [
+600,
+400
+]
+}
+],
+"p_a3fa51afac0b4994af50": [
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/5191310/img_id1832325519318080537.jpeg/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "14421c2aab8c.jpg",
+"size": [
+1544,
+2000
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/5252617/img_id3556222080422229733.png/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "8dfeabe5c3eb.jpg",
+"size": [
+1544,
+2000
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/5268102/img_id6585685275364893444.jpeg/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "0c8f8127561b.jpg",
+"size": [
+1856,
+1644
+]
+},
+{
+"img": "https://gurmenia.am/u/items/zn1lI0QYV7cmmRVjoW.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "519d4ba1fb17.jpg",
+"size": [
+800,
+800
+]
+},
+{
+"img": "https://basket-02.wbbasket.ru/vol248/part24820/24820382/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "111bffd4a249.jpg",
+"size": [
+900,
+1200
+]
+}
+],
+"p_a5536c0e3f724c459f28": [
+{
+"img": "https://images.openfoodfacts.org/images/products/482/000/230/6704/front_ru.9.full.jpg",
+"page": "https://world.openfoodfacts.org/product/4820002306704",
+"title": "Open Food Facts вафли з какао на фруктози",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "2b14ab771b62.jpg",
+"size": [
+1156,
+2304
+]
+},
+{
+"img": "https://images.satu.kz/86102374_w640_h640_vafli-nezhnye-slivki.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "634a35846376.jpg",
+"size": [
+1280,
+850
+]
+},
+{
+"img": "https://basket-42.wbbasket.ru/vol10857/part1085738/1085738929/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d37d56781c3a.jpg",
+"size": [
+900,
+1200
+]
+}
+],
+"p_a5627fb4dfa843398729": [
+{
+"img": "https://posuda-bohemia.ru/wa-data/public/shop/products/60/95/159560/images/792062/792062.970.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "42d051bc715b.jpg",
+"size": [
+970,
+970
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/20004663/2a0000019ecfbf3173c7d11c7830c2acf00a/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d99eed90a5a9.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://daamall.com/wp-content/uploads/2020/09/maria-gold-by-hunaidi.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "fb7eea5b294c.jpg",
+"size": [
+500,
+600
+]
+},
+{
+"img": "https://basket-13.wbbasket.ru/vol1934/part193442/193442620/images/big/1.webp?picsUpdate=0",
+"page": "",
+"title": "",
+"score": 0,
+"file": "53bcb1f3b1c7.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://cf.shopee.co.id/file/id-11134207-7r98u-lxlssn5v9noe33",
+"page": "",
+"title": "",
+"score": 0,
+"file": "70a7932556a4.jpg",
+"size": [
+800,
+800
+]
+},
+{
+"img": "https://goods-photos.static1-sima-land.com/items/1680796/0/1600.jpg?v=0",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a82c6fac28d2.jpg",
+"size": [
+1600,
+1600
+]
+}
+],
+"p_a5b33bc45db147dfa5fd": [
+{
+"img": "https://images.openfoodfacts.org/images/products/462/001/745/8081/front_ru.4.full.jpg",
+"page": "https://world.openfoodfacts.org/product/4620017458081",
+"title": "Open Food Facts Халва арахисовая",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "d21d815449cd.jpg",
+"size": [
+2000,
+1496
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/4725655/img_id557937511212604418.png/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "9726a9b4a275.jpg",
+"size": [
+737,
+369
+]
+},
+{
+"img": "https://basket-05.wbbasket.ru/vol801/part80158/80158334/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "4c06782236f8.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://basket-10.wbbasket.ru/vol1446/part144652/144652192/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "917eba629c33.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-x/6539439837.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "0ea2df8f035d.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://basket-35.wbbasket.ru/vol7422/part742211/742211358/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ea93c17c566f.jpg",
+"size": [
+900,
+1200
+]
+}
+],
+"p_a5c9a3a3aeb844c9838e": [
+{
+"img": "https://images.openfoodfacts.org/images/products/505/635/790/0376/front_fr.8.full.jpg",
+"page": "https://world.openfoodfacts.org/product/5056357900376",
+"title": "Open Food Facts Bounty Soft Baked Cookie's",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "fc46bb273e72.jpg",
+"size": [
+346,
+596
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/4413406/2a000001947853f18756d662fd5939c56f59/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a104b11932f6.jpg",
+"size": [
+1200,
+1200
+]
+},
+{
+"img": "https://imgproxy.sbermarket.ru/imgproxy/size-680-680/czM6Ly9jb250ZW50LWltYWdlcy1wcm9kL3Byb2R1Y3RzLzI0NDgzMy9vcmlnaW5hbC8xLzIwMjItMTAtMTJUMTYlM0EwOSUzQTUwLjIyODAwMCUyQjAwJTNBMDAvMjQ0ODMzXzEuanBn.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "5a9c5e0b2f4c.jpg",
+"size": [
+680,
+680
+]
+},
+{
+"img": "https://basket-10.wbbasket.ru/vol1594/part159454/159454826/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "aa20b2905118.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://static.tildacdn.com/stor6639-3033-4336-b439-646364326539/19553670.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "6d9439752d9d.jpg",
+"size": [
+1280,
+1280
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-q/13998847130.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "e80c9d191635.jpg",
+"size": [
+1200,
+1670
+]
+}
+],
+"p_a663b9f7e8c74151b6c4": [
+{
+"img": "https://images.openfoodfacts.org/images/products/869/864/446/5129/front_fr.4.full.jpg",
+"page": "https://world.openfoodfacts.org/product/8698644465129",
+"title": "Open Food Facts Jojo jelly cola",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "a8e0ef116508.jpg",
+"size": [
+930,
+1200
+]
+},
+{
+"img": "https://images.deliveryhero.io/image/darsktores-cz/Products/8593893739291.jpg?height=176&dpi=3",
+"page": "",
+"title": "",
+"score": 0,
+"file": "bf14614c9c60.jpg",
+"size": [
+528,
+528
+]
+},
+{
+"img": "https://www.sas.am/upload/iblock/f9e/8593893738690.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "22acfb00b1e6.jpg",
+"size": [
+1200,
+1170
+]
+},
+{
+"img": "https://www.sas.am/upload/iblock/382/8593893738201.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "cd8eab7c53cc.jpg",
+"size": [
+1154,
+1200
+]
+},
+{
+"img": "https://static-new.kosik.cz/k3wCdnContainerk3w-static-ne-cz-prod/images/thumbs/ta/414x348x1_tavobcw8d7mg.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d351d9d768a3.jpg",
+"size": [
+303,
+348
+]
+},
+{
+"img": "https://www.sas.am/upload/iblock/2c8/8593893730557.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "4fb143874134.jpg",
+"size": [
+1059,
+1200
+]
+}
+],
+"p_a6f2dadb6f074861976f": [
+{
+"img": "https://cdn.insales-shop.ru/images/products/1/2385/3092236625/8.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "bd7d698b1c11.jpg",
+"size": [
+1600,
+1600
+]
+},
+{
+"img": "https://cdn.shopify.com/s/files/1/0943/7472/products/June2615.jpg?v=1624676857",
+"page": "",
+"title": "",
+"score": 0,
+"file": "bcd0067df8b7.jpg",
+"size": [
+1280,
+1280
+]
+},
+{
+"img": "https://sp-fresh.ru/files/45c/45cb170f2619305ffc57d7e26c528671.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "2010f19fda6f.jpg",
+"size": [
+1500,
+1500
+]
+},
+{
+"img": "https://usmall.ru/image/1176/94/51/a1014df428970bffd5b06b5f31f4d56c.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "18aac7b927c6.jpg",
+"size": [
+1600,
+1600
+]
+},
+{
+"img": "https://i.pinimg.com/originals/2d/ea/8b/2dea8b8d77f0293cacebea324bfcced1.png?nii=t",
+"page": "",
+"title": "",
+"score": 0,
+"file": "7e5721976b9f.jpg",
+"size": [
+2480,
+2480
+]
+},
+{
+"img": "https://www.chefscomplements.co.nz/wp-content/uploads/2024/04/UMF5-1.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ab6df5317077.jpg",
+"size": [
+1000,
+1000
+]
+}
+],
+"p_a6f4f0b16ff241589f7e": [
+{
+"img": "https://images.av.ru/av.ru/product/h3f/h61/9793408434206.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "90b47c8d20b0.jpg",
+"size": [
+1000,
+1020
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/28773/kwJUR1byzmaQudsAI4jQ.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f640a7c103bc.jpg",
+"size": [
+1598,
+1200
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/2769357/82AYB5budbAQ9bDDzbXA.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "b47782b7d047.jpg",
+"size": [
+1600,
+1200
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/3062654/TVGW8FXTJWN6Osb9yTZzDQ.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "3603cf57ad53.jpg",
+"size": [
+1069,
+585
+]
+}
+],
+"p_a7252be5d89041e58aac": [
+{
+"img": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEilgdfy9V9fDp6WMj0-RRSy5sSb2WZnTprayDY3ZgxbPe3HKUfqXqjiUo9M52sP_slraypSiv2RodayMLrRkIghFz43yG5jQJakw9ODSovsQJ9egTUO5E5Ptdi1nR-rtFc_b7vNW77wc3c99O6-uBIdTu5bv6KuybrHCym86RjdEQr5-bkrpgRbnLw3Uf3_/s1000/8691707061153.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "120cc5993d3d.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://novex-images.storage.yandexcloud.net/uploads/products/147386/725c8205e57379d206f46e3a33f6057a.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c44aa850a0a8.jpg",
+"size": [
+2484,
+3312
+]
+},
+{
+"img": "https://cdn-image.getir.com/market/product/fe1c9836-6dad-4d79-b068-01a2fabe8f5b.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "6dd59c3fd662.jpg",
+"size": [
+2000,
+2000
+]
+},
+{
+"img": "https://images.migrosone.com/sanalmarket/product/07030876/07030876-7e282c-1650x1650.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "5ae1a600c2d5.jpg",
+"size": [
+1650,
+1650
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-yastore/19260921/4vnf6lr8kcwttr47p92vvxn8jgnmqsvt/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "39e906658808.jpg",
+"size": [
+1280,
+1103
+]
+}
+],
+"p_a72bdd7d0f1440a6a53e": [
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/2029708/4mTuR6V3EqkzSZTGxKgHQ.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "cb33885533f7.jpg",
+"size": [
+1776,
+1200
+]
+},
+{
+"img": "https://i2023.otzovik.com/2023/01/26/14252113/img/301713_59710206.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "1179e7ede492.jpg",
+"size": [
+600,
+800
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/2029708/aIzy9pghOYbUqFIk6mA.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "3592c03df14a.jpg",
+"size": [
+1344,
+1200
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/2029708/aV2Fy9zQtToG0YKuZzyDQ.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "775323932029.jpg",
+"size": [
+1730,
+1200
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/783880/GQKLzvuNmzmvJGdtjL7lVQ.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "82ced71befd8.jpg",
+"size": [
+898,
+1200
+]
+},
+{
+"img": "https://i2020.otzovik.com/2020/05/05/9965870/img/785128_25917759.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c4842a220f7d.jpg",
+"size": [
+600,
+800
+]
+}
+],
+"p_a74744076c0e405e8b23": [
+{
+"img": "https://basket-50.wbbasket.ru/vol16910/part1691008/1691008699/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "49f7b4175d48.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://img.oe.kz/bitrix-catalog/3584/1720289372-05x18zfwy1m1jv8esa9j9nbghtjrdxz1.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d6142e95be76.jpg",
+"size": [
+1080,
+1080
+]
+},
+{
+"img": "https://basket-31.wbbasket.ru/vol6273/part627384/627384468/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "108eb051292a.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/4120495/2a0000018e0c1d753f863854383017678bf7/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "911182a90af3.jpg",
+"size": [
+1635,
+1300
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/2556001/YwiNS2TxqhCTGsUFdUODqg.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c4658f0a0a5c.jpg",
+"size": [
+1095,
+1200
+]
+}
+],
+"p_a758f91a15a24866882a": [
+{
+"img": "https://main-cdn.sbermegamarket.ru/big2/hlr-system/-60/733/375/152/142/1/100027305692b0.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "e07c64780627.jpg",
+"size": [
+1400,
+1400
+]
+},
+{
+"img": "https://images-foodtech.magnit.ru/BEfgOVRTnLHFV7Rh4iUVfZZkEodCsRUYUdLOX3kVQms/rs:fit:1600:1600/plain/s3:/img-dostavka/uf/1e4/1e46cea0870f9fad0da4953c97a7cc08/f3bf1787728e4dca7be0960313f23b96.jpeg@webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "be58f87d2b57.jpg",
+"size": [
+1600,
+1600
+]
+},
+{
+"img": "https://images.gastronom.ru/o9QGgVFceFRwDBmxobTyuAhpXxwgUmF87-hSZJJ0Q0Q/pr:article-cover-image/g:ce/rs:auto:0:0:0/L2Ntcy9hbGwtaW1hZ2VzLzk0YTMzZmY3LWZiMjgtNDViMC04N2NhLTg0YWVlNGFmMTA0Ni5qcGc.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "dac5f92bcd17.jpg",
+"size": [
+1200,
+660
+]
+},
+{
+"img": "https://i.pinimg.com/originals/1f/75/e9/1f75e9095b3d1573f58f673db140a8d6.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "5ca5bac0d969.jpg",
+"size": [
+1067,
+1600
+]
+},
+{
+"img": "https://images-foodtech.magnit.ru/PV3fjm5JGZduYRv6tdKSKUV5ZXktLRHJPTqOYmG59pE/rs:fit:1600:1600/plain/s3:/img-dostavka/catalog/uf/c33/c33044f5413761e9d718b284dc061a76/feba64a597b6f5f70ff2beb6a2f8b20b.jpeg@webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "8cf656f2557f.jpg",
+"size": [
+1400,
+1400
+]
+}
+],
+"p_a7641b0dee5c4f20b6f3": [
+{
+"img": "https://skladlekarstv.ru/upload/iblock/537/6ubjlv3dotfvt3izq4plm0nwlaw7v0ax.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "5517b6f5366e.jpg",
+"size": [
+950,
+786
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/374286/h5ykGHyGUL9U7ETFFvbtHQ.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "233c31d6af50.jpg",
+"size": [
+2000,
+1195
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-b/6022734443.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "05aecbd33ccc.jpg",
+"size": [
+1400,
+1400
+]
+},
+{
+"img": "https://shop.matreshka.org.ru/image/catalog/products/303174.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "7664a9500bd0.jpg",
+"size": [
+480,
+480
+]
+}
+],
+"p_a76f0649c8c24e74b3a5": [
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/2732918/YdauZNoe2CziXGHxsThkA.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "401f35732933.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://i2018.otzovik.com/2018/07/22/6740302/img/67789924.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a8a068eb62e1.jpg",
+"size": [
+600,
+400
+]
+},
+{
+"img": "https://i2019.otzovik.com/2019/08/05/8573995/img/1207635_60490015.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "0bddc7b6c3f6.jpg",
+"size": [
+600,
+887
+]
+},
+{
+"img": "https://i2022.otzovik.com/2022/01/13/12925042/img/1207635_81607315.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "43178c6f602c.jpg",
+"size": [
+600,
+802
+]
+},
+{
+"img": "https://i2022.otzovik.com/2022/01/09/12903824/img/1207635_75124680.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a0d9e6ca8c2b.jpg",
+"size": [
+600,
+834
+]
+}
+],
+"p_a798edba4b73489793a0": [
+{
+"img": "https://resources.cdn-kaspi.kz/img/m/p/p08/p75/54050888.JPG?format=gallery-large",
+"page": "",
+"title": "",
+"score": 0,
+"file": "51524df43d89.jpg",
+"size": [
+794,
+1677
+]
+},
+{
+"img": "https://youmarket.shop/images/detailed/2265/%D0%A6%D0%A0-1011996.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "bc6329a057a2.jpg",
+"size": [
+1024,
+1024
+]
+},
+{
+"img": "https://i2024.otzovik.com/2024/12/22/16864695/img/2507524_36011770.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "8904e8a6b836.jpg",
+"size": [
+573,
+909
+]
+},
+{
+"img": "https://geoatika.ru/wp-content/uploads/2026/04/shokoladnyj-molochnyj-napitok-milka-hazelnut-milka-funduk-220-ml-x-10-sht.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "81ea4f4c1689.jpg",
+"size": [
+750,
+750
+]
+},
+{
+"img": "https://i2024.otzovik.com/2024/12/22/16864695/img/2507524_61708121.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "1f413760c091.jpg",
+"size": [
+600,
+943
+]
+}
+],
+"p_a7a5d95786cd477e8714": [
+{
+"img": "https://images.openfoodfacts.org/images/products/869/084/021/5041/front_fr.3.full.jpg",
+"page": "https://world.openfoodfacts.org/product/8690840215041",
+"title": "Open Food Facts Bonbon cola",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "166e721eab59.jpg",
+"size": [
+675,
+1200
+]
+},
+{
+"img": "https://uni-marketplace.com/images/detailed/678/zhevatelnyymarmeladulkeryupomedvezhonok200gr-678489.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "859a7de912ae.jpg",
+"size": [
+656,
+832
+]
+},
+{
+"img": "https://www.foodello.nl/tuotekuvat/600x600/8690840177745_1.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "3bebac7803cd.jpg",
+"size": [
+600,
+600
+]
+},
+{
+"img": "https://main-cdn.sbermegamarket.ru/big2/hlr-system/977/024/439/122/613/6/100062826170b0.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "3873ade8aefd.jpg",
+"size": [
+750,
+634
+]
+},
+{
+"img": "https://uni-marketplace.com/images/detailed/678/zhevatelnyymarmeladulkeryupokola200gr-678490.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "147a9d7fa167.jpg",
+"size": [
+658,
+833
+]
+}
+],
+"p_a7cde43fbd604393a4cb": [
+{
+"img": "https://images.openfoodfacts.org/images/products/462/000/425/0285/front_ru.3.full.jpg",
+"page": "https://world.openfoodfacts.org/product/4620004250285",
+"title": "Open Food Facts ",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "7280283ba85f.jpg",
+"size": [
+1512,
+1762
+]
+},
+{
+"img": "https://soltmarket.ru/image/cache/catalog/%D1%81%D0%BB%D0%B0%D0%B4%D0%BE%D1%81%D1%82%D0%B8/6941312134-1000x1000.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f79c8d3b6c8f.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-k/7227038648.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c820de7934ab.jpg",
+"size": [
+2220,
+2220
+]
+},
+{
+"img": "https://basket-16.wbbasket.ru/vol2490/part249075/249075182/images/big/1.webp?picsUpdate=0",
+"page": "",
+"title": "",
+"score": 0,
+"file": "2d13b7e164ae.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://veganrussian.ru/content/images/size/w600/2022/06/rahat-lukum-azovskaya.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ae33e5870fb3.jpg",
+"size": [
+600,
+600
+]
+},
+{
+"img": "https://images-foodtech.magnit.ru/Ts6AMFz5ARPuEGh8INDtPtjAZD_Q3_yYpuUd4VF0Qg4/rs:fit:1600:1600/plain/s3:/img-dostavka/catalog/uf/1bb/1bb1db44fdd78d9160abf5e3d99a1202/4fac96154679ad15bec05f6c6f6aabb6.jpeg@webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "190452c3da71.jpg",
+"size": [
+1600,
+1600
+]
+}
+],
+"p_a7e5d7332fb149a0aee7": [
+{
+"img": "https://images.uzum.uz/cf7776avtie1lhbhatq0/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "23f417e2433f.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://cdn1.ozone.ru/s3/multimedia-6/c600/6342739734.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "733fa6e631fe.jpg",
+"size": [
+403,
+430
+]
+},
+{
+"img": "https://basket-37.wbbasket.ru/vol8201/part820139/820139384/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "35fd3d06884d.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://cdn.ime.by/UserFiles/images/catalog/Goods/1842/01721842/norm/01721842.n_1.png?s=1000x1333",
+"page": "",
+"title": "",
+"score": 0,
+"file": "393975d75279.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/933699/2a00000190b84a721460b401ec4a317e50da/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ad86cdf939a8.jpg",
+"size": [
+2000,
+2000
+]
+},
+{
+"img": "https://file.sitepokupok.ru/good/thumbs/94839821-9586689c.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "5acaaed35b8b.jpg",
+"size": [
+500,
+500
+]
+}
+],
+"p_a830d95a9d974fda8007": [
+{
+"img": "https://images.openfoodfacts.org/images/products/460/592/202/4385/front_ru.3.full.jpg",
+"page": "https://world.openfoodfacts.org/product/4605922024385",
+"title": "Open Food Facts Мороженое Эkzo манго малина",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "10ca6fa2f9f3.jpg",
+"size": [
+4624,
+2136
+]
+},
+{
+"img": "https://images-foodtech.magnit.ru/PV3fjm5JGZduYRv6tdKSKUV5ZXktLRHJPTqOYmG59pE/rs:fit:1600:1600/plain/s3:/img-dostavka/catalog/uf/c33/c33044f5413761e9d718b284dc061a76/feba64a597b6f5f70ff2beb6a2f8b20b.jpeg@webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "8cf656f2557f.jpg",
+"size": [
+1600,
+1600
+]
+},
+{
+"img": "https://cdn.ime.by/UserFiles/images/catalog/Goods/1258/01781258/norm/01781258.n_1.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a7185a887794.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://images-foodtech.magnit.ru/GMJMTtMXTBq_vTQjA2D7mLdBOa0TJ5zlgSMmr-tpspA/rs:fit:1600:1600/plain/s3:/img-dostavka/catalog/uf/e70/e706fb8aacd4986666f6b0020a101621/aa586187585c93b0da1fca34b1e57d72.jpeg@webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "dfc32d0d550d.jpg",
+"size": [
+1600,
+1600
+]
+},
+{
+"img": "https://main-cdn.sbermegamarket.ru/big2/hlr-system/-60/733/375/152/142/1/100027305692b0.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "e07c64780627.jpg",
+"size": [
+2000,
+2000
+]
+},
+{
+"img": "https://images-foodtech.magnit.ru/IYvClouab7WbQUUAnCBXJcWK1FP5GtgThh68udM8rSU/rs:fit:1600:1600/plain/s3:/img-dostavka/catalog/uf/199/19992569a900f6c4795b7894f938e659/2fb14015ea96113c1e3bd638acbd5126.jpeg@webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "3faf6f37416f.jpg",
+"size": [
+1600,
+1600
+]
+}
+],
+"p_a83f3437f3024f43b92e": [
+{
+"img": "https://images.openfoodfacts.org/images/products/590/237/910/5636/front_fr.16.full.jpg",
+"page": "https://world.openfoodfacts.org/product/5902379105636",
+"title": "Open Food Facts Cookies peanut butter",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "b1231afafb2e.jpg",
+"size": [
+3264,
+1704
+]
+},
+{
+"img": "https://images.openfoodfacts.org/images/products/590/237/910/5636/front_de.8.full.jpg",
+"page": "https://world.openfoodfacts.org/product/5902379105636",
+"title": "Open Food Facts Cookies peanut butter",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "47f38eb0e2be.jpg",
+"size": [
+2368,
+909
+]
+},
+{
+"img": "https://i.ebayimg.com/images/g/o8AAAOSw43FmNSjp/s-l1600.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "9e239f0509de.jpg",
+"size": [
+1200,
+1200
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/3912211/img_id7934923579261599464.jpeg/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "9447fa052bb0.jpg",
+"size": [
+1400,
+1400
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-l/6721095549.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ef5b2791f6ed.jpg",
+"size": [
+1400,
+677
+]
+},
+{
+"img": "https://image.ibood.io/image/w3840a4-3/Z3M6Ly9pYm9vZC1nby1wcm9kdWN0aW9uLWdjcy1zdG9yYWdlL2ltYWdlcy9zb3VyY2UvMjI0NTg3Ni5wbmc",
+"page": "",
+"title": "",
+"score": 0,
+"file": "cb4abcf0afcc.jpg",
+"size": [
+1400,
+1050
+]
+}
+],
+"p_a895cc71d9a849358f63": [
+{
+"img": "https://images.openfoodfacts.org/images/products/466/008/551/3008/front_en.9.full.jpg",
+"page": "https://world.openfoodfacts.org/product/4660085513008",
+"title": "Open Food Facts Сникерс большой",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "afb2275b41eb.jpg",
+"size": [
+2048,
+1440
+]
+},
+{
+"img": "https://basket-49.wbbasket.ru/vol16466/part1646606/1646606385/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "aad9daaaabe8.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://i2023.otzovik.com/2023/04/07/14579954/img/222385_43867802.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d5d53d279f3c.jpg",
+"size": [
+600,
+800
+]
+},
+{
+"img": "https://basket-57.wbbasket.ru/vol22483/part2248325/2248325340/images/big/1.webp?picsUpdate=0",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c2be616da029.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://i2023.otzovik.com/2023/02/16/14335921/img/222385_82066633.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "2cfc68263267.jpg",
+"size": [
+600,
+800
+]
+},
+{
+"img": "https://i2019.otzovik.com/2019/01/20/7580865/img/222385_5111973.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "879a04410fff.jpg",
+"size": [
+600,
+800
+]
+}
+],
+"p_a89ee0baaf9b4e1694be": [
+{
+"img": "https://main-cdn.sbermegamarket.ru/hlr-system/-14/633/741/008/815/13/100028813333b0.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d7daa1901260.jpg",
+"size": [
+1873,
+1873
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/2887453/m3PFTGf3CYHntXv42RguRQ.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "78c1aac03614.jpg",
+"size": [
+1200,
+1200
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/1310992/DU2lJrxYbIsGog6daaWg.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ea67fce76f16.jpg",
+"size": [
+1600,
+1200
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/902987/tA5eZwGppRAAWQhpQW3eQ.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "835e03294f97.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/188451/lZxWjzRlqbrIJgVoKcU8Mg.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "9b5fe355aa81.jpg",
+"size": [
+900,
+1200
+]
+}
+],
+"p_a96c3a8f19c84f9f9f4c": [
+{
+"img": "https://images.openfoodfacts.org/images/products/869/170/705/9037/front_fi.14.full.jpg",
+"page": "https://world.openfoodfacts.org/product/8691707059037",
+"title": "Open Food Facts Cake Bite Cherry",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "b21e25c060f0.jpg",
+"size": [
+2744,
+861
+]
+},
+{
+"img": "https://images.openfoodfacts.org/images/products/869/170/705/9037/front_de.3.full.jpg",
+"page": "https://world.openfoodfacts.org/product/8691707059037",
+"title": "Open Food Facts Cake Bite Cherry",
+"score": 99,
+"license": "CC-BY-SA, Open Food Facts contributors",
+"file": "2363ff64fb32.jpg",
+"size": [
+2853,
+649
+]
+},
+{
+"img": "https://optmarket.shop/wp-content/uploads/2026/02/keks-luppo-cherry-s-marshmellou-i-vishnyovoj-nachinkoj-v-molochnom-shokolade-182-g.gif",
+"page": "",
+"title": "",
+"score": 0,
+"file": "60cedf6c5215.jpg",
+"size": [
+1200,
+1200
+]
+},
+{
+"img": "https://www.luppoarabia.com/luppo-arabic/img/products/cake-bite-5.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "03c3de44060f.jpg",
+"size": [
+600,
+600
+]
+},
+{
+"img": "https://goods-photos.static1-sima-land.com/items/5979982/2/1600.jpg?v=1636695170",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c882381476b7.jpg",
+"size": [
+1600,
+1600
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/2446822/0cnRkFvEKrxBArrdHXpX3g.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "3d7ed0e7654c.jpg",
+"size": [
+1600,
+1200
+]
+}
+]
+},
+"off_info": {
+"8690504065814": {
+"product_name": "Юлкер олала гофрета",
+"product_name_ru": null,
+"brands": "Ülker",
+"quantity": "70g"
+},
+"7622202257599": {
+"product_name": "Milka Haselnuss Ganze Nuss",
+"product_name_ru": null,
+"brands": "Milka",
+"quantity": "95 g"
+},
+"46161826": {
+"product_name": "свежая мята",
+"product_name_ru": "свежая мята",
+"brands": null,
+"quantity": null
+},
+"7622300292508": {
+"product_name": "Choco SUPRÊME",
+"product_name_ru": null,
+"brands": "Milka",
+"quantity": "180 g"
+},
+"5902379010831": {
+"product_name": null,
+"product_name_ru": null,
+"brands": "Bergen",
+"quantity": "128 g"
+},
+"8694587150764": {
+"product_name": "Hazelnut Cream with Cocoa",
+"product_name_ru": null,
+"brands": "Kent Boringer",
+"quantity": "400 g"
+},
+"8699141013158": {
+"product_name": "Luppo Mini Brown Chocolate",
+"product_name_ru": null,
+"brands": "Solen",
+"quantity": "162gm"
+},
+"8690504156826": {
+"product_name": "Ülker Bitter Çikolata 30 G",
+"product_name_ru": null,
+"brands": "ÜLKER",
+"quantity": "30 g"
+},
+"8690504141273": {
+"product_name": "Ülker Caramio Çikolata 55 G",
+"product_name_ru": null,
+"brands": "Caramio",
+"quantity": "55 g"
+},
+"4870209741778": {
+"product_name": "BIG BOB ARAHIS SOLENIY",
+"product_name_ru": "BIG BOB ARAHIS SOLENIY",
+"brands": null,
+"quantity": null
+},
+"4600495506191": {
+"product_name": "Конти конфеты в коробке ассорти фиолетовая",
+"product_name_ru": "Конти конфеты в коробке ассорти фиолетовая",
+"brands": null,
+"quantity": null
+},
+"7622201459826": {
+"product_name": "Ореховая паста",
+"product_name_ru": "Ореховая паста",
+"brands": "Milka",
+"quantity": "350 G"
+},
+"8809288636473": {
+"product_name": "Milky Soda Peach Yogurt",
+"product_name_ru": null,
+"brands": "Baskin-Robbins",
+"quantity": "350 ml"
+},
+"8690504081661": {
+"product_name": "ОЛАЛА МИНИ СУФЛЕ",
+"product_name_ru": null,
+"brands": "Ülker",
+"quantity": "162 G"
+},
+"4610003255909": {
+"product_name": "Chocolate And Hazelnut",
+"product_name_ru": null,
+"brands": "Extrasi",
+"quantity": null
+},
+"4823077643798": {
+"product_name": "бери",
+"product_name_ru": "бери",
+"brands": null,
+"quantity": null
+},
+"4870112009453": {
+"product_name": "альбини битс",
+"product_name_ru": "альбини битс",
+"brands": null,
+"quantity": null
+},
+"80135890": {
+"product_name": "Kinder joy boy",
+"product_name_ru": null,
+"brands": "Ferrero",
+"quantity": "20 g"
+},
+"4600452022665": {
+"product_name": "Konfekt Fruktovichi / KURAGA, MANDEL",
+"product_name_ru": "Курага с Миндалем В Шоколаде",
+"brands": "fruk",
+"quantity": "500g"
+},
+"5906372277499": {
+"product_name": "Biscuits Dr Gerard Magic Choco Double Sandwich",
+"product_name_ru": null,
+"brands": "Dr Gerard",
+"quantity": null
+},
+"8809288636619": {
+"product_name": "Milky Soda Blueberry Yougart",
+"product_name_ru": null,
+"brands": "Baskin-Robbins",
+"quantity": null
+},
+"8690504066835": {
+"product_name": null,
+"product_name_ru": null,
+"brands": "Ülker",
+"quantity": "245 g"
+},
+"4823077604317": {
+"product_name": "4823077604317",
+"product_name_ru": null,
+"brands": null,
+"quantity": null
+},
+"4600300088867": {
+"product_name": "",
+"product_name_ru": "Шоколад молочный “Алёнка”",
+"brands": "Алёнка",
+"quantity": "90g"
+},
+"7613035499768": {
+"product_name": "Choclait Chips Classic",
+"product_name_ru": null,
+"brands": "Nestlé",
+"quantity": "115 g"
+},
+"4823077626241": {
+"product_name": "Roshen aerated caramel chocolate",
+"product_name_ru": "Roshen Caramel bubble chocolate",
+"brands": "Roshen",
+"quantity": "80 g"
+},
+"4006894512304": {
+"product_name": "Composition",
+"product_name_ru": null,
+"brands": "Lambertz",
+"quantity": "1000g"
+},
+"4017100116773": {
+"product_name": "Wholemeal biscuit",
+"product_name_ru": null,
+"brands": "Leibniz",
+"quantity": "200 g"
+},
+"46202659": {
+"product_name": "fruit-tella мини",
+"product_name_ru": "fruit-tella мини",
+"brands": "Fruit-tella",
+"quantity": null
+},
+"7622202012235": {
+"product_name": null,
+"product_name_ru": null,
+"brands": null,
+"quantity": null
+},
+"040000497547": {
+"product_name": "peanut m&m's chocolate candies",
+"product_name_ru": null,
+"brands": "M&M's",
+"quantity": null
+},
+"4620004251190": {
+"product_name": "Халва диабет",
+"product_name_ru": "Халва диабет",
+"brands": null,
+"quantity": null
+},
+"7622300675981": {
+"product_name": "Choco wafer",
+"product_name_ru": null,
+"brands": "Milka, Mondelez Schweiz GmbH",
+"quantity": "180 g"
+},
+"40144016": {
+"product_name": "",
+"product_name_ru": null,
+"brands": "WERTHER'S ORIGINAL",
+"quantity": "50g"
+},
+"8690766118600": {
+"product_name": "Hanımeller",
+"product_name_ru": null,
+"brands": "Ülker",
+"quantity": "138 g"
+},
+"5056357912447": {
+"product_name": "Fudge",
+"product_name_ru": null,
+"brands": "Galaxy",
+"quantity": null
+},
+"8691216106604": {
+"product_name": "Chamallows",
+"product_name_ru": null,
+"brands": "Haribo",
+"quantity": null
+},
+"4607067934482": {
+"product_name": "Мороженое Эскимо",
+"product_name_ru": "Мороженое Эскимо",
+"brands": "От Деда Мороза",
+"quantity": null
+},
+"4607043181190": {
+"product_name": "Вафли какое шоколадные",
+"product_name_ru": "Вафли какое шоколадные",
+"brands": "Вереск",
+"quantity": "105"
+},
+"8690504157670": {
+"product_name": null,
+"product_name_ru": null,
+"brands": "ÜLKER",
+"quantity": "350 g"
+},
+"4760013403620": {
+"product_name": "sladok vafli şokolad",
+"product_name_ru": null,
+"brands": null,
+"quantity": null
+},
+"8683417002595": {
+"product_name": "Antep Fıstıklı Çikolata",
+"product_name_ru": null,
+"brands": "Sarelle",
+"quantity": null
+},
+"8000500346044": {
+"product_name": "hazelnut",
+"product_name_ru": null,
+"brands": "Ferrero Rocher",
+"quantity": "3x90g"
+},
+"4820002306704": {
+"product_name": "вафли з какао на фруктози",
+"product_name_ru": "вафли з какао на фруктози",
+"brands": null,
+"quantity": null
+},
+"4620017458081": {
+"product_name": "Халва арахисовая",
+"product_name_ru": "Халва арахисовая",
+"brands": "ООО &quot;КДВ Воронеж&quot;",
+"quantity": null
+},
+"5056357900376": {
+"product_name": "Bounty Soft Baked Cookie's",
+"product_name_ru": null,
+"brands": "Conaxess trade norway",
+"quantity": ""
+},
+"8691707087962": {
+"product_name": "Ozmo Fun",
+"product_name_ru": null,
+"brands": "Ozmo",
+"quantity": "23g"
+},
+"8698644465129": {
+"product_name": "Jojo jelly cola",
+"product_name_ru": null,
+"brands": null,
+"quantity": null
+},
+"4690329016712": {
+"product_name": "yashkino",
+"product_name_ru": null,
+"brands": null,
+"quantity": null
+},
+"4607005402349": {
+"product_name": "Weiße Schokolade mit Erdbeeren",
+"product_name_ru": null,
+"brands": "lack",
+"quantity": "1pcs"
+},
+"8690840215041": {
+"product_name": "Bonbon cola",
+"product_name_ru": null,
+"brands": null,
+"quantity": "225g"
+},
+"4620004250285": {
+"product_name": null,
+"product_name_ru": null,
+"brands": null,
+"quantity": null
+},
+"4660085513008": {
+"product_name": "Сникерс большой",
+"product_name_ru": "Сникерс большой",
+"brands": "Snickers",
+"quantity": "160"
+},
+"4605922024385": {
+"product_name": "Мороженое Эkzo манго малина",
+"product_name_ru": "Мороженое Эkzo манго малина",
+"brands": "Экзо",
+"quantity": null
+},
+"5902379105636": {
+"product_name": "Cookies peanut butter",
+"product_name_ru": null,
+"brands": "Bergen Obsession Cookies",
+"quantity": "128 g"
+},
+"8691707059037": {
+"product_name": "Cake Bite Cherry",
+"product_name_ru": null,
+"brands": "Luppo",
+"quantity": "7 kpl, 182 g"
+},
+"4700040115745": {
+"product_name": "Altynai",
+"product_name_ru": "Altynai",
+"brands": "Умут и Ко",
+"quantity": "Asanbekova"
+}
+},
+"no_candidates": [],
+"not_reached": []
 }
