@@ -1,0 +1,832 @@
+[
+{
+"id": "an_10899",
+"name": "Malyutka Gold 2 quruq sut aralashmasi, 6 oylikdan 600 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Малютка Gold 2 смесь 600 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "an_11164",
+"name": "Milter quyultirilgan sut 8,5%, butilkada 500 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Сгущенка Milter 8.5% 500 г бутылка"
+],
+"cat": "FIX83"
+},
+{
+"id": "an_11165",
+"name": "Milter quyultirilgan sut, butilkada 900 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Milter сгущенное молоко 900 г бутылка"
+],
+"cat": "FIX83"
+},
+{
+"id": "an_17356",
+"name": "A'SU VO! kokos va ananas ta'mli, PET butilkada 1 L",
+"bc": "",
+"brand": "",
+"queries": [
+"A'SU VO! кокос ананас 1 л"
+],
+"cat": "FIX83"
+},
+{
+"id": "an_18579",
+"name": "Cheers Nachos kolbaschalar ta'mli, chili 210 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Cheers Nachos колбаски чили 210 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "an_19210",
+"name": "Sadi Tyan-Shanya tarxun ichimligi, shisha butilkada 0,5 L",
+"bc": "",
+"brand": "",
+"queries": [
+"Сады Тянь-Шаня Тархун стекло 0,5 л"
+],
+"cat": "FIX83"
+},
+{
+"id": "an_19775",
+"name": "Kidi kremli biskvit 30 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Kidi бисквит с кремом 30 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "an_19790",
+"name": "Fuse Tea moychechak va mango ta'mli ko'k choy ichimligi, PET butilkada",
+"bc": "",
+"brand": "",
+"queries": [
+"Fuse Tea ромашка манго 0,45 л"
+],
+"cat": "FIX83"
+},
+{
+"id": "an_21608",
+"name": "Da Da L'eto nok va kivi, PET butilkada 1 L",
+"bc": "",
+"brand": "",
+"queries": [
+"DaDa L'eto груша киви 1 л"
+],
+"cat": "FIX83"
+},
+{
+"id": "an_22103",
+"name": "Golden choy 110, 1000 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Golden tea 110 1000 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "an_22253",
+"name": "Muzy qulupnay va banan, PET butilkada 0,9 L",
+"bc": "",
+"brand": "",
+"queries": [
+"Muzy клубника банан 0,9 л"
+],
+"cat": "FIX83"
+},
+{
+"id": "an_22339",
+"name": "Xrusteam patir, pishloq ta'mli 100 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Хрустим патир сыр 100 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "an_22529",
+"name": "Evita PET butilkada 0,5 L",
+"bc": "",
+"brand": "",
+"queries": [
+"Evita вода 0,5 л"
+],
+"cat": "FIX83"
+},
+{
+"id": "an_23375",
+"name": "Old Spice 3 in 1, 1 L",
+"bc": "",
+"brand": "",
+"queries": [
+"Old Spice 3 в 1 1 л"
+],
+"cat": "FIX83"
+},
+{
+"id": "bs_11304",
+"name": "Krember, қотирилган, сендвич маршмеллоу билан, ПЭ пакет 35 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Krember жареный сэндвич маршмеллоу 35 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "bs_11374",
+"name": "Шампиньоны маринованные Naturel Lite 430 ml",
+"bc": "",
+"brand": "",
+"queries": [
+"Шампиньоны маринованные Naturel Lite 430 мл"
+],
+"cat": "FIX83"
+},
+{
+"id": "bs_11719",
+"name": "Сельдь Поедим Рыбки филе в масле 500 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Сельдь Поедим Рыбки филе в масле 500 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "bs_11944",
+"name": "Cubes sut ta'mli kakaoli vafli 125 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Krember Cubes вафли какао молоко 125 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "bs_12587",
+"name": "Da Da, L’eto нок-киви пэт бутилка 0,5 l",
+"bc": "",
+"brand": "",
+"queries": [
+"DaDa L'eto груша киви 0,5 л"
+],
+"cat": "FIX83"
+},
+{
+"id": "bs_12664",
+"name": "Evita, пэт бутилка 0,33 l",
+"bc": "",
+"brand": "",
+"queries": [
+"Evita вода 0,33 л"
+],
+"cat": "FIX83"
+},
+{
+"id": "bs_21051",
+"name": "Flavis анор алюминий банка 0,33 l",
+"bc": "",
+"brand": "",
+"queries": [
+"Flavis гранат банка 0,33 л"
+],
+"cat": "FIX83"
+},
+{
+"id": "bs_21601",
+"name": "Krember 250 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Krember 250 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "p_0b85095944474f5c84db",
+"name": "Biolayf 1,5 l",
+"bc": "",
+"brand": "",
+"queries": [
+"Biolayf вода 1,5 л"
+],
+"cat": "FIX83"
+},
+{
+"id": "p_13ff22b6b5234c819be9",
+"name": "Rs Cola 1 l",
+"bc": "",
+"brand": "",
+"queries": [
+"RS Cola 1 л"
+],
+"cat": "FIX83"
+},
+{
+"id": "p_39b30203ee954fd981e5",
+"name": "Biolayf 1 l",
+"bc": "",
+"brand": "",
+"queries": [
+"Biolayf вода 1 л"
+],
+"cat": "FIX83"
+},
+{
+"id": "p_59c376c598a8487d9d18",
+"name": "Kidi keks 24 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Kidi кекс 24 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "p_82802cd72c9946258256",
+"name": "Tyan shan 1 l shisha",
+"bc": "",
+"brand": "",
+"queries": [
+"Тянь-Шань вода 1 л стекло"
+],
+"cat": "FIX83"
+},
+{
+"id": "p_8591bf46a3f7412c9cf0",
+"name": "Oolong 8810 1 kg",
+"bc": "",
+"brand": "",
+"queries": [
+"Oolong 8810 чай 1 кг"
+],
+"cat": "FIX83"
+},
+{
+"id": "p_91b78db7ea904e8394f7",
+"name": "Rs Cola 0,5 l",
+"bc": "",
+"brand": "",
+"queries": [
+"RS Cola 0,5 л"
+],
+"cat": "FIX83"
+},
+{
+"id": "p_aa5fd30456f341d0afd9",
+"name": "Biolayf 0,5 l",
+"bc": "",
+"brand": "",
+"queries": [
+"Biolayf вода 0,5 л"
+],
+"cat": "FIX83"
+},
+{
+"id": "p_f7b3dd185cf4495f8295",
+"name": "Nachos 130 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Cheers Nachos 130 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "p_fdeec518911c4e5c8147",
+"name": "Xrustim patir 70 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Хрустим патир 70 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "zl_10401",
+"name": "Chig'atoy, ёғлилиги 40% Прованс, Полимер бутилка 0,9 kg",
+"bc": "",
+"brand": "",
+"queries": [
+"Chig'atoy майонез Провансаль 40% 0,9 кг"
+],
+"cat": "FIX83"
+},
+{
+"id": "zl_10552",
+"name": "Aroy-D Чили Сладкий для Курицы 350 ml Соус",
+"bc": "",
+"brand": "",
+"queries": [
+"Aroy-D соус сладкий чили для курицы 350 мл"
+],
+"cat": "FIX83"
+},
+{
+"id": "zl_11362",
+"name": "Fuse Tea Ice Tea, манго ва мойчечак таъмли пэт бутилка 1,5 L",
+"bc": "",
+"brand": "",
+"queries": [
+"Fuse Tea манго ромашка 1,5 л"
+],
+"cat": "FIX83"
+},
+{
+"id": "zl_11386",
+"name": "Pepsi, ПЭТ бутилка 1,5 L",
+"bc": "",
+"brand": "",
+"queries": [
+"Pepsi 1,5 л"
+],
+"cat": "FIX83"
+},
+{
+"id": "zl_11387",
+"name": "Pepsi, ПЭТ бутилка 1,0 L",
+"bc": "",
+"brand": "",
+"queries": [
+"Pepsi 1 л"
+],
+"cat": "FIX83"
+},
+{
+"id": "zl_12093",
+"name": "Old Spice epic legend 3in1 400 ml",
+"bc": "",
+"brand": "",
+"queries": [
+"Old Spice Epic Legend 3 in 1 400 мл"
+],
+"cat": "FIX83"
+},
+{
+"id": "zl_12094",
+"name": "Шампунь Гель для душа Old Spice 400 ml",
+"bc": "",
+"brand": "",
+"queries": [
+"Old Spice шампунь гель для душа 400 мл"
+],
+"cat": "FIX83"
+},
+{
+"id": "zl_12189",
+"name": "Fairy, лимон ифори билан, ПЭТ бутылка 650 ml",
+"bc": "",
+"brand": "",
+"queries": [
+"Fairy лимон 650 мл"
+],
+"cat": "FIX83"
+},
+{
+"id": "zl_13063",
+"name": "Bruni 190 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Krember Bruni 190 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "zl_13092",
+"name": "Krember, Cubes 200 g",
+"bc": "4780030392578",
+"brand": "",
+"queries": [
+"Krember Cubes 200 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "zl_15631",
+"name": "O'keyk, шоколадли 70 g",
+"bc": "",
+"brand": "",
+"queries": [
+"O'keyk шоколадный 70 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "zl_16541",
+"name": "Flint grenki телятина с аджикой 180 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Flint гренки телятина с аджикой 180 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "zl_18818",
+"name": "Halley Qulupnay Karobka 280 g 10X",
+"bc": "",
+"brand": "",
+"queries": [
+"Halley клубника коробка 280 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "zl_19264",
+"name": "Golden Tea 110 400 g",
+"bc": "4780071410828",
+"brand": "",
+"queries": [
+"Golden Tea 110 400 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "zl_20127",
+"name": "Ermak қора тузланмаган, 200 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Ermak семечки черные несоленые 200 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "zl_20773",
+"name": "Pepsi алюминий банка 0,33 L",
+"bc": "",
+"brand": "",
+"queries": [
+"Pepsi банка 0,33 л"
+],
+"cat": "FIX83"
+},
+{
+"id": "zl_20888",
+"name": "Maselko zayka 340 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Маселко Зайка 340 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "zl_21119",
+"name": "Шампиньоны маринованные Naturel Lite 1000 ml",
+"bc": "",
+"brand": "",
+"queries": [
+"Шампиньоны маринованные Naturel Lite 1000 мл"
+],
+"cat": "FIX83"
+},
+{
+"id": "zl_21648",
+"name": "Blanc Bleu табиий 0,25 L",
+"bc": "",
+"brand": "",
+"queries": [
+"Blanc Bleu вода 0,25 л"
+],
+"cat": "FIX83"
+},
+{
+"id": "zl_21649",
+"name": "Blanc Bleu Табиий 0,33 L",
+"bc": "",
+"brand": "",
+"queries": [
+"Blanc Bleu вода 0,33 л"
+],
+"cat": "FIX83"
+},
+{
+"id": "zl_21918",
+"name": "Pepsi алкоголсиз, алюмин банка 0,449 L",
+"bc": "",
+"brand": "",
+"queries": [
+"Pepsi банка 0,449 л"
+],
+"cat": "FIX83"
+},
+{
+"id": "zl_22104",
+"name": "Kopum poroshok karobka 420 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Kopum порошок коробка 420 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "zl_22183",
+"name": "Muzy Қулупнай-Банан пэт бутылка 0.45 L",
+"bc": "",
+"brand": "",
+"queries": [
+"Muzy клубника банан 0,45 л"
+],
+"cat": "FIX83"
+},
+{
+"id": "zl_22375",
+"name": "Сельд Ванд фууд, 190 g тара",
+"bc": "",
+"brand": "",
+"queries": [
+"Сельдь Ванд Фууд 190 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "zl_22407",
+"name": "A'SU VO! кокос ва ананас таъмли пэт бутилка 0,5 L",
+"bc": "",
+"brand": "",
+"queries": [
+"A'SU VO! кокос ананас 0,5 л"
+],
+"cat": "FIX83"
+},
+{
+"id": "zl_22816",
+"name": "Мини Пирожное суфле \"Okeyk\" с шоколадной начинкой 30 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Okeyk мини пирожное суфле шоколад 30 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "zn_r1274",
+"name": "Печенье Berry Зарканд 187 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Зарканд печенье Berry 187 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "zn_r195",
+"name": "Gorilla Ultimate Halal KZ UZ алюминий банка 0,25 L",
+"bc": "",
+"brand": "",
+"queries": [
+"Gorilla Ultimate банка 0,25 л"
+],
+"cat": "FIX83"
+},
+{
+"id": "zn_r2403",
+"name": "Grenki телятина аджикой 60 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Flint гренки телятина аджика 60 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "zn_r2439",
+"name": "Fairy гель для мытя посуды 900 ml",
+"bc": "",
+"brand": "",
+"queries": [
+"Fairy гель для посуды 900 мл"
+],
+"cat": "FIX83"
+},
+{
+"id": "zn_r2768",
+"name": "Flint, аччиқ помидор таъмли 60 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Flint сухарики острый томат 60 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "zn_r2920",
+"name": "М.С Clear Women С Протеинами шелка, шампунь 180 ml",
+"bc": "",
+"brand": "",
+"queries": [
+"Clear Women шампунь протеины шелка 180 мл"
+],
+"cat": "FIX83"
+},
+{
+"id": "zn_r3525",
+"name": "Zarqand CHERRY глазированные сырцовые пряники 230 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Zarqand Cherry пряники глазированные 230 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "zn_r3702",
+"name": "CHEERS зеленый лук 27 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Cheers зеленый лук 27 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "zn_r4007",
+"name": "Gorilla, алюминий банка 0.33 L",
+"bc": "",
+"brand": "",
+"queries": [
+"Gorilla банка 0,33 л"
+],
+"cat": "FIX83"
+},
+{
+"id": "zn_r4110",
+"name": "Flint, аччиқ помидор таъмли 100 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Flint сухарики острый томат 100 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "zn_r4272",
+"name": "Cheers Sladki Peres Ot Shef 210 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Cheers сладкий перец от шефа 210 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "zn_r4273",
+"name": "Картофельные чипсы \"CHEERS\" со вкусом \"Зеленый лук\" 210 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Cheers чипсы зеленый лук 210 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "zn_r4442",
+"name": "Clear women мягкие и блестящие шампунь 380 ml sakura",
+"bc": "",
+"brand": "",
+"queries": [
+"Clear Women шампунь мягкие и блестящие сакура 380 мл"
+],
+"cat": "FIX83"
+},
+{
+"id": "zn_r4573",
+"name": "Cheers сметана и зелень 27 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Cheers сметана и зелень 27 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "zn_r5312",
+"name": "Cheers Nachos соус сальса 27 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Cheers Nachos соус сальса 27 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "zn_r5314",
+"name": "Cheers Nachos колбаски чили 70 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Cheers Nachos колбаски чили 70 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "zn_r5331",
+"name": "Картофельные чипсы \"CHEERS\" cо вкусом \"Cметана и зелень\" 70 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Cheers чипсы сметана и зелень 70 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "zn_r5473",
+"name": "Fuse Tea Ice Tea, манго ва ананас таъмли пэт бутилка 0.5 L",
+"bc": "",
+"brand": "",
+"queries": [
+"Fuse Tea манго ананас 0,5 л"
+],
+"cat": "FIX83"
+},
+{
+"id": "zn_r5475",
+"name": "Fuse Tea Ice Tea, Ананас Манго таъмли қора чой ичимлиги, ПЭТ бутилка 1",
+"bc": "",
+"brand": "",
+"queries": [
+"Fuse Tea ананас манго черный чай 1 л"
+],
+"cat": "FIX83"
+},
+{
+"id": "zn_r5570",
+"name": "Малютка GOLD 2, 350 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Малютка Gold 2 350 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "zn_r5778",
+"name": "Flavis, нок 0.5 L",
+"bc": "",
+"brand": "",
+"queries": [
+"Flavis груша 0,5 л"
+],
+"cat": "FIX83"
+},
+{
+"id": "zn_r7058",
+"name": "Ermak, қовурилган araxis 50 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Ermak арахис жареный 50 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "zn_r7497",
+"name": "Печенье сэндвич МУУН Крембер, 200 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Krember Moon сэндвич печенье 200 г"
+],
+"cat": "FIX83"
+},
+{
+"id": "zn_r7786",
+"name": "Chig'atoy mayonez 0,5 kg",
+"bc": "",
+"brand": "",
+"queries": [
+"Chig'atoy майонез 0,5 кг"
+],
+"cat": "FIX83"
+},
+{
+"id": "zn_r7888",
+"name": "Aroy-D Чили Сладкий для Курицы 250 ml Соус",
+"bc": "",
+"brand": "",
+"queries": [
+"Aroy-D соус сладкий чили для курицы 250 мл"
+],
+"cat": "FIX83"
+}
+]
