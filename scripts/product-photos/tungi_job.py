@@ -1,2 +1,3 @@
 JOB = {"mode": "both", "jobs": [
-    {"mode": "search", "batch": "n002", "start": 300, "end": 600, "queue": "queue_name_n.json"}]}
+    {"mode": "process", "batch": "n001"},
+    {"mode": "search", "batch": "n003", "start": 600, "end": 900, "queue": "queue_name_n.json"}]}
