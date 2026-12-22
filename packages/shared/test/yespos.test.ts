@@ -39,3 +39,10 @@ test('sozlama: bo\'sh, to\'g\'ri va xato', () => {
   assert.equal(c.code, 'sku');
   assert.throws(() => parseYesposStores('[{"storeId":"s1"}]'));
 });
+
+test('YESPOS_APPLY switches listed stores to writing', () => {
+  const raw = '[{"storeId":"zelen","keyEnv":"YESPOS_KEY_ZELEN","branch":2,"mode":"dry"},{"storeId":"anora","keyEnv":"YESPOS_KEY_ANORA","branch":1}]';
+  assert.deepEqual(parseYesposStores(raw).map((c) => c.mode), ['dry', 'dry']);
+  assert.deepEqual(parseYesposStores(raw, ' zelen ').map((c) => c.mode), ['apply', 'dry']);
+  assert.deepEqual(parseYesposStores(raw, '').map((c) => c.mode), ['dry', 'dry']);
+});

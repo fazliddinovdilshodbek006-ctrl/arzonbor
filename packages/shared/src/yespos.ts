@@ -38,14 +38,20 @@ export interface YesposStoreConfig {
   mode: 'dry' | 'apply';
 }
 
-export function parseYesposStores(raw: string | undefined): YesposStoreConfig[] {
+/**
+ * YESPOS_STORES (JSON array) as store configs. `applyRaw` is YESPOS_APPLY: a
+ * comma list of store ids switched to writing prices, so a store can be turned
+ * on or off without retyping the (sensitive) YESPOS_STORES value.
+ */
+export function parseYesposStores(raw: string | undefined, applyRaw?: string): YesposStoreConfig[] {
   if (!raw?.trim()) return [];
+  const apply = new Set((applyRaw ?? '').split(',').map((s) => s.trim()).filter(Boolean));
   const list = JSON.parse(raw) as unknown;
   if (!Array.isArray(list)) throw new Error('YESPOS_STORES must be a JSON array');
   return list.map((x, i) => {
     const c = x as Partial<YesposStoreConfig>;
     if (!c.storeId || !c.keyEnv || !Number.isInteger(c.branch)) throw new Error(`YESPOS_STORES[${i}]: storeId, keyEnv and branch are required`);
-    return { storeId: c.storeId, keyEnv: c.keyEnv, branch: c.branch!, code: c.code === 'id' ? 'id' : 'sku', mode: c.mode === 'apply' ? 'apply' : 'dry' };
+    return { storeId: c.storeId, keyEnv: c.keyEnv, branch: c.branch!, code: c.code === 'id' ? 'id' : 'sku', mode: c.mode === 'apply' || apply.has(c.storeId) ? 'apply' : 'dry' };
   });
 }
 

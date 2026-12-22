@@ -14,7 +14,7 @@ async function post<T>(key: string, path: string, headers: Record<string, string
     method: 'POST',
     headers: { 'API-Key': key, 'Content-Type': 'application/json', ...headers },
     body: '{}',
-    signal: AbortSignal.timeout(25_000),
+    signal: AbortSignal.timeout(40_000),
   }).catch((e: Error) => {
     throw new Error(`YesPos ${path}: ${e.name === 'TimeoutError' ? 'javob kelmadi' : e.message} (${Math.round((Date.now() - t0) / 1000)}s)`);
   });
