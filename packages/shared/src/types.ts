@@ -111,10 +111,19 @@ export interface ProductWithFromPriceDto extends ProductDto {
   currency: string;
   /** Number of stores that have it in stock. */
   storeCount: number;
+  /** Every store that lists it, in stock or not (for the store filter). Missing in older API answers. */
+  storeIds?: string[];
   /** The latest change of the cheapest in-stock price; null if it never changed. */
   priceChange?: PriceChangeDto | null;
   inStock: boolean;
   isFeatured: boolean;
+}
+
+/** One page of a category (GET /products?category=…&take=…). */
+export interface ProductPageDto {
+  items: ProductWithFromPriceDto[];
+  /** How many products match the filters in total. */
+  total: number;
 }
 
 export interface CartItemDto {

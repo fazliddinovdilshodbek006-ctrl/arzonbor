@@ -13,11 +13,15 @@ import { registerImportRoutes } from './routes/import.js';
 import { registerRateLimit } from './auth/rateLimit.js';
 import { registerPartnerRoutes } from './routes/partner.js';
 import { registerYesposRoutes } from './routes/yespos.js';
+import { registerPublicCache } from './publicCache.js';
 
 export async function buildApp() {
   const app = Fastify({ logger: true });
 
-  await app.register(cors, { origin: true });
+  // maxAge: the browser asks "may I call this?" (OPTIONS) once a day, not
+  // before every request — each of those questions was a full trip to the server.
+  await app.register(cors, { origin: true, maxAge: 86400 });
+  registerPublicCache(app);
   await registerRateLimit(app);
 
   app.get('/health', async () => ({ ok: true }));

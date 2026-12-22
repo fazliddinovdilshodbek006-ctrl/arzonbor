@@ -7,7 +7,7 @@ import { distanceKm, type Coords } from '../state/LocationContext.js';
 import { directionsLinks, formatKm, isOpenNow } from '../stores.js';
 import { openExternalLink } from '../telegram.js';
 import { Sheet } from './Sheet.js';
-import { StoreMap } from './StoreMap.js';
+import { StoreMap } from './LazyStoreMap.js';
 
 export interface StoreCartSummary {
   total: number;

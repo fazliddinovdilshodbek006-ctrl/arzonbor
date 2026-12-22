@@ -3,7 +3,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import type { StoreDto } from '@arzonbor/shared';
 
-interface StoreMapProps {
+export interface StoreMapProps {
   stores: StoreDto[];
   /** [lng, lat] to center on when there are no stores/user to fit — the selected city/region. */
   center: [number, number];

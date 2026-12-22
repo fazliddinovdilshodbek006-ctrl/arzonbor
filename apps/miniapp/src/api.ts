@@ -2,6 +2,7 @@ import type {
   AuthResponse,
   CartItemDto,
   ProductPriceDto,
+  ProductPageDto,
   ProductPriceHistoryDto,
   ProductWithFromPriceDto,
   RegionNode,
@@ -28,11 +29,15 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${BASE_URL}${path}`, {
     ...init,
     headers: {
-      'Content-Type': 'application/json',
+      ...(init?.body != null ? { 'Content-Type': 'application/json' } : {}),
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...init?.headers,
     },
   });
+  return readResponse<T>(res);
+}
+
+async function readResponse<T>(res: Response): Promise<T> {
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));
     throw new Error(body.error ?? `Request failed: ${res.status}`);
@@ -41,25 +46,71 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return res.json() as Promise<T>;
 }
 
+/**
+ * Things every shopper sees the same (products, prices, stores). Sent with no
+ * extra headers on purpose: then the browser doesn't first ask the server for
+ * permission (one trip saved), and Vercel can answer from a nearby copy.
+ */
+async function publicGet<T>(path: string): Promise<T> {
+  return readResponse<T>(await fetch(`${BASE_URL}${path}`));
+}
+
+/** Keeps an answer for a few minutes so screens that need it again don't wait. */
+const memo = new Map<string, { at: number; value: Promise<unknown> }>();
+function remembered<T>(key: string, ms: number, load: () => Promise<T>): Promise<T> {
+  const hit = memo.get(key);
+  if (hit && Date.now() - hit.at < ms) return hit.value as Promise<T>;
+  const value = load();
+  memo.set(key, { at: Date.now(), value });
+  value.catch(() => memo.delete(key));
+  return value;
+}
+
+export interface CategoryPageFilters {
+  storeIds?: string[];
+  minPrice?: number | null;
+  maxPrice?: number | null;
+}
+
 export const api = {
-  getRegions: () => request<RegionNode[]>('/regions'),
-  getStores: () => request<StoreDto[]>('/stores'),
-  getFeaturedProducts: () => request<ProductWithFromPriceDto[]>('/products?featured=1'),
+  getRegions: () => remembered('regions', 60 * 60_000, () => publicGet<RegionNode[]>('/regions')),
+  getStores: () => remembered('stores', 5 * 60_000, () => publicGet<StoreDto[]>('/stores')),
+  getFeaturedProducts: () => publicGet<ProductWithFromPriceDto[]>('/products?featured=1'),
   getCategoryProducts: (category: string) =>
-    request<ProductWithFromPriceDto[]>(`/products?category=${encodeURIComponent(category)}`),
+    publicGet<ProductWithFromPriceDto[]>(`/products?category=${encodeURIComponent(category)}`),
+  /**
+   * One page of one or more categories, cheapest in-stock first, filters
+   * applied on the server. Copes with an older server that still sends the
+   * whole category as a plain list.
+   */
+  getCategoryPage: async (categories: string[], skip: number, take: number, f: CategoryPageFilters = {}): Promise<ProductPageDto> => {
+    const q = new URLSearchParams({ category: categories.join(','), skip: String(skip), take: String(take) });
+    if (f.storeIds?.length) q.set('storeIds', f.storeIds.join(','));
+    if (f.minPrice != null) q.set('minPrice', String(f.minPrice));
+    if (f.maxPrice != null) q.set('maxPrice', String(f.maxPrice));
+    const res = await publicGet<ProductPageDto | ProductWithFromPriceDto[]>(`/products?${q}`);
+    return Array.isArray(res) ? { items: skip === 0 ? res : [], total: res.length } : res;
+  },
   /** Products that could replace this one (not just the same department). */
   getAlternatives: (productId: string) =>
-    request<ProductWithFromPriceDto[]>(`/products/${encodeURIComponent(productId)}/alternatives`),
-  getCategoryCounts: () => request<Record<string, number>>('/products/category-counts'),
+    remembered(`alt:${productId}`, 5 * 60_000, () =>
+      publicGet<ProductWithFromPriceDto[]>(`/products/${encodeURIComponent(productId)}/alternatives`),
+    ),
+  getCategoryCounts: () =>
+    remembered('category-counts', 10 * 60_000, () => publicGet<Record<string, number>>('/products/category-counts')),
   /** Fresh data for specific products (e.g. what's in the cart). Deleted ones are simply missing. */
   getProductsByIds: (ids: string[]) =>
-    request<ProductWithFromPriceDto[]>(`/products?ids=${ids.map(encodeURIComponent).join(',')}`),
-  searchProducts: (q: string) => request<ProductWithFromPriceDto[]>(`/products/search?q=${encodeURIComponent(q)}`),
+    publicGet<ProductWithFromPriceDto[]>(`/products?ids=${ids.map(encodeURIComponent).join(',')}`),
+  searchProducts: (q: string) => publicGet<ProductWithFromPriceDto[]>(`/products/search?q=${encodeURIComponent(q)}`),
   /** Tells the server a shopper looked at this product (feeds the Home "popular" row). Never throws. */
   trackInterest: (productId: string, source: 'search' | 'cart' | 'open') =>
     request<void>(`/products/${encodeURIComponent(productId)}/interest`, { method: 'POST', body: JSON.stringify({ source }) }).catch(() => {}),
-  getProductPrices: (productId: string) => request<ProductPriceDto[]>(`/products/${productId}/prices`),
-  getPriceHistory: (productId: string) => request<ProductPriceHistoryDto[]>(`/products/${productId}/price-history`),
+  getProductPrices: (productId: string) =>
+    remembered(`prices:${productId}`, 60_000, () => publicGet<ProductPriceDto[]>(`/products/${encodeURIComponent(productId)}/prices`)),
+  getPriceHistory: (productId: string) =>
+    remembered(`history:${productId}`, 60_000, () =>
+      publicGet<ProductPriceHistoryDto[]>(`/products/${encodeURIComponent(productId)}/price-history`),
+    ),
   getCart: () => request<CartItemDto[]>('/cart'),
   addToCart: (productId: string, quantity = 1) =>
     request<CartItemDto>('/cart', { method: 'POST', body: JSON.stringify({ productId, quantity }) }),
