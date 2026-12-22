@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { averagePriceSteps, changePercent, type ProductPriceHistoryDto } from '@arzonbor/shared';
+import type { ProductPriceHistoryDto } from '@arzonbor/shared';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { formatDay, formatPercent, formatSum } from '../i18n/format.js';
 
@@ -11,27 +11,23 @@ const PAD_X = 30;
 const TOP = 24;
 const BOTTOM = 30;
 
-const AVERAGE = '__average';
-
 /**
- * Price over time on the big product card (David, 16 Dec 2026): the average
- * across stores, or one store at a time, each price as a step on the chart
- * with its date, and under it how each new price moved against the one before
- * (so'm and %). The average view also shows where each store stands against
- * today's average. Shown only when some price has changed.
+ * Price over time on the big product card: one store at a time, each price as
+ * a step on the chart with its date, and under it how each new price moved
+ * against the one before (so'm and %).
+ *
+ * Only real, recorded changes (David, 22 Dec 2026: "soxta grafik kerak emas,
+ * real bo'lsa ko'rsatilsin"): a store shows only once its own price has
+ * changed at least once. No average line across stores, because stores joined
+ * on different days and the average "moved" each time a store's first price
+ * appeared, without any shop changing a price.
  */
 export function PriceHistoryChart({ histories, unitSuffix }: { histories: ProductPriceHistoryDto[]; unitSuffix: string }) {
   const { t, language } = useLanguage();
   const [picked, setPicked] = useState<string | null>(null);
-  const inStock = histories.filter((h) => h.inStock && h.steps.length > 0);
-  const average: ProductPriceHistoryDto | null =
-    inStock.length >= 2
-      ? { storeId: AVERAGE, storeName: t.product.averagePrice, inStock: true, steps: averagePriceSteps(inStock.map((h) => h.steps)) }
-      : null;
-  const usable = [...(average ? [average] : []), ...histories.filter((h) => h.steps.length >= 2)].filter((h) => h.steps.length >= 2);
+  const usable = histories.filter((h) => h.steps.length >= 2);
   if (usable.length === 0) return null;
   const current = usable.find((h) => h.storeId === picked) ?? usable[0];
-  const avgNow = average?.steps[average.steps.length - 1]?.amount ?? null;
 
   const steps = current.steps.slice(-CHART_STEPS);
   const amounts = steps.map((s) => s.amount);
@@ -107,33 +103,6 @@ export function PriceHistoryChart({ histories, unitSuffix }: { histories: Produc
           </div>
         ))}
       </div>
-      {current.storeId === AVERAGE && avgNow && (
-        <>
-          <div style={{ fontSize: 13, fontWeight: 900, margin: '12px 2px 6px' }}>{t.product.storesNow}</div>
-          <div className="product-sheet-list">
-            {inStock
-              .map((h) => ({ h, now: h.steps[h.steps.length - 1].amount }))
-              .sort((a, b) => a.now - b.now)
-              .map(({ h, now }) => {
-                const pct = formatPercent(changePercent(avgNow, now), language);
-                const tone = now < avgNow ? 'var(--color-primary)' : now > avgNow ? 'var(--color-danger)' : 'var(--color-muted)';
-                return (
-                  <div key={h.storeId} className="product-sheet-row" style={{ padding: '8px 0' }}>
-                    <div style={{ flex: 1, minWidth: 0, fontSize: 13, fontWeight: 800, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{h.storeName}</div>
-                    <div style={{ textAlign: 'right' }}>
-                      <div style={{ fontSize: 14, fontWeight: 900 }}>
-                        {formatSum(now)} <span style={{ fontSize: 11, fontWeight: 700 }}>{t.common.currency}{unitSuffix}</span>
-                      </div>
-                      <div style={{ fontSize: 11, fontWeight: 800, color: tone }}>
-                        {now < avgNow ? t.product.belowAverage(pct) : now > avgNow ? t.product.aboveAverage(pct) : t.product.atAverage}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-          </div>
-        </>
-      )}
     </>
   );
 }
