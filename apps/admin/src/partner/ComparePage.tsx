@@ -103,8 +103,8 @@ export function ComparePage({ stores }: { stores: { id: string; short: string }[
       const r = await partnerApi.compareAll(query);
       const esc = (v: string | number) => `"${String(v).replace(/"/g, '""')}"`;
       const rows = [
-        ['Mahsulot', 'Hajmi', 'Bo\'lim', 'Sizning narx', 'Eng arzon raqobatchi', 'Uning narxi', 'Farq (so\'m)', 'Farq (%)', 'Holat'],
-        ...r.items.map((i) => [i.name, i.size ?? '', i.category, i.mine, names.get(i.minStore) ?? i.minStore, i.min, i.diff, String(i.pct).replace('.', ','), STATUS_LABEL[i.status]]),
+        ['Mahsulot', 'Hajmi', 'Bo\'lim', 'Sizning narx', 'Eng arzon raqobatchi', 'Uning narxi', 'Farq (so\'m)', 'Farq (%)', 'Holat', 'Belgi'],
+        ...r.items.map((i) => [i.name, i.size ?? '', i.category, i.mine, names.get(i.minStore) ?? i.minStore, i.min, i.diff, String(i.pct).replace('.', ','), STATUS_LABEL[i.status], i.suspect ? 'Tekshiring' : '']),
       ];
       const csv = '\ufeff' + rows.map((row) => row.map(esc).join(';')).join('\r\n');
       const a = document.createElement('a');
@@ -249,7 +249,7 @@ export function ComparePage({ stores }: { stores: { id: string; short: string }[
 
           <p className="cp-rule">
             Qanday solishtiriladi: bir xil mahsulot (nomi, brendi va hajmi bir xil), ikkala do'konda ham narxi bor va qoldig'i bor bo'lsa solishtiriladi.
-            Farq = sizning narx − eng arzon raqobatchi narxi. Foiz = farq ÷ raqobatchi narxi. Narxlar do'konlar yuborgan oxirgi fayl yoki kassa bo'yicha; sanasi yuqoridagi jadvalda.
+            Farq = sizning narx − eng arzon raqobatchi narxi. Foiz = farq ÷ raqobatchi narxi. Narx 1,8 baravardan ko'p farq qilsa "Tekshiring" belgisi chiqadi: ehtimol hajmi yoki turi boshqa mahsulot. Narxlar do'konlar yuborgan oxirgi fayl yoki kassa bo'yicha; sanasi yuqoridagi jadvalda.
           </p>
         </>
       )}
@@ -276,6 +276,7 @@ function Row({ i, names }: { i: CompareItem; names: Map<string, string> }) {
         <div className={`cp-diff ${i.status}`}>
           {i.status === 'same' ? 'Teng' : `${sign(i.diff)}${num(Math.abs(i.diff))} · ${pctText(i.pct)}`}
         </div>
+        {i.suspect && <div className="cp-suspect" title="Narx farqi juda katta: hajmi yoki turi boshqa mahsulot bo'lishi mumkin">Tekshiring</div>}
       </div>
     </div>
   );

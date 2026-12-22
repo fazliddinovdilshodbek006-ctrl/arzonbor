@@ -109,6 +109,7 @@ export interface CompareItem {
   diff: number;
   pct: number;
   status: CompareStatus;
+  suspect: boolean;
   others: { storeId: string; amount: number }[];
 }
 export interface CompareQuery {
