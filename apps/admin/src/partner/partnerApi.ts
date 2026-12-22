@@ -85,7 +85,53 @@ export interface Overview {
   answeredTotal: number;
 }
 
+export type CompareStatus = 'cheaper' | 'same' | 'pricier';
+export type CompareSort = 'pct_desc' | 'pct_asc' | 'name' | 'price_desc';
+export interface CompareSummary {
+  storeId: string;
+  storeName: string;
+  myProducts: number;
+  shared: number;
+  onlyHere: number;
+  counts: Record<CompareStatus, number>;
+  competitors: ({ id: string; name: string; updatedAt: string | null; shared: number; typicalPct: number | null } & Record<CompareStatus, number>)[];
+  categories: { id: string; label: string; count: number }[];
+}
+export interface CompareItem {
+  id: string;
+  name: string;
+  size: string | null;
+  imageUrl: string | null;
+  category: string;
+  mine: number;
+  min: number;
+  minStore: string;
+  diff: number;
+  pct: number;
+  status: CompareStatus;
+  others: { storeId: string; amount: number }[];
+}
+export interface CompareQuery {
+  storeId: string;
+  vs: string;
+  status?: CompareStatus;
+  category?: string;
+  q?: string;
+  sort: CompareSort;
+}
+export interface CompareItems {
+  total: number;
+  counts: Record<CompareStatus | 'all', number>;
+  items: CompareItem[];
+}
+
+const qs = (o: Record<string, string | number | undefined>) =>
+  new URLSearchParams(Object.entries(o).filter(([, v]) => v !== undefined && v !== '').map(([k, v]) => [k, String(v)])).toString();
+
 export const partnerApi = {
+  compare: (storeId?: string) => request<CompareSummary>(`/partner/compare?${qs({ storeId })}`),
+  compareItems: (f: CompareQuery, skip = 0, take = 30) => request<CompareItems>(`/partner/compare/items?${qs({ ...f, skip, take })}`),
+  compareAll: (f: CompareQuery) => request<CompareItems>(`/partner/compare/items?${qs({ ...f, all: 1 })}`),
   login: (login: string, password: string) =>
     request<{ token: string; name: string }>('/auth/partner', { method: 'POST', body: JSON.stringify({ login, password }) }),
   me: () => request<{ name: string; stores: { id: string; name: string; address: string }[] }>('/partner/me'),

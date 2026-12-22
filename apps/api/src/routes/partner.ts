@@ -1,8 +1,9 @@
-import { scryptSync, timingSafeEqual } from 'node:crypto';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { normalizeSearchText, searchTokens } from '@arzonbor/shared';
 import { prisma } from '../db.js';
 import { signToken } from '../auth/jwt.js';
+import { passwordMatches } from '../auth/partnerPassword.js';
+import { compareItems, compareSummary, type Sort, type Status } from '../partner/compare.js';
 import { tokenPayload } from '../auth/middleware.js';
 import { clientIp } from '../auth/rateLimit.js';
 import { applyMerges } from '../import/dedupe.js';
@@ -14,14 +15,6 @@ import { forgetProducts, getAnalysis, type ProblemKind } from '../partner/analys
  * product" answers merge the two products right away (undo: admin →
  * Birlashtirishlar).
  */
-
-function passwordMatches(password: string, stored: string): boolean {
-  const [scheme, salt, hash] = stored.split('$');
-  if (scheme !== 'scrypt' || !salt || !hash) return false;
-  const expected = Buffer.from(hash, 'hex');
-  const actual = scryptSync(password, salt, expected.length);
-  return timingSafeEqual(actual, expected);
-}
 
 async function requirePartner(req: FastifyRequest, reply: FastifyReply) {
   const payload = tokenPayload(req);
@@ -65,6 +58,39 @@ export async function registerPartnerRoutes(app: FastifyInstance) {
     stores.sort((a, b) => partner.storeIds.indexOf(a.id) - partner.storeIds.indexOf(b.id));
     return { name: partner.name, stores };
   });
+
+
+  // ── "Narxlar": one store against the competitors ──
+  const ownStore = (partner: { storeIds: string[] }, id?: string) =>
+    id && partner.storeIds.includes(id) ? id : partner.storeIds[0];
+
+  app.get<{ Querystring: { storeId?: string } }>('/partner/compare', async (req, reply) => {
+    const partner = await requirePartner(req, reply);
+    if (!partner) return;
+    const storeId = ownStore(partner, req.query.storeId);
+    if (!storeId) return reply.code(404).send({ error: "Do'kon biriktirilmagan" });
+    return compareSummary(storeId, partner.storeIds);
+  });
+
+  app.get<{ Querystring: { storeId?: string; vs?: string; status?: string; category?: string; q?: string; sort?: string; skip?: string; take?: string; all?: string } }>(
+    '/partner/compare/items',
+    async (req, reply) => {
+      const partner = await requirePartner(req, reply);
+      if (!partner) return;
+      const storeId = ownStore(partner, req.query.storeId);
+      if (!storeId) return reply.code(404).send({ error: "Do'kon biriktirilmagan" });
+      const { status, sort } = req.query;
+      return compareItems(storeId, partner.storeIds, {
+        vs: req.query.vs || 'min',
+        status: status === 'cheaper' || status === 'same' || status === 'pricier' ? (status as Status) : undefined,
+        category: req.query.category || undefined,
+        q: req.query.q,
+        sort: (['pct_desc', 'pct_asc', 'name', 'price_desc'].includes(sort ?? '') ? sort : 'pct_desc') as Sort,
+        skip: Math.max(0, Number(req.query.skip) || 0),
+        take: req.query.all ? 50000 : Math.min(100, Math.max(1, Number(req.query.take) || 30)),
+      });
+    },
+  );
 
   app.get('/partner/overview', async (req, reply) => {
     const partner = await requirePartner(req, reply);

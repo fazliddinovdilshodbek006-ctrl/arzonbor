@@ -12,6 +12,7 @@ import { registerDictionaryRoutes } from './routes/dictionary.js';
 import { registerImportRoutes } from './routes/import.js';
 import { registerRateLimit } from './auth/rateLimit.js';
 import { registerPartnerRoutes } from './routes/partner.js';
+import { registerPartnerAdminRoutes } from './routes/partnerAdmin.js';
 import { registerYesposRoutes } from './routes/yespos.js';
 import { registerPublicCache } from './publicCache.js';
 
@@ -33,6 +34,7 @@ export async function buildApp() {
   await registerCartRoutes(app);
   await registerAuthRoutes(app);
   await registerPartnerRoutes(app);
+  await registerPartnerAdminRoutes(app);
   await registerStatsRoutes(app);
   await registerTelegramRoutes(app);
   await registerDictionaryRoutes(app);
