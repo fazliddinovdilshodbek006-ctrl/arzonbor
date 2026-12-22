@@ -9,6 +9,8 @@ import './compare.css';
  * the bottom of the page.
  */
 
+/** "Zelen 1-filiali (Neoclassic)" → "Zelen Neoclassic": fits a phone screen. */
+const shortName = (name: string) => name.replace(/\s*\d+-filiali\s*\((.+)\)/i, ' $1');
 const num = (n: number) => n.toLocaleString('ru-RU');
 const sign = (n: number) => (n > 0 ? '+' : n < 0 ? '−' : '');
 const pctText = (p: number) => `${sign(p)}${Math.abs(p).toFixed(1).replace('.', ',')}%`;
@@ -73,7 +75,7 @@ export function ComparePage({ stores }: { stores: { id: string; short: string }[
     };
   }, [query]);
 
-  const names = useMemo(() => new Map(sum?.competitors.map((c) => [c.id, c.name]) ?? []), [sum]);
+  const names = useMemo(() => new Map(sum?.competitors.map((c) => [c.id, shortName(c.name)]) ?? []), [sum]);
   const items = data ? [...data.items, ...extra] : [];
 
   const more = async () => {
@@ -171,26 +173,25 @@ export function ComparePage({ stores }: { stores: { id: string; short: string }[
               <div className="cp-table-wrap">
                 <table className="cp-table">
                   <thead>
-                    <tr><th>Raqobatchi</th><th>Umumiy</th><th>Arzon</th><th>Teng</th><th>Qimmat</th><th title="Mahsulotlar bo'yicha o'rtadagi farq">Farq</th></tr>
+                    <tr><th>Raqobatchi</th><th>Umumiy</th><th>Arzon</th><th>Teng</th><th>Qimmat</th></tr>
                   </thead>
                   <tbody>
                     {sum.competitors.map((c) => {
                       const f = freshness(c.updatedAt);
                       return (
                         <tr key={c.id} onClick={() => pick('pricier', c.id)} className={vs === c.id ? 'on' : ''}>
-                          <td><b>{c.name}</b><small className={f.old ? 'old' : ''}>{f.text}</small></td>
+                          <td><b>{shortName(c.name)}</b><small className={f.old ? 'old' : ''}>{f.text}</small></td>
                           <td>{num(c.shared)}</td>
-                          <td className="g">{num(c.cheaper)}</td>
+                          <td className="g">{num(c.cheaper)}{c.cheaperPct != null && <small>odatda {pctText(c.cheaperPct)}</small>}</td>
                           <td>{num(c.same)}</td>
-                          <td className="r">{num(c.pricier)}</td>
-                          <td>{c.typicalPct == null ? '—' : pctText(c.typicalPct)}</td>
+                          <td className="r">{num(c.pricier)}{c.pricierPct != null && <small>odatda {pctText(c.pricierPct)}</small>}</td>
                         </tr>
                       );
                     })}
                   </tbody>
                 </table>
               </div>
-              <p className="cp-line">Qatorni bossangiz, mahsulotlar faqat shu do'kon bilan solishtiriladi. Farq — mahsulotlar bo'yicha o'rtadagi farq: + bo'lsa odatda ulardan qimmatroqsiz, − bo'lsa arzonroq.</p>
+              <p className="cp-line">Qatorni bossangiz, mahsulotlar faqat shu do'kon bilan solishtiriladi. "Odatda" — shu guruhdagi mahsulotlarning o'rtacha (median) farqi.</p>
             </section>
           )}
 
@@ -207,7 +208,7 @@ export function ComparePage({ stores }: { stores: { id: string; short: string }[
               <label>Kim bilan
                 <select className="input" value={vs} onChange={(e) => setVs(e.target.value)}>
                   <option value="min">Hammasi (eng arzoni)</option>
-                  {sum.competitors.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+                  {sum.competitors.map((c) => <option key={c.id} value={c.id}>{shortName(c.name)}</option>)}
                 </select>
               </label>
               <label>Saralash

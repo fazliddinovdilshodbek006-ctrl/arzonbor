@@ -130,7 +130,14 @@ export async function compareSummary(storeId: string, ownIds: string[]) {
     counts: count(all),
     competitors: d.competitors.map((c) => {
       const list = compared(d.rows, c.id);
-      return { ...c, shared: list.length, ...count(list), typicalPct: median(list.map((x) => x.pct)) };
+      return {
+        ...c,
+        shared: list.length,
+        ...count(list),
+        // Typical gap inside each group (a median over all products is 0 whenever half are equal).
+        cheaperPct: median(list.filter((x) => x.status === 'cheaper').map((x) => x.pct)),
+        pricierPct: median(list.filter((x) => x.status === 'pricier').map((x) => x.pct)),
+      };
     }),
     categories: [...cats]
       .map(([id, n]) => ({ id, label: productCategoryLabel(id as ProductCategoryId), count: n }))
