@@ -87,6 +87,7 @@ function getData(storeId: string, ownIds: string[]) {
   return data;
 }
 
+const SUSPECT_RATIO = 1.8;
 const statusOf = (mine: number, min: number): Status => (mine < min ? 'cheaper' : mine > min ? 'pricier' : 'same');
 const round1 = (n: number) => Math.round(n * 10) / 10;
 function median(v: number[]) {
@@ -186,6 +187,8 @@ export async function compareItems(storeId: string, ownIds: string[], f: ItemsQu
       diff: x.diff,
       pct: x.pct,
       status: x.status,
+      // A gap this big is more often two different pack sizes/types on one card than a real price gap.
+      suspect: x.status !== 'same' && Math.max(x.row.mine, x.min) >= SUSPECT_RATIO * Math.min(x.row.mine, x.min),
       others: [...x.others].sort((a, b) => a.amount - b.amount),
     })),
   };
