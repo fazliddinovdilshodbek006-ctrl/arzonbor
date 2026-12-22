@@ -32,7 +32,7 @@
 .cp-table th:first-child, .cp-table td:first-child { text-align: left; }
 .cp-table td { text-align: right; padding: 10px 4px; border-bottom: 1px solid var(--color-border-alt); }
 .cp-table td:first-child { min-width: 88px; }
-.cp-table td small { display: block; font-size: 11px; color: var(--color-muted); font-weight: 600; }
+.cp-table td small { display: block; white-space: nowrap; font-size: 11px; color: var(--color-muted); font-weight: 600; }
 .cp-table td small.old { color: #a86a00; font-weight: 800; }
 .cp-table tbody tr { cursor: pointer; }
 .cp-table tbody tr.on, .cp-table tbody tr:hover { background: var(--color-surface-alt); }

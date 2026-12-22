@@ -94,7 +94,7 @@ export interface CompareSummary {
   shared: number;
   onlyHere: number;
   counts: Record<CompareStatus, number>;
-  competitors: ({ id: string; name: string; updatedAt: string | null; shared: number; typicalPct: number | null } & Record<CompareStatus, number>)[];
+  competitors: ({ id: string; name: string; updatedAt: string | null; shared: number; cheaperPct: number | null; pricierPct: number | null } & Record<CompareStatus, number>)[];
   categories: { id: string; label: string; count: number }[];
 }
 export interface CompareItem {
