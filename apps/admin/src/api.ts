@@ -130,7 +130,20 @@ export interface NameExceptionDto {
   cyrillic: string;
 }
 
+export interface PartnerAccountDto {
+  id: string;
+  login: string;
+  name: string;
+  storeIds: string[];
+  createdAt: string;
+}
+
 export const api = {
+  getPartners: () => request<PartnerAccountDto[]>('/admin/partners'),
+  createPartner: (b: { login: string; name: string; password: string; storeIds: string[] }) =>
+    request<PartnerAccountDto>('/admin/partners', { method: 'POST', body: JSON.stringify(b) }),
+  updatePartner: (id: string, b: { name?: string; password?: string; storeIds?: string[] }) =>
+    request<PartnerAccountDto>(`/admin/partners/${id}`, { method: 'PUT', body: JSON.stringify(b) }),
   importPreview: (storeId: string, rows: ImportRowDto[], options: ImportOptionsDto) =>
     request<ImportPlanDto>('/import/preview', { method: 'POST', body: JSON.stringify({ storeId, rows, options }) }),
   importApply: (storeId: string, rows: ImportRowDto[], options: ImportOptionsDto, columns: SavedMapping) =>

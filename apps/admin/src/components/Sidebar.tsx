@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { BarChart3, Store, LayoutGrid, ArrowLeftRight, Users, Languages, BookOpen, Upload, Combine } from 'lucide-react';
+import { BarChart3, Store, LayoutGrid, ArrowLeftRight, Users, Languages, BookOpen, Upload, Combine, KeyRound } from 'lucide-react';
 import { useAdminAuth } from '../state/AdminAuthContext.js';
 
 const LINKS = [
@@ -10,6 +10,7 @@ const LINKS = [
   { to: '/merges', label: 'Birlashtirilganlar', Icon: Combine, end: false },
   { to: '/prices', label: 'Narxlar', Icon: ArrowLeftRight, end: false },
   { to: '/names', label: 'Nomlarni tekshirish', Icon: Languages, end: false },
+  { to: '/partners', label: 'Hamkorlar', Icon: KeyRound, end: false },
   { to: '/dictionary', label: "Lug'at va brendlar", Icon: BookOpen, end: false },
 ];
 
