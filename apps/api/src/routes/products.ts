@@ -4,7 +4,6 @@ import { PRODUCT_CATEGORIES, priceSteps, type ProductCategoryId, type ProductPri
 import { correctToken, guessProductCategory, pickAlternatives, rankByType, scoreSearchMatch, searchTokens, shouldHidePrefixOnlyMatches, shownPriceChange } from '@arzonbor/shared';
 import { prisma } from '../db.js';
 import { isAdminRequest, requireAdmin } from '../auth/middleware.js';
-import { databasePriceSource } from '../pricing/priceSource.js';
 import { translateProductName } from '../ai/translateProductName.js';
 import { homeProductIds, recordInterest, type InterestSource } from '../popular.js';
 import { computeNameFields, loadNameContext, rebuildAllNames, refreshOutdatedNames } from '../names/pipeline.js';
@@ -27,6 +26,8 @@ function toProductDto(product: Product & { prices: Price[] }) {
     fromPrice: inStock[0]?.amount ?? null,
     currency: inStock[0]?.currency ?? 'UZS',
     storeCount: inStock.length,
+    // every store that lists it (in stock or not), for the Mini App's store filter
+    storeIds: product.prices.map((p) => p.storeId),
     inStock: inStock.length > 0,
     // "Arzonladi" / "Qimmatladi": the latest change of the cheapest in-stock price
     priceChange: inStock[0] ? shownPriceChange(inStock[0]) : null,
@@ -104,6 +105,77 @@ async function findProducts(tokens: string[]) {
     .map((x) => x.dto);
 }
 
+interface CategoryPageQuery {
+  category?: string;
+  take?: string;
+  skip?: string;
+  storeIds?: string;
+  minPrice?: string;
+  maxPrice?: string;
+}
+
+/**
+ * One page of one or more categories: in stock first, then cheapest first
+ * (the order the Mini App always showed), filtered by price range and by
+ * stores. Only the ids of the page are worked out in SQL; then just those
+ * products are loaded.
+ */
+async function categoryPage(q: CategoryPageQuery) {
+  const categories = (q.category ?? '').split(',').filter((c) => CATEGORY_IDS.has(c));
+  const take = Math.min(100, Math.max(1, Number(q.take) || 40));
+  const skip = Math.max(0, Number(q.skip) || 0);
+  const storeIds = (q.storeIds ?? '').split(',').filter(Boolean).slice(0, 50);
+  const num = (v?: string) => (v != null && v !== '' && Number.isFinite(Number(v)) ? Math.round(Number(v)) : null);
+  const minPrice = num(q.minPrice);
+  const maxPrice = num(q.maxPrice);
+
+  const rows = await prisma.$queryRaw<Array<{ id: string; total: bigint }>>`
+    SELECT x.id, count(*) OVER () AS total
+      FROM (
+        SELECT p."id", min(pr."amount") FILTER (WHERE pr."inStock") AS mp
+          FROM "Product" p
+          LEFT JOIN "Price" pr ON pr."productId" = p."id"
+         WHERE p."category"::text = ANY(${categories}::text[])
+           AND (cardinality(${storeIds}::text[]) = 0 OR EXISTS (
+                 SELECT 1 FROM "Price" s WHERE s."productId" = p."id" AND s."storeId" = ANY(${storeIds}::text[])))
+         GROUP BY p."id"
+      ) x
+     WHERE (${minPrice}::int IS NULL OR x.mp >= ${minPrice}::int)
+       AND (${maxPrice}::int IS NULL OR x.mp <= ${maxPrice}::int)
+     ORDER BY (x.mp IS NULL), x.mp, x.id
+     LIMIT ${take} OFFSET ${skip}`;
+  const total = rows.length > 0 ? Number(rows[0].total) : skip > 0 ? null : 0;
+  const ids = rows.map((r) => r.id);
+  const products = ids.length
+    ? await prisma.product.findMany({ where: { id: { in: ids } }, include: { prices: true } })
+    : [];
+  const byId = new Map(products.map((p) => [p.id, p]));
+  return {
+    items: ids.flatMap((id) => (byId.has(id) ? [toProductDto(byId.get(id)!)] : [])),
+    // null only when asking past the end: the list has no more pages
+    total: total ?? skip,
+  };
+}
+
+/**
+ * The names of every product in a category, for "similar products". Kept in
+ * memory for 5 minutes: building it means reading the whole category.
+ */
+const ALT_POOL_MS = 5 * 60_000;
+const altPools = new Map<string, { at: number; pool: Promise<AlternativeRow[]> }>();
+type AlternativeRow = { id: string; name: string; nameRu: string | null; nameEn: string | null; searchExtra: string; isApproximate: boolean };
+function alternativePool(category: ProductCategoryId): Promise<AlternativeRow[]> {
+  const hit = altPools.get(category);
+  if (hit && Date.now() - hit.at < ALT_POOL_MS) return hit.pool;
+  const pool = prisma.product.findMany({
+    where: { category },
+    select: { id: true, name: true, nameRu: true, nameEn: true, searchExtra: true, isApproximate: true },
+  });
+  altPools.set(category, { at: Date.now(), pool });
+  pool.catch(() => altPools.delete(category));
+  return pool;
+}
+
 const REVIEW_SELECT = {
   id: true, name: true, nameOriginal: true, nameLatin: true, nameCyrillic: true, nameLanguage: true,
   reviewReasons: true, imageUrl: true, category: true, nameLocked: true, nameRu: true, brand: true,
@@ -116,15 +188,18 @@ export async function registerProductRoutes(app: FastifyInstance) {
   // ?featured=1 → Home screen picks; ?category=X → one category;
   // ?ids=a,b → refresh specific products (cart). No params → everything,
   // which is the whole price database in one response, so admin only.
-  app.get<{ Querystring: { featured?: string; category?: ProductCategoryId; ids?: string; limit?: string } }>(
+  app.get<{ Querystring: CategoryPageQuery & { featured?: string; ids?: string; limit?: string } }>(
     '/products',
     async (req, reply) => {
       const { featured, category, ids, limit } = req.query;
       if (!featured && !category && !ids && !isAdminRequest(req)) {
         return reply.code(400).send({ error: 'featured, category or ids is required' });
       }
-      if (category && !CATEGORY_IDS.has(category)) {
+      if (category && !category.split(',').every((c) => CATEGORY_IDS.has(c))) {
         return reply.code(400).send({ error: 'Unknown category' });
+      }
+      if (category?.includes(',') && !req.query.take) {
+        return reply.code(400).send({ error: 'Several categories need take' });
       }
       // Home row: most looked-for products first, then the owner's picks.
       if (featured && !category && !ids) {
@@ -133,10 +208,16 @@ export async function registerProductRoutes(app: FastifyInstance) {
         const byId = new Map(rows.map((p) => [p.id, p]));
         return order.flatMap((id) => (byId.has(id) ? [toProductDto(byId.get(id)!)] : []));
       }
+      // Mini App category browsing, one page at a time (?take=&skip=), cheapest
+      // in-stock first, with the shopper's price and store filters applied
+      // here instead of on the phone. Answers { items, total }.
+      if (category && !featured && !ids && req.query.take) {
+        return categoryPage(req.query);
+      }
       const products = await prisma.product.findMany({
         where: {
           ...(featured ? { isFeatured: true } : {}),
-          ...(category ? { category } : {}),
+          ...(category ? { category: category as ProductCategoryId } : {}),
           ...(ids ? { id: { in: ids.split(',').filter(Boolean).slice(0, 200) } } : {}),
         },
         include: { prices: true },
@@ -214,13 +295,19 @@ export async function registerProductRoutes(app: FastifyInstance) {
   // Products that could replace this one (same thing from another place,
   // or same type from another brand) — never just "same department".
   app.get<{ Params: { id: string } }>('/products/:id/alternatives', async (req, reply) => {
-    const target = await prisma.product.findUnique({ where: { id: req.params.id } });
+    const target = await prisma.product.findUnique({
+      where: { id: req.params.id },
+      select: { id: true, name: true, nameRu: true, nameEn: true, searchExtra: true, isApproximate: true, category: true },
+    });
     if (!target) return reply.code(404).send({ error: 'Mahsulot topilmadi' });
-    const pool = await prisma.product.findMany({ where: { category: target.category }, include: { prices: true } });
-    const self = pool.find((p) => p.id === target.id);
-    if (!self) return [];
-    return pickAlternatives(self, pool, 30)
-      .map(toProductDto)
+    // Pick from names only, then load prices for just the picked ones.
+    const pool = await alternativePool(target.category);
+    const picked = pickAlternatives<AlternativeRow>(target, pool, 30).map((p) => p.id);
+    if (picked.length === 0) return [];
+    const rows = await prisma.product.findMany({ where: { id: { in: picked } }, include: { prices: true } });
+    const byId = new Map(rows.map((p) => [p.id, p]));
+    return picked
+      .flatMap((id) => (byId.has(id) ? [toProductDto(byId.get(id)!)] : []))
       .sort((a, b) => Number(b.inStock) - Number(a.inStock));
   });
 
@@ -238,18 +325,15 @@ export async function registerProductRoutes(app: FastifyInstance) {
   });
 
   app.get<{ Params: { id: string } }>('/products/:id/prices', async (req) => {
-    const storePrices = await databasePriceSource.getPrices(req.params.id);
-    if (storePrices.length === 0) return [];
-    const stores = await prisma.store.findMany({
-      where: { id: { in: storePrices.map((p) => p.storeId) } },
-      select: { id: true, name: true },
+    // One database trip (it used to be three in a row).
+    const priceRows = await prisma.price.findMany({
+      where: { productId: req.params.id },
+      include: { store: { select: { name: true } } },
     });
-    const priceRows = await prisma.price.findMany({ where: { productId: req.params.id } });
-    const storeNameById = new Map(stores.map((s) => [s.id, s.name]));
     return priceRows
       .map((row) => ({
         storeId: row.storeId,
-        storeName: storeNameById.get(row.storeId) ?? 'Noma’lum do’kon',
+        storeName: row.store?.name ?? 'Noma’lum do’kon',
         amount: row.amount,
         currency: row.currency,
         inStock: row.inStock,

@@ -17,6 +17,9 @@ import { CATEGORY_ICONS } from '../components/categoryIcons.js';
 
 // Short names like "Un" or "Go'sht" must be findable, so search from 2 letters.
 const MIN_QUERY_LENGTH = 2;
+// A category can hold thousands of products: load and draw them a page at a
+// time (more come in as the shopper scrolls), never all at once.
+const PAGE_SIZE = 40;
 
 // Switching tabs unmounts this screen. Remember where the user was so that
 // "add to cart → look at the cart → back to Search" returns to the same
@@ -42,6 +45,9 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
   const inputRef = useRef<HTMLInputElement>(null);
   const [categoryCountsRaw, setCategoryCountsRaw] = useState<Record<string, number>>({});
   const [categoryProducts, setCategoryProducts] = useState<ProductWithFromPriceDto[]>([]);
+  const [categoryTotal, setCategoryTotal] = useState(0);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const loadMoreRef = useRef<HTMLDivElement>(null);
   const [stores, setStores] = useState<StoreDto[]>([]);
   const [storePricesByProduct, setStorePricesByProduct] = useState<Record<string, string[]>>({});
   const [filters, setFilters] = useState<SearchFilters>(() =>
@@ -95,14 +101,15 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
   const baseList = isSearching ? results : filters.categoryIds.length > 0 ? categoryProducts : [];
   const showResults = isSearching || filters.categoryIds.length > 0;
 
-  // Store filter needs per-store price data, which product lists don't
-  // carry (only the aggregate fromPrice) — fetch it lazily, only for the
-  // products currently shown, only once a store filter is actually active.
+  // Store filter on typed searches: products carry the stores that list them
+  // (storeIds). Only an older server leaves that out — then ask per product.
   useEffect(() => {
-    if (filters.storeIds.length === 0 || baseList.length === 0) return;
+    if (!isSearching || filters.storeIds.length === 0 || baseList.length === 0) return;
+    const missing = baseList.filter((p) => !p.storeIds);
+    if (missing.length === 0) return;
     let cancelled = false;
     Promise.all(
-      baseList.map((p) =>
+      missing.map((p) =>
         api
           .getProductPrices(p.id)
           .then((prices) => [p.id, prices.map((price) => price.storeId)] as const)
@@ -115,7 +122,7 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [filters.storeIds, baseList]);
+  }, [filters.storeIds, baseList, isSearching]);
 
   const activeFilterCount = countActiveFilters(filters);
 
@@ -124,27 +131,65 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
     [categoryCountsRaw],
   );
 
-  // Browsing categories loads just those categories from the server.
+  // Browsing categories: the first page of just those categories, with the
+  // price and store filters applied by the server; more pages on scroll.
   const categoryIdsKey = filters.categoryIds.join(',');
+  const pageFilterKey = `${filters.storeIds.join(',')}|${filters.minPrice ?? ''}|${filters.maxPrice ?? ''}`;
+  const pageFilters = { storeIds: filters.storeIds, minPrice: filters.minPrice, maxPrice: filters.maxPrice };
+  const pageRequest = useRef(0);
   useEffect(() => {
+    const request = ++pageRequest.current;
+    setLoadingMore(false);
     if (filters.categoryIds.length === 0) {
       setCategoryProducts([]);
+      setCategoryTotal(0);
       setCategoryLoading(false);
       return;
     }
-    let cancelled = false;
+    setCategoryProducts([]);
     setCategoryLoading(true);
-    Promise.all(filters.categoryIds.map((c) => api.getCategoryProducts(c).catch(() => [])))
-      .then((lists) => {
-        if (cancelled) return;
-        setCategoryProducts(lists.flat());
+    api
+      .getCategoryPage(filters.categoryIds, 0, PAGE_SIZE, pageFilters)
+      .catch(() => ({ items: [], total: 0 }))
+      .then((page) => {
+        if (request !== pageRequest.current) return;
+        setCategoryProducts(page.items);
+        setCategoryTotal(page.total);
         setCategoryLoading(false);
       });
-    return () => {
-      cancelled = true;
-    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [categoryIdsKey]);
+  }, [categoryIdsKey, pageFilterKey]);
+
+  const hasMore = !isSearching && filters.categoryIds.length > 0 && !categoryLoading && categoryProducts.length < categoryTotal;
+  const loadMore = () => {
+    if (!hasMore || loadingMore) return;
+    const request = pageRequest.current;
+    setLoadingMore(true);
+    api
+      .getCategoryPage(filters.categoryIds, categoryProducts.length, PAGE_SIZE, pageFilters)
+      .then((page) => {
+        if (request !== pageRequest.current) return;
+        setCategoryProducts((prev) => {
+          const seen = new Set(prev.map((p) => p.id));
+          return [...prev, ...page.items.filter((p) => !seen.has(p.id))];
+        });
+        // an empty page means the list ended early (it changed meanwhile)
+        if (page.items.length === 0) setCategoryTotal(categoryProducts.length);
+      })
+      .catch(() => {})
+      .finally(() => request === pageRequest.current && setLoadingMore(false));
+  };
+  // Load the next page a little before the shopper reaches the end.
+  useEffect(() => {
+    const el = loadMoreRef.current;
+    if (!el || !hasMore) return;
+    const observer = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && loadMore(), {
+      rootMargin: '800px 0px',
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hasMore, loadingMore, categoryProducts.length]);
 
   const selectedCategory = filters.categoryIds.length === 1 ? filters.categoryIds[0] : null;
 
@@ -183,7 +228,7 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
       if (filters.minPrice != null && (p.fromPrice == null || p.fromPrice < filters.minPrice)) return false;
       if (filters.maxPrice != null && (p.fromPrice == null || p.fromPrice > filters.maxPrice)) return false;
       if (filters.storeIds.length > 0) {
-        const productStoreIds = storePricesByProduct[p.id];
+        const productStoreIds = p.storeIds ?? storePricesByProduct[p.id];
         if (!productStoreIds || !productStoreIds.some((id) => filters.storeIds.includes(id))) return false;
       }
       if (filters.categoryIds.length > 0 && !filters.categoryIds.includes(p.category)) return false;
@@ -330,7 +375,7 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
           )}
           {!isSearching && visibleResults.length > 0 && (
             <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--color-muted)', padding: '0 2px' }}>
-              {t.search.categoryCount(visibleResults.length)} · {t.search.sortedCheapestFirst}
+              {t.search.categoryCount(Math.max(categoryTotal, visibleResults.length))} · {t.search.sortedCheapestFirst}
             </div>
           )}
           {visibleResults.map((p) => (
@@ -351,7 +396,19 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
               </div>
             </div>
           ))}
-          {visibleResults.length > 0 && <PhotosFootnote style={{ marginTop: 2 }} />}
+          {hasMore && (
+            <div ref={loadMoreRef} style={{ display: 'flex', justifyContent: 'center', padding: '6px 0' }}>
+              <button
+                onClick={loadMore}
+                className="pill"
+                disabled={loadingMore}
+                style={{ height: 40, padding: '0 18px', fontWeight: 800, fontSize: 13, background: 'var(--color-surface-alt)', border: 'none', color: 'var(--color-ink)' }}
+              >
+                {loadingMore ? '…' : t.search.showMore}
+              </button>
+            </div>
+          )}
+          {visibleResults.length > 0 && !hasMore && <PhotosFootnote style={{ marginTop: 2 }} />}
         </div>
       )}
 

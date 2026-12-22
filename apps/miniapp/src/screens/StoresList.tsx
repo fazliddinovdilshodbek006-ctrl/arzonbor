@@ -6,7 +6,7 @@ import { useLanguage } from '../i18n/LanguageContext.js';
 import { useLocation, distanceKm } from '../state/LocationContext.js';
 import { useCart } from '../state/CartContext.js';
 import { computeStoreComparisonTable } from '../cartCompare.js';
-import { StoreMap } from '../components/StoreMap.js';
+import { StoreMap } from '../components/LazyStoreMap.js';
 import { StoreCompareCard } from '../components/StoreCompareCard.js';
 import { useTelegramBackButton } from '../telegram.js';
 import { StoreSheet } from '../components/StoreSheet.js';
