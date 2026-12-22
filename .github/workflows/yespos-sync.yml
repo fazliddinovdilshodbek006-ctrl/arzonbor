@@ -1,10 +1,17 @@
 name: YesPos narx yangilash
 
-# Every hour from 07:00 to 23:00 Tashkent (02:00-18:00 UTC), ask the API to
-# pull prices and stock from YesPos. Does nothing until the repo secret
-# ARZONBOR_SYNC_SECRET is set (and the API's YESPOS_STORES lists a store).
-# Hourly, not every few minutes: each run wakes the Neon database for ~5
-# minutes, and the free plan allows 100 compute hours a month.
+# Every hour from 07:00 to 23:00 Tashkent, ask the API to pull prices and stock
+# from YesPos. Does nothing until the repo secret ARZONBOR_SYNC_SECRET is set
+# (and the API's YESPOS_STORES lists a store).
+#
+# GitHub drops most hourly schedule triggers on this repo (Dec 18-21: about 3 of
+# 17 a day ran). So a scheduled run stays alive for up to ~5h40m and syncs once
+# at :07 of every hour itself; a trigger that arrives while one is running
+# waits in the queue and carries on after it. Public repo: Actions minutes are free.
+#
+# Each sync prints one "SYNC ..." line (time, prices changed, unchanged, missing).
+# The 7-day interval test (David, 22 Dec 2026) is read from these lines and from
+# the price history the API writes on every real change.
 on:
   schedule:
     - cron: '7 2-18 * * *'
@@ -22,18 +29,42 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 350
     steps:
       - name: Sync
         env:
           SECRET: ${{ secrets.ARZONBOR_SYNC_SECRET }}
           DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry || false }}
+          LOOP: ${{ github.event_name == 'schedule' }}
         run: |
           if [ -z "$SECRET" ]; then echo "ARZONBOR_SYNC_SECRET hali qo'yilmagan, o'tkazib yuborildi"; exit 0; fi
-          curl -sS --max-time 120 -o out.json -w '%{http_code}\n' -X POST https://arzonbor-api.vercel.app/yespos/sync \
-            -H "X-Sync-Secret: $SECRET" -H 'Content-Type: application/json' \
-            -d "{\"dry\": $DRY}" > code.txt
-          cat code.txt
-          jq '.stores[] | del(.samples)' out.json || cat out.json
-          test "$(cat code.txt)" = 200
-          jq -e '.ok' out.json > /dev/null
+          sync_once() {
+            code=$(curl -sS --max-time 120 -o out.json -w '%{http_code}' -X POST https://arzonbor-api.vercel.app/yespos/sync \
+              -H "X-Sync-Secret: $SECRET" -H 'Content-Type: application/json' -d "{\"dry\": $DRY}" || echo 000)
+            if [ "$code" = 200 ] && jq -e '.ok' out.json > /dev/null 2>&1; then
+              jq -r '.stores[] | "SYNC \(now|strftime("%Y-%m-%dT%H:%MZ")) \(.storeId) ok mode=\(.mode) changed=\(.updated // .wouldUpdate) cheaper=\(.cheaper // "-") pricier=\(.pricier // "-") unchanged=\(.unchanged // "-") missing=\(.markedMissing // .wouldMarkMissing) yespos=\(.yesposProducts) matched=\(.matchedOurCodes)"' out.json
+              return 0
+            fi
+            echo "SYNC $(date -u +%Y-%m-%dT%H:%MZ) FAILED http=$code"
+            jq -c '.stores[]? | del(.samples)' out.json 2>/dev/null || head -c 500 out.json
+            return 1
+          }
+          # One try plus one retry two minutes later (YesPos sometimes takes over 25s to answer).
+          sync_hour() { sync_once || { sleep 120; sync_once; }; }
+
+          if [ "$LOOP" != true ]; then sync_hour; exit $?; fi
+
+          failed=0; start=$(date +%s); last=""
+          while :; do
+            hour=$(TZ=Asia/Tashkent date +%H); key=$(TZ=Asia/Tashkent date +%F-%H)
+            if [ "$((10#$hour))" -ge 7 ] && [ "$key" != "$last" ]; then
+              sync_hour || failed=$((failed + 1))
+              last=$key
+            fi
+            # Sleep to :07 of the next hour; stop before the job limit or after 23:xx Tashkent.
+            now=$(date +%s); next=$(( (now / 3600 + 1) * 3600 + 420 ))
+            if [ $(( next - start )) -gt 20400 ] || [ "$((10#$hour))" -ge 23 ]; then break; fi
+            sleep $(( next - now ))
+          done
+          echo "Failed hours: $failed"
+          test "$failed" = 0

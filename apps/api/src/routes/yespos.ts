@@ -67,7 +67,7 @@ async function syncStore(c: YesposStoreConfig, catalogues: Map<string, Promise<Y
 export async function registerYesposRoutes(app: FastifyInstance) {
   app.post<{ Body: { storeId?: string; dry?: boolean } | undefined }>('/yespos/sync', async (req, reply) => {
     if (!fromScheduler(req) && !isAdminRequest(req)) return reply.code(401).send({ error: 'Unauthorized' });
-    const stores = parseYesposStores(process.env.YESPOS_STORES).filter((s) => !req.body?.storeId || s.storeId === req.body.storeId);
+    const stores = parseYesposStores(process.env.YESPOS_STORES, process.env.YESPOS_APPLY).filter((s) => !req.body?.storeId || s.storeId === req.body.storeId);
     const catalogues = new Map<string, Promise<YesposProduct[]>>();
     const results = [];
     for (const s of stores) {
