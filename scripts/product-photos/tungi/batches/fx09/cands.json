@@ -1,0 +1,88 @@
+{
+"job": {
+"mode": "search",
+"batch": "fx09",
+"start": 0,
+"end": 1,
+"queue": "queue_fix9.json"
+},
+"stats": {
+"yandex": 3,
+"yandex_captcha": 0,
+"bing": 0,
+"errors": 0
+},
+"cands": {
+"zl_22283": [
+{
+"img": "https://i.pinimg.com/originals/49/c5/af/49c5afd11e291b23bb95ceaabcfd4cb7.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "edad2244148e.jpg",
+"size": [
+1500,
+1500
+]
+},
+{
+"img": "https://i.pinimg.com/originals/57/1b/04/571b04b4f210ccb59edc8b3ba8673221.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "735077773eca.jpg",
+"size": [
+1500,
+1500
+]
+},
+{
+"img": "https://i.pinimg.com/736x/6b/89/42/6b8942746270c456c1be03859c8ecacb.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "b9fe2878ec38.jpg",
+"size": [
+500,
+482
+]
+},
+{
+"img": "https://i.pinimg.com/originals/57/5b/7b/575b7b8d06d10494e8e3d3668878309f.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "97e3a60730e3.jpg",
+"size": [
+1024,
+1024
+]
+},
+{
+"img": "https://i.pinimg.com/originals/72/7e/7e/727e7e8f2149ca2a69a037fb0bc97a16.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "0f9b54494a08.jpg",
+"size": [
+800,
+800
+]
+},
+{
+"img": "https://i.pinimg.com/originals/07/d1/0e/07d10eefcba6b1fdc2400b858968b5e2.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "7f43b4ec0828.jpg",
+"size": [
+1200,
+1200
+]
+}
+]
+},
+"off_info": {},
+"no_candidates": [],
+"not_reached": []
+}
