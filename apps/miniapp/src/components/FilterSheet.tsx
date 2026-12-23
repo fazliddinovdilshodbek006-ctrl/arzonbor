@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { PRODUCT_CATEGORIES, productCategoryLabel, type ProductCategoryId, type StoreDto } from '@arzonbor/shared';
+import { SHOPPER_CATEGORIES, productCategoryLabel, type ProductCategoryId, type StoreDto } from '@arzonbor/shared';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { Sheet } from './Sheet.js';
 
@@ -130,7 +130,7 @@ export function FilterSheet({ stores, value, onApply, onClose }: FilterSheetProp
         <div>
           <div style={{ fontSize: 14, fontWeight: 800, marginBottom: 10 }}>{t.filters.categoryLabel}</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            {PRODUCT_CATEGORIES.map((c) => (
+            {SHOPPER_CATEGORIES.map((c) => (
               <CheckboxRow key={c.id} checked={categoryIds.includes(c.id)} label={productCategoryLabel(c.id, language)} onClick={() => toggleCategory(c.id)} />
             ))}
           </div>
