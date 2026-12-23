@@ -111,7 +111,8 @@ export function Home({ cityName, onGoToSearch, onOpenCategory, onGoToProfile, on
           </>
         )}
 
-        <div style={{ fontSize: 16, fontWeight: 900 }}>{t.home.popular}</div>
+        {/* No heading over an empty row when the list couldn't load. */}
+        {(productsLoading || products.length > 0) && <div style={{ fontSize: 16, fontWeight: 900 }}>{t.home.popular}</div>}
         <div style={{ display: 'flex', gap: 12, overflowX: 'auto', paddingBottom: 4 }}>
           {productsLoading && Array.from({ length: 5 }).map((_, i) => (
             <div key={i} style={{ width: 168, flex: 'none', background: 'var(--color-surface)', borderRadius: 20, padding: 14 }}>

@@ -46,6 +46,9 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
   const [searchHasMore, setSearchHasMore] = useState(false);
   const [searchLoadingMore, setSearchLoadingMore] = useState(false);
   const searchRequest = useRef(0);
+  // A failed request (no internet) used to look the same as "nothing found".
+  const [loadError, setLoadError] = useState(false);
+  const [retryTick, setRetryTick] = useState(0);
   const [categoryLoading, setCategoryLoading] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const [categoryCountsRaw, setCategoryCountsRaw] = useState<Record<string, number>>({});
@@ -76,6 +79,7 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
     api.getCategoryCounts().then(setCategoryCountsRaw).catch(() => setCategoryCountsRaw({}));
   }, []);
 
+  const searchCategoriesKey = filters.categoryIds.join(',');
   useEffect(() => {
     const q = query.trim();
     const request = ++searchRequest.current;
@@ -91,21 +95,27 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
     // "u" → "un" can't end up showing the results for "u".
     let cancelled = false;
     const timer = setTimeout(() => {
+      setLoadError(false);
       api
-        .searchProducts(q)
+        .searchProducts(q, 0, filters.categoryIds)
         .then((r) => {
           if (cancelled || request !== searchRequest.current) return;
           setResults(r);
           setSearchHasMore(r.length >= SEARCH_PAGE_SIZE);
         })
-        .catch(() => !cancelled && setResults([]))
+        .catch(() => {
+          if (cancelled) return;
+          setResults([]);
+          setLoadError(true);
+        })
         .finally(() => !cancelled && setSearchLoading(false));
     }, 200);
     return () => {
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [query]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [query, searchCategoriesKey, retryTick]);
 
   const isSearching = query.trim().length >= MIN_QUERY_LENGTH;
   // A typed search used to stop at 60 results; the next ones now come on request.
@@ -114,7 +124,7 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
     const request = searchRequest.current;
     setSearchLoadingMore(true);
     api
-      .searchProducts(query.trim(), results.length)
+      .searchProducts(query.trim(), results.length, filters.categoryIds)
       .then((page) => {
         if (request !== searchRequest.current) return;
         setResults((prev) => {
@@ -181,9 +191,13 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
     }
     setCategoryProducts([]);
     setCategoryLoading(true);
+    if (query.trim().length < MIN_QUERY_LENGTH) setLoadError(false);
     api
       .getCategoryPage(filters.categoryIds, 0, PAGE_SIZE, pageFilters)
-      .catch(() => ({ items: [], total: 0 }))
+      .catch(() => {
+        if (request === pageRequest.current) setLoadError(true);
+        return { items: [], total: 0 };
+      })
       .then((page) => {
         if (request !== pageRequest.current) return;
         setCategoryProducts(page.items);
@@ -191,7 +205,7 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
         setCategoryLoading(false);
       });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [categoryIdsKey, pageFilterKey]);
+  }, [categoryIdsKey, pageFilterKey, retryTick]);
 
   const hasMore = !isSearching && filters.categoryIds.length > 0 && !categoryLoading && categoryProducts.length < categoryTotal;
   const loadMore = () => {
@@ -397,7 +411,19 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
                 <div className="skeleton" style={{ width: 84, height: 40, borderRadius: 12, flex: 'none' }} />
               </div>
             ))}
-          {!loading && visibleResults.length === 0 && (
+          {!loading && visibleResults.length === 0 && loadError && (
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', marginTop: 40, padding: '0 16px' }}>
+              <div style={{ fontSize: 16, fontWeight: 900 }}>{t.search.loadError}</div>
+              <button
+                onClick={() => setRetryTick((n) => n + 1)}
+                className="pill"
+                style={{ marginTop: 14, height: 40, padding: '0 18px', fontWeight: 800, fontSize: 13, background: 'var(--color-primary)', border: 'none', color: 'var(--color-on-primary)' }}
+              >
+                {t.search.retry}
+              </button>
+            </div>
+          )}
+          {!loading && visibleResults.length === 0 && !loadError && (
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', marginTop: 40, padding: '0 16px' }}>
               <div style={{ width: 72, height: 72, borderRadius: '50%', background: 'var(--color-neutral-tile)', color: 'var(--color-muted)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 <SearchIcon size={28} />
