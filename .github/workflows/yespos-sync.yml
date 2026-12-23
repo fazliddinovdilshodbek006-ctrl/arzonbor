@@ -4,23 +4,38 @@ name: YesPos narx yangilash
 # from YesPos. Does nothing until the repo secret ARZONBOR_SYNC_SECRET is set
 # (and the API's YESPOS_STORES lists a store).
 #
-# GitHub drops most hourly schedule triggers on this repo (Dec 18-21: about 3 of
-# 17 a day ran). So a scheduled run stays alive for up to ~5h40m and syncs once
-# at :07 of every hour itself; a trigger that arrives while one is running
-# waits in the queue and carries on after it. Public repo: Actions minutes are free.
+# GitHub drops or delays most schedule triggers on this repo (Dec 18-21: about 3
+# of 17 a day ran; Dec 22 one came 4 hours late). So one run stays alive for up
+# to ~5h40m, syncs once at :07 of every hour from 07 to 23 Tashkent, and before
+# it ends starts the next run itself (workflow_dispatch, loop=true): a chain that
+# never waits for GitHub's schedule. The schedule below is only a backup that
+# restarts the chain if it ever breaks; extra runs just queue (one at a time).
+# Public repo: Actions minutes are free. No Claude/AI tokens are used.
 #
 # Each sync prints one "SYNC ..." line (time, prices changed, unchanged, missing).
 # The 7-day interval test (David, 22 Dec 2026) is read from these lines and from
 # the price history the API writes on every real change.
 on:
   schedule:
-    - cron: '7 2-18 * * *'
+    - cron: '7 2-18/3 * * *'
   workflow_dispatch:
     inputs:
       dry:
         description: 'Faqat hisobot (narxlarni yozmaydi)'
         type: boolean
         default: true
+      loop:
+        description: 'Zanjir: har soat, keyin keyingisini o''zi boshlaydi'
+        type: boolean
+        default: false
+      last:
+        description: 'Oxirgi yangilangan soat (zanjir uchun, Toshkent: YYYY-MM-DD-HH)'
+        type: string
+        default: ''
+
+permissions:
+  actions: write
+  contents: read
 
 concurrency:
   group: yespos-sync
@@ -35,7 +50,9 @@ jobs:
         env:
           SECRET: ${{ secrets.ARZONBOR_SYNC_SECRET }}
           DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry || false }}
-          LOOP: ${{ github.event_name == 'schedule' }}
+          LOOP: ${{ github.event_name == 'schedule' || inputs.loop == true }}
+          LAST: ${{ inputs.last }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [ -z "$SECRET" ]; then echo "ARZONBOR_SYNC_SECRET hali qo'yilmagan, o'tkazib yuborildi"; exit 0; fi
           sync_once() {
@@ -54,17 +71,20 @@ jobs:
 
           if [ "$LOOP" != true ]; then sync_hour; exit $?; fi
 
-          failed=0; start=$(date +%s); last=""
+          failed=0; start=$(date +%s); last="${LAST:-}"
           while :; do
             hour=$(TZ=Asia/Tashkent date +%H); key=$(TZ=Asia/Tashkent date +%F-%H)
             if [ "$((10#$hour))" -ge 7 ] && [ "$key" != "$last" ]; then
               sync_hour || failed=$((failed + 1))
               last=$key
             fi
-            # Sleep to :07 of the next hour; stop before the job limit or after 23:xx Tashkent.
+            # Sleep to :07 of the next hour, unless that would pass ~5h40m.
             now=$(date +%s); next=$(( (now / 3600 + 1) * 3600 + 420 ))
-            if [ $(( next - start )) -gt 20400 ] || [ "$((10#$hour))" -ge 23 ]; then break; fi
+            if [ $(( next - start )) -gt 20400 ]; then break; fi
             sleep $(( next - now ))
           done
+          # Hand over to the next run before this one ends.
+          gh workflow run yespos-sync.yml --repo "$GITHUB_REPOSITORY" --ref main -f dry=false -f loop=true -f last="$last" \
+            && echo "Next run started (last synced hour: $last)" || echo "Could not start the next run; the schedule will restart the chain"
           echo "Failed hours: $failed"
           test "$failed" = 0
