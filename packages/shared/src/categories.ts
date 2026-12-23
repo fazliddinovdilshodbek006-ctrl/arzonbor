@@ -11,7 +11,9 @@ export type ProductCategoryId =
   | 'GIGIYENA'
   | 'BOLALAR'
   | 'UY_BUYUMLARI'
-  | 'HAYVONLAR';
+  | 'HAYVONLAR'
+  | 'OYINCHOQLAR'
+  | 'KANSTOVARLAR';
 
 export interface ProductCategory {
   id: ProductCategoryId;
@@ -31,6 +33,8 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
   { id: 'BOLALAR', label: { uz: 'Bolalar mahsulotlari', ru: 'Детские товары', en: 'Baby & kids' } },
   { id: 'UY_BUYUMLARI', label: { uz: "Uy-ro'zg'or buyumlari", ru: 'Товары для дома', en: 'Home goods' } },
   { id: 'HAYVONLAR', label: { uz: 'Hayvonlar uchun', ru: 'Для животных', en: 'Pet supplies' } },
+  { id: 'OYINCHOQLAR', label: { uz: "O'yinchoqlar", ru: 'Игрушки', en: 'Toys' } },
+  { id: 'KANSTOVARLAR', label: { uz: 'Kanstovarlar', ru: 'Канцтовары', en: 'Stationery' } },
 ];
 
 export function productCategoryLabel(id: ProductCategoryId, lang: 'uz' | 'ru' | 'en' = 'uz'): string {

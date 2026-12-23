@@ -1,4 +1,4 @@
-import { Baby, Beef, Candy, Carrot, Croissant, CupSoda, House, Milk, PawPrint, SprayCan, Sparkles, Wheat, type LucideIcon } from 'lucide-react';
+import { Baby, Beef, Candy, Carrot, Croissant, CupSoda, House, Milk, PawPrint, PencilRuler, SprayCan, Sparkles, ToyBrick, Wheat, type LucideIcon } from 'lucide-react';
 import type { ProductCategoryId } from '@arzonbor/shared';
 
 /** One icon per department — used for photo placeholders. */
@@ -15,4 +15,6 @@ export const CATEGORY_ICONS: Record<ProductCategoryId, LucideIcon> = {
   BOLALAR: Baby,
   UY_BUYUMLARI: House,
   HAYVONLAR: PawPrint,
+  OYINCHOQLAR: ToyBrick,
+  KANSTOVARLAR: PencilRuler,
 };

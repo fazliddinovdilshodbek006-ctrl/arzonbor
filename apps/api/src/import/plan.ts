@@ -40,6 +40,8 @@ const MASTER_SECTION: Record<ProductCategoryId, string> = {
   BOLALAR: 'Bolalar mahsulotlari',
   UY_BUYUMLARI: 'Boshqa tovarlar',
   HAYVONLAR: 'Hayvonlar uchun',
+  OYINCHOQLAR: 'Boshqa tovarlar',
+  KANSTOVARLAR: 'Boshqa tovarlar',
 };
 /** The master base's section → app section (for a master product the app doesn't show yet). */
 const APP_SECTION: Record<string, ProductCategoryId> = {
@@ -48,6 +50,8 @@ const APP_SECTION: Record<string, ProductCategoryId> = {
   'Gazaklar va quruq mevalar': 'SHIRINLIK_GAZAK',
   "Yog', sous va ziravor": 'YORMA_DON',
   'Konserva va tez tayyor ovqat': 'YORMA_DON',
+  // Three app sections share this master section; new products default to household goods.
+  'Boshqa tovarlar': 'UY_BUYUMLARI',
 };
 
 /** The next free barcode in the owner's 200… EAN-13 series. */
