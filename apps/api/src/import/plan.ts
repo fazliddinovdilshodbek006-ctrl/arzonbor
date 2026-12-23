@@ -6,7 +6,7 @@ import {
   checkImportSafety,
   classifyProduct,
   cleanProductName,
-  guessProductCategory,
+  guessKnownCategory,
   importKey,
   parseSavedMapping,
   unconfirmedBlockers,
@@ -43,6 +43,7 @@ const MASTER_SECTION: Record<ProductCategoryId, string> = {
   OYINCHOQLAR: 'Boshqa tovarlar',
   KANSTOVARLAR: 'Boshqa tovarlar',
   ELEKTRONIKA: 'Boshqa tovarlar',
+  ANIQLANMAGAN: 'Aniqlanmagan',
 };
 /** The master base's section → app section (for a master product the app doesn't show yet). */
 const APP_SECTION: Record<string, ProductCategoryId> = {
@@ -249,7 +250,7 @@ export async function planImport(storeId: string, input: ImportRowDto[], opts: I
       // in the base but not in the app yet: show it under the base's own name
       const m = masterInfo.get(mapped);
       if (m) {
-        const category = APP_SECTION[m.section] ?? guessProductCategory(m.nameLatin);
+        const category = APP_SECTION[m.section] ?? guessKnownCategory(m.nameLatin) ?? 'ANIQLANMAGAN';
         const byWeight = m.unit === 'kg' || isWeight(raw.unit);
         dto.created.push({ code, name: m.nameLatin, price, label: m.section, via: 'master', barcode: mapped });
         plan.newProducts.push({
@@ -337,7 +338,8 @@ export async function planImport(storeId: string, input: ImportRowDto[], opts: I
       dto.unknown.push({ code, name, price });
       if (!opts.includeUnknown) continue;
     }
-    const category = cls?.section ?? guessProductCategory(clean);
+    // A name that says nothing about what it is goes to the admin-only section, not a guessed one.
+    const category = cls?.section ?? guessKnownCategory(clean) ?? 'ANIQLANMAGAN';
     barcodeCursor = nextBarcode(barcodeCursor);
     if (cls) dto.created.push({ code, name, price, label: cls.label, via: 'name', barcode: barcodeCursor });
     index.add({ id: `new:${plan.newProducts.length}`, name: clean, prices: [price] });

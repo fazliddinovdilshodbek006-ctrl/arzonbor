@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, SlidersHorizontal, Search as SearchIcon, X } from 'lucide-react';
-import { PRODUCT_CATEGORIES, productCategoryLabel, type ProductCategoryId, type ProductWithFromPriceDto, type StoreDto } from '@arzonbor/shared';
+import { SHOPPER_CATEGORIES, productCategoryLabel, type ProductCategoryId, type ProductWithFromPriceDto, type StoreDto } from '@arzonbor/shared';
 import { localizedProductName } from '../displayName.js';
 import { api } from '../api.js';
 import { QuantityStepper } from '../components/QuantityStepper.js';
@@ -331,7 +331,7 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
         <div style={{ flex: 1, padding: '16px 20px 20px', display: 'flex', flexDirection: 'column' }}>
           <div style={{ fontSize: 16, fontWeight: 900, marginBottom: 10 }}>{t.search.categoriesTitle}</div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-            {PRODUCT_CATEGORIES.map((c) => {
+            {SHOPPER_CATEGORIES.map((c) => {
               const Icon = CATEGORY_ICONS[c.id];
               const count = categoryCounts.get(c.id);
               return (

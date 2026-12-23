@@ -14,11 +14,14 @@ export type ProductCategoryId =
   | 'HAYVONLAR'
   | 'OYINCHOQLAR'
   | 'KANSTOVARLAR'
-  | 'ELEKTRONIKA';
+  | 'ELEKTRONIKA'
+  | 'ANIQLANMAGAN';
 
 export interface ProductCategory {
   id: ProductCategoryId;
   label: { uz: string; ru: string; en: string };
+  /** Admin-only: never offered to shoppers as a section (its products still show in search). */
+  hidden?: boolean;
 }
 
 export const PRODUCT_CATEGORIES: ProductCategory[] = [
@@ -37,7 +40,11 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
   { id: 'OYINCHOQLAR', label: { uz: "O'yinchoqlar", ru: 'Игрушки', en: 'Toys' } },
   { id: 'KANSTOVARLAR', label: { uz: 'Kanstovarlar', ru: 'Канцтовары', en: 'Stationery' } },
   { id: 'ELEKTRONIKA', label: { uz: 'Elektronika', ru: 'Электроника', en: 'Electronics' } },
+  { id: 'ANIQLANMAGAN', label: { uz: 'Aniqlanmagan', ru: 'Не определено', en: 'Unidentified' }, hidden: true },
 ];
+
+/** The sections shoppers see in the Mini App (the admin-only ones left out). */
+export const SHOPPER_CATEGORIES: ProductCategory[] = PRODUCT_CATEGORIES.filter((c) => !c.hidden);
 
 export function productCategoryLabel(id: ProductCategoryId, lang: 'uz' | 'ru' | 'en' = 'uz'): string {
   return PRODUCT_CATEGORIES.find((c) => c.id === id)?.label[lang] ?? id;
@@ -97,12 +104,17 @@ function normalize(text: string): string {
  * product and it sorts itself" with no manual tagging. Admins can still
  * override the result; this is only the default.
  */
-export function guessProductCategory(name: string): ProductCategoryId {
+/** The section a name's words point to, or null when nothing in the name says what it is. */
+export function guessKnownCategory(name: string): ProductCategoryId | null {
   const c = classifyProduct(name);
   if (c?.section) return c.section;
   const n = normalize(name);
   for (const rule of RULES) {
     if (rule.keywords.some((k) => n.includes(normalize(k)))) return rule.category;
   }
-  return 'YORMA_DON';
+  return null;
+}
+
+export function guessProductCategory(name: string): ProductCategoryId {
+  return guessKnownCategory(name) ?? 'YORMA_DON';
 }
