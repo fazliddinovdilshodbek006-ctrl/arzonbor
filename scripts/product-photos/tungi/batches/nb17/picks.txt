@@ -1,0 +1,8 @@
+p_cfe9823e7bcb4870baa3 0
+an_18338 1
+an_19825 2
+p_67a540ba94364edf98a8 0
+bs_20156 0
+p_448c5f662aac4caabb50 1
+p_fd198e2e08f9495a90aa 0
+zn_r5977 1
