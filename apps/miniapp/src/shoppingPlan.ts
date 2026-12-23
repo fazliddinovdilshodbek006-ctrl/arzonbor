@@ -179,18 +179,26 @@ export type ProductStoreSort = 'price' | 'distance';
 /**
  * One product's stores as the big product card lists them (David, 18 Dec
  * 2026: show "Eng arzon" and "Eng yaqin" separately and let the shopper
- * choose). Stores in stock always come first. By price: cheapest first, the
- * nearer one on a tie. By distance: stores with map coordinates first,
- * nearest first, the cheaper one on a tie. `cheapestId` is set only when one
- * store is cheaper than every other in stock; `nearestId` only when two or
- * more stores in stock have a known distance and one is nearer than the rest.
+ * choose; 23 Dec 2026: among stores tied at the lowest price the nearest one
+ * goes on top, and when the cheapest store isn't the nearest, the nearest is
+ * shown right under it).
+ *
+ * Stores in stock always come first. By price: every store at the lowest
+ * price, nearest first; then the nearest store overall if it isn't one of
+ * them; then the rest, cheapest first (nearer on a tie). By distance: stores
+ * with map coordinates first, nearest first, the cheaper one on a tie.
+ *
+ * `cheapestIds`: the stores at the lowest price, only when some store in
+ * stock is pricier (when every store asks the same there is no "cheapest").
+ * `nearestId`: set only when two or more stores in stock have a known
+ * distance and one is nearer than the rest.
  */
 export function orderProductStores<T extends { storeId: string; amount: number; inStock: boolean }>(
   rows: T[],
   stores: Pick<StoreDto, 'id' | 'lat' | 'lng'>[],
   home: Coords | null,
   by: ProductStoreSort,
-): { rows: T[]; cheapestId: string | null; nearestId: string | null } {
+): { rows: T[]; cheapestIds: string[]; nearestId: string | null } {
   const byId = new Map(stores.map((s) => [s.id, s]));
   const kmOf = (r: T): number | null => {
     const s = byId.get(r.storeId);
@@ -208,11 +216,11 @@ export function orderProductStores<T extends { storeId: string; amount: number; 
   });
 
   const inStock = items.filter((i) => i.row.inStock);
-  let cheapestId: string | null = null;
+  let cheapestIds: string[] = [];
   if (inStock.length > 1) {
     const low = Math.min(...inStock.map((i) => i.row.amount));
     const lows = inStock.filter((i) => i.row.amount === low);
-    if (lows.length === 1) cheapestId = lows[0].row.storeId;
+    if (lows.length < inStock.length) cheapestIds = lows.map((i) => i.row.storeId);
   }
   let nearestId: string | null = null;
   const known = inStock.filter((i) => i.km != null);
@@ -221,5 +229,16 @@ export function orderProductStores<T extends { storeId: string; amount: number; 
     const nears = known.filter((i) => i.km === near);
     if (nears.length === 1) nearestId = nears[0].row.storeId;
   }
-  return { rows: items.map((i) => i.row), cheapestId, nearestId };
+
+  // By price, the nearest store sits right under the cheapest ones instead of
+  // somewhere down the list.
+  let ordered = items;
+  if (by === 'price' && nearestId && cheapestIds.length > 0 && !cheapestIds.includes(nearestId)) {
+    const nearest = items.find((i) => i.row.storeId === nearestId)!;
+    const rest = items.filter((i) => i !== nearest);
+    const groupEnd = rest.findIndex((i) => !cheapestIds.includes(i.row.storeId));
+    const at = groupEnd === -1 ? rest.length : groupEnd;
+    ordered = [...rest.slice(0, at), nearest, ...rest.slice(at)];
+  }
+  return { rows: ordered.map((i) => i.row), cheapestIds, nearestId };
 }

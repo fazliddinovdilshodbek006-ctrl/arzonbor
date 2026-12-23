@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import {
-  ChevronDown,
   ChevronRight,
   CircleUserRound,
   MapPin,
@@ -9,7 +8,8 @@ import {
   Store,
   Scale,
 } from 'lucide-react';
-import type { ProductWithFromPriceDto } from '@arzonbor/shared';
+import { SHOPPER_CATEGORIES, productCategoryLabel, type ProductCategoryId, type ProductWithFromPriceDto } from '@arzonbor/shared';
+import { CATEGORY_ICONS } from '../components/categoryIcons.js';
 import { localizedProductName } from '../displayName.js';
 import { api } from '../api.js';
 import { QuantityStepper } from '../components/QuantityStepper.js';
@@ -25,15 +25,17 @@ import { BannerCarousel } from '../components/BannerCarousel.js';
 interface HomeProps {
   cityId: string;
   cityName: string;
-  onOpenCityPicker: () => void;
   onGoToSearch: () => void;
+  /** A category tile: opens Search inside that category. */
+  onOpenCategory: (id: ProductCategoryId) => void;
   onGoToProfile: () => void;
   onOpenStoresList: () => void;
 }
 
-export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch, onGoToProfile, onOpenStoresList }: HomeProps) {
+export function Home({ cityName, onGoToSearch, onOpenCategory, onGoToProfile, onOpenStoresList }: HomeProps) {
   const [products, setProducts] = useState<ProductWithFromPriceDto[]>([]);
   const [productsLoading, setProductsLoading] = useState(true);
+  const [drops, setDrops] = useState<ProductWithFromPriceDto[]>([]);
   const { t, language } = useLanguage();
 
   useEffect(() => {
@@ -41,18 +43,17 @@ export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch, onGoToP
       .then(setProducts)
       .catch(() => setProducts([]))
       .finally(() => setProductsLoading(false));
+    api.getPriceDrops().then((list) => setDrops(list.filter((p) => p.inStock)));
   }, []);
 
   return (
     <div className="screen" style={{ background: 'var(--color-page-bg)' }}>
       <div className="top-header">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <button
-            onClick={onOpenCityPicker}
-            style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 800, fontSize: 15, background: 'none', border: 'none', color: 'var(--color-ink)' }}
-          >
-            <MapPin size={15} /> {cityName} <ChevronDown size={12} strokeWidth={2.4} />
-          </button>
+          {/* Only Namangan city has stores for now, so there is nothing to pick here (the old picker offered districts with no stores). */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 800, fontSize: 15, color: 'var(--color-ink)' }}>
+            <MapPin size={15} /> {cityName}
+          </div>
           <button
             onClick={onGoToProfile}
             aria-label={t.tabs.profile}
@@ -69,6 +70,27 @@ export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch, onGoToP
       </div>
 
       <div style={{ flex: 1, padding: '16px 20px 20px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+        {/* Departments one tap away (before, they were only inside the Search tab). */}
+        <div className="no-scrollbar" style={{ display: 'flex', gap: 8, overflowX: 'auto', margin: '0 -20px', padding: '0 20px 2px' }}>
+          {SHOPPER_CATEGORIES.map((c) => {
+            const Icon = CATEGORY_ICONS[c.id];
+            return (
+              <button
+                key={c.id}
+                onClick={() => onOpenCategory(c.id)}
+                style={{ flex: 'none', width: 76, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, background: 'none', border: 'none', padding: 0, color: 'var(--color-ink)' }}
+              >
+                <span className="icon-tile" style={{ width: 52, height: 52, borderRadius: 16 }}>
+                  <Icon size={22} />
+                </span>
+                <span style={{ fontSize: 11.5, fontWeight: 700, lineHeight: 1.2, textAlign: 'center', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+                  {productCategoryLabel(c.id, language)}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
         {/* Three banners, each a shortcut to what it talks about (six text-only ones were just noise). */}
         <BannerCarousel
           slides={[
@@ -77,6 +99,17 @@ export function Home({ cityId, cityName, onOpenCityPicker, onGoToSearch, onGoToP
             { ...t.home.bannersSecondary[0], gradient: 'linear-gradient(135deg, #4E9B76, #2F6B4F)', Icon: Scale, onClick: onOpenStoresList },
           ]}
         />
+
+        {drops.length > 0 && (
+          <>
+            <div style={{ fontSize: 16, fontWeight: 900 }}>{t.home.priceDrops}</div>
+            <div style={{ display: 'flex', gap: 12, overflowX: 'auto', paddingBottom: 4 }}>
+              {drops.map((p) => (
+                <ProductCard key={p.id} product={p} />
+              ))}
+            </div>
+          </>
+        )}
 
         <div style={{ fontSize: 16, fontWeight: 900 }}>{t.home.popular}</div>
         <div style={{ display: 'flex', gap: 12, overflowX: 'auto', paddingBottom: 4 }}>

@@ -6,22 +6,26 @@ import { useLanguage } from '../i18n/LanguageContext.js';
 import { LegalDocument, type LegalDocKind } from './LegalDocument.js';
 import { useScrollReset } from '../hooks/useScrollReset.js';
 
-function CheckboxRow({ label, checked, onOpen }: { label: string; checked: boolean; onOpen: () => void }) {
+/**
+ * Tapping the row ticks it; the arrow opens the document (David, 23 Dec 2026:
+ * before, both documents had to be opened and agreed to one by one).
+ */
+function CheckboxRow({ label, checked, onToggle, onOpen }: { label: string; checked: boolean; onToggle: () => void; onOpen: () => void }) {
   return (
-    <button
-      onClick={onOpen}
+    <div
       style={{
         width: '100%',
         display: 'flex',
         alignItems: 'center',
-        justifyContent: 'space-between',
         background: 'var(--color-surface-alt)',
-        border: 'none',
         borderRadius: 16,
-        padding: '14px 16px',
       }}
     >
-      <span style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+      <button
+        onClick={onToggle}
+        aria-pressed={checked}
+        style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: 12, background: 'none', border: 'none', padding: '14px 0 14px 16px', textAlign: 'left' }}
+      >
         <span
           style={{
             width: 24,
@@ -39,10 +43,16 @@ function CheckboxRow({ label, checked, onOpen }: { label: string; checked: boole
         >
           {checked && '✓'}
         </span>
-        <span style={{ fontWeight: 700, fontSize: 15, color: 'var(--color-ink)', textAlign: 'left' }}>{label}</span>
-      </span>
-      <ChevronRight size={16} color="var(--color-muted)" />
-    </button>
+        <span style={{ fontWeight: 700, fontSize: 15, color: 'var(--color-ink)' }}>{label}</span>
+      </button>
+      <button
+        onClick={onOpen}
+        aria-label={label}
+        style={{ flex: 'none', width: 48, height: 52, background: 'none', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+      >
+        <ChevronRight size={18} color="var(--color-muted)" />
+      </button>
+    </div>
   );
 }
 
@@ -85,11 +95,13 @@ export function Terms({ onNext, onBack }: { onNext: () => void; onBack: () => vo
           <CheckboxRow
             label={t.onboarding.terms.termsRow}
             checked={acceptedTerms}
+            onToggle={() => setAcceptedTerms((v) => !v)}
             onOpen={() => setOpenDoc('terms')}
           />
           <CheckboxRow
             label={t.onboarding.terms.privacyRow}
             checked={acceptedPrivacy}
+            onToggle={() => setAcceptedPrivacy((v) => !v)}
             onOpen={() => setOpenDoc('privacy')}
           />
         </div>

@@ -20,6 +20,8 @@ const MIN_QUERY_LENGTH = 2;
 // A category can hold thousands of products: load and draw them a page at a
 // time (more come in as the shopper scrolls), never all at once.
 const PAGE_SIZE = 40;
+// The server's page for a typed search; a full page means there may be more.
+const SEARCH_PAGE_SIZE = 60;
 
 // Switching tabs unmounts this screen. Remember where the user was so that
 // "add to cart → look at the cart → back to Search" returns to the same
@@ -41,6 +43,9 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
   const [focused, setFocused] = useState(false);
   const [results, setResults] = useState<ProductWithFromPriceDto[]>([]);
   const [searchLoading, setSearchLoading] = useState(false);
+  const [searchHasMore, setSearchHasMore] = useState(false);
+  const [searchLoadingMore, setSearchLoadingMore] = useState(false);
+  const searchRequest = useRef(0);
   const [categoryLoading, setCategoryLoading] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const [categoryCountsRaw, setCategoryCountsRaw] = useState<Record<string, number>>({});
@@ -73,6 +78,9 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
 
   useEffect(() => {
     const q = query.trim();
+    const request = ++searchRequest.current;
+    setSearchHasMore(false);
+    setSearchLoadingMore(false);
     if (q.length < MIN_QUERY_LENGTH) {
       setResults([]);
       setSearchLoading(false);
@@ -85,7 +93,11 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
     const timer = setTimeout(() => {
       api
         .searchProducts(q)
-        .then((r) => !cancelled && setResults(r))
+        .then((r) => {
+          if (cancelled || request !== searchRequest.current) return;
+          setResults(r);
+          setSearchHasMore(r.length >= SEARCH_PAGE_SIZE);
+        })
         .catch(() => !cancelled && setResults([]))
         .finally(() => !cancelled && setSearchLoading(false));
     }, 200);
@@ -96,6 +108,24 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
   }, [query]);
 
   const isSearching = query.trim().length >= MIN_QUERY_LENGTH;
+  // A typed search used to stop at 60 results; the next ones now come on request.
+  const loadMoreSearch = () => {
+    if (!searchHasMore || searchLoadingMore) return;
+    const request = searchRequest.current;
+    setSearchLoadingMore(true);
+    api
+      .searchProducts(query.trim(), results.length)
+      .then((page) => {
+        if (request !== searchRequest.current) return;
+        setResults((prev) => {
+          const seen = new Set(prev.map((p) => p.id));
+          return [...prev, ...page.filter((p) => !seen.has(p.id))];
+        });
+        setSearchHasMore(page.length >= SEARCH_PAGE_SIZE);
+      })
+      .catch(() => {})
+      .finally(() => request === searchRequest.current && setSearchLoadingMore(false));
+  };
   // Browsing a category tile (no typed query) reuses the products already
   // fetched for the grid's counts instead of hitting the search endpoint.
   const baseList = isSearching ? results : filters.categoryIds.length > 0 ? categoryProducts : [];
@@ -411,7 +441,19 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
               </button>
             </div>
           )}
-          {visibleResults.length > 0 && !hasMore && <PhotosFootnote style={{ marginTop: 2 }} />}
+          {isSearching && searchHasMore && !searchLoading && (
+            <div style={{ display: 'flex', justifyContent: 'center', padding: '6px 0' }}>
+              <button
+                onClick={loadMoreSearch}
+                className="pill"
+                disabled={searchLoadingMore}
+                style={{ height: 40, padding: '0 18px', fontWeight: 800, fontSize: 13, background: 'var(--color-surface-alt)', border: 'none', color: 'var(--color-ink)' }}
+              >
+                {searchLoadingMore ? '…' : t.search.showMore}
+              </button>
+            </div>
+          )}
+          {visibleResults.length > 0 && !hasMore && !(isSearching && searchHasMore) && <PhotosFootnote style={{ marginTop: 2 }} />}
         </div>
       )}
 

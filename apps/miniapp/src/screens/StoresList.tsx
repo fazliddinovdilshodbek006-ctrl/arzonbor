@@ -79,6 +79,8 @@ export function StoresList({ cityId, onBack }: StoresListProps) {
     return () => ro.disconnect();
   }, [view]);
 
+  const kmOf = (s: StoreDto) => (coords && s.lat != null && s.lng != null ? distanceKm(coords, { lat: s.lat, lng: s.lng }) : Infinity);
+
   const visibleStores = useMemo(() => {
     let list = stores.filter((s) => s.status === 'ACTIVE');
     if (hasCartItems) list = list.filter((s) => comparisonRowsById.has(s.id));
@@ -91,7 +93,8 @@ export function StoresList({ cityId, onBack }: StoresListProps) {
       list = [...list].sort((a, b) => {
         const ra = comparisonRowsById.get(a.id);
         const rb = comparisonRowsById.get(b.id);
-        return (rb?.availableCount ?? 0) - (ra?.availableCount ?? 0) || (ra?.total ?? Infinity) - (rb?.total ?? Infinity);
+        // Same items and same total: the nearer store first.
+        return (rb?.availableCount ?? 0) - (ra?.availableCount ?? 0) || (ra?.total ?? Infinity) - (rb?.total ?? Infinity) || (kmOf(a) - kmOf(b) || 0);
       });
     } else if (sortMode === 'nearest' && coords) {
       list = [...list].sort((a, b) => {
@@ -113,6 +116,7 @@ export function StoresList({ cityId, onBack }: StoresListProps) {
       if (!row) continue;
       // Most of the cart first, then the lowest total — otherwise a store that
       // lacks an item wins just because that item isn't in its total.
+      // (a tie on both goes to the nearer store, which the list above already puts first)
       if (!best || row.availableCount > best.available || (row.availableCount === best.available && row.total < best.total)) {
         best = { id: s.id, total: row.total, available: row.availableCount };
       }

@@ -76,6 +76,8 @@ export const api = {
   getRegions: () => remembered('regions', 60 * 60_000, () => publicGet<RegionNode[]>('/regions')),
   getStores: () => remembered('stores', 5 * 60_000, () => publicGet<StoreDto[]>('/stores')),
   getFeaturedProducts: () => publicGet<ProductWithFromPriceDto[]>('/products?featured=1'),
+  /** Home "Arzonlashganlar": products whose lowest price just went down (an older server answers 400 → empty). */
+  getPriceDrops: () => publicGet<ProductWithFromPriceDto[]>('/products?drops=1').catch(() => [] as ProductWithFromPriceDto[]),
   getCategoryProducts: (category: string) =>
     publicGet<ProductWithFromPriceDto[]>(`/products?category=${encodeURIComponent(category)}`),
   /**
@@ -101,7 +103,9 @@ export const api = {
   /** Fresh data for specific products (e.g. what's in the cart). Deleted ones are simply missing. */
   getProductsByIds: (ids: string[]) =>
     publicGet<ProductWithFromPriceDto[]>(`/products?ids=${ids.map(encodeURIComponent).join(',')}`),
-  searchProducts: (q: string) => publicGet<ProductWithFromPriceDto[]>(`/products/search?q=${encodeURIComponent(q)}`),
+  /** One page of a typed search, best match first; `skip` asks for the next page. */
+  searchProducts: (q: string, skip = 0) =>
+    publicGet<ProductWithFromPriceDto[]>(`/products/search?q=${encodeURIComponent(q)}${skip > 0 ? `&skip=${skip}` : ''}`),
   /** Tells the server a shopper looked at this product (feeds the Home "popular" row). Never throws. */
   trackInterest: (productId: string, source: 'search' | 'cart' | 'open') =>
     request<void>(`/products/${encodeURIComponent(productId)}/interest`, { method: 'POST', body: JSON.stringify({ source }) }).catch(() => {}),

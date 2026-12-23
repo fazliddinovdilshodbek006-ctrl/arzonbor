@@ -4,7 +4,8 @@ import { api } from '../api.js';
 import { useLocation } from '../state/LocationContext.js';
 import { computeShoppingPlan } from '../shoppingPlan.js';
 import { ShoppingPlanCard } from '../components/ShoppingPlanCard.js';
-import { Check, ChevronRight, ShoppingBag, Store, Trash2 } from 'lucide-react';
+import { Check, ChevronRight, Share2, ShoppingBag, Store, Trash2 } from 'lucide-react';
+import { shareText } from '../telegram.js';
 import { Sheet } from '../components/Sheet.js';
 import { useProductDetails } from '../state/ProductDetailsContext.js';
 import { formatQuantityNumber, isWeighedUnit, unitShortLabel } from '../i18n/format.js';
@@ -82,6 +83,18 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
   }, [selectedStore, items, excluded, pricesByProduct]);
   const chosenNow = chosen && !loadingPrices && chosen.available > 0 ? chosen : null;
 
+  // "Ulashish": the ticked lines as a plain list, with the total shown below.
+  const shareList = () => {
+    const lines = selectedLines.map((l, i) => {
+      const qty = `${formatQuantityNumber(l.quantity, language)} ${isWeighedUnit(l.product.unit) ? unitShortLabel(l.product.unit, t) : t.qty.pcs}`;
+      return `${i + 1}. ${localizedProductName(l.product, language)} — ${qty}`;
+    });
+    const total = chosenNow ? chosenNow.total : plan?.recommended.productsTotal;
+    const where = chosenNow && selectedStore ? ` (${selectedStore.storeName})` : '';
+    const text = [t.cart.shareTitle, ...lines, ...(total ? [t.cart.shareTotal(formatSum(total)) + where] : [])].join('\n');
+    void shareText(text);
+  };
+
   if (items.length === 0) {
     return (
       <div className="screen" style={{ background: 'var(--color-page-bg)' }}>
@@ -109,12 +122,22 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
     <div className="screen" style={{ background: 'var(--color-page-bg)' }}>
       <div className="page-header" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
         <h2 style={{ fontSize: 22, fontWeight: 900, margin: 0 }}>{t.cart.title}</h2>
+        <div style={{ display: 'flex', alignItems: 'center' }}>
+        {selectedLines.length > 0 && (
+          <button
+            onClick={shareList}
+            style={{ display: 'flex', alignItems: 'center', gap: 6, height: 40, padding: '0 10px', background: 'none', border: 'none', color: 'var(--color-primary)', fontWeight: 800, fontSize: 14 }}
+          >
+            <Share2 size={16} /> {t.cart.share}
+          </button>
+        )}
         <button
           onClick={() => setConfirmClear(true)}
           style={{ display: 'flex', alignItems: 'center', gap: 6, height: 40, padding: '0 12px', marginRight: -6, background: 'none', border: 'none', color: 'var(--color-danger)', fontWeight: 800, fontSize: 14 }}
         >
           <Trash2 size={16} /> {t.cart.clear}
         </button>
+        </div>
       </div>
       <div style={{ flex: 1, padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: 10 }}>
         {items.map(({ product, quantity }) => {

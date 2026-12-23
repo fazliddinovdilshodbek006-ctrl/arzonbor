@@ -65,7 +65,7 @@ export function ProductSheet({ product, onOpenOther, onBack, onClose }: ProductS
   const { title, size, details } = splitProductName(fullName);
 
   // In stock first; the shopper picks cheapest first or nearest first.
-  const { rows, cheapestId, nearestId } = orderProductStores(prices ?? [], stores, coords, sortBy);
+  const { rows, cheapestIds, nearestId } = orderProductStores(prices ?? [], stores, coords, sortBy);
   const inStockAmounts = rows.filter((r) => r.inStock).map((r) => r.amount);
   const inStockCount = inStockAmounts.length;
   const unitSuffix = product.unit === 'kg' ? ` / ${t.qty.kg}` : product.unit === 'litr' ? ` / ${t.qty.litr}` : '';
@@ -111,7 +111,7 @@ export function ProductSheet({ product, onOpenOther, onBack, onClose }: ProductS
           {rows.map((r) => {
             const store = stores.find((s) => s.id === r.storeId);
             const km = coords && store?.lat != null && store?.lng != null ? distanceKm(coords, { lat: store.lat, lng: store.lng }) : null;
-            const cheapest = r.storeId === cheapestId;
+            const cheapest = cheapestIds.includes(r.storeId);
             const nearest = r.storeId === nearestId;
             return (
               <div key={r.storeId} className="product-sheet-row" style={{ opacity: r.inStock ? 1 : 0.55 }}>
