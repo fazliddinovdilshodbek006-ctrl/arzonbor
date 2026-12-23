@@ -1,0 +1,470 @@
+[
+{
+"id": "an_15360",
+"name": "холва аввали 1000гр",
+"bc": "",
+"brand": "",
+"queries": [
+"холва аввали 1000гр купить",
+"холва аввали 1000гр uzum",
+"холва аввали 1000гр"
+],
+"cat": "SHIRINLIK_GAZAK"
+},
+{
+"id": "an_19919",
+"name": "M&M's minis 20гр",
+"bc": "",
+"brand": "",
+"queries": [
+"M&M's minis 20гр купить",
+"M&M's minis 20гр uzum",
+"M&M's minis 20гр"
+],
+"cat": "SHIRINLIK_GAZAK"
+},
+{
+"id": "an_20905",
+"name": "DOCTOR FRESH шампунь AVOCADO 900 мл",
+"bc": "",
+"brand": "",
+"queries": [
+"DOCTOR FRESH шампунь AVOCADO 900 мл купить",
+"DOCTOR FRESH шампунь AVOCADO 900 мл uzum",
+"DOCTOR FRESH шампунь AVOCADO 900 мл"
+],
+"cat": "GIGIYENA"
+},
+{
+"id": "bs_10544",
+"name": "NIVEA men active energy 3in1 shower gel 250ml",
+"bc": "",
+"brand": "",
+"queries": [
+"NIVEA men active energy 3in1 shower gel 250ml купить",
+"NIVEA men active energy 3in1 shower gel 250ml uzum",
+"NIVEA men active energy 3in1 shower gel 250ml"
+],
+"cat": "GIGIYENA"
+},
+{
+"id": "bs_10638",
+"name": "Protex Soap Aloe 90г",
+"bc": "",
+"brand": "",
+"queries": [
+"Protex Soap Aloe 90г купить",
+"Protex Soap Aloe 90г uzum",
+"Protex Soap Aloe 90г"
+],
+"cat": "GIGIYENA"
+},
+{
+"id": "bs_11497",
+"name": "Ahmad Tea English Tea No1 250гр",
+"bc": "",
+"brand": "",
+"queries": [
+"Ahmad Tea English Tea No1 250гр купить",
+"Ahmad Tea English Tea No1 250гр uzum",
+"Ahmad Tea English Tea No1 250гр"
+],
+"cat": "ICHIMLIK"
+},
+{
+"id": "bs_13829",
+"name": "X-Tra Action бальзам для волос 1000 мл",
+"bc": "",
+"brand": "",
+"queries": [
+"X-Tra Action бальзам для волос 1000 мл купить",
+"X-Tra Action бальзам для волос 1000 мл uzum",
+"X-Tra Action бальзам для волос 1000 мл"
+],
+"cat": "GIGIYENA"
+},
+{
+"id": "p_a9641cf4de014db1a9bf",
+"name": "Чай Shah 90 г",
+"bc": "",
+"brand": "",
+"queries": [
+"Чай Shah 90 г купить",
+"Чай Shah 90 г uzum",
+"Чай Shah 90 г"
+],
+"cat": "ICHIMLIK"
+},
+{
+"id": "p_b362f41a246f4b19a3fa",
+"name": "Вафли Fensi 100 г",
+"bc": "",
+"brand": "",
+"queries": [
+"Вафли Fensi 100 г купить",
+"Вафли Fensi 100 г uzum",
+"Вафли Fensi 100 г"
+],
+"cat": "SHIRINLIK_GAZAK"
+},
+{
+"id": "zl_10015",
+"name": "Chococream 500 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Chococream 500 g купить",
+"Chococream 500 g uzum",
+"Chococream 500 g"
+],
+"cat": "SHIRINLIK_GAZAK"
+},
+{
+"id": "zl_10633",
+"name": "Alokozay чай байховый листовой 100 г",
+"bc": "",
+"brand": "",
+"queries": [
+"Alokozay чай байховый листовой 100 г купить",
+"Alokozay чай байховый листовой 100 г uzum",
+"Alokozay чай байховый листовой 100 г"
+],
+"cat": "ICHIMLIK"
+},
+{
+"id": "zl_10653",
+"name": "Impra цейлонский листовой 100 г",
+"bc": "",
+"brand": "",
+"queries": [
+"Impra цейлонский листовой 100 г купить",
+"Impra цейлонский листовой 100 г uzum",
+"Impra цейлонский листовой 100 г"
+],
+"cat": "ICHIMLIK"
+},
+{
+"id": "zl_10827",
+"name": "Chortoq стекло 0,75 л",
+"bc": "",
+"brand": "",
+"queries": [
+"Chortoq стекло 0,75 л купить",
+"Chortoq стекло 0,75 л uzum",
+"Chortoq стекло 0,75 л"
+],
+"cat": "ICHIMLIK"
+},
+{
+"id": "zl_12154",
+"name": "GLO мыло milk cream 170 г",
+"bc": "",
+"brand": "",
+"queries": [
+"GLO мыло milk cream 170 г купить",
+"GLO мыло milk cream 170 г uzum",
+"GLO мыло milk cream 170 г"
+],
+"cat": "GIGIYENA"
+},
+{
+"id": "zl_14980",
+"name": "Shoff baby присыпка 100 г",
+"bc": "",
+"brand": "",
+"queries": [
+"Shoff baby присыпка 100 г купить",
+"Shoff baby присыпка 100 г uzum",
+"Shoff baby присыпка 100 г"
+],
+"cat": "BOLALAR"
+},
+{
+"id": "zl_19887",
+"name": "Rayyan бальзам для волос 1000 мл",
+"bc": "",
+"brand": "",
+"queries": [
+"Rayyan бальзам для волос 1000 мл купить",
+"Rayyan бальзам для волос 1000 мл uzum",
+"Rayyan бальзам для волос 1000 мл"
+],
+"cat": "GIGIYENA"
+},
+{
+"id": "zl_20401",
+"name": "Крем для депиляции Eclair 100 мл",
+"bc": "",
+"brand": "",
+"queries": [
+"Крем для депиляции Eclair 100 мл купить",
+"Крем для депиляции Eclair 100 мл uzum",
+"Крем для депиляции Eclair 100 мл"
+],
+"cat": "GIGIYENA"
+},
+{
+"id": "zl_20505",
+"name": "Senator Parliament Coffee 85 г",
+"bc": "",
+"brand": "",
+"queries": [
+"Senator Parliament Coffee 85 г купить",
+"Senator Parliament Coffee 85 г uzum",
+"Senator Parliament Coffee 85 г"
+],
+"cat": "ICHIMLIK"
+},
+{
+"id": "zl_20766",
+"name": "Coca-Cola алюминиевая бутылка 0,3 л",
+"bc": "",
+"brand": "",
+"queries": [
+"Coca-Cola алюминиевая бутылка 0,3 л купить",
+"Coca-Cola алюминиевая бутылка 0,3 л uzum",
+"Coca-Cola алюминиевая бутылка 0,3 л"
+],
+"cat": "ICHIMLIK"
+},
+{
+"id": "zl_20778",
+"name": "Sunny Ness красный мандарин 0.24 л банка",
+"bc": "",
+"brand": "",
+"queries": [
+"Sunny Ness красный мандарин 0.24 л банка купить",
+"Sunny Ness красный мандарин 0.24 л банка uzum",
+"Sunny Ness красный мандарин 0.24 л банка"
+],
+"cat": "ICHIMLIK"
+},
+{
+"id": "zl_20980",
+"name": "Lambertz Composition ассорти 1 кг",
+"bc": "",
+"brand": "",
+"queries": [
+"Lambertz Composition ассорти 1 кг купить",
+"Lambertz Composition ассорти 1 кг uzum",
+"Lambertz Composition ассорти 1 кг"
+],
+"cat": "SHIRINLIK_GAZAK"
+},
+{
+"id": "zl_21060",
+"name": "Mega Krispi острый 140 г",
+"bc": "",
+"brand": "",
+"queries": [
+"Mega Krispi острый 140 г купить",
+"Mega Krispi острый 140 г uzum",
+"Mega Krispi острый 140 г"
+],
+"cat": "SHIRINLIK_GAZAK"
+},
+{
+"id": "zl_21985",
+"name": "Lay's 20 г",
+"bc": "",
+"brand": "",
+"queries": [
+"Lay's 20 г купить",
+"Lay's 20 г uzum",
+"Lay's 20 г"
+],
+"cat": "SHIRINLIK_GAZAK"
+},
+{
+"id": "zl_22283",
+"name": "Ruby Rose бальзам для волос 500 мл",
+"bc": "",
+"brand": "",
+"queries": [
+"Ruby Rose бальзам для волос 500 мл купить",
+"Ruby Rose бальзам для волос 500 мл uzum",
+"Ruby Rose бальзам для волос 500 мл"
+],
+"cat": "GIGIYENA"
+},
+{
+"id": "zl_22631",
+"name": "Сметана President 10% 200 г",
+"bc": "",
+"brand": "",
+"queries": [
+"Сметана President 10% 200 г купить",
+"Сметана President 10% 200 г uzum",
+"Сметана President 10% 200 г"
+],
+"cat": "SUT_TUXUM"
+},
+{
+"id": "zl_22942",
+"name": "Творог President 5% 450 г",
+"bc": "",
+"brand": "",
+"queries": [
+"Творог President 5% 450 г купить",
+"Творог President 5% 450 г uzum",
+"Творог President 5% 450 г"
+],
+"cat": "SUT_TUXUM"
+},
+{
+"id": "zn_r1791",
+"name": "Senator Parliament Coffee 85 г",
+"bc": "",
+"brand": "",
+"queries": [
+"Senator Parliament Coffee 85 г купить",
+"Senator Parliament Coffee 85 г uzum",
+"Senator Parliament Coffee 85 г"
+],
+"cat": "ICHIMLIK"
+},
+{
+"id": "zn_r2324",
+"name": "Arko men бальзам после бритья 200 мл",
+"bc": "",
+"brand": "",
+"queries": [
+"Arko men бальзам после бритья 200 мл купить",
+"Arko men бальзам после бритья 200 мл uzum",
+"Arko men бальзам после бритья 200 мл"
+],
+"cat": "GIGIYENA"
+},
+{
+"id": "zn_r2419",
+"name": "Jacobsen's bakery 400 г",
+"bc": "",
+"brand": "",
+"queries": [
+"Jacobsen's bakery 400 г купить",
+"Jacobsen's bakery 400 г uzum",
+"Jacobsen's bakery 400 г"
+],
+"cat": "SHIRINLIK_GAZAK"
+},
+{
+"id": "zn_r2629",
+"name": "Jacobs coffee mix caramel latte 500 г",
+"bc": "",
+"brand": "",
+"queries": [
+"Jacobs coffee mix caramel latte 500 г купить",
+"Jacobs coffee mix caramel latte 500 г uzum",
+"Jacobs coffee mix caramel latte 500 г"
+],
+"cat": "ICHIMLIK"
+},
+{
+"id": "zn_r2814",
+"name": "Coca-Cola Zero банка 0,16 л",
+"bc": "",
+"brand": "",
+"queries": [
+"Coca-Cola Zero банка 0,16 л купить",
+"Coca-Cola Zero банка 0,16 л uzum",
+"Coca-Cola Zero банка 0,16 л"
+],
+"cat": "ICHIMLIK"
+},
+{
+"id": "zn_r3065",
+"name": "Sunny Ness персик банка 0.24 л",
+"bc": "",
+"brand": "",
+"queries": [
+"Sunny Ness персик банка 0.24 л купить",
+"Sunny Ness персик банка 0.24 л uzum",
+"Sunny Ness персик банка 0.24 л"
+],
+"cat": "ICHIMLIK"
+},
+{
+"id": "zn_r3373",
+"name": "Skittles шоколадные шарики 20 г",
+"bc": "",
+"brand": "",
+"queries": [
+"Skittles шоколадные шарики 20 г купить",
+"Skittles шоколадные шарики 20 г uzum",
+"Skittles шоколадные шарики 20 г"
+],
+"cat": "SHIRINLIK_GAZAK"
+},
+{
+"id": "zn_r4417",
+"name": "Soft Drink черника 290 мл",
+"bc": "",
+"brand": "",
+"queries": [
+"Soft Drink черника 290 мл купить",
+"Soft Drink черника 290 мл uzum",
+"Soft Drink черника 290 мл"
+],
+"cat": "ICHIMLIK"
+},
+{
+"id": "zn_r4594",
+"name": "Ulker Biskrem Kakao 100 г",
+"bc": "4870112002768",
+"brand": "",
+"queries": [
+"Ulker Biskrem Kakao 100 г купить",
+"Ulker Biskrem Kakao 100 г uzum",
+"Ulker Biskrem Kakao 100 г"
+],
+"cat": "SHIRINLIK_GAZAK"
+},
+{
+"id": "zn_r5488",
+"name": "Rockstar 0,449 л original",
+"bc": "",
+"brand": "",
+"queries": [
+"Rockstar 0,449 л original купить",
+"Rockstar 0,449 л original uzum",
+"Rockstar 0,449 л original"
+],
+"cat": "ICHIMLIK"
+},
+{
+"id": "zn_r6643",
+"name": "Greenfield Earl Grey Fantasy листовой 100 г",
+"bc": "",
+"brand": "",
+"queries": [
+"Greenfield Earl Grey Fantasy листовой 100 г купить",
+"Greenfield Earl Grey Fantasy листовой 100 г uzum",
+"Greenfield Earl Grey Fantasy листовой 100 г"
+],
+"cat": "ICHIMLIK"
+},
+{
+"id": "zn_r7109",
+"name": "Essi йогурт питьевой лесные ягоды вишня 330 г",
+"bc": "",
+"brand": "",
+"queries": [
+"Essi йогурт питьевой лесные ягоды вишня 330 г купить",
+"Essi йогурт питьевой лесные ягоды вишня 330 г uzum",
+"Essi йогурт питьевой лесные ягоды вишня 330 г"
+],
+"cat": "SUT_TUXUM"
+},
+{
+"id": "zn_r7563",
+"name": "Clear Men шампунь против выпадения с кофеином 380 мл",
+"bc": "",
+"brand": "",
+"queries": [
+"Clear Men шампунь против выпадения с кофеином 380 мл купить",
+"Clear Men шампунь против выпадения с кофеином 380 мл uzum",
+"Clear Men шампунь против выпадения с кофеином 380 мл"
+],
+"cat": "GIGIYENA"
+}
+]
