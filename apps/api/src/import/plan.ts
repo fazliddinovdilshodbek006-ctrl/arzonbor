@@ -42,6 +42,7 @@ const MASTER_SECTION: Record<ProductCategoryId, string> = {
   HAYVONLAR: 'Hayvonlar uchun',
   OYINCHOQLAR: 'Boshqa tovarlar',
   KANSTOVARLAR: 'Boshqa tovarlar',
+  ELEKTRONIKA: 'Boshqa tovarlar',
 };
 /** The master base's section → app section (for a master product the app doesn't show yet). */
 const APP_SECTION: Record<string, ProductCategoryId> = {
