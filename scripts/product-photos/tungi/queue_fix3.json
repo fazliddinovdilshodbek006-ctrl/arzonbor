@@ -1,0 +1,254 @@
+[
+{
+"id": "an_21874",
+"name": "YETI AVA Lemonade Dushes 1 L",
+"bc": "",
+"brand": "",
+"queries": [
+"Ava лимонад дюшес 1 л",
+"Ava Lemonade Duchess 1L",
+"Ава лимонад груша 1 литр бутылка"
+],
+"cat": ""
+},
+{
+"id": "zn_r2720",
+"name": "YETI AVA Lemonade Dushes 1.5 L",
+"bc": "",
+"brand": "",
+"queries": [
+"Ava лимонад дюшес 1,5 л",
+"Ava Lemonade Duchess 1.5L",
+"Ава лимонад груша 1.5 литр"
+],
+"cat": ""
+},
+{
+"id": "bs_12664",
+"name": "Evita suv 0,33 L",
+"bc": "",
+"brand": "",
+"queries": [
+"Evita вода 0.33 л",
+"Evita water 0,33 l бутылка",
+"e-vita suv 0.33"
+],
+"cat": ""
+},
+{
+"id": "an_22529",
+"name": "Evita suv 0,5 L",
+"bc": "",
+"brand": "",
+"queries": [
+"Evita вода 0.5 л",
+"Evita water 0,5 l бутылка",
+"e-vita suv 0.5"
+],
+"cat": ""
+},
+{
+"id": "zl_10193",
+"name": "Махеевъ Провансаль с лимонным соком 380 ml",
+"bc": "",
+"brand": "",
+"queries": [
+"Махеев майонез провансаль с лимонным соком 380 мл",
+"Махеевъ провансаль лимон 380",
+"Махеев майонез лимонный 380 мл дой-пак"
+],
+"cat": ""
+},
+{
+"id": "zl_22217",
+"name": "Махеевъ Провансаль с лимонным соком 770 ml",
+"bc": "",
+"brand": "",
+"queries": [
+"Махеев майонез провансаль с лимонным соком 770 мл",
+"Махеевъ провансаль лимон 770",
+"Махеев майонез лимонный 770 мл дой-пак"
+],
+"cat": ""
+},
+{
+"id": "zn_r7888",
+"name": "Aroy-D sweet chili sauce for chicken 250 ml",
+"bc": "",
+"brand": "",
+"queries": [
+"Aroy-D соус сладкий чили для курицы 250 мл",
+"Aroy-D sweet chilli sauce 250ml",
+"Арой-Д чили соус 250 мл"
+],
+"cat": ""
+},
+{
+"id": "zl_10552",
+"name": "Aroy-D sweet chili sauce for chicken 350 ml",
+"bc": "",
+"brand": "",
+"queries": [
+"Aroy-D соус сладкий чили для курицы 350 мл",
+"Aroy-D sweet chilli sauce 350ml",
+"Арой-Д чили соус 350 мл"
+],
+"cat": ""
+},
+{
+"id": "zl_13374",
+"name": "Nongshim Ramen kimchi tray 90 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Nongshim рамен кимчи лоток 90 г",
+"Shin ramyun kimchi tray 90g",
+"Нонгшим кимчи рамен лоток"
+],
+"cat": ""
+},
+{
+"id": "zl_22375",
+"name": "Сельдь Fish House филе-кусочки в масле 190 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Fish House сельдь филе кусочки в масле 190 г",
+"Сельдь Fish House 190 г",
+"Fish House сельдь в масле 190"
+],
+"cat": ""
+},
+{
+"id": "zl_22374",
+"name": "Сельдь Fish House филе-кусочки в масле 320 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Fish House сельдь филе кусочки в масле 320 г",
+"Сельдь Fish House 320 г",
+"Fish House сельдь в масле 320"
+],
+"cat": ""
+},
+{
+"id": "zl_14312",
+"name": "Сельдь Fish House филе-кусочки в масле 420 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Fish House сельдь филе кусочки в масле 420 г",
+"Сельдь Fish House 420 г",
+"Fish House сельдь в масле 400 г"
+],
+"cat": ""
+},
+{
+"id": "zl_16090",
+"name": "Orion Choco Pie 120 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Orion Choco Pie 120 г 4 шт",
+"Чокопай Орион 120 г коробка",
+"Orion Choco Pie 4 pack 120g"
+],
+"cat": ""
+},
+{
+"id": "zl_20558",
+"name": "Orion Choco Pie 360 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Orion Choco Pie 360 г 12 шт",
+"Чокопай Орион 360 г коробка",
+"Orion Choco Pie 12 pack 360g"
+],
+"cat": ""
+},
+{
+"id": "zl_22849",
+"name": "Chocotella Dark 190 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Chocotella Dark 190 г",
+"Chocotella Dark паста 190 г стекло",
+"Шоколотелла дарк 190"
+],
+"cat": ""
+},
+{
+"id": "zl_22848",
+"name": "Chocotella Dark 330 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Chocotella Dark 330 г",
+"Chocotella Dark паста 330 г стекло",
+"Шоколотелла дарк 330"
+],
+"cat": ""
+},
+{
+"id": "zl_21047",
+"name": "Сладок заварники 350 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Сладок заварники 350 г",
+"печенье заварники Сладок 350",
+"Сладок заварные пряники 350 г"
+],
+"cat": ""
+},
+{
+"id": "zl_21049",
+"name": "Сладок заварники 500 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Сладок заварники 500 г",
+"печенье заварники Сладок 500",
+"Сладок заварные пряники 500 г"
+],
+"cat": ""
+},
+{
+"id": "zl_21394",
+"name": "7UP Mojito 0.5 L PET",
+"bc": "",
+"brand": "",
+"queries": [
+"7UP мохито 0,5 л бутылка",
+"7up Mojito 0.5L PET",
+"7ап мохито 0.5"
+],
+"cat": ""
+},
+{
+"id": "zl_22544",
+"name": "7UP Mojito 0.449 L can",
+"bc": "",
+"brand": "",
+"queries": [
+"7UP мохито 0,449 л банка",
+"7up Mojito can 0.449",
+"7ап мохито банка 449 мл"
+],
+"cat": ""
+},
+{
+"id": "an_22339",
+"name": "Хрустим патир со вкусом сыра 100 g",
+"bc": "",
+"brand": "",
+"queries": [
+"Хрус тим патир сыр 100 г",
+"Xrus team patir pishloq 100 g",
+"Хрустим патир пишлок тамли"
+],
+"cat": ""
+}
+]
