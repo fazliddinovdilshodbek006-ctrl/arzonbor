@@ -100,6 +100,12 @@ Both apps' UI text is in Uzbek (Latin script) — match that when adding user-fa
   automated commits built all three projects on every push and used up the
   free plan's 100 deployments a day, so merges into `main` didn't go live.
   Keep the rule in all three files.
+- `arzonbor-miniapp` skips builds it doesn't need (`ignoreCommand` in
+  `apps/miniapp/vercel.json` → `scripts/vercel-ignore-miniapp.mjs`): it builds
+  only when `apps/miniapp/`, `packages/shared/` or the root package files
+  change, and preview builds also skip photo-only changes. Each Mini App
+  deployment carries every product photo (~145 MB); on Dec 23 2026 these
+  filled the free plan's 10 GB Deployment Storage.
 - NEVER run `git push --force` or rewrite history on any shared branch.
 - If a migration (`prisma migrate dev`) is involved, commit the generated
   migration files together with the schema change in the same commit.
