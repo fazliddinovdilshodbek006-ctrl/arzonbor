@@ -2,19 +2,12 @@ import { LogoMark } from '../components/Logo.js';
 import { ProgressDots } from '../components/ProgressDots.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 
-export function Welcome({ onNext, onSkip }: { onNext: () => void; onSkip: () => void }) {
+export function Welcome({ onNext }: { onNext: () => void }) {
   const { t } = useLanguage();
 
   return (
     <div className="screen">
-      <div style={{ display: 'flex', justifyContent: 'flex-end', padding: '6px 20px' }}>
-        <button
-          onClick={onSkip}
-          style={{ background: 'none', border: 'none', fontSize: 14, fontWeight: 700, color: 'var(--color-muted)' }}
-        >
-          {t.onboarding.welcome.skip}
-        </button>
-      </div>
+      {/* No "O'tkazib yuborish" here: it led to the same next screen as "Keyingisi". */}
 
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0 28px', textAlign: 'center' }}>
         <LogoMark size={120} />

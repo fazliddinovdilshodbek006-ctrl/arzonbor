@@ -124,7 +124,10 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filters.storeIds, baseList, isSearching]);
 
-  const activeFilterCount = countActiveFilters(filters);
+  // A single category is already named in the header ("‹ Sut mahsulotlari"),
+  // so it isn't counted as a filter: opening a category used to show
+  // "Filtrlar (1)" as if the shopper had set one.
+  const activeFilterCount = countActiveFilters(filters.categoryIds.length === 1 ? { ...filters, categoryIds: [] } : filters);
 
   const categoryCounts = useMemo(
     () => new Map(Object.entries(categoryCountsRaw) as [ProductCategoryId, number][]),

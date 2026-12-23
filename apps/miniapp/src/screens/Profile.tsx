@@ -8,6 +8,7 @@ import { PhotoCredits } from './PhotoCredits.js';
 import { LanguagePicker } from '../components/LanguagePicker.js';
 import { useTheme } from '../state/ThemeContext.js';
 import { useScrollReset } from '../hooks/useScrollReset.js';
+import { getTelegramInitData } from '../telegram.js';
 
 export function Profile({ onConnectPhone }: { onConnectPhone: () => void }) {
   const { user, logout } = useAuth();
@@ -97,7 +98,9 @@ export function Profile({ onConnectPhone }: { onConnectPhone: () => void }) {
             <span style={{ fontWeight: 700, fontSize: 14 }}>{t.profile.privacyLink}</span>
           </button>
 
-          {user && (
+          {/* Inside Telegram the app signs in again by itself on the next open,
+              so "Chiqish" did nothing lasting — it only shows outside Telegram. */}
+          {user && !getTelegramInitData() && (
             <button
               onClick={logout}
               className="card"

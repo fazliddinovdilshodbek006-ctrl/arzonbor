@@ -13,14 +13,16 @@ interface SheetProps {
    * `full`: fills most of the screen (long lists).
    */
   size?: 'auto' | 'full';
+  /** What Telegram's Back button does, when it shouldn't simply close (e.g. go back to the previous product). */
+  onBack?: () => void;
 }
 
 /**
  * The one bottom-sheet shell every popup uses, so they all share the same
  * handle, title size, close button, padding and Telegram Back Button behaviour.
  */
-export function Sheet({ title, onClose, children, footer, size = 'full' }: SheetProps) {
-  useTelegramBackButton(onClose, true);
+export function Sheet({ title, onClose, children, footer, size = 'full', onBack }: SheetProps) {
+  useTelegramBackButton(onBack ?? onClose, true);
 
   return (
     <>

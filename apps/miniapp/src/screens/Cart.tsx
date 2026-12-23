@@ -16,11 +16,10 @@ import { QuantityStepper } from '../components/QuantityStepper.js';
 import { localizedProductName } from '../displayName.js';
 
 export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => void; onOpenStoresList: () => void }) {
-  const { items, count, selectedStore, removeFromCart, clearCart } = useCart();
+  const { items, count, selectedStore, removeFromCart, clearCart, excluded, toggleExcluded, activeItems } = useCart();
   const [confirmClear, setConfirmClear] = useState(false);
   const { openProduct } = useProductDetails();
   const { t, language } = useLanguage();
-  const [deselected, setDeselected] = useState<Record<string, boolean>>({});
   const { coords, refresh: refreshLocation } = useLocation();
   const [stores, setStores] = useState<StoreDto[]>([]);
   const [pricesByProduct, setPricesByProduct] = useState<Record<string, ProductPriceDto[]>>({});
@@ -54,16 +53,34 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [productIdsKey]);
 
-  const selectedLines = items.filter((i) => !deselected[i.product.id]);
+  const selectedLines = activeItems;
   const nameById = Object.fromEntries(items.map((i) => [i.product.id, localizedProductName(i.product, language)]));
   const plan = useMemo(
     () => computeShoppingPlan(selectedLines, pricesByProduct, stores, coords, (l) => localizedProductName(l.product, language)),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [items, deselected, pricesByProduct, stores, coords, language],
+    [items, excluded, pricesByProduct, stores, coords, language],
   );
 
-  const isSelected = (productId: string) => !deselected[productId];
-  const toggleSelected = (productId: string) => setDeselected((prev) => ({ ...prev, [productId]: !prev[productId] }));
+  const isSelected = (productId: string) => !excluded[productId];
+  const toggleSelected = toggleExcluded;
+
+  // What the ticked lines cost at the store the shopper picked, worked out
+  // from today's prices (the total saved when picking goes stale as soon as
+  // a quantity or a price changes).
+  const chosen = useMemo(() => {
+    if (!selectedStore) return null;
+    let total = 0;
+    let available = 0;
+    for (const line of selectedLines) {
+      const price = (pricesByProduct[line.product.id] ?? []).find((p) => p.storeId === selectedStore.storeId);
+      if (!price) continue;
+      total += price.amount * line.quantity;
+      available += 1;
+    }
+    return { total: Math.round(total), available };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedStore, items, excluded, pricesByProduct]);
+  const chosenNow = chosen && !loadingPrices && chosen.available > 0 ? chosen : null;
 
   if (items.length === 0) {
     return (
@@ -178,8 +195,14 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontSize: 11, fontWeight: 800, color: 'var(--color-muted-dark)' }}>{t.cart.selectedStoreLabel}</div>
               <div style={{ fontSize: 13, fontWeight: 900, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                {selectedStore.storeName} · {formatSum(selectedStore.total)} {t.common.currency}
+                {selectedStore.storeName}
+                {chosenNow && ` · ${formatSum(chosenNow.total)} ${t.common.currency}`}
               </div>
+              {chosenNow && chosenNow.available < selectedLines.length && (
+                <div style={{ fontSize: 11, fontWeight: 800, color: 'var(--color-warning)' }}>
+                  {t.storesList.availableCount(chosenNow.available, selectedLines.length)}
+                </div>
+              )}
             </div>
             <span style={{ fontSize: 12, fontWeight: 800, color: 'var(--color-primary)', flex: 'none', display: 'flex', alignItems: 'center', gap: 2 }}>
               {t.cart.changeStore} <ChevronRight size={14} />
@@ -188,7 +211,13 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
         )}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
           <span style={{ fontSize: 18, fontWeight: 900 }}>{t.cart.subtotalLabel}</span>
-          <span style={{ fontSize: 18, fontWeight: 900 }}>{plan ? `${formatSum(plan.recommended.productsTotal)} ${t.common.currency}` : '—'}</span>
+          <span style={{ fontSize: 18, fontWeight: 900 }}>
+            {chosenNow
+              ? `${formatSum(chosenNow.total)} ${t.common.currency}`
+              : plan
+                ? `${formatSum(plan.recommended.productsTotal)} ${t.common.currency}`
+                : '—'}
+          </span>
         </div>
         <div style={{ fontSize: 12, color: 'var(--color-muted)', marginTop: 2 }}>{t.cart.itemsCount(count)} · {t.cart.finalValueNote}</div>
         <button

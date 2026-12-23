@@ -23,11 +23,17 @@ interface CartContextValue {
   count: number;
   selectedStore: SelectedStore | null;
   selectStore: (store: SelectedStore | null) => void;
+  /** Lines the shopper unticked in the cart: kept, but left out of totals and store comparisons. */
+  excluded: Record<string, boolean>;
+  toggleExcluded: (productId: string) => void;
+  /** The ticked lines — what every total and store comparison is worked out for. */
+  activeItems: LocalCartItem[];
 }
 
 const CartContext = createContext<CartContextValue | null>(null);
 const STORAGE_KEY = 'arzonbor_cart';
 const SELECTED_STORE_KEY = 'arzonbor_cart_selected_store';
+const EXCLUDED_KEY = 'arzonbor_cart_excluded';
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const { user } = useAuth();
@@ -48,8 +54,23 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
   });
 
+  const [excluded, setExcluded] = useState<Record<string, boolean>>(() => {
+    try {
+      const raw = localStorage.getItem(EXCLUDED_KEY);
+      return raw ? (JSON.parse(raw) as Record<string, boolean>) : {};
+    } catch {
+      return {};
+    }
+  });
+
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    // Forget ticks for products no longer in the cart.
+    setExcluded((prev) => {
+      const ids = new Set(items.map((i) => i.product.id));
+      const next = Object.fromEntries(Object.entries(prev).filter(([id, off]) => off && ids.has(id)));
+      return Object.keys(next).length === Object.keys(prev).length ? prev : next;
+    });
     // A stale store pick doesn't mean anything once the cart it was chosen for is gone.
     if (items.length === 0 && selectedStore) setSelectedStore(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -69,6 +90,17 @@ export function CartProvider({ children }: { children: ReactNode }) {
       .catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(EXCLUDED_KEY, JSON.stringify(excluded));
+    } catch {
+      // storage unavailable — ticks just won't survive a reload
+    }
+  }, [excluded]);
+
+  const toggleExcluded = (productId: string) => setExcluded((prev) => ({ ...prev, [productId]: !prev[productId] }));
+  const activeItems = items.filter((i) => !excluded[i.product.id]);
 
   useEffect(() => {
     if (selectedStore) localStorage.setItem(SELECTED_STORE_KEY, JSON.stringify(selectedStore));
@@ -114,7 +146,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const count = items.length;
 
   return (
-    <CartContext.Provider value={{ items, addToCart, removeFromCart, clearCart, setQuantity, count, selectedStore, selectStore: setSelectedStore }}>
+    <CartContext.Provider value={{ items, addToCart, removeFromCart, clearCart, setQuantity, count, selectedStore, selectStore: setSelectedStore, excluded, toggleExcluded, activeItems }}>
       {children}
     </CartContext.Provider>
   );

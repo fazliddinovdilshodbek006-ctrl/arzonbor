@@ -18,16 +18,31 @@ const ProductDetailsContext = createContext<ProductDetailsContextValue | null>(n
  * thing without each screen keeping its own "which product is open" state.
  */
 export function ProductDetailsProvider({ children }: { children: ReactNode }) {
-  const [product, setProduct] = useState<ProductWithFromPriceDto | null>(null);
+  // Products opened one from another ("O'xshash mahsulotlar"): Back returns to
+  // the previous one instead of closing everything; the cross closes them all.
+  const [stack, setStack] = useState<ProductWithFromPriceDto[]>([]);
+  const product = stack.length > 0 ? stack[stack.length - 1] : null;
   const open = (p: ProductWithFromPriceDto, source: OpenSource = 'open') => {
-    setProduct(p);
+    setStack([p]);
     void api.trackInterest(p.id, source);
+  };
+  const openOther = (p: ProductWithFromPriceDto) => {
+    setStack((prev) => [...prev.filter((x) => x.id !== p.id), p]);
+    void api.trackInterest(p.id, 'open');
   };
 
   return (
     <ProductDetailsContext.Provider value={{ openProduct: open }}>
       {children}
-      {product && <ProductSheet key={product.id} product={product} onOpenOther={(p) => open(p)} onClose={() => setProduct(null)} />}
+      {product && (
+        <ProductSheet
+          key={product.id}
+          product={product}
+          onOpenOther={openOther}
+          onBack={() => setStack((prev) => prev.slice(0, -1))}
+          onClose={() => setStack([])}
+        />
+      )}
     </ProductDetailsContext.Provider>
   );
 }

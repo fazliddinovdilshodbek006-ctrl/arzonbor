@@ -25,7 +25,8 @@ export function StoresList({ cityId, onBack }: StoresListProps) {
   const [openNowOnly, setOpenNowOnly] = useState(false);
   const { t } = useLanguage();
   const { coords } = useLocation();
-  const { items: cartItems, selectStore, selectedStore } = useCart();
+  // Only the ticked cart lines: an unticked one isn't part of this shopping trip.
+  const { activeItems: cartItems, selectStore, selectedStore } = useCart();
   const [sheetStoreId, setSheetStoreId] = useState<string | null>(null);
   const [pricesByProduct, setPricesByProduct] = useState<Record<string, ProductPriceDto[]>>({});
   const mapCenter = useMemo(() => getRegionCenter(cityId), [cityId]);
