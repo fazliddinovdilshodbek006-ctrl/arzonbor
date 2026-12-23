@@ -1,0 +1,88 @@
+{
+"job": {
+"mode": "search",
+"batch": "fx04",
+"start": 0,
+"end": 1,
+"queue": "queue_fix4.json"
+},
+"stats": {
+"yandex": 3,
+"yandex_captcha": 0,
+"bing": 0,
+"errors": 0
+},
+"cands": {
+"an_22339": [
+{
+"img": "https://ir.ozone.ru/s3/multimedia-z/6373895891.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d28a9cf88421.jpg",
+"size": [
+1200,
+1200
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/1544149/img_id8637903565957955096.jpeg/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "2cf13abd503c.jpg",
+"size": [
+1220,
+1843
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/5173454/img_id7793179737521705718.jpeg/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "39b213c20283.jpg",
+"size": [
+646,
+837
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/1966496/ACc7haKLCYl0OBQWDFEtg.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "8176a2baf991.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-eda/14667178/d42ea1e59c63497ac75055750245b911/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "108f77ba8776.jpg",
+"size": [
+1400,
+1200
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-eda/14667178/88d68ad19232900ef31a19bd95d378e1/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ddc8c295e4a2.jpg",
+"size": [
+1400,
+1200
+]
+}
+]
+},
+"off_info": {},
+"no_candidates": [],
+"not_reached": []
+}
