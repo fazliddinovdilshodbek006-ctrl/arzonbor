@@ -144,7 +144,11 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
           const selected = isSelected(product.id);
           const name = localizedProductName(product, language);
           const qtyText = `${formatQuantityNumber(quantity, language)} ${isWeighedUnit(product.unit) ? unitShortLabel(product.unit, t) : t.qty.pcs}`;
-          const lineTotal = product.inStock !== false && product.fromPrice ? Math.round(product.fromPrice * quantity) : null;
+          // With a store picked, each line shows that store's price (the cheapest
+          // price anywhere made the lines disagree with the total below).
+          const atChosen = selectedStore ? (pricesByProduct[product.id] ?? []).find((p) => p.storeId === selectedStore.storeId)?.amount : undefined;
+          const unitPrice = atChosen ?? (product.inStock !== false ? product.fromPrice : null);
+          const lineTotal = unitPrice ? Math.round(unitPrice * quantity) : null;
           return (
             <div key={product.id} className="card" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: 10, rowGap: 10, padding: '12px 14px', opacity: selected ? 1 : 0.55 }}>
               <button
@@ -172,14 +176,17 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
               <ProductImage src={product.imageUrl} alt={localizedProductName(product, language)} isApproximate={product.isApproximate} category={product.category} size={52} radius={12} onClick={() => openProduct(product)} />
               <div style={{ flex: 1, minWidth: 0 }} onClick={() => openProduct(product)}>
                 <div style={{ fontSize: 14, fontWeight: 800, lineHeight: 1.3, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{name}</div>
-                <div style={{ fontSize: 12, fontWeight: 800, color: product.inStock !== false && product.fromPrice ? 'var(--color-primary)' : 'var(--color-muted)', marginTop: 2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                  {product.inStock === false
-                    ? t.common.outOfStock
-                    : product.fromPrice
-                      ? product.unit === 'kg'
-                        ? t.common.perKg(formatSum(product.fromPrice))
-                        : `${formatSum(product.fromPrice)} ${t.common.currency}`
+                <div style={{ fontSize: 12, fontWeight: 800, color: unitPrice ? 'var(--color-primary)' : 'var(--color-muted)', marginTop: 2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  {unitPrice
+                    ? product.unit === 'kg'
+                      ? t.common.perKg(formatSum(unitPrice))
+                      : `${formatSum(unitPrice)} ${t.common.currency}`
+                    : product.inStock === false
+                      ? t.common.outOfStock
                       : '—'}
+                  {selectedStore && atChosen == null && unitPrice != null && (
+                    <span style={{ color: 'var(--color-warning)' }}> · {t.cart.notAtChosen(selectedStore.storeName)}</span>
+                  )}
                 </div>
               </div>
               <button

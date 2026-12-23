@@ -104,8 +104,10 @@ export const api = {
   getProductsByIds: (ids: string[]) =>
     publicGet<ProductWithFromPriceDto[]>(`/products?ids=${ids.map(encodeURIComponent).join(',')}`),
   /** One page of a typed search, best match first; `skip` asks for the next page. */
-  searchProducts: (q: string, skip = 0) =>
-    publicGet<ProductWithFromPriceDto[]>(`/products/search?q=${encodeURIComponent(q)}${skip > 0 ? `&skip=${skip}` : ''}`),
+  searchProducts: (q: string, skip = 0, categories: string[] = []) =>
+    publicGet<ProductWithFromPriceDto[]>(
+      `/products/search?q=${encodeURIComponent(q)}${skip > 0 ? `&skip=${skip}` : ''}${categories.length ? `&category=${categories.join(',')}` : ''}`,
+    ),
   /** Tells the server a shopper looked at this product (feeds the Home "popular" row). Never throws. */
   trackInterest: (productId: string, source: 'search' | 'cart' | 'open') =>
     request<void>(`/products/${encodeURIComponent(productId)}/interest`, { method: 'POST', body: JSON.stringify({ source }) }).catch(() => {}),

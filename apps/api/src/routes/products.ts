@@ -60,10 +60,13 @@ export const forgetVocabulary = () => {
 };
 
 /** Products matching every word, best first (see scoreSearchMatch). */
-async function findProducts(tokens: string[], skip = 0, take = SEARCH_PAGE) {
+async function findProducts(tokens: string[], skip = 0, take = SEARCH_PAGE, categories: string[] = []) {
+  // Searching inside one or more departments (typed in a category): filter here,
+  // not on the phone, so a page isn't eaten by products from other departments.
+  const inCategories = categories.length ? { category: { in: categories as ProductCategoryId[] } } : {};
   // Candidates: products where every typed word starts some word.
   const candidates = await prisma.product.findMany({
-    where: { AND: tokens.map((t) => ({ OR: [{ searchKey: { startsWith: t } }, { searchKey: { contains: ` ${t}` } }] })) },
+    where: { ...inCategories, AND: tokens.map((t) => ({ OR: [{ searchKey: { startsWith: t } }, { searchKey: { contains: ` ${t}` } }] })) },
     include: { prices: true },
     take: 1500,
   });
@@ -83,7 +86,7 @@ async function findProducts(tokens: string[], skip = 0, take = SEARCH_PAGE) {
   // resort, and never for short words where that's almost always noise.
   if (scored.length === 0 && tokens.every((t) => t.length >= 4)) {
     const anywhere = await prisma.product.findMany({
-      where: { AND: tokens.map((t) => ({ searchKey: { contains: t } })) },
+      where: { ...inCategories, AND: tokens.map((t) => ({ searchKey: { contains: t } })) },
       include: { prices: true },
       take: 60,
     });
@@ -305,14 +308,15 @@ export async function registerProductRoutes(app: FastifyInstance) {
     return Object.fromEntries(rows.map((r) => [r.category, r._count._all]));
   });
 
-  app.get<{ Querystring: { q?: string; skip?: string; take?: string } }>('/products/search', async (req) => {
+  app.get<{ Querystring: { q?: string; skip?: string; take?: string; category?: string } }>('/products/search', async (req) => {
     const tokens = searchTokens(req.query.q ?? '');
     if (tokens.length === 0) return [];
     const skip = Math.max(0, Math.min(1440, Number(req.query.skip) || 0));
     const take = Math.max(1, Math.min(100, Number(req.query.take) || SEARCH_PAGE));
+    const categories = (req.query.category ?? '').split(',').filter((c) => CATEGORY_IDS.has(c));
     // New or outdated products get their Latin/Cyrillic names here (no-op when all are current).
     if ((await refreshOutdatedNames(5000)) > 0) forgetVocabulary();
-    const results = await findProducts(tokens, skip, take);
+    const results = await findProducts(tokens, skip, take, categories);
     if (results.length > 0 || skip > 0) return results;
 
     // Nothing found: forgive small typos ("guruh" → "guruch") in words that
@@ -323,7 +327,7 @@ export async function registerProductRoutes(app: FastifyInstance) {
       return correctToken(t, words) ?? t;
     });
     if (corrected.every((t, i) => t === tokens[i])) return [];
-    return findProducts(corrected, skip, take);
+    return findProducts(corrected, skip, take, categories);
   });
 
   // Products that could replace this one (same thing from another place,

@@ -185,7 +185,8 @@ export type ProductStoreSort = 'price' | 'distance';
  *
  * Stores in stock always come first. By price: every store at the lowest
  * price, nearest first; then the nearest store overall if it isn't one of
- * them; then the rest, cheapest first (nearer on a tie). By distance: stores
+ * them; then the rest, cheapest first (nearer on a tie; without a location,
+ * the fresher price). By distance: stores
  * with map coordinates first, nearest first, the cheaper one on a tie.
  *
  * `cheapestIds`: the stores at the lowest price, only when some store in
@@ -193,7 +194,7 @@ export type ProductStoreSort = 'price' | 'distance';
  * `nearestId`: set only when two or more stores in stock have a known
  * distance and one is nearer than the rest.
  */
-export function orderProductStores<T extends { storeId: string; amount: number; inStock: boolean }>(
+export function orderProductStores<T extends { storeId: string; amount: number; inStock: boolean; updatedAt?: string }>(
   rows: T[],
   stores: Pick<StoreDto, 'id' | 'lat' | 'lng'>[],
   home: Coords | null,
@@ -207,12 +208,17 @@ export function orderProductStores<T extends { storeId: string; amount: number; 
   };
   const items = rows.map((row) => ({ row, km: kmOf(row) }));
   const kmCmp = (a: number | null, b: number | null) => (a == null ? (b == null ? 0 : 1) : b == null ? -1 : a - b);
+  // Without the shopper's location, stores at the same price used to come in
+  // whatever order the server sent: now the most recently updated price first
+  // (the surest one), then by name, so the order is the same every time.
+  const fresher = (a: T, b: T) =>
+    (b.updatedAt ?? '').localeCompare(a.updatedAt ?? '') || a.storeId.localeCompare(b.storeId);
   items.sort((a, b) => {
     const stock = Number(b.row.inStock) - Number(a.row.inStock);
     if (stock) return stock;
     return by === 'distance'
       ? kmCmp(a.km, b.km) || a.row.amount - b.row.amount
-      : a.row.amount - b.row.amount || kmCmp(a.km, b.km);
+      : a.row.amount - b.row.amount || kmCmp(a.km, b.km) || fresher(a.row, b.row);
   });
 
   const inStock = items.filter((i) => i.row.inStock);

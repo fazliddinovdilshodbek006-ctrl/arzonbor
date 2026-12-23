@@ -102,6 +102,13 @@ export function ProductSheet({ product, onOpenOther, onBack, onClose }: ProductS
           </button>
         </div>
       )}
+      {/* Asked above the list (it was easy to miss under it): without the
+          location, stores at the same price can't be put nearest first. */}
+      {inStockCount > 1 && !coords && (
+        <button className="product-sheet-sort-note product-sheet-sort-link" style={{ marginTop: 0, marginBottom: 8 }} onClick={() => void refreshLocation()}>
+          <MapPin size={12} style={{ flex: 'none' }} /> {cheapestIds.length > 1 || (cheapestIds.length === 0 && inStockCount > 1) ? t.product.enableLocationForTies : t.product.enableLocationForBest}
+        </button>
+      )}
       {prices == null ? (
         <div className="skeleton" style={{ height: 56, borderRadius: 16 }} />
       ) : rows.length === 0 ? (
@@ -163,11 +170,6 @@ export function ProductSheet({ product, onOpenOther, onBack, onClose }: ProductS
             );
           })}
         </div>
-      )}
-      {inStockCount > 1 && !coords && (
-        <button className="product-sheet-sort-note product-sheet-sort-link" onClick={() => void refreshLocation()}>
-          <MapPin size={12} style={{ flex: 'none' }} /> {t.product.enableLocationForBest}
-        </button>
       )}
 
       <PriceHistoryChart key={product.id} histories={history} unitSuffix={unitSuffix} />
