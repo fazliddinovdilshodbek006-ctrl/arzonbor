@@ -328,7 +328,7 @@ export async function registerProductRoutes(app: FastifyInstance) {
     // One database trip (it used to be three in a row).
     const priceRows = await prisma.price.findMany({
       where: { productId: req.params.id },
-      include: { store: { select: { name: true } } },
+      include: { store: { select: { name: true, pricesCheckedAt: true } } },
     });
     return priceRows
       .map((row) => ({
@@ -337,7 +337,8 @@ export async function registerProductRoutes(app: FastifyInstance) {
         amount: row.amount,
         currency: row.currency,
         inStock: row.inStock,
-        updatedAt: row.updatedAt.toISOString(),
+        // How fresh the price is: its own change, or the store's last full check if newer.
+        updatedAt: new Date(Math.max(row.updatedAt.getTime(), row.store?.pricesCheckedAt?.getTime() ?? 0)).toISOString(),
         priceChange: shownPriceChange(row),
       }))
       .sort((a, b) => a.amount - b.amount);

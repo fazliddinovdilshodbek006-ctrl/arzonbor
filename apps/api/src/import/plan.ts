@@ -488,6 +488,9 @@ export async function applyImport(storeId: string, input: ImportRowDto[], opts: 
     /* keep going */
   }
 
+  // Every price of this store was just checked, changed or not.
+  await prisma.store.update({ where: { id: storeId }, data: { pricesCheckedAt: at } });
+
   return {
     updated: plan.priceUpdates.length,
     linked: plan.linkPrices.length,

@@ -93,6 +93,9 @@ const uz = {
   product: {
     storePrices: "Do'konlardagi narxlar",
     updated: (date: string) => `yangilangan ${date}`,
+    updatedJustNow: 'hozirgina yangilangan',
+    updatedHoursAgo: (n: number) => `${n} soat oldin yangilangan`,
+    updatedYesterday: 'kecha yangilangan',
     priceHistory: "Narx qanday o'zgargan",
     firstPrice: 'dastlabki narx',
     priceNow: 'hozir',
@@ -369,6 +372,9 @@ const ru: Copy = {
   product: {
     storePrices: 'Цены в магазинах',
     updated: (date) => `обновлено ${date}`,
+    updatedJustNow: 'обновлено только что',
+    updatedHoursAgo: (n) => `обновлено ${n} ч назад`,
+    updatedYesterday: 'обновлено вчера',
     priceHistory: 'Как менялась цена',
     firstPrice: 'первая цена',
     priceNow: 'сейчас',
@@ -643,6 +649,9 @@ const en: Copy = {
   product: {
     storePrices: 'Prices in stores',
     updated: (date) => `updated ${date}`,
+    updatedJustNow: 'updated just now',
+    updatedHoursAgo: (n) => `updated ${n} h ago`,
+    updatedYesterday: 'updated yesterday',
     priceHistory: 'How the price changed',
     firstPrice: 'first price',
     priceNow: 'now',

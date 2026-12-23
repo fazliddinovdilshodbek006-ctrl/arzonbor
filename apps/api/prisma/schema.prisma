@@ -66,6 +66,10 @@ model Store {
   // stock and unit, and what they looked like (JSON, set on the admin "Fayl
   // yuklash" page; see packages/shared/src/priceFile.ts SavedMapping).
   importColumns      String?
+  // Last time all of this store's prices were checked (file import or YesPos
+  // sync), even when nothing changed. The card shows the newer of this and
+  // the price's own updatedAt as "N soat oldin yangilangan".
+  pricesCheckedAt    DateTime?
   prices             Price[]
   createdAt          DateTime        @default(now())
 }
