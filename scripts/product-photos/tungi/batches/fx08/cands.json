@@ -1,0 +1,485 @@
+{
+"job": {
+"mode": "search",
+"batch": "fx08",
+"start": 0,
+"end": 7,
+"queue": "queue_fix8.json"
+},
+"stats": {
+"yandex": 21,
+"yandex_captcha": 0,
+"bing": 0,
+"errors": 0
+},
+"cands": {
+"zl_22878": [
+{
+"img": "https://basket-33.wbbasket.ru/vol6874/part687458/687458238/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f3a51ee72eb2.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://i.pinimg.com/originals/47/3e/43/473e43b58e60c598c409744ffa02ec71.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "7fba5c4eb07d.jpg",
+"size": [
+2048,
+2048
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-7/6904893139.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "6619ad7257c4.jpg",
+"size": [
+1534,
+1533
+]
+},
+{
+"img": "https://kraspanda.ru/wp-content/uploads/2025/04/lapsha-nongshim-shin-ramyun-tom-yum-shin-ramyon-tom-yam-s-bulonom-123g.-8801043070362.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "76ca90fe4f27.jpg",
+"size": [
+2366,
+2369
+]
+},
+{
+"img": "https://i.ebayimg.com/images/g/EW0AAeSwp05qjguL/s-l500.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f6fabf905a52.jpg",
+"size": [
+500,
+500
+]
+},
+{
+"img": "https://kraspanda.ru/wp-content/uploads/2022/02/kupit-lapshu_super_ostraya_shin_ramen_red_spajsi_shin_ramyun_red_spicy_nongshim_8801043053167.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f80e5c568cdf.jpg",
+"size": [
+1200,
+1200
+]
+}
+],
+"zl_20479": [
+{
+"img": "https://images.uzum.uz/cdgeh3b5a95unf13dfig/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "80e8cc4f1de7.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://mechtagurmana.com/upload/iblock/891/kabd12nz5tgp4ggpqi0jt8tk76mj6aw2.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "b1cff054962a.jpg",
+"size": [
+1010,
+566
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/1713519/2a00000195f5559e059320a1198120d8442c/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "11901319d2d3.jpg",
+"size": [
+1200,
+1200
+]
+},
+{
+"img": "https://a2.soysuper.com/b756093f35c4d15efa542ed1d09e288d.1499.0.0.0.wmark.96098f5f.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a6792e5d2ac7.jpg",
+"size": [
+1499,
+1500
+]
+},
+{
+"img": "https://files.glotr.uz/company/000/012/826/products/2024/11/21/2024-11-21-12-46-54-482237-9252e980327d7c859014ef3b5e10085f.webp?_=ozb9y",
+"page": "",
+"title": "",
+"score": 0,
+"file": "618fb21b46c2.jpg",
+"size": [
+800,
+800
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/11918242/2a0000018cf374f1d8a94a0eb0672492702e/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "54904c4eedac.jpg",
+"size": [
+960,
+1280
+]
+}
+],
+"zn_r3675": [
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/16434629/2a0000019981e017ee799689b1ff9959ffff/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "5e0a798162fe.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://images.uzum.uz/cm1b9j1uf2i84h4pa62g/t_product_540_high.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "104ea704934b.jpg",
+"size": [
+540,
+720
+]
+},
+{
+"img": "https://halykmarket.kz/s3/product/pim/sku-variations/1207782421/1207782421-0000001148-stiralniy-poroshok-persil-color--1-5kg-2.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d20c9083c5b6.jpg",
+"size": [
+2000,
+2000
+]
+},
+{
+"img": "https://resources.cdn-kaspi.kz/img/m/p/pc8/pf2/73677107.png?format=gallery-large",
+"page": "",
+"title": "",
+"score": 0,
+"file": "152dadef903a.jpg",
+"size": [
+655,
+1000
+]
+},
+{
+"img": "https://cdn1.ozone.ru/s3/multimedia-1/6623144557.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "3afa379679b2.jpg",
+"size": [
+1243,
+1600
+]
+},
+{
+"img": "https://images.uzum.uz/cd3qcarb3ho5lmuq6050/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "818c472eef96.jpg",
+"size": [
+1080,
+1439
+]
+}
+],
+"zl_12016": [
+{
+"img": "https://basket-38.wbbasket.ru/vol8571/part857160/857160342/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "9dfed15ccea6.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://basket-38.wbbasket.ru/vol8547/part854795/854795176/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "dc4f6fc3d1c1.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://basket-38.wbbasket.ru/vol8548/part854846/854846530/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c2bb4e5db3fc.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://basket-38.wbbasket.ru/vol8571/part857135/857135816/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "e4fe097b9976.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://basket-38.wbbasket.ru/vol8571/part857144/857144755/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a95fd35ff7bf.jpg",
+"size": [
+900,
+1200
+]
+}
+],
+"an_19228": [
+{
+"img": "https://cdn.b-catalog.ru/bcbucket/public/a/1836/2024/6/6/42ab38a8-3bab-4c4b-bd99-4e944de2c3bf",
+"page": "",
+"title": "",
+"score": 0,
+"file": "aad2ac49b252.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://images.uzum.uz/cfqpajvhgiov1qicmj2g/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c56a68145c2c.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://images.uzum.uz/d6ektu89oh610dh8sal0/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "1065eee268a2.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://images.uzum.uz/ckentpbk9fq8lb3a5nm0/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "909fc0bf668c.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://images.uzum.uz/ckentpbk9fq8lb3a5nn0/t_product_540_high.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "df71412b6a7a.jpg",
+"size": [
+540,
+720
+]
+},
+{
+"img": "http://bozorcom.ams3.cdn.digitaloceanspaces.com/media/Tala_idish_tovok_yuvish_uchun_gel_1000_gr_citrus.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "e1ee5ac3fa4f.jpg",
+"size": [
+900,
+900
+]
+}
+],
+"an_23146": [
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/7724829/img_id6988046961024545581.jpeg/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ed8e020c3a83.jpg",
+"size": [
+884,
+1316
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/7650126/img_id9124729274211131867.jpeg/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "bf9abc118c2b.jpg",
+"size": [
+884,
+1316
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/7389277/img_id811772665404469390.jpeg/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c092e8b6e708.jpg",
+"size": [
+342,
+620
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/15249557/img_id8593231055235102909.jpeg/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "6386ac71c113.jpg",
+"size": [
+1100,
+1100
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/4446555/img_id7920225430094830068.jpeg/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "28dcc5d0352d.jpg",
+"size": [
+1009,
+2000
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/4947485/img_id970039697211994098.jpeg/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "0f16da2c8c40.jpg",
+"size": [
+752,
+2000
+]
+}
+],
+"bs_10760": [
+{
+"img": "https://images.uzum.uz/csb5inr4nkdhfdv5rvqg/t_product_540_high.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "42c515cbd81f.jpg",
+"size": [
+540,
+720
+]
+},
+{
+"img": "https://images.uzum.uz/csb5ibr4nkdhfdv5rvog/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "632aacb2f2d6.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://images.uzum.uz/cs98p5tpq3ghb2qjnpeg/t_product_540_high.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f91b2282afa9.jpg",
+"size": [
+540,
+720
+]
+},
+{
+"img": "https://images.uzum.uz/csb5ibj4nkdhfdv5rvo0/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "dab458c7ad6f.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://images.uzum.uz/ck8hgscjvf2h3ge4npd0/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a6c779143432.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://olcha.uz/image/600x600/products/cdn_1/supplier/stores/1/2024-03-12/87OiQoNGBLCylef14CV74hwUQDB5N6Nhw2FxBottUNXZhigF0iJuSp3PxuOx.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "29fe4c931922.jpg",
+"size": [
+600,
+600
+]
+}
+]
+},
+"off_info": {},
+"no_candidates": [],
+"not_reached": []
+}
