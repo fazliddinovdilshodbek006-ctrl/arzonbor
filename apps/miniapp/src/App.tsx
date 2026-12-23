@@ -87,10 +87,7 @@ function AppShell() {
         );
       case 'welcome':
         return (
-          <Welcome
-            onNext={() => setScreen({ kind: 'onboarding', step: 'terms' })}
-            onSkip={() => setScreen({ kind: 'onboarding', step: 'terms' })}
-          />
+          <Welcome onNext={() => setScreen({ kind: 'onboarding', step: 'terms' })} />
         );
       case 'terms':
         return (

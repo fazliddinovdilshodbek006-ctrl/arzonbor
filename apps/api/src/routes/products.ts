@@ -92,13 +92,18 @@ async function findProducts(tokens: string[]) {
 
   return scored
     .map(({ p, score }) => ({ dto: toProductDto(p), score, type: typeRank.get(p) ?? 1 }))
-    // main match first, then closer match, then found in the product's own name, then in stock, then A–Z
+    // main match first, then closer match, then found in the product's own name,
+    // then in stock, then sold in more stores (more to compare, and what most
+    // shoppers mean), then cheaper. A–Z of the store's raw name (mixed Latin and
+    // Cyrillic, so not a useful order for shoppers) only breaks the last ties.
     .sort(
       (a, b) =>
         b.type - a.type ||
         b.score.tier - a.score.tier ||
         Number(b.score.inName) - Number(a.score.inName) ||
         Number(b.dto.inStock) - Number(a.dto.inStock) ||
+        b.dto.storeCount - a.dto.storeCount ||
+        (a.dto.fromPrice ?? Infinity) - (b.dto.fromPrice ?? Infinity) ||
         a.dto.name.localeCompare(b.dto.name),
     )
     .slice(0, 60)

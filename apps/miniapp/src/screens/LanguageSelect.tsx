@@ -5,6 +5,7 @@ import { ProgressDots } from '../components/ProgressDots.js';
 import { translations } from '../i18n/translations.js';
 import { LANGUAGE_CHOICE_LABELS, type LanguageChoice } from '../i18n/LanguageContext.js';
 import { uzbekToCyrillic } from '../i18n/cyrillic.js';
+import { getTelegramUser } from '../telegram.js';
 
 // Uzbek comes in two scripts; the whole app (texts and product names) follows the choice.
 const OPTIONS: { id: LanguageChoice; label: string; hint?: string; Flag: typeof UzbekistanFlag }[] = [
@@ -19,8 +20,16 @@ function continueLabel(choice: LanguageChoice): string {
   return translations[choice].onboarding.language.continue;
 }
 
+/** Starts on the language the person's Telegram is set to; Uzbek (Latin) otherwise. */
+function telegramLanguage(): LanguageChoice {
+  const code = getTelegramUser()?.language_code?.toLowerCase() ?? '';
+  if (code.startsWith('ru')) return 'ru';
+  if (code.startsWith('en')) return 'en';
+  return 'uz';
+}
+
 export function LanguageSelect({ onContinue }: { onContinue: (choice: LanguageChoice) => void }) {
-  const [selected, setSelected] = useState<LanguageChoice>('uz');
+  const [selected, setSelected] = useState<LanguageChoice>(telegramLanguage);
 
   return (
     <div className="screen">

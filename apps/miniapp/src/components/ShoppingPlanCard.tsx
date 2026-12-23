@@ -2,7 +2,7 @@ import { MapPin, Store } from 'lucide-react';
 import type { StoreDto } from '@arzonbor/shared';
 import type { PlanResult, ShoppingPlan } from '../shoppingPlan.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
-import { formatSum } from '../i18n/format.js';
+import { formatQuantityNumber, formatSum } from '../i18n/format.js';
 import { distanceKm, type Coords } from '../state/LocationContext.js';
 
 const fmtKm = (km: number) => (km < 10 ? km.toFixed(1) : Math.round(km).toString());
@@ -22,7 +22,7 @@ export function ShoppingPlanCard({
   coords: Coords | null;
   nameById: Record<string, string>;
 }) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const cur = t.common.currency;
 
   if (loading) {
@@ -119,7 +119,7 @@ export function ShoppingPlanCard({
               {split && (
                 <>
                   <div style={{ fontSize: 12, color: 'var(--color-muted-dark)', marginTop: 4, lineHeight: 1.45 }}>
-                    {stop.items.map((i) => (i.quantity > 1 ? `${i.name} ×${i.quantity}` : i.name)).join(', ')}
+                    {stop.items.map((i) => (i.quantity !== 1 ? `${i.name} ×${formatQuantityNumber(i.quantity, language)}` : i.name)).join(', ')}
                   </div>
                   <div style={{ fontSize: 13, fontWeight: 900, marginTop: 4 }}>{formatSum(stop.subtotal)} {cur}</div>
                 </>

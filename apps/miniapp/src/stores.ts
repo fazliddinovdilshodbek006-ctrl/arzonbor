@@ -1,8 +1,26 @@
 import type { StoreDto } from '@arzonbor/shared';
 
-export function isOpenNow(store: StoreDto): boolean {
+/**
+ * Minutes since midnight in Tashkent, where every store is — not the phone's
+ * own clock zone, which can be anything (a phone set to Moscow time would
+ * show a store as closed for two hours after it opens).
+ */
+function tashkentMinutesNow(): number {
+  try {
+    const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tashkent', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+    const h = Number(parts.find((p) => p.type === 'hour')?.value);
+    const m = Number(parts.find((p) => p.type === 'minute')?.value);
+    if (Number.isFinite(h) && Number.isFinite(m)) return (h % 24) * 60 + m;
+  } catch {
+    // very old webview without time zone data: fall through
+  }
+  // Tashkent is UTC+5 all year (no summer time).
   const now = new Date();
-  const minutesNow = now.getHours() * 60 + now.getMinutes();
+  return ((now.getUTCHours() + 5) % 24) * 60 + now.getUTCMinutes();
+}
+
+export function isOpenNow(store: StoreDto): boolean {
+  const minutesNow = tashkentMinutesNow();
   const [startH, startM] = store.workingHoursStart.split(':').map(Number);
   const [endH, endM] = store.workingHoursEnd.split(':').map(Number);
   const start = startH * 60 + startM;

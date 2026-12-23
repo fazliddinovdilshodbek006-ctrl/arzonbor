@@ -60,7 +60,6 @@ export function FilterSheet({ stores, value, onApply, onClose }: FilterSheetProp
   const [storeIds, setStoreIds] = useState<string[]>(value.storeIds);
   const [categoryIds, setCategoryIds] = useState<ProductCategoryId[]>(value.categoryIds);
 
-  
   const toggleStore = (id: string) => {
     setStoreIds((prev) => (prev.includes(id) ? prev.filter((s) => s !== id) : [...prev, id]));
   };
@@ -79,9 +78,13 @@ export function FilterSheet({ stores, value, onApply, onClose }: FilterSheetProp
   };
 
   const handleShowResults = () => {
+    let min = minPrice.trim() === '' ? null : Number(minPrice);
+    let max = maxPrice.trim() === '' ? null : Number(maxPrice);
+    // "50 000 dan 10 000 gacha" would show nothing; read it the way it was meant.
+    if (min != null && max != null && min > max) [min, max] = [max, min];
     onApply({
-      minPrice: minPrice.trim() === '' ? null : Number(minPrice),
-      maxPrice: maxPrice.trim() === '' ? null : Number(maxPrice),
+      minPrice: min,
+      maxPrice: max,
       storeIds,
       categoryIds,
     });

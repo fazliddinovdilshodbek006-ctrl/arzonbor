@@ -21,6 +21,8 @@ interface ProductSheetProps {
   product: ProductWithFromPriceDto;
   /** Tapping a similar product shows it in this same sheet instead of stacking another one. */
   onOpenOther: (product: ProductWithFromPriceDto) => void;
+  /** Telegram's Back button: the previous product, or closes when there is none. */
+  onBack?: () => void;
   onClose: () => void;
 }
 
@@ -28,7 +30,7 @@ interface ProductSheetProps {
  * Everything about one product in one place: a large photo, the full
  * (untruncated) name, what it costs in each store, and what could replace it.
  */
-export function ProductSheet({ product, onOpenOther, onClose }: ProductSheetProps) {
+export function ProductSheet({ product, onOpenOther, onBack, onClose }: ProductSheetProps) {
   const { t, language } = useLanguage();
   // How fresh a store's price is (David, 23 Dec 2026): hours for today, then "kecha", then the date.
   const freshness = (iso: string) => {
@@ -69,7 +71,7 @@ export function ProductSheet({ product, onOpenOther, onClose }: ProductSheetProp
   const unitSuffix = product.unit === 'kg' ? ` / ${t.qty.kg}` : product.unit === 'litr' ? ` / ${t.qty.litr}` : '';
 
   return (
-    <Sheet title={productCategoryLabel(product.category, language)} onClose={onClose} footer={<QuantityStepper product={product} block />}>
+    <Sheet title={productCategoryLabel(product.category, language)} onClose={onClose} onBack={onBack} footer={<QuantityStepper product={product} block />}>
       <div className="product-sheet-photo">
         <ProductImage src={product.imageUrl} alt={fullName} category={product.category} size={200} radius={18} corner={<PriceChangeCorner change={product.priceChange} />} />
       </div>
