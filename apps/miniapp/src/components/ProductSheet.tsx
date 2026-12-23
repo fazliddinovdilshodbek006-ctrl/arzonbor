@@ -30,6 +30,15 @@ interface ProductSheetProps {
  */
 export function ProductSheet({ product, onOpenOther, onClose }: ProductSheetProps) {
   const { t, language } = useLanguage();
+  // How fresh a store's price is (David, 23 Dec 2026): hours for today, then "kecha", then the date.
+  const freshness = (iso: string) => {
+    const at = new Date(iso);
+    const hours = Math.floor((Date.now() - at.getTime()) / 3_600_000);
+    if (hours < 1) return t.product.updatedJustNow;
+    if (hours < 24) return t.product.updatedHoursAgo(hours);
+    if (hours < 48) return t.product.updatedYesterday;
+    return t.product.updated(formatDay(iso, t.common.dayMonth) ?? '');
+  };
   const { coords, refresh: refreshLocation } = useLocation();
   const [prices, setPrices] = useState<ProductPriceDto[] | null>(null);
   const [stores, setStores] = useState<StoreDto[]>([]);
@@ -124,7 +133,7 @@ export function ProductSheet({ product, onOpenOther, onClose }: ProductSheetProp
                         <MapPin size={11} /> {t.cart.distanceAway(formatKm(km))} ·
                       </>
                     )}
-                    {t.product.updated(new Date(r.updatedAt).toLocaleDateString(language === 'en' ? 'en-GB' : 'ru-RU', { day: '2-digit', month: '2-digit' }))}
+                    {freshness(r.updatedAt)}
                   </div>
                 </div>
                 <div style={{ flex: 'none', textAlign: 'right', fontSize: 15, fontWeight: 900, color: r.inStock ? 'var(--color-ink)' : 'var(--color-muted)' }}>
