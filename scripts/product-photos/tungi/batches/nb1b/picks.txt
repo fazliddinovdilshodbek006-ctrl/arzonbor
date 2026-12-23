@@ -1,0 +1,14 @@
+p_b01f457e00c941e3ab88 3
+p_d3be322eeb0148beb5a9 1
+p_105a0f3191a04b17836b 3
+zn_r689 3
+an_21465 0
+an_24005 0
+bs_20425 0
+zn_r6854 2
+zn_r2663 3
+zn_r7641 0
+zn_r7674 0
+zn_r2985 1
+zn_r7695 2
+p_bdb3edc1e57d4d99ab81 5
