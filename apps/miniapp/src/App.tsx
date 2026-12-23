@@ -15,7 +15,6 @@ import { Welcome } from './screens/Welcome.js';
 import { Terms } from './screens/Terms.js';
 import { LocationPermission } from './screens/LocationPermission.js';
 import { Home } from './screens/Home.js';
-import { CityPicker } from './screens/CityPicker.js';
 import { Search } from './screens/Search.js';
 import { Cart } from './screens/Cart.js';
 import { StoresList } from './screens/StoresList.js';
@@ -26,20 +25,10 @@ type OnboardingStep = 'language' | 'welcome' | 'terms' | 'location';
 type Screen = { kind: 'onboarding'; step: OnboardingStep } | { kind: 'main' } | { kind: 'login-phone' };
 
 const ONBOARDING_KEY = 'arzonbor_onboarding_complete';
-// For now ArzonBor only works in Namangan, so that's the default and the
-// only region offered in the city picker (see ACTIVE_REGION_IDS there).
-const DEFAULT_CITY = { id: 'namangan-viloyati--namangan-shahri', name: 'Namangan shahri' };
-const CITY_KEY = 'arzonbor_city';
-
-function readStoredCity(): { id: string; name: string } {
-  try {
-    const raw = localStorage.getItem(CITY_KEY);
-    const city = raw ? (JSON.parse(raw) as { id: string; name: string }) : null;
-    return city && city.id.startsWith('namangan-viloyati') ? city : DEFAULT_CITY;
-  } catch {
-    return DEFAULT_CITY;
-  }
-}
+// For now ArzonBor only works in Namangan city, so that is the only place
+// (the city picker offered every district of the region, none of which has a
+// store yet; bring it back from screens/CityPicker.tsx when one does).
+const CITY = { id: 'namangan-viloyati--namangan-shahri', name: 'Namangan shahri' };
 
 function AppShell() {
   const [screen, setScreen] = useState<Screen>(() =>
@@ -55,9 +44,8 @@ function AppShell() {
     setSearchStart(null);
     setTab(next);
   };
-  const [cityPickerOpen, setCityPickerOpen] = useState(false);
   const [storesListOpen, setStoresListOpen] = useState(false);
-  const [city, setCity] = useState(readStoredCity);
+  const city = CITY;
 
   useScrollReset([screen.kind, screen.kind === 'onboarding' ? screen.step : null, tab, storesListOpen]);
 
@@ -120,9 +108,12 @@ function AppShell() {
         <Home
           cityId={city.id}
           cityName={city.name}
-          onOpenCityPicker={() => setCityPickerOpen(true)}
           onGoToSearch={() => {
             setSearchStart({ focus: true, category: null });
+            setTab('search');
+          }}
+          onOpenCategory={(id) => {
+            setSearchStart({ focus: false, category: id });
             setTab('search');
           }}
           onGoToProfile={() => changeTab('profile')}
@@ -137,21 +128,6 @@ function AppShell() {
 
       <BottomTabBar active={tab} onChange={changeTab} />
 
-      {cityPickerOpen && (
-        <CityPicker
-          selectedRegionId={city.id}
-          onClose={() => setCityPickerOpen(false)}
-          onSelect={(region) => {
-            setCity(region);
-            try {
-              localStorage.setItem(CITY_KEY, JSON.stringify(region));
-            } catch {
-              // storage unavailable — the choice just won't survive a reload
-            }
-            setCityPickerOpen(false);
-          }}
-        />
-      )}
     </>
   );
 }

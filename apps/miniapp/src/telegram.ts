@@ -59,6 +59,7 @@ interface TelegramWebApp {
   };
   LocationManager?: TelegramLocationManager;
   openLink?(url: string): void;
+  openTelegramLink?(url: string): void;
   requestContact?(callback: (shared: boolean, response?: { status?: string; response?: string }) => void): void;
   HapticFeedback?: { impactOccurred(style: string): void };
 }
@@ -226,4 +227,29 @@ export function requestTelegramContact(): Promise<ContactRequestResult> {
       else resolve({ status: 'shared', signed: response?.response ?? null });
     });
   });
+}
+
+/**
+ * Opens Telegram's own "send to a chat" picker with the text ready, so the
+ * shopper can send a list to family. Outside Telegram it uses the phone's
+ * share sheet, or copies the text as a last resort. Returns false only when
+ * nothing worked.
+ */
+export async function shareText(text: string, link = 'https://t.me/Arzon_bor_bot'): Promise<boolean> {
+  const webApp = getTelegramWebApp();
+  const url = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`;
+  if (webApp?.openTelegramLink) {
+    webApp.openTelegramLink(url);
+    return true;
+  }
+  try {
+    if (navigator.share) {
+      await navigator.share({ text: `${text}\n${link}` });
+      return true;
+    }
+    await navigator.clipboard.writeText(`${text}\n${link}`);
+    return true;
+  } catch {
+    return false;
+  }
 }

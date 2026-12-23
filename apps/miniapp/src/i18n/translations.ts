@@ -52,7 +52,7 @@ const uz = {
       sectionLabel: 'Qoidalarni qabul qilaman:',
       termsRow: 'Xizmatdan foydalanish qoidalari',
       privacyRow: 'Maxfiylik siyosati',
-      footnote: '«Keyingisi» tugmasini bosish bilan siz bu hujjatlarga rozilik bildirasiz. Hujjatni ochish uchun qatorga bosing.',
+      footnote: "Qabul qilish uchun qatorni bosing. Hujjatni o'qish uchun › tugmasini bosing.",
       next: 'Keyingisi',
     },
     location: {
@@ -75,6 +75,7 @@ const uz = {
   home: {
     searchPrompt: 'Mahsulot qidirish',
     popular: 'Ommabop',
+    priceDrops: 'Arzonlashganlar',
     storesCardTitle: "ArzonBor'dagi do'konlar",
     viewOnMap: "Xaritada ko'rish",
     distanceLabel: (km: string) => `${km} km`,
@@ -243,6 +244,9 @@ const uz = {
     clearConfirmBody: (n: number) => `Savatdagi ${n} ta mahsulotning hammasi o'chiriladi.`,
     clearConfirmYes: 'Ha, tozalash',
     clearCancel: 'Bekor qilish',
+    share: 'Ulashish',
+    shareTitle: "Xaridlar ro'yxati (ArzonBor):",
+    shareTotal: (sum: string) => `Jami: ${sum} so'm`,
   },
   orders: {
     title: 'Buyurtmalar',
@@ -331,7 +335,7 @@ const ru: Copy = {
       sectionLabel: 'Я принимаю условия:',
       termsRow: 'Условия использования сервиса',
       privacyRow: 'Политика конфиденциальности',
-      footnote: 'Нажимая «Далее», вы соглашаетесь с этими документами. Нажмите на строку, чтобы открыть документ.',
+      footnote: 'Нажмите на строку, чтобы принять. Чтобы прочитать документ, нажмите ›.',
       next: 'Далее',
     },
     location: {
@@ -354,6 +358,7 @@ const ru: Copy = {
   home: {
     searchPrompt: 'Поиск товаров',
     popular: 'Популярное',
+    priceDrops: 'Подешевело',
     storesCardTitle: 'Магазины в ArzonBor',
     viewOnMap: 'Показать на карте',
     distanceLabel: (km: string) => `${km} км`,
@@ -522,6 +527,9 @@ const ru: Copy = {
     clearConfirmBody: (n) => `Все товары (${n}) будут удалены из корзины.`,
     clearConfirmYes: 'Да, очистить',
     clearCancel: 'Отмена',
+    share: 'Поделиться',
+    shareTitle: 'Список покупок (ArzonBor):',
+    shareTotal: (sum) => `Итого: ${sum} сум`,
   },
   orders: {
     title: 'Заказы',
@@ -608,7 +616,7 @@ const en: Copy = {
       sectionLabel: 'I accept the terms:',
       termsRow: 'Terms of use',
       privacyRow: 'Privacy policy',
-      footnote: 'By tapping "Next" you agree to these documents. Tap a row to open the document.',
+      footnote: 'Tap a row to accept it. Tap › to read the document.',
       next: 'Next',
     },
     location: {
@@ -631,6 +639,7 @@ const en: Copy = {
   home: {
     searchPrompt: 'Search products',
     popular: 'Popular',
+    priceDrops: 'Price drops',
     storesCardTitle: 'Stores on ArzonBor',
     viewOnMap: 'View on map',
     distanceLabel: (km: string) => `${km} km`,
@@ -799,6 +808,9 @@ const en: Copy = {
     clearConfirmBody: (n) => `All ${n} items will be removed from the cart.`,
     clearConfirmYes: 'Yes, clear',
     clearCancel: 'Cancel',
+    share: 'Share',
+    shareTitle: 'Shopping list (ArzonBor):',
+    shareTotal: (sum) => `Total: ${sum} so'm`,
   },
   orders: {
     title: 'Orders',

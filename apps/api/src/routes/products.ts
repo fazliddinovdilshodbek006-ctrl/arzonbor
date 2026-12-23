@@ -10,7 +10,11 @@ import { computeNameFields, loadNameContext, rebuildAllNames, refreshOutdatedNam
 
 /** Shapes a product (with its prices loaded) for the apps. Only in-stock prices count. */
 function toProductDto(product: Product & { prices: Price[] }) {
-  const inStock = product.prices.filter((p) => p.inStock).sort((a, b) => a.amount - b.amount);
+  // Cheapest first; among stores tied at that price, the one whose price
+  // changed most recently first, so the corner mark shows that change.
+  const inStock = product.prices
+    .filter((p) => p.inStock)
+    .sort((a, b) => a.amount - b.amount || (b.changedAt?.getTime() ?? 0) - (a.changedAt?.getTime() ?? 0));
   return {
     id: product.id,
     name: product.name,
@@ -56,7 +60,7 @@ export const forgetVocabulary = () => {
 };
 
 /** Products matching every word, best first (see scoreSearchMatch). */
-async function findProducts(tokens: string[]) {
+async function findProducts(tokens: string[], skip = 0, take = SEARCH_PAGE) {
   // Candidates: products where every typed word starts some word.
   const candidates = await prisma.product.findMany({
     where: { AND: tokens.map((t) => ({ OR: [{ searchKey: { startsWith: t } }, { searchKey: { contains: ` ${t}` } }] })) },
@@ -106,9 +110,12 @@ async function findProducts(tokens: string[]) {
         (a.dto.fromPrice ?? Infinity) - (b.dto.fromPrice ?? Infinity) ||
         a.dto.name.localeCompare(b.dto.name),
     )
-    .slice(0, 60)
+    .slice(skip, skip + take)
     .map((x) => x.dto);
 }
+
+/** Results per page for a typed search; the Mini App asks for the next page with ?skip=. */
+const SEARCH_PAGE = 60;
 
 interface CategoryPageQuery {
   category?: string;
@@ -193,10 +200,30 @@ export async function registerProductRoutes(app: FastifyInstance) {
   // ?featured=1 → Home screen picks; ?category=X → one category;
   // ?ids=a,b → refresh specific products (cart). No params → everything,
   // which is the whole price database in one response, so admin only.
-  app.get<{ Querystring: CategoryPageQuery & { featured?: string; ids?: string; limit?: string } }>(
+  app.get<{ Querystring: CategoryPageQuery & { featured?: string; ids?: string; limit?: string; drops?: string } }>(
     '/products',
     async (req, reply) => {
       const { featured, category, ids, limit } = req.query;
+      // Home "Arzonlashganlar" row: products whose lowest price went down in
+      // the last 14 days (a store's latest change was a drop, and that store
+      // is now the cheapest), biggest drop first.
+      if (req.query.drops) {
+        const rows = await prisma.$queryRaw<Array<{ productId: string }>>`
+          SELECT pr."productId"
+            FROM "Price" pr
+           WHERE pr."inStock"
+             AND pr."prevAmount" > pr."amount"
+             AND pr."changedAt" > now() - interval '14 days'
+             AND pr."amount" = (SELECT min(p2."amount") FROM "Price" p2 WHERE p2."productId" = pr."productId" AND p2."inStock")
+           GROUP BY pr."productId"
+           ORDER BY max((pr."prevAmount" - pr."amount")::float / pr."prevAmount") DESC
+           LIMIT 20`;
+        const order = rows.map((r) => r.productId);
+        if (order.length === 0) return [];
+        const found = await prisma.product.findMany({ where: { id: { in: order } }, include: { prices: true } });
+        const byId = new Map(found.map((p) => [p.id, p]));
+        return order.flatMap((id) => (byId.has(id) ? [toProductDto(byId.get(id)!)] : [])).filter((p) => p.priceChange?.direction === 'down');
+      }
       if (!featured && !category && !ids && !isAdminRequest(req)) {
         return reply.code(400).send({ error: 'featured, category or ids is required' });
       }
@@ -278,13 +305,15 @@ export async function registerProductRoutes(app: FastifyInstance) {
     return Object.fromEntries(rows.map((r) => [r.category, r._count._all]));
   });
 
-  app.get<{ Querystring: { q?: string } }>('/products/search', async (req) => {
+  app.get<{ Querystring: { q?: string; skip?: string; take?: string } }>('/products/search', async (req) => {
     const tokens = searchTokens(req.query.q ?? '');
     if (tokens.length === 0) return [];
+    const skip = Math.max(0, Math.min(1440, Number(req.query.skip) || 0));
+    const take = Math.max(1, Math.min(100, Number(req.query.take) || SEARCH_PAGE));
     // New or outdated products get their Latin/Cyrillic names here (no-op when all are current).
     if ((await refreshOutdatedNames(5000)) > 0) forgetVocabulary();
-    const results = await findProducts(tokens);
-    if (results.length > 0) return results;
+    const results = await findProducts(tokens, skip, take);
+    if (results.length > 0 || skip > 0) return results;
 
     // Nothing found: forgive small typos ("guruh" → "guruch") in words that
     // don't start any word in the catalogue.
@@ -294,7 +323,7 @@ export async function registerProductRoutes(app: FastifyInstance) {
       return correctToken(t, words) ?? t;
     });
     if (corrected.every((t, i) => t === tokens[i])) return [];
-    return findProducts(corrected);
+    return findProducts(corrected, skip, take);
   });
 
   // Products that could replace this one (same thing from another place,
