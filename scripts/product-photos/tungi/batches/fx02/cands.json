@@ -1,0 +1,156 @@
+{
+"job": {
+"mode": "search",
+"batch": "fx02",
+"start": 0,
+"end": 2,
+"queue": "queue_fix2.json"
+},
+"stats": {
+"yandex": 6,
+"yandex_captcha": 0,
+"bing": 0,
+"errors": 0
+},
+"cands": {
+"p_74ba0558608d4a91a3ba": [
+{
+"img": "https://basket-17.wbbasket.ru/vol2746/part274683/274683922/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "8d10775dfc36.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://catalog-cdn.detmir.st/media/EGiHenc-pEskpjafk3oZrXDaIOx82Nw_fqzyArBTkHw=.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "4594c2ff853d.jpg",
+"size": [
+1080,
+1080
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/5274753/2a0000018e68705134d871a725097cfa62df/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "adda8fd50553.jpg",
+"size": [
+1512,
+1512
+]
+},
+{
+"img": "https://image.kazanexpress.ru/c8d3lh8854rigrffhjo0/t_product_high.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ee584da686bc.jpg",
+"size": [
+600,
+800
+]
+},
+{
+"img": "https://casamega.md/images/thumbnails/1100/1100/detailed/46/23492678.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "2b3ddcbefd71.jpg",
+"size": [
+1100,
+1100
+]
+},
+{
+"img": "https://main-cdn.sbermegamarket.ru/big1/hlr-system/1749223/100001396292b0.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "0b1e54ab9a00.jpg",
+"size": [
+1162,
+1084
+]
+}
+],
+"p_430d65d981e04592bcb8": [
+{
+"img": "https://static.ticimax.cloud/cdn-cgi/image/width=-,quality=99/44962/uploads/urunresimleri/buyuk/urgillette-blue3-comfort-tekliunadi-205-4d.jpg",
+"page": "",
+"title": "",
+"score": 1,
+"file": "997136332014.jpg",
+"size": [
+2000,
+2000
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/15332119/2a000001977db81033e490f75372dde9d593/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "27d02eb8918c.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://cdn1.ozone.ru/s3/multimedia-t/6863156201.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "27eac6c3bec6.jpg",
+"size": [
+1500,
+1500
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/4934335/img_id5989908890470779182.jpeg/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f8a3ed75c622.jpg",
+"size": [
+1469,
+1620
+]
+},
+{
+"img": "https://i2019.otzovik.com/2019/10/30/8945233/img/382807_75773118.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "2739bb8ee6d3.jpg",
+"size": [
+600,
+800
+]
+},
+{
+"img": "https://m.media-amazon.com/images/I/717o5FGit2L.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "66cdd6599e4d.jpg",
+"size": [
+2560,
+2560
+]
+}
+]
+},
+"off_info": {},
+"no_candidates": [],
+"not_reached": []
+}
