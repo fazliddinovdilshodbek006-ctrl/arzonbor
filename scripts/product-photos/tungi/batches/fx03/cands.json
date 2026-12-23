@@ -1,0 +1,1448 @@
+{
+"job": {
+"mode": "search",
+"batch": "fx03",
+"start": 0,
+"end": 21,
+"queue": "queue_fix3.json"
+},
+"stats": {
+"yandex": 63,
+"yandex_captcha": 0,
+"bing": 0,
+"errors": 0
+},
+"cands": {
+"an_21874": [
+{
+"img": "https://avatars.mds.yandex.net/get-eda/15305317/f3b5075d42c75f699b6a7fbbbba802a2/1200x1200nocrop",
+"page": "",
+"title": "",
+"score": 0,
+"file": "fed324e71bc6.jpg",
+"size": [
+800,
+800
+]
+},
+{
+"img": "https://images.uzum.uz/d15u4bj3uvppu2abkhb0/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "bbbf41bb3b35.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://vpluse.me/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FavaDushes3.435fd17c.webp&w=3840&q=75",
+"page": "",
+"title": "",
+"score": 0,
+"file": "5d9dfc6ec5bf.jpg",
+"size": [
+1306,
+2778
+]
+},
+{
+"img": "https://yastatic.net/avatars/get-grocery-goods-b2b/10241750/ec912f1d-aaa0-4827-a71d-9a9a905ecd5d/600x600?webp=true",
+"page": "",
+"title": "",
+"score": 0,
+"file": "3d2eb2bbf358.jpg",
+"size": [
+600,
+600
+]
+},
+{
+"img": "https://vkusmart.vmv.kz/upload/iblock/6f9/ocms098q012xoadoo0i0rnghhh5d4320.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "fdd40bb9b93b.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://static.ayanmarket.kz/products/images/image_2025-04-24-14-44-81_%D0%B4.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "20297dd8f97e.jpg",
+"size": [
+750,
+1000
+]
+}
+],
+"zn_r2720": [
+{
+"img": "https://yastatic.net/avatars/get-grocery-goods-b2b/10241750/ec912f1d-aaa0-4827-a71d-9a9a905ecd5d/500x500-orig?webp=true",
+"page": "",
+"title": "",
+"score": 0,
+"file": "2b683835f648.jpg",
+"size": [
+500,
+500
+]
+},
+{
+"img": "https://imgproxy.kuper.ru/imgproxy/size-680-680/czM6Ly9zYi1vYnMtcHJvZC1jb250ZW50LWltYWdlczAxL3Byb2R1Y3RzLzI0NjEzNzYzL29yaWdpbmFsLzEvMjAyMy0wNi0wNlQwMiUzQTAyJTNBMDYuOTcxNTgyJTJCMDAlM0EwMC8yNDYxMzc2M18xLmpwZw==",
+"page": "",
+"title": "",
+"score": 0,
+"file": "4a86a1994488.jpg",
+"size": [
+680,
+680
+]
+},
+{
+"img": "https://images.uzum.uz/d15u4bj3uvppu2abkhb0/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "bbbf41bb3b35.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-eda/15305317/f3b5075d42c75f699b6a7fbbbba802a2/1200x1200nocrop",
+"page": "",
+"title": "",
+"score": 0,
+"file": "fed324e71bc6.jpg",
+"size": [
+800,
+800
+]
+},
+{
+"img": "https://vkusmart.vmv.kz/upload/iblock/6f9/ocms098q012xoadoo0i0rnghhh5d4320.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "fdd40bb9b93b.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://static.ayanmarket.kz/products/images/image_2025-04-24-14-44-81_%D0%B4.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "20297dd8f97e.jpg",
+"size": [
+750,
+1000
+]
+}
+],
+"bs_12664": [
+{
+"img": "https://basket-11.wbbasket.ru/vol1636/part163683/163683332/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "758d51ecda93.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://basket-12.wbbasket.ru/vol1907/part190772/190772892/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "953cb34e7fcc.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://goods-photos.static1-sima-land.com/items/3539080/1/1600.jpg?v=1543402720",
+"page": "",
+"title": "",
+"score": 0,
+"file": "18dc2ba61cd3.jpg",
+"size": [
+1600,
+1600
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/5315102/img_id6527111470411950267.png/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "822146cf112c.jpg",
+"size": [
+357,
+939
+]
+},
+{
+"img": "https://i5.walmartimages.com/seo/Evian-Natural-Spring-Water-11-1-Fl-Oz-Glass-20-Pack_e3030da7-9451-4957-89f6-d38bbcdce784.df22d24a314c2e950baa9a0f2ec27310.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "703ea489bef5.jpg",
+"size": [
+594,
+1600
+]
+},
+{
+"img": "https://www.continente.pt/on/demandware.static/-/Sites-col-master-catalog/default/dwc096342e/images/col/681/6811654-frente.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "46d4271dd4a1.jpg",
+"size": [
+1920,
+1920
+]
+}
+],
+"an_22529": [
+{
+"img": "https://images.uzum.uz/d3fqd6tr1spnlh0tgfgg/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "1e5d9ab51dc5.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://cf.shopee.co.id/file/id-11134207-7r98q-lvcl2sq4op8yed",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f9172c25a5cd.jpg",
+"size": [
+700,
+700
+]
+},
+{
+"img": "https://images.uzum.uz/d3fqgka1146soq7crnr0/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "cfbb207d18d3.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://static.onlinetrade.ru/img/users_images/281876/b/voda_mineralnaya_prirodnaya_stolovaya_evian_0.5l_pet_6_shtuk_v_upakovke_1579932851_2.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "3b3a6a8258ed.jpg",
+"size": [
+1536,
+2048
+]
+},
+{
+"img": "https://teleton24.ru/images/SAM/Sam_620652_1.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "334bfb75a2c8.jpg",
+"size": [
+1500,
+1500
+]
+},
+{
+"img": "https://vodasite.ru/upload/iblock/2f7/2f748cdc3f5f8a57033b4cc7752aa5fb.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "5f56819226c2.jpg",
+"size": [
+1280,
+1280
+]
+}
+],
+"zl_10193": [
+{
+"img": "https://main-cdn.sbermegamarket.ru/big1/hlr-system/403/884/170/920/033/100060379415b0.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ba4ee1157c8a.jpg",
+"size": [
+1126,
+1126
+]
+},
+{
+"img": "https://main-cdn.sbermegamarket.ru/big1/hlr-system/-12/192/045/861/201/953/100048030970b0.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f045b413e604.jpg",
+"size": [
+700,
+700
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-n/7517723963.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "bb8bb544fdd8.jpg",
+"size": [
+750,
+1000
+]
+},
+{
+"img": "https://images-foodtech.magnit.ru/wn3rsIpAl3EyePZMeWBws_6rQk30jo0TjBgMk182f3A/rs:fit:1600:1600/plain/s3:/img-dostavka/catalog/uf/247/247d856df0493987bb4c28697c0a317e/bc86e56b530665c784bd6d86214beff8.jpeg@webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ffc97c056243.jpg",
+"size": [
+1600,
+1600
+]
+},
+{
+"img": "https://cdn1.ozone.ru/s3/multimedia-1/6657778045.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "e637a75a1531.jpg",
+"size": [
+2028,
+788
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-b/c600/6645299915.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a3b17e30c705.jpg",
+"size": [
+600,
+462
+]
+}
+],
+"zl_22217": [
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-m/13264848562.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "7396480de8ca.jpg",
+"size": [
+2400,
+2400
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-eda/15377433/a03af6f938098c04458f52341907f1b7/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "b89f91609a77.jpg",
+"size": [
+1200,
+686
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/2216965/EIU0DcvhpgM0fKGhFKX1g.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d8d91ecc93ee.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://basket-17.wbbasket.ru/vol2691/part269118/269118503/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ffce38fdb1da.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://basket-18.wbbasket.ru/vol2977/part297787/297787483/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ff89dc301da4.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://basket-16.wbbasket.ru/vol2605/part260530/260530370/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "1b82e506b7bd.jpg",
+"size": [
+900,
+1200
+]
+}
+],
+"zn_r7888": [
+{
+"img": "https://basket-43.wbbasket.ru/vol11525/part1152560/1152560549/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "4a009315d2d2.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://basket-48.wbbasket.ru/vol15522/part1552218/1552218809/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "19b460f1b16b.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/595014/iChSV5hSWnUmMOrgy79Ew.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "20566252e19e.jpg",
+"size": [
+692,
+1200
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/15249557/2a00000198ad524b623a9d03fddee51d4bcd/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "651727c2ece3.jpg",
+"size": [
+1630,
+2000
+]
+},
+{
+"img": "https://basket-26.wbbasket.ru/vol4588/part458853/458853254/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "7ebb822f3ac0.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/21692005/2a0000019fcca97e42d5a3013f81d1a34a84/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "34256621b881.jpg",
+"size": [
+1500,
+2000
+]
+}
+],
+"zl_10552": [
+{
+"img": "https://basket-48.wbbasket.ru/vol15164/part1516455/1516455493/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f54cb6223f4b.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://basket-43.wbbasket.ru/vol11525/part1152560/1152560549/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "4a009315d2d2.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/18211310/2a0000019e4e10befb532c3894b927a002df/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "9f59842ad767.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/21692005/2a0000019fcca97e42d5a3013f81d1a34a84/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "34256621b881.jpg",
+"size": [
+1500,
+2000
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/15249557/2a00000198ad524b623a9d03fddee51d4bcd/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "651727c2ece3.jpg",
+"size": [
+1630,
+2000
+]
+},
+{
+"img": "https://vietvam.com/upload/iblock/741/iu4kku660qe1n549kqqkz95q6t1pogb2.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "e5e2b0edf40e.jpg",
+"size": [
+1024,
+1024
+]
+}
+],
+"zl_13374": [
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/2525503/kQfidV7t0iG9wPOx1d0cZQ.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "982fc1af7b8d.jpg",
+"size": [
+1200,
+1200
+]
+},
+{
+"img": "https://cdn-irec.r-99.com/sites/default/files/imagecache/copyright1/user-images/2556001/mNlH2hT3hXE0KIvJ69n8sw.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "0f7baa117543.jpg",
+"size": [
+1200,
+1200
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/2525503/qwC6odj4XTBUmqvn00paAg.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "8283252da7f9.jpg",
+"size": [
+1200,
+1200
+]
+},
+{
+"img": "https://i2016.otzovik.com/2016/12/21/4245571/img/74952731.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "72496434dd99.jpg",
+"size": [
+600,
+800
+]
+},
+{
+"img": "https://i2022.otzovik.com/2022/05/05/13346913/img/809220_70410639.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c029fd2796e7.jpg",
+"size": [
+600,
+752
+]
+},
+{
+"img": "https://www.art-east.ru/_images/851206/jpg_1000_1100/05.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "403b3629b267.jpg",
+"size": [
+1000,
+1100
+]
+}
+],
+"zl_22375": [
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/1073974/V3iWUjGyDJNvfMtlI6Igxw.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "3d9db16144d1.jpg",
+"size": [
+1280,
+718
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/502258/dJI2HNR49IGYiqLdlsz88w.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "9fa1e3ff8c29.jpg",
+"size": [
+1448,
+1200
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/163980/ZNvwMeKXIkT03hKHmOdQ.JPG",
+"page": "",
+"title": "",
+"score": 0,
+"file": "82d1a21db0d1.jpg",
+"size": [
+1203,
+900
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/2002488/83fdvx5fliJsATm5BuuFg.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "dcdf4db573d3.jpg",
+"size": [
+1594,
+1200
+]
+},
+{
+"img": "https://i2025.otzovik.com/2025/12/15/17940666/img/2632928_8800765.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ea24bca33a1d.jpg",
+"size": [
+600,
+488
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/1073974/48O5vyLmWInW8h9Pn5FP3Q.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "fb2765994765.jpg",
+"size": [
+1280,
+908
+]
+}
+],
+"zl_22374": [
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/502258/dJI2HNR49IGYiqLdlsz88w.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "9fa1e3ff8c29.jpg",
+"size": [
+1400,
+1160
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/1073974/V3iWUjGyDJNvfMtlI6Igxw.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "3d9db16144d1.jpg",
+"size": [
+1280,
+718
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/890931/0S8Zt17ualsDHtREJwgmQ.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a08daceaf70e.jpg",
+"size": [
+1400,
+788
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/1073974/48O5vyLmWInW8h9Pn5FP3Q.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "fb2765994765.jpg",
+"size": [
+1280,
+908
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/2002488/83fdvx5fliJsATm5BuuFg.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "dcdf4db573d3.jpg",
+"size": [
+1400,
+1054
+]
+},
+{
+"img": "https://i2026.otzovik.com/2026/08/16/18600579/img/2189942_14258393.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d25d21650c54.jpg",
+"size": [
+600,
+800
+]
+}
+],
+"zl_14312": [
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/2002488/6vGmSLbrl1jFRLO8eYmQcw.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a89331bfc019.jpg",
+"size": [
+1594,
+1200
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/37339/JUyUnllvkiuFPBWDZm9A.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "cbbaca6d0bcb.jpg",
+"size": [
+1600,
+1200
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/890931/0S8Zt17ualsDHtREJwgmQ.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a08daceaf70e.jpg",
+"size": [
+1400,
+788
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/2002488/83fdvx5fliJsATm5BuuFg.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "dcdf4db573d3.jpg",
+"size": [
+1400,
+1054
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/502258/dJI2HNR49IGYiqLdlsz88w.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "9fa1e3ff8c29.jpg",
+"size": [
+1400,
+1160
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/1073974/V3iWUjGyDJNvfMtlI6Igxw.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "3d9db16144d1.jpg",
+"size": [
+1280,
+718
+]
+}
+],
+"zl_16090": [
+{
+"img": "https://yastatic.net/avatars/get-grocery-goods-b2b/13323240/00bd5711-8180-4398-8515-dcc64afcce08/600x600?webp=true",
+"page": "",
+"title": "",
+"score": 0,
+"file": "13434b11e281.jpg",
+"size": [
+600,
+600
+]
+},
+{
+"img": "https://goods-photos.static1-sima-land.com/items/1052981/0/1600.jpg?v=0",
+"page": "",
+"title": "",
+"score": 0,
+"file": "820a1ee6c837.jpg",
+"size": [
+1600,
+1600
+]
+},
+{
+"img": "https://gudvinmag.ru/bys/igr-konf/uploads/00-00009040.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "56b3a1acef22.jpg",
+"size": [
+800,
+800
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-e/6701510462.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "afb8003da58c.jpg",
+"size": [
+1251,
+1251
+]
+},
+{
+"img": "https://basket-17.wbbasket.ru/vol2626/part262643/262643882/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "1c0d8348ea1c.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-0/6883258284.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "5a6bd6715863.jpg",
+"size": [
+2007,
+1500
+]
+}
+],
+"zl_20558": [
+{
+"img": "https://nesipetsin.com:7070/images/product/2020/04/19/17/31/1d5d2ea2-a9d9-4139-a2e7-813a4007522f.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "8c08a508267a.jpg",
+"size": [
+2304,
+1734
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-market-ugc/13280904/63238db2-b25f-4560-8d60-d510d634bf3e.JPG/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ed15b9862ac8.jpg",
+"size": [
+753,
+1000
+]
+},
+{
+"img": "https://goods-photos.static1-sima-land.com/items/1052939/0/1600.jpg?v=0",
+"page": "",
+"title": "",
+"score": 0,
+"file": "7986dda2b7ad.jpg",
+"size": [
+1600,
+1600
+]
+},
+{
+"img": "https://s5-goods.ozstatic.by/2000/828/446/101/101446828_0.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "88c210b70f71.jpg",
+"size": [
+2000,
+1853
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-market-ugc/11506075/e236b11b-3703-4d2f-b7c6-d4a14a7f93af.JPG/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "40efc76285f6.jpg",
+"size": [
+753,
+1000
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/3907807/img_id1684270471532879716.jpeg/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "6ef8309493c0.jpg",
+"size": [
+1500,
+1500
+]
+}
+],
+"zl_22849": [
+{
+"img": "https://avatars.mds.yandex.net/get-eda/13055084/ce1d2fa1e75b1a41ab3b68d3860fafc3/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "1039a745c6ae.jpg",
+"size": [
+1400,
+1400
+]
+},
+{
+"img": "https://zira.uz/wp-content/uploads/2018/03/chocotella-1.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "641c4d1c0013.jpg",
+"size": [
+1200,
+800
+]
+},
+{
+"img": "https://images.uzum.uz/cgoofnfg49devoad51a0/t_product_540_high.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "508971bfa569.jpg",
+"size": [
+540,
+720
+]
+},
+{
+"img": "https://zira.uz/wp-content/uploads/2018/03/chocotella-3.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ebcceeefdd7b.jpg",
+"size": [
+1200,
+800
+]
+},
+{
+"img": "https://zira.uz/wp-content/uploads/2018/03/chocotella-5-768x512.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "535cfd3b3e6c.jpg",
+"size": [
+768,
+512
+]
+},
+{
+"img": "https://bozorcom.ams3.cdn.digitaloceanspaces.com/media/products/chokotella.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "727e8d3f0a60.jpg",
+"size": [
+900,
+900
+]
+}
+],
+"zl_22848": [
+{
+"img": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/eb1631183877921.6547fc489a20c.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c1bfb8d10756.jpg",
+"size": [
+1400,
+1400
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-e/7273387166.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "7f3ec8bfe8f7.jpg",
+"size": [
+904,
+1204
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/4331935/2a00000195ee2a50a1562f4621e70d562b2b/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "25826d67e391.jpg",
+"size": [
+904,
+912
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/5234200/img_id1427735649152344239.jpeg/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f5b641a2d4e9.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://zira.uz/wp-content/uploads/2018/03/chocotella-1.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "641c4d1c0013.jpg",
+"size": [
+1200,
+800
+]
+},
+{
+"img": "https://shop.tegen.uz/wp-content/uploads/2021/08/tel-300x300.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "4c4a1ec3077b.jpg",
+"size": [
+300,
+300
+]
+}
+],
+"zl_21047": [
+{
+"img": "https://i.pinimg.com/originals/85/86/78/858678bbe115c6b30b1ea44a617cd1c4.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "58eb3b0d8ffc.jpg",
+"size": [
+652,
+557
+]
+},
+{
+"img": "https://posuda-i-podarki.ru/wa-data/public/shop/products/65/98/99865/images/64891/64891.970.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "684e9acbb4b9.jpg",
+"size": [
+800,
+776
+]
+},
+{
+"img": "https://i.pinimg.com/736x/5f/22/0a/5f220ade13ec20806f4bf32c05488b50.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ec364b24be17.jpg",
+"size": [
+680,
+495
+]
+},
+{
+"img": "https://hoff.ru/upload/hoff_resize/hoff-images/359/057/4/019cc006949830f0b0c5b08b987f0a64.jpg/1500x1000_85.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "294e3b4afcaa.jpg",
+"size": [
+1500,
+1000
+]
+},
+{
+"img": "https://basket-04.wbbasket.ru/vol650/part65044/65044678/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "0dca9f49d762.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://basket-04.wbbasket.ru/vol619/part61989/61989176/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "968d2d0eba50.jpg",
+"size": [
+900,
+1200
+]
+}
+],
+"zl_21049": [
+{
+"img": "https://ir.ozone.ru/s3/multimedia-k/6141358088.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "27ba368fdb51.jpg",
+"size": [
+1400,
+674
+]
+},
+{
+"img": "https://cdn-yc.100sp.ru/pictures/118709735.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "4b0f27ce7900.jpg",
+"size": [
+421,
+584
+]
+},
+{
+"img": "https://paper66.ru/image/sfoto/image/products_images_2/59da8bd04473ac6711d74cd91dbe903d/39fa25f3c42df6febceb3b7bb1c91dd6/8cc532ed4609ca7c4bd8855661bf797a.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "b8cd57e665b7.jpg",
+"size": [
+1500,
+1500
+]
+},
+{
+"img": "https://cdn.ime.by/UserFiles/images/catalog/Goods/7488/02017488/norm/02017488.n_1.png?s=1000x1333",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f909054f38f5.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://msnabvl.ru:8443/media/715eef4a-1565-4e5a-9db4-2a1e20f18829/0W1roQpYgC66J4fC.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "095dffe0229a.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-3/6765333879.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "fc190f9ccbf5.jpg",
+"size": [
+1200,
+1200
+]
+}
+],
+"zl_21394": [
+{
+"img": "https://d9ae6ad5-3627-4bf2-85a7-22bbd5549e94.selcdn.net/uploads/picture/picture/435774/biggest_file.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "4153418fd516.jpg",
+"size": [
+1500,
+1500
+]
+},
+{
+"img": "https://i2018.otzovik.com/2018/02/07/6020480/img/12201516.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ee874e3ab6c6.jpg",
+"size": [
+600,
+1610
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/11383445/2a00000195d4f4d9e3c930d14ca93cf40dc2/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "2c8a356ec890.jpg",
+"size": [
+1500,
+2000
+]
+},
+{
+"img": "https://i2019.otzovik.com/2019/02/06/7680695/img/1354066_31862551.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "232c426b0d13.jpg",
+"size": [
+600,
+800
+]
+},
+{
+"img": "https://www.tablicakalorijnosti.ru/file/image/foodstuff/0a644a68bdfe4e15801eb4242ba0542c/49ad3a02e75642d49498043b439e2d15",
+"page": "",
+"title": "",
+"score": 0,
+"file": "7fe2e526eb6a.jpg",
+"size": [
+250,
+640
+]
+},
+{
+"img": "https://www.thedailymeal.com/img/gallery/mojito-flavored-7up-needs-to-come-to-the-us-like-yesterday/Hero_7up_mojiti_edit.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "4a87874eaab5.jpg",
+"size": [
+780,
+509
+]
+}
+],
+"zl_22544": [
+{
+"img": "https://images.uzum.uz/dafclnqfa6ro5o4q90d0/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "aedf861de09a.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://i2018.otzovik.com/2018/02/07/6020480/img/12201516.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ee874e3ab6c6.jpg",
+"size": [
+600,
+1610
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/18724422/2a0000019e8431aa9122edd72c2839d48447/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "35ac8f35b12e.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://d9ae6ad5-3627-4bf2-85a7-22bbd5549e94.selcdn.net/uploads/picture/picture/41480/biggest_4600494521416.JPG.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d45d6f1c9ec8.jpg",
+"size": [
+1500,
+1500
+]
+},
+{
+"img": "https://basket-11.wbbasket.ru/vol1619/part161921/161921983/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "bddb2841f58c.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://images.av.ru/av.ru/product/hb0/hdd/9663369904158.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ef2099a6deed.jpg",
+"size": [
+1000,
+1020
+]
+}
+],
+"an_22339": [
+{
+"img": "https://resources.cdn-kaspi.kz/img/m/p/h4a/he4/86044815032350.jpg?format=gallery-large",
+"page": "",
+"title": "",
+"score": 0,
+"file": "9de2bcb53bed.jpg",
+"size": [
+1080,
+1257
+]
+},
+{
+"img": "https://d9ae6ad5-3627-4bf2-85a7-22bbd5549e94.selcdn.net/uploads/picture/picture/51947/large_5900259060037.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "820e5c20a927.jpg",
+"size": [
+500,
+500
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-eda/1219753/d381fc033b1793d49125563bc11d3417/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "875729a15278.jpg",
+"size": [
+1500,
+1500
+]
+},
+{
+"img": "https://s00.yaplakal.com/pics/pics_original/3/6/3/18421363.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a33cd0ead50d.jpg",
+"size": [
+640,
+800
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-eda/1397595/625761cdef461aadb49db3c7a43463f1/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "e7e7a1bad70f.jpg",
+"size": [
+1500,
+1500
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-z/6373895891.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d28a9cf88421.jpg",
+"size": [
+1200,
+1200
+]
+}
+]
+},
+"off_info": {},
+"no_candidates": [],
+"not_reached": []
+}
