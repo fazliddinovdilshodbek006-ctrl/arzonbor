@@ -84,8 +84,24 @@ export function CartProvider({ children }: { children: ReactNode }) {
     api
       .getProductsByIds(ids)
       .then((fresh) => {
-        const byId = new Map(fresh.map((p) => [p.id, p]));
-        setItems((prev) => prev.filter((i) => byId.has(i.product.id)).map((i) => ({ ...i, product: byId.get(i.product.id)! })));
+        // A card merged into another since it was saved comes back under the
+        // new card (replacesIds), so the line moves there instead of vanishing.
+        const byId = new Map<string, ProductWithFromPriceDto>();
+        for (const p of fresh) {
+          byId.set(p.id, p);
+          for (const old of p.replacesIds ?? []) if (!byId.has(old)) byId.set(old, p);
+        }
+        setItems((prev) => {
+          const next: LocalCartItem[] = [];
+          for (const i of prev) {
+            const p = byId.get(i.product.id);
+            if (!p) continue;
+            const same = next.find((n) => n.product.id === p.id);
+            if (same) same.quantity = Math.max(same.quantity, i.quantity);
+            else next.push({ ...i, product: p });
+          }
+          return next;
+        });
       })
       .catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps

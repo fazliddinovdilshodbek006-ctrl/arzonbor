@@ -249,6 +249,44 @@ export async function registerProductRoutes(app: FastifyInstance) {
       if (category && !featured && !ids && req.query.take) {
         return categoryPage(req.query);
       }
+      // Cart refresh: a product that was merged into another card since the
+      // shopper saved it comes back as that card, marked with the old id, so a
+      // saved cart (guest carts live only on the phone) keeps the item.
+      if (ids && !featured && !category) {
+        const wanted = ids.split(',').filter(Boolean).slice(0, 200);
+        const found = await prisma.product.findMany({ where: { id: { in: wanted } }, include: { prices: true } });
+        const have = new Set(found.map((p) => p.id));
+        const replaces = new Map<string, string[]>();
+        // id still to look up -> the ids the shopper saved that led to it
+        let pending = new Map<string, string[]>(wanted.filter((id) => !have.has(id)).map((id) => [id, [id]] as [string, string[]]));
+        for (let hop = 0; hop < 5 && pending.size > 0; hop += 1) {
+          const merges = await prisma.productMerge.findMany({
+            where: { fromId: { in: [...pending.keys()] } },
+            select: { fromId: true, intoId: true },
+            orderBy: { createdAt: 'desc' },
+          });
+          const moved = new Map<string, string[]>();
+          const seen = new Set<string>();
+          for (const m of merges) {
+            if (seen.has(m.fromId)) continue; // newest merge of a card wins
+            seen.add(m.fromId);
+            moved.set(m.intoId, [...(moved.get(m.intoId) ?? []), ...pending.get(m.fromId)!]);
+          }
+          if (moved.size === 0) break;
+          const targets = await prisma.product.findMany({ where: { id: { in: [...moved.keys()] } }, include: { prices: true } });
+          for (const t of targets) {
+            if (!have.has(t.id)) {
+              found.push(t);
+              have.add(t.id);
+            }
+            replaces.set(t.id, [...(replaces.get(t.id) ?? []), ...moved.get(t.id)!]);
+            moved.delete(t.id);
+          }
+          // A card that was merged again later: follow the chain one more step.
+          pending = moved;
+        }
+        return found.map((p) => (replaces.has(p.id) ? { ...toProductDto(p), replacesIds: replaces.get(p.id) } : toProductDto(p)));
+      }
       const products = await prisma.product.findMany({
         where: {
           ...(featured ? { isFeatured: true } : {}),

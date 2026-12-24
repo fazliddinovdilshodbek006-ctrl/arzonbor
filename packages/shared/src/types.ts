@@ -117,6 +117,8 @@ export interface ProductWithFromPriceDto extends ProductDto {
   priceChange?: PriceChangeDto | null;
   inStock: boolean;
   isFeatured: boolean;
+  /** Cart refresh only: the old ids of cards that were merged into this one. */
+  replacesIds?: string[];
 }
 
 /** One page of a category (GET /products?category=…&take=…). */

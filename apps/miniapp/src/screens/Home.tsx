@@ -36,15 +36,22 @@ export function Home({ cityName, onGoToSearch, onOpenCategory, onGoToProfile, on
   const [products, setProducts] = useState<ProductWithFromPriceDto[]>([]);
   const [productsLoading, setProductsLoading] = useState(true);
   const [drops, setDrops] = useState<ProductWithFromPriceDto[]>([]);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [retryTick, setRetryTick] = useState(0);
   const { t, language } = useLanguage();
 
   useEffect(() => {
+    setProductsLoading(true);
+    setLoadFailed(false);
     api.getFeaturedProducts()
       .then(setProducts)
-      .catch(() => setProducts([]))
+      .catch(() => {
+        setProducts([]);
+        setLoadFailed(true);
+      })
       .finally(() => setProductsLoading(false));
-    api.getPriceDrops().then((list) => setDrops(list.filter((p) => p.inStock)));
-  }, []);
+    api.getPriceDrops().then((list) => setDrops(list.filter((p) => p.inStock))).catch(() => setDrops([]));
+  }, [retryTick]);
 
   return (
     <div className="screen" style={{ background: 'var(--color-page-bg)' }}>
@@ -128,6 +135,19 @@ export function Home({ cityName, onGoToSearch, onOpenCategory, onGoToProfile, on
           ))}
         </div>
         {!productsLoading && products.length > 0 && <PhotosFootnote style={{ marginTop: -6 }} />}
+        {/* With no connection Home was just empty rows; say so and offer to try again. */}
+        {!productsLoading && loadFailed && (
+          <div className="card" style={{ padding: 16, borderRadius: 20, textAlign: 'center' }}>
+            <div style={{ fontSize: 15, fontWeight: 900 }}>{t.search.loadError}</div>
+            <button
+              className="btn btn-primary"
+              style={{ marginTop: 12 }}
+              onClick={() => setRetryTick((n) => n + 1)}
+            >
+              {t.search.retry}
+            </button>
+          </div>
+        )}
 
         <button
           onClick={onOpenStoresList}

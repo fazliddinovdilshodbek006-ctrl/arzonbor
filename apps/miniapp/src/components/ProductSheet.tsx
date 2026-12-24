@@ -50,6 +50,10 @@ export function ProductSheet({ product, onOpenOther, onBack, onClose }: ProductS
 
   useEffect(() => {
     let cancelled = false;
+    // Opening a similar product reuses this sheet: clear the last product's
+    // stores and look-alikes so they don't show under the new name while loading.
+    setPrices(null);
+    setSimilar([]);
     api.getProductPrices(product.id).then((p) => !cancelled && setPrices(p)).catch(() => !cancelled && setPrices([]));
     api.getStores().then((s) => !cancelled && setStores(s)).catch(() => {});
     setHistory([]);
