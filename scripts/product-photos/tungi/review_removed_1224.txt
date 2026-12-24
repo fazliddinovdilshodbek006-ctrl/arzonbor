@@ -1,0 +1,8 @@
+p_92bde224687d44228195 wrong product (jar mask on 1000 ml balsam card)
+p_37edd54b66e044fdaab0 broken cut-out
+an_24328 3.3 L bottle + svetofor watermark
+p_05251b28603742618df0 watermark over product
+p_0c5682cf94f44a0fb3b5 tiled watermark
+p_1951e798da994922a8e1 watermark over product
+p_c82f579af41847899d74 watermark over product
+zn_r7512 watermark over product
