@@ -1,0 +1,62 @@
+[
+ {
+  "id": "zn_r2048",
+  "name": "Rich апельсин сок тетра пак 1 л",
+  "bc": "",
+  "brand": "Rich",
+  "queries": [
+   "Rich апельсиновый сок 1 л",
+   "Rich сок апельсин 1л тетрапак",
+   "Rich orange juice 1 L"
+  ],
+  "cat": "ICHIMLIK"
+ },
+ {
+  "id": "zn_r2819",
+  "name": "Fanta Grape алюминиевая банка 0,35 л",
+  "bc": "",
+  "brand": "Fanta",
+  "queries": [
+   "Fanta Grape 350 мл банка",
+   "Fanta Grape can 350ml Japan",
+   "Фанта виноград банка 0,35"
+  ],
+  "cat": "ICHIMLIK"
+ },
+ {
+  "id": "zn_r3988",
+  "name": "OKF Pink Peach with aloe 340 мл",
+  "bc": "",
+  "brand": "OKF",
+  "queries": [
+   "OKF Pink Peach aloe 340 ml",
+   "OKF напиток персик алоэ 340 мл",
+   "OKF Pink Peach can"
+  ],
+  "cat": "ICHIMLIK"
+ },
+ {
+  "id": "zn_r3989",
+  "name": "OKF Musk Melon with aloe 340 мл",
+  "bc": "",
+  "brand": "OKF",
+  "queries": [
+   "OKF Musk Melon aloe 340 ml",
+   "OKF напиток дыня алоэ 340 мл",
+   "OKF Musk Melon can"
+  ],
+  "cat": "ICHIMLIK"
+ },
+ {
+  "id": "zn_r1124",
+  "name": "Halls лайм 12 г",
+  "bc": "",
+  "brand": "Halls",
+  "queries": [
+   "Halls лайм леденцы",
+   "Halls Lime 25 g",
+   "Halls лайм мята"
+  ],
+  "cat": "SHIRINLIK_GAZAK"
+ }
+]
