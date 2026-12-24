@@ -1,0 +1,360 @@
+{
+"job": {
+"mode": "search",
+"batch": "fx15",
+"start": 0,
+"end": 5,
+"queue": "queue_fix15.json"
+},
+"stats": {
+"yandex": 15,
+"yandex_captcha": 0,
+"bing": 0,
+"errors": 0
+},
+"cands": {
+"zn_r2048": [
+{
+"img": "https://images.deal.by/461014176_w640_h640_nektar-rich-apelsinovyj.jpg",
+"page": "",
+"title": "",
+"score": 1,
+"file": "cd8acf17c4e9.jpg",
+"size": [
+1000,
+1001
+]
+},
+{
+"img": "https://ritsacafe.ru/wp-content/uploads/2026/03/rich-orange-juice-1l-ritsa.webp",
+"page": "",
+"title": "",
+"score": 1,
+"file": "d28476d69a20.jpg",
+"size": [
+1200,
+1200
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-eda/13055084/1fce49422b5d800cba2cbb916da47a50/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ff9bd370a845.jpg",
+"size": [
+1025,
+2434
+]
+},
+{
+"img": "https://www.officeton.by/upload/Sh/imageCache/428/132/1325313571173323.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "4d5dd387b429.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://scdn.chibbis.ru/live/products/05af555ddbf2ea37e33f2c06bd005ad3.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "5f738afe889d.jpg",
+"size": [
+665,
+515
+]
+},
+{
+"img": "https://images.uzum.uz/cpg4o4jmdtjnp738dvf0/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "7b7b7a76955b.jpg",
+"size": [
+1080,
+1440
+]
+}
+],
+"zn_r2819": [
+{
+"img": "https://sc04.alicdn.com/kf/Abaf50ec5df5b484eb47d91594c677361J/Wholesale-Fanta-Grape-Flavored-Soft-Drink-350ml-Carbonated-Beverage-Sparkling-Water/-Hot-Selling-Grape-Flavor.png",
+"page": "",
+"title": "",
+"score": 1,
+"file": "5dfa100ff04c.jpg",
+"size": [
+900,
+900
+]
+},
+{
+"img": "https://premiumco.com.au/cdn/shop/files/Fanta-Grape-Japan-350ml_1000x1000.webp?v=1723106443",
+"page": "",
+"title": "",
+"score": 1,
+"file": "82c2fa617180.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://i.ebayimg.com/images/g/Z-4AAOSwP41mU3ET/s-l1600.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a444d27f41af.jpg",
+"size": [
+1200,
+1200
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-sprav-products/1521147/2a00000191de95a9b94d0fd83fcab7273720/XXL",
+"page": "",
+"title": "",
+"score": 0,
+"file": "464499a2c14e.jpg",
+"size": [
+800,
+800
+]
+},
+{
+"img": "https://s.optlist.ru/img/aHR0cHM6Ly9vcHQyNC5zdG9yZS91cGxvYWQvaWJsb2NrLzI1ZS9qZm9iYWo1YnBmN3pjc3NhNjRzaDR4Mms1NW0wc2Z5di5qcGc.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "03f40d750448.jpg",
+"size": [
+1200,
+1200
+]
+},
+{
+"img": "https://main-cdn.sbermegamarket.ru/big2/hlr-system/116/378/839/073/013/14/100074320085b0.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "532df5ef4f1f.jpg",
+"size": [
+1000,
+1908
+]
+}
+],
+"zn_r3988": [
+{
+"img": "https://korshop.ru/upload/iblock/da3/7i4exf5msaxtdyn6fd6s90chvrid9erz/napitok_persik_aloe_fruktovyy_osvezhayushchiy_pink_peach_with_aloe_okf_koreya_340_ml_2.webp",
+"page": "",
+"title": "",
+"score": 1,
+"file": "8a6f18643af8.jpg",
+"size": [
+990,
+990
+]
+},
+{
+"img": "https://i0.wp.com/ace-gourmet.com/wp-content/uploads/2024/09/Okf-pink-peach-500ml.png?w=1000&ssl=1",
+"page": "",
+"title": "",
+"score": 1,
+"file": "6b2b3bc71b38.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://korshop.ru/upload/iblock/bd2/1tm0s3c3p73modubh049ais806q3tejs/negazirovannyy_b_a_napitok_rozovyy_persik_s_aloe_okf_koreya_500_ml_2.webp",
+"page": "",
+"title": "",
+"score": 1,
+"file": "1ee13d70c512.jpg",
+"size": [
+900,
+900
+]
+},
+{
+"img": "https://sweetopt24.ru/storage/e8f45623-9077-11ef-82bd-941882756f44/napitok-bezalkogolnyi-okf-peach-500ml.jpg",
+"page": "",
+"title": "",
+"score": 1,
+"file": "6aa40de41e26.jpg",
+"size": [
+500,
+500
+]
+},
+{
+"img": "https://berezka.ro/images/romania/0061219_1.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "dbe82e381038.jpg",
+"size": [
+1200,
+1200
+]
+},
+{
+"img": "https://img06.weeecdn.com/item/image/115/569/6ECC96389A24E6AF.png.jpeg!c750x0.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a259ed931142.jpg",
+"size": [
+750,
+750
+]
+}
+],
+"zn_r3989": [
+{
+"img": "https://korshop.ru/upload/iblock/fea/x85varjt8tumgbqu0h7gc83671x6f4xr/napitok_dynya_aloe_fruktovyy_osvezhayushchiy_musk_melon_with_aloe_okf_koreya_500_ml_2.webp",
+"page": "",
+"title": "",
+"score": 1,
+"file": "047ddb62b722.jpg",
+"size": [
+990,
+990
+]
+},
+{
+"img": "https://korshop.ru/upload/iblock/2b4/esep10ydh7egtkho173ozk09meod9yft/napitok_dynya_aloe_fruktovyy_osvezhayushchiy_musk_melon_with_aloe_okf_koreya_340_ml_2.webp",
+"page": "",
+"title": "",
+"score": 1,
+"file": "e2a6dae08651.jpg",
+"size": [
+990,
+990
+]
+},
+{
+"img": "https://koropt.ru/wa-data/public/shop/products/68/10/111068/images/301845/okf-watermelon-with-aloe-fruktovyj-osvezhayushchij-napitok-1-301845.970.jpg",
+"page": "",
+"title": "",
+"score": 1,
+"file": "6c01ce2e743b.jpg",
+"size": [
+887,
+887
+]
+},
+{
+"img": "https://i.moyo.ua/img/products/5741/90_600.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "607208c36051.jpg",
+"size": [
+600,
+600
+]
+},
+{
+"img": "https://m.media-amazon.com/images/X/bxt1/M/Obxt1hSi0$O70GF.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "374f48e8c97d.jpg",
+"size": [
+1080,
+1080
+]
+},
+{
+"img": "https://img.joomcdn.net/20b671bdc1e635c20dfc5859d84879026e4236f3_original.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "afd8edf5a4fd.jpg",
+"size": [
+1600,
+1600
+]
+}
+],
+"zn_r1124": [
+{
+"img": "https://marmeladnitsa.ru/images/thumbnails/265/265/detailed/9/ledentsy_halls_xs_kholls_laym_v_plastikovoy_korobke_15gr.png",
+"page": "",
+"title": "",
+"score": 1,
+"file": "dae31c4edcfe.jpg",
+"size": [
+265,
+265
+]
+},
+{
+"img": "https://likemoreitalia.com/wp-content/uploads/2019/06/halls-green.jpg",
+"page": "",
+"title": "",
+"score": 1,
+"file": "023ebcd3c191.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://i2024.otzovik.com/2024/08/11/16417223/img/2452903_29845165.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "2e3b1ccefa3b.jpg",
+"size": [
+600,
+450
+]
+},
+{
+"img": "https://simg.marwin.kz/media/catalog/product/cache/8d1771fdd19ec2393e47701ba45e606d/8/8/8850338009440_1.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d42441f8b507.jpg",
+"size": [
+700,
+700
+]
+},
+{
+"img": "https://s.optlist.ru/img/aHR0cHM6Ly9zd2VldG9wdDI0LnJ1L3N0b3JhZ2UvZTVhYWU3NDgtNzM0ZS0xMWVmLTgyYjctOTQxODgyNzU2ZjQ0L2xlZGVuY3ktaGFsbHMtbGltZS1zdWdhci1mcmVlLTEzOGdyLnBuZw.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "24756573c11d.jpg",
+"size": [
+500,
+500
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/4792566/img_id5396799854925863087.jpeg/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "325e8cee4998.jpg",
+"size": [
+820,
+629
+]
+}
+]
+},
+"off_info": {},
+"no_candidates": [],
+"not_reached": []
+}
