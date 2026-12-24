@@ -29,6 +29,8 @@ export function StoresList({ cityId, onBack }: StoresListProps) {
   const { activeItems: cartItems, selectStore, selectedStore } = useCart();
   const [sheetStoreId, setSheetStoreId] = useState<string | null>(null);
   const [pricesByProduct, setPricesByProduct] = useState<Record<string, ProductPriceDto[]>>({});
+  // The cart's prices have arrived (until then every store would look like it has none of the cart).
+  const [pricesReady, setPricesReady] = useState(false);
   const mapCenter = useMemo(() => getRegionCenter(cityId), [cityId]);
   const mapWrapRef = useRef<HTMLDivElement>(null);
   const [mapHeight, setMapHeight] = useState(0);
@@ -56,7 +58,9 @@ export function StoresList({ cityId, onBack }: StoresListProps) {
           .catch(() => [i.product.id, []] as const),
       ),
     ).then((entries) => {
-      if (!cancelled) setPricesByProduct(Object.fromEntries(entries));
+      if (cancelled) return;
+      setPricesByProduct(Object.fromEntries(entries));
+      setPricesReady(true);
     });
     return () => {
       cancelled = true;
@@ -130,6 +134,43 @@ export function StoresList({ cityId, onBack }: StoresListProps) {
   const sheetStore = sheetStoreId ? stores.find((st) => st.id === sheetStoreId) ?? null : null;
   const sheetRow = sheetStore && hasCartItems ? comparisonRowsById.get(sheetStore.id) ?? null : null;
 
+  // One store as a plain card (no cart, or a store that has none of the cart's items).
+  const plainCard = (s: StoreDto) => {
+    const dist = coords && s.lat != null && s.lng != null ? distanceKm(coords, { lat: s.lat, lng: s.lng }) : null;
+    return (
+      <button key={s.id} className="card" onClick={() => setSheetStoreId(s.id)} style={{ padding: 14, textAlign: 'left', width: '100%', border: 'none', display: 'block' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
+          <div style={{ fontSize: 15, fontWeight: 900 }}>{s.name}</div>
+          {dist != null && (
+            <div style={{ fontSize: 12, fontWeight: 800, color: 'var(--color-primary)', flex: 'none' }}>
+              {t.home.distanceLabel(formatKm(dist))}
+            </div>
+          )}
+        </div>
+        <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6, marginTop: 6 }}>
+          <MapPin size={13} color="var(--color-muted)" style={{ flex: 'none', marginTop: 2 }} />
+          <span style={{ fontSize: 13, color: 'var(--color-muted)' }}>{s.address}</span>
+        </div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--color-muted-dark)', fontWeight: 700 }}>
+            <Clock size={13} /> {t.home.workingHoursLabel(s.workingHoursStart, s.workingHoursEnd)}
+            <span className={`status-chip ${isOpenNow(s) ? 'open' : 'closed'}`} style={{ fontSize: 11, padding: '2px 8px' }}>
+              {isOpenNow(s) ? t.store.openNow : t.store.closedNow}
+            </span>
+          </div>
+          <span style={{ display: 'flex', alignItems: 'center', gap: 2, fontSize: 12, fontWeight: 800, color: 'var(--color-primary)' }}>
+            {t.store.details} <ChevronRight size={14} />
+          </span>
+        </div>
+      </button>
+    );
+  };
+
+  // With a cart, stores that sell none of its items used to vanish from the list
+  // (and with only unpriced items the list was empty): they now come after the
+  // comparison, under their own heading.
+  const otherStores = hasCartItems && pricesReady ? stores.filter((st) => st.status === 'ACTIVE' && !comparisonRowsById.has(st.id) && (!openNowOnly || isOpenNow(st)) && (!query.trim() || st.name.toLowerCase().includes(query.trim().toLowerCase()) || st.address.toLowerCase().includes(query.trim().toLowerCase()))) : [];
+
   return (
     <div className="screen" style={{ background: 'var(--color-page-bg)', height: 'var(--tg-viewport-stable-height, 100vh)', overflow: 'hidden' }}>
       <div className="top-header" style={{ position: 'static' }}>
@@ -198,9 +239,20 @@ export function StoresList({ cityId, onBack }: StoresListProps) {
       ) : hasCartItems ? (
         <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '14px 20px 20px' }}>
           {visibleStores.length === 0 ? (
-            <div style={{ fontSize: 13, color: 'var(--color-muted)', textAlign: 'center', marginTop: 24 }}>
-              {t.storesList.noResults}
-            </div>
+            !pricesReady ? (
+              // Was "Do'kon topilmadi" for a moment while the cart's prices loaded.
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                {[0, 1, 2].map((i) => (
+                  <div key={i} className="skeleton" style={{ height: 120, borderRadius: 20 }} />
+                ))}
+              </div>
+            ) : (
+              otherStores.length === 0 && (
+                <div style={{ fontSize: 13, color: 'var(--color-muted)', textAlign: 'center', marginTop: 24 }}>
+                  {t.storesList.noResults}
+                </div>
+              )
+            )
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               {visibleStores.map((s) => {
@@ -229,6 +281,12 @@ export function StoresList({ cityId, onBack }: StoresListProps) {
               })}
             </div>
           )}
+          {otherStores.length > 0 && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: visibleStores.length > 0 ? 18 : 0 }}>
+              <div style={{ fontSize: 12, fontWeight: 800, color: 'var(--color-muted)', padding: '0 2px' }}>{t.storesList.otherStores}</div>
+              {otherStores.map(plainCard)}
+            </div>
+          )}
         </div>
       ) : (
         <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '14px 20px 20px', display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -237,36 +295,7 @@ export function StoresList({ cityId, onBack }: StoresListProps) {
               {t.storesList.noResults}
             </div>
           ) : (
-            visibleStores.map((s) => {
-              const dist = coords && s.lat != null && s.lng != null ? distanceKm(coords, { lat: s.lat, lng: s.lng }) : null;
-              return (
-                <button key={s.id} className="card" onClick={() => setSheetStoreId(s.id)} style={{ padding: 14, textAlign: 'left', width: '100%', border: 'none', display: 'block' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
-                    <div style={{ fontSize: 15, fontWeight: 900 }}>{s.name}</div>
-                    {dist != null && (
-                      <div style={{ fontSize: 12, fontWeight: 800, color: 'var(--color-primary)', flex: 'none' }}>
-                        {t.home.distanceLabel(formatKm(dist))}
-                      </div>
-                    )}
-                  </div>
-                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6, marginTop: 6 }}>
-                    <MapPin size={13} color="var(--color-muted)" style={{ flex: 'none', marginTop: 2 }} />
-                    <span style={{ fontSize: 13, color: 'var(--color-muted)' }}>{s.address}</span>
-                  </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--color-muted-dark)', fontWeight: 700 }}>
-                      <Clock size={13} /> {t.home.workingHoursLabel(s.workingHoursStart, s.workingHoursEnd)}
-                      <span className={`status-chip ${isOpenNow(s) ? 'open' : 'closed'}`} style={{ fontSize: 11, padding: '2px 8px' }}>
-                        {isOpenNow(s) ? t.store.openNow : t.store.closedNow}
-                      </span>
-                    </div>
-                    <span style={{ display: 'flex', alignItems: 'center', gap: 2, fontSize: 12, fontWeight: 800, color: 'var(--color-primary)' }}>
-                      {t.store.details} <ChevronRight size={14} />
-                    </span>
-                  </div>
-                </button>
-              );
-            })
+            visibleStores.map(plainCard)
           )}
         </div>
       )}
