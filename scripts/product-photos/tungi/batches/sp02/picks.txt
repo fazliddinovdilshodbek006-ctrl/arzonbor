@@ -1,0 +1,4 @@
+sp_s1223_bs_10473 2
+sp_s1223_p_ce8a41f0edad4bd0a865 0
+sp_s1223_bs_13419 1
+sp_s1223_zn_r3065 0
