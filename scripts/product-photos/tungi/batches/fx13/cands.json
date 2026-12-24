@@ -1,0 +1,360 @@
+{
+"job": {
+"mode": "search",
+"batch": "fx13",
+"start": 0,
+"end": 5,
+"queue": "queue_fix13.json"
+},
+"stats": {
+"yandex": 15,
+"yandex_captcha": 0,
+"bing": 0,
+"errors": 0
+},
+"cands": {
+"zl_18253": [
+{
+"img": "https://cdn-irec.r-99.com/sites/default/files/imagecache/copyright1/user-images/3403973/MQTc0YRnXfqi8FbntNOjdg.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "2915b6a746af.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/product-images/721313/v6dqztX9BnSi1EAUKXfjCg.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "fa26eb874a34.jpg",
+"size": [
+792,
+1310
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/3403973/mTKqPQ2GQzR8Rjlyos4ig.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ad7f66b22c04.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://cdn-irec.r-99.com/sites/default/files/imagecache/copyright/user-images/3401836/O7TIUPeQapAcc6IxEPr5w.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "641cac53e0af.jpg",
+"size": [
+375,
+500
+]
+},
+{
+"img": "https://i2024.otzovik.com/2024/12/27/16881489/img/2509617_4555889.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "dda50baa1571.jpg",
+"size": [
+600,
+826
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/721313/Iwz88rnOKnqipuQZDyFDw.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "3a58d7209741.jpg",
+"size": [
+900,
+1200
+]
+}
+],
+"zn_r1848": [
+{
+"img": "https://cdn1.ozone.ru/s3/multimedia-h/6568114109.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f4ca7ce270fc.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-j/c600/6757126327.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ec44ac4c402d.jpg",
+"size": [
+338,
+600
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-9/6618193749.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "6bc79669fdf4.jpg",
+"size": [
+1800,
+4000
+]
+},
+{
+"img": "https://images.bozoraka.com/image/7a572aa6af02413a8fa9fb6ba0d3a1bf/image",
+"page": "",
+"title": "",
+"score": 0,
+"file": "51cd0b614adf.jpg",
+"size": [
+640,
+640
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-f/6891223947.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "6b5caec61384.jpg",
+"size": [
+1636,
+2048
+]
+},
+{
+"img": "https://mgk-rostovskiy.ru/upload/iblock/a55/a550ec2ff2c8fcf2b8e7406502d9a384.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d6dbab3c5aaf.jpg",
+"size": [
+2736,
+1826
+]
+}
+],
+"zn_r7560": [
+{
+"img": "https://image01.idefix.com/resize/1200/0/product/6402682/clear-men-kepege-karsi-etkili-sampuan-sac-dokulmesine-karsi-350-ml-67a25ee16f56e.jpg",
+"page": "",
+"title": "",
+"score": 1,
+"file": "459b39e4b9e4.jpg",
+"size": [
+1200,
+3587
+]
+},
+{
+"img": "https://semeiniy.kz/wa-data/public/shop/products/77/71/117177/images/36676/36676.970.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "cf2b68e866cb.jpg",
+"size": [
+970,
+970
+]
+},
+{
+"img": "https://basket-20.wbbasket.ru/vol3442/part344272/344272126/images/big/1.webp?picsUpdate=0",
+"page": "",
+"title": "",
+"score": 0,
+"file": "302723f689f2.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://resources.cdn-kaspi.kz/img/m/p/p12/p94/149112826.bin?format=gallery-large",
+"page": "",
+"title": "",
+"score": 0,
+"file": "eb6c3842a6c5.jpg",
+"size": [
+1024,
+1024
+]
+},
+{
+"img": "https://images.uzum.uz/d1eitj21146jmb901s20/t_product_540_high.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "e7006c6f849a.jpg",
+"size": [
+540,
+720
+]
+},
+{
+"img": "https://images.uzum.uz/d1eiv4il822nnunh4reg/t_product_540_high.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "165ca75dac32.jpg",
+"size": [
+540,
+720
+]
+}
+],
+"zn_r2361": [
+{
+"img": "https://images.uzum.uz/ci80lubltlh4bk4m0ql0/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d85960111621.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://images.uzum.uz/ci80lub6edfostih98eg/t_product_540_high.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "27f2cb0ebbca.jpg",
+"size": [
+540,
+720
+]
+},
+{
+"img": "https://images.uzum.uz/ci80ludenntd8rfbqeeg/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f88d01fc2eba.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/3741589/img_id508781137366532750.jpeg/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "1a3e87e65d25.jpg",
+"size": [
+1910,
+2000
+]
+},
+{
+"img": "https://cdn1.ozone.ru/s3/multimedia-2/6834599390.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "8c9a0fff10f7.jpg",
+"size": [
+1500,
+1500
+]
+},
+{
+"img": "https://basket-41.wbbasket.ru/vol10074/part1007403/1007403716/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "75feafbdbae3.jpg",
+"size": [
+900,
+1200
+]
+}
+],
+"zl_22467": [
+{
+"img": "https://i2019.otzovik.com/2019/07/18/8489674/img/1197507_89404111.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "6e3a220e31c5.jpg",
+"size": [
+600,
+450
+]
+},
+{
+"img": "https://i2019.otzovik.com/2019/12/21/9202586/img/1197507_86673887.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "5f4566f51875.jpg",
+"size": [
+600,
+800
+]
+},
+{
+"img": "https://i2019.otzovik.com/2019/02/10/7706546/img/1197507_2077899.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "569387eecf80.jpg",
+"size": [
+600,
+800
+]
+},
+{
+"img": "https://i1024.63pokupki.ru/item/x1024/81c87628a1a825dda8422b6eb9987f2e7xbasstllim9ld3dd6.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c883d8d84b79.jpg",
+"size": [
+1024,
+934
+]
+},
+{
+"img": "https://i2021.otzovik.com/2021/06/08/12031224/img/1197507_23970330.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "08dc274bf1ad.jpg",
+"size": [
+600,
+450
+]
+},
+{
+"img": "https://api.kdvonline.ru/thumbnail/740x740/00/893/893.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "0c408462d0ce.jpg",
+"size": [
+605,
+740
+]
+}
+]
+},
+"off_info": {},
+"no_candidates": [],
+"not_reached": []
+}
