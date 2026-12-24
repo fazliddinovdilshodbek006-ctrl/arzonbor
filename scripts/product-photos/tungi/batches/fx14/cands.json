@@ -1,0 +1,224 @@
+{
+"job": {
+"mode": "search",
+"batch": "fx14",
+"start": 0,
+"end": 3,
+"queue": "queue_fix14.json"
+},
+"stats": {
+"yandex": 9,
+"yandex_captcha": 0,
+"bing": 0,
+"errors": 0
+},
+"cands": {
+"zn_r1933": [
+{
+"img": "https://a.allegroimg.com/s720/114b35/6c4829f9441eaf412f8881cc2a6b/Kawa-rozpuszczalna-Jacobs-3-In-1-Intense-10-saszetek-sticks",
+"page": "",
+"title": "",
+"score": 1,
+"file": "8279cfa3e0de.jpg",
+"size": [
+720,
+720
+]
+},
+{
+"img": "https://main-cdn.sbermegamarket.ru/big2/hlr-system/-20/359/897/743/121/77/600016186376b7.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "689f7bc37ccd.jpg",
+"size": [
+1481,
+2000
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/2415189/f2mPIs601CovXBhQUqlXbw.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "e610f2b49dfa.jpg",
+"size": [
+540,
+1200
+]
+},
+{
+"img": "https://images.deal.by/313179586_w640_h640_napitok-kofejnyj-rastvorimyj.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "23a03aa30cc4.jpg",
+"size": [
+1280,
+656
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-1/12315310129.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "5046ad06bce9.jpg",
+"size": [
+1646,
+1646
+]
+},
+{
+"img": "http://avatars.mds.yandex.net/get-eda/3491582/0891b77d07fc9c1e2c1e2822567f7a5c/1200x1200nocrop",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ade212d397bb.jpg",
+"size": [
+600,
+600
+]
+}
+],
+"zl_19385": [
+{
+"img": "https://imkonplus.uz/d/0000.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "0ac08e92104c.jpg",
+"size": [
+1280,
+782
+]
+},
+{
+"img": "https://www.tablicakalorijnosti.ru/file/image/foodstuff/28063487625a40c482d780cc2866b580/f2385814e0824302ba30d944702eed9d",
+"page": "",
+"title": "",
+"score": 0,
+"file": "63f5e4e05055.jpg",
+"size": [
+570,
+1270
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-eda/14667178/af30774f852ffb4adbdedc69f6fc0e09/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "e6a37ce84697.jpg",
+"size": [
+1195,
+664
+]
+},
+{
+"img": "https://www.wine-almanac.com/upload/iblock/3ad/2xjaaxhrznxei48dnzyc00kz2o2p202k.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "6ee200b5da7e.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://images-foodtech.magnit.ru/xevkwY539g5opv-VjloJLg1t5OphcIhRT3bhjCbhEVE/rs:fit:1600:1600/plain/s3:/img-dostavka/catalog/uf/276/276d04e91f9675f1e32d9a5a2b599de6/e348aa84fc573d1d3c34f7bf348dd349.jpeg@webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a5451a77bef7.jpg",
+"size": [
+1600,
+1600
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-5/7658236193.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "b1fa026d72b7.jpg",
+"size": [
+800,
+800
+]
+}
+],
+"zn_r1848": [
+{
+"img": "https://ir.ozone.ru/s3/multimedia-j/c600/6757126327.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ec44ac4c402d.jpg",
+"size": [
+338,
+600
+]
+},
+{
+"img": "https://i2014.otzovik.com/2014/06/18/1109328/img/42401413.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "dedcb7c76e71.jpg",
+"size": [
+600,
+800
+]
+},
+{
+"img": "https://i2018.otzovik.com/2018/04/02/6293658/img/72910723.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "dcf897caddb5.jpg",
+"size": [
+600,
+337
+]
+},
+{
+"img": "https://i2015.otzovik.com/2015/12/12/2711980/img/22174231.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "6624f4c96c58.jpg",
+"size": [
+600,
+800
+]
+},
+{
+"img": "https://i2014.otzovik.com/2014/05/18/1045107/img/66007649.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "11b0b09426d8.jpg",
+"size": [
+600,
+800
+]
+},
+{
+"img": "https://i2015.otzovik.com/2015/12/21/2742540/img/47846290.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "523a151b7624.jpg",
+"size": [
+600,
+1067
+]
+}
+]
+},
+"off_info": {},
+"no_candidates": [],
+"not_reached": []
+}
