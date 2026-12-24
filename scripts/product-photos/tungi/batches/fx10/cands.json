@@ -1,0 +1,564 @@
+{
+"job": {
+"mode": "search",
+"batch": "fx10",
+"start": 0,
+"end": 8,
+"queue": "queue_fix10.json"
+},
+"stats": {
+"yandex": 24,
+"yandex_captcha": 0,
+"bing": 0,
+"errors": 0
+},
+"cands": {
+"zn_r2361": [
+{
+"img": "https://images.uzum.uz/ci80lubltlh4bk4m0ql0/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d85960111621.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://images.uzum.uz/ci80ludenntd8rfbqeeg/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f88d01fc2eba.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://images.uzum.uz/ci80lub6edfostih98eg/t_product_540_high.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "27f2cb0ebbca.jpg",
+"size": [
+540,
+720
+]
+},
+{
+"img": "https://images.av.ru/av.ru/product/h5f/h31/9239768236062.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c4c1a4a57c88.jpg",
+"size": [
+1000,
+1020
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-g/6653190040.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "6449ba08affc.jpg",
+"size": [
+1100,
+1100
+]
+},
+{
+"img": "https://raduga-bottlers.ru/aurora/images/brands/Raduga%20Ice%20tea/raduga-chaj-05-mango-romashka.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "4e096c138aa6.jpg",
+"size": [
+569,
+1835
+]
+}
+],
+"zl_22248": [
+{
+"img": "https://img.fix-price.com/insecure/rs:fit:800:800/plain/bit/_marketplace/images/origin/55/55bc8ab3dde6092c5ea80cf164235a99.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "0f59023b9f55.jpg",
+"size": [
+800,
+800
+]
+},
+{
+"img": "https://xaviar.ru/uploads/product/300/324/tunets-blanshirovannyy-v-masle-_2022-03-19_18-20-03.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ca0740956e34.jpg",
+"size": [
+640,
+640
+]
+},
+{
+"img": "https://images-foodtech.magnit.ru/D_3WAM_puXrrzfeJogyiMd3w2J8wT0-U1n7kADib25Y/rs:fit:1600:1600/plain/s3:/img-dostavka/uf/a74/a746b41a883d7eb5216cc0591b162cfa/29ed86dddb46300beaa8940c30a2993d.jpeg@webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "145af8cad57a.jpg",
+"size": [
+1600,
+1600
+]
+},
+{
+"img": "https://basket-47.wbbasket.ru/vol14441/part1444117/1444117088/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "5f78c2452b22.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://basket-25.wbbasket.ru/vol4414/part441414/441414566/images/big/1.webp?picsUpdate=0",
+"page": "",
+"title": "",
+"score": 0,
+"file": "07e394823bae.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://penza.magazinmayak.ru/upload/catalog/ru/0_53531100_1624014205.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "3ac94daacd54.jpg",
+"size": [
+894,
+808
+]
+}
+],
+"zl_22467": [
+{
+"img": "https://babymarket.uz/wp-content/uploads/2020/05/krut-frut-zhevatelnyj-marmelad-vishnya-kola_70-g.jpg",
+"page": "",
+"title": "",
+"score": 2,
+"file": "780c7d1db572.jpg",
+"size": [
+447,
+535
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-c/7527501948.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "b7904b76b19e.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://i2026.otzovik.com/2026/01/18/18032509/img/2213378_22866740.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "6f4741888928.jpg",
+"size": [
+600,
+469
+]
+},
+{
+"img": "https://i1024.63pokupki.ru/item/x1024/81c87628a1a825dda8422b6eb9987f2e7xbasstllim9ld3dd6.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c883d8d84b79.jpg",
+"size": [
+1024,
+934
+]
+},
+{
+"img": "https://api.kdvonline.ru/thumbnail/740x740/00/934/934.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "722828b2775d.jpg",
+"size": [
+618,
+740
+]
+},
+{
+"img": "https://listovki.zabava.by/upload/iblock/bdb/bdb4e50b49779b22899946765a046d8a.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "159b7546e5c7.jpg",
+"size": [
+800,
+614
+]
+}
+],
+"zl_22457": [
+{
+"img": "https://s3.ibta.ru/goods/623656/b71ec3be021c726a3612176b0aa25aec_xl.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "7fb4db6e2a09.jpg",
+"size": [
+1500,
+1500
+]
+},
+{
+"img": "https://basket-11.wbbasket.ru/vol1635/part163575/163575874/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "8ea5c958f6e9.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://basket-15.wbbasket.ru/vol2330/part233078/233078184/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "2be692b1f3b1.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/1057078/t8luHLAb25qCiNXKjEmTpg.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "b04bd39453d3.jpg",
+"size": [
+1053,
+1200
+]
+},
+{
+"img": "https://main-cdn.sbermegamarket.ru/big2/hlr-system/199/297/126/861/922/30/600012564383b0.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "3a624629b866.jpg",
+"size": [
+1200,
+1200
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-c/6741133608.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "013ef84189df.jpg",
+"size": [
+900,
+1200
+]
+}
+],
+"zl_22458": [
+{
+"img": "https://i2021.otzovik.com/2021/11/14/12670532/img/2000847_7367045.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f4c6e8baeb86.jpg",
+"size": [
+600,
+1066
+]
+},
+{
+"img": "https://i2022.otzovik.com/2022/11/14/13990022/img/2000847_82869996.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "a4c31da87d90.jpg",
+"size": [
+600,
+787
+]
+},
+{
+"img": "https://i2024.otzovik.com/2024/12/09/16819733/img/2162022_87362516.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "79c3ab6b6e7a.jpg",
+"size": [
+600,
+800
+]
+},
+{
+"img": "https://basket-40.wbbasket.ru/vol9181/part918116/918116695/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "97f51891f9cb.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://i2023.otzovik.com/2023/11/04/15388713/img/2000847_42272050.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "93b4f3dff6d7.jpg",
+"size": [
+600,
+800
+]
+},
+{
+"img": "https://i2022.otzovik.com/2022/09/04/13754421/img/2000847_71278373.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "aa8cbacfdaf9.jpg",
+"size": [
+600,
+632
+]
+}
+],
+"zl_22459": [
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-l/8869159749.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "bdb8be0af757.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://www.tablicakalorijnosti.ru/file/image/foodstuff/c9ebe37241e94902b863ef4698c5d316/f9e115b8432742cd83ecd5ac06ae2ede?w=300",
+"page": "",
+"title": "",
+"score": 0,
+"file": "996541944af2.jpg",
+"size": [
+640,
+650
+]
+},
+{
+"img": "https://mpr-shop.kz/img/86cd8c70-5960-11ec-a307-00505688a0fb/1.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "40a49ac3d1f6.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://images.uzum.uz/ct6so1tpb7f7ago6nkcg/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "b3afac9f4bf5.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://cdn1.ozone.ru/s3/multimedia-1-8/7034652260.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "255e4cbdeb7d.jpg",
+"size": [
+903,
+1202
+]
+},
+{
+"img": "https://i2019.otzovik.com/2019/07/18/8489674/img/1197507_89404111.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "6e3a220e31c5.jpg",
+"size": [
+600,
+450
+]
+}
+],
+"zl_22460": [
+{
+"img": "https://cdn1.ozone.ru/s3/multimedia-j/6190847899.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "7b5367a1238a.jpg",
+"size": [
+1350,
+740
+]
+},
+{
+"img": "https://basket-15.wbbasket.ru/vol2330/part233078/233078184/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "2be692b1f3b1.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://listovki.zabava.by/upload/iblock/bdb/bdb4e50b49779b22899946765a046d8a.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "159b7546e5c7.jpg",
+"size": [
+800,
+614
+]
+},
+{
+"img": "https://images.uzum.uz/cf7v77ivtie1lhbhdkog/t_product_540_high.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "9c62d380176c.jpg",
+"size": [
+540,
+720
+]
+},
+{
+"img": "https://mpr-shop.kz/img/86cd8c70-5960-11ec-a307-00505688a0fb/1.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "40a49ac3d1f6.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://i2024.otzovik.com/2024/12/09/16819733/img/2162022_86149653.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "6a9ce36d1cb4.jpg",
+"size": [
+600,
+800
+]
+}
+],
+"zn_r5778": [
+{
+"img": "https://apeti.ru/upload/iblock/d77/egwaojh4sen87zgzyhwzteur9k65re25/napitok_flavis_granatovyy_0_5_l.png",
+"page": "",
+"title": "",
+"score": 1,
+"file": "d89156165eae.jpg",
+"size": [
+1080,
+1080
+]
+},
+{
+"img": "https://kalinbaza.ru/image/cache/catalog/products/batch62/b62_049-700x700.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "60d0527617f6.jpg",
+"size": [
+700,
+700
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-a/8358905530.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f803c94e8515.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/16393418/2a0000019923f5d2a9db1d546f8c4a18d907/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "6e58d937bc30.jpg",
+"size": [
+960,
+1280
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-t/7998058937.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d91914587c8b.jpg",
+"size": [
+1024,
+1536
+]
+},
+{
+"img": "https://pimg1.supl.biz/media/proposals/images/db/2d/supl_db2d2a0c-8886-4e91-b8a7-1dae2d07dc2e.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ec3fab4b200b.jpg",
+"size": [
+800,
+800
+]
+}
+]
+},
+"off_info": {},
+"no_candidates": [],
+"not_reached": []
+}
