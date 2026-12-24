@@ -1,0 +1,496 @@
+{
+"job": {
+"mode": "search",
+"batch": "fx16",
+"start": 0,
+"end": 7,
+"queue": "queue_fix16.json"
+},
+"stats": {
+"yandex": 21,
+"yandex_captcha": 0,
+"bing": 0,
+"errors": 0
+},
+"cands": {
+"zn_r2361": [
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/255504/s5X4MgFEthxOaTYEJASdhQ.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "b3eff1fde824.jpg",
+"size": [
+675,
+1200
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/1247026/LK40oPnLkyqAxLKUIM7E2A.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "3a0342a54552.jpg",
+"size": [
+2000,
+1200
+]
+},
+{
+"img": "https://static.price.ru/images/models/-/prohladitelniy-napitok/fuzetea-chay-zeleniy-mango-romashka-1l-upakovka-6-sht.-/53c8f4a6260b8506d290c1fe2c2cfa6b.JPEG",
+"page": "",
+"title": "",
+"score": 0,
+"file": "7de9daaa81ea.jpg",
+"size": [
+1200,
+1200
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/942231/8957JKQGJFhF3PGLf7Zw.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "3276f55814b6.jpg",
+"size": [
+828,
+1200
+]
+},
+{
+"img": "https://imageproxy.wolt.com/assets/69ec28225e1dc651acc8d6a2",
+"page": "",
+"title": "",
+"score": 0,
+"file": "63e9d41302d4.jpg",
+"size": [
+1200,
+675
+]
+},
+{
+"img": "https://images.uzum.uz/ci80lubltlh4bk4m0ql0/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d85960111621.jpg",
+"size": [
+1080,
+1440
+]
+}
+],
+"zl_22467": [
+{
+"img": "https://babymarket.uz/wp-content/uploads/2020/05/krut-frut-zhevatelnyj-marmelad-vishnya-kola_70-g.jpg",
+"page": "",
+"title": "",
+"score": 2,
+"file": "780c7d1db572.jpg",
+"size": [
+447,
+535
+]
+},
+{
+"img": "https://i2026.otzovik.com/2026/01/18/18032509/img/2213378_22866740.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "6f4741888928.jpg",
+"size": [
+600,
+469
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-c/7527501948.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "b7904b76b19e.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://cdn1.ozone.ru/s3/multimedia-j/6190847899.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "7b5367a1238a.jpg",
+"size": [
+1350,
+740
+]
+},
+{
+"img": "https://s3.ibta.ru/goods/623656/b71ec3be021c726a3612176b0aa25aec_xl.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "7fb4db6e2a09.jpg",
+"size": [
+1500,
+1500
+]
+},
+{
+"img": "https://i2019.otzovik.com/2019/07/18/8489674/img/1197507_89404111.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "6e3a220e31c5.jpg",
+"size": [
+600,
+450
+]
+}
+],
+"zn_r3373": [
+{
+"img": "https://goods-photos.static1-sima-land.com/items/4293514/0/1600.jpg?v=1586607177",
+"page": "",
+"title": "",
+"score": 0,
+"file": "1be19432864f.jpg",
+"size": [
+1600,
+1600
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/12261762/2a0000018ed8154f9d58d37f8d47cb4cfb8f/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c755f530a054.jpg",
+"size": [
+970,
+1200
+]
+},
+{
+"img": "https://basket-05.wbbasket.ru/vol809/part80969/80969922/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "5bae1daf1fa9.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://basket-50.wbbasket.ru/vol17230/part1723033/1723033374/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f74f34a961b0.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/1789859/qu4e4BJl2c6FBdhNf0beFw.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "6bc18292ef7e.jpg",
+"size": [
+1200,
+1200
+]
+},
+{
+"img": "https://basket-48.wbbasket.ru/vol15633/part1563347/1563347476/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "4b99ee1c64e4.jpg",
+"size": [
+900,
+1200
+]
+}
+],
+"zn_r3675": [
+{
+"img": "https://images.uzum.uz/d4n776ej76olj6nfe5rg/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "6af8ce1b25ed.jpg",
+"size": [
+4082,
+5443
+]
+},
+{
+"img": "https://images.uzum.uz/d3l42qgn274iqp6tt6dg/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "21f9225208fc.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://resources.cdn-kaspi.kz/img/m/p/pc8/pf2/73677107.png?format=gallery-large",
+"page": "",
+"title": "",
+"score": 0,
+"file": "152dadef903a.jpg",
+"size": [
+655,
+1000
+]
+},
+{
+"img": "https://gubka.kz/upload/iblock/cef/qq8nauplai98f502vi3h4hovzkwgem9v.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "8cf201b19dd1.jpg",
+"size": [
+663,
+681
+]
+},
+{
+"img": "https://cdn1.ozone.ru/s3/multimedia-1/6623144557.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "3afa379679b2.jpg",
+"size": [
+1243,
+1600
+]
+},
+{
+"img": "https://d1s5snyfutsm99.cloudfront.net/4cd/fea/7ab/16432172/conversions/product_image_D4C28E-list.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "53679e63b6f4.jpg",
+"size": [
+540,
+540
+]
+}
+],
+"zn_r7109": [
+{
+"img": "https://3.bp.blogspot.com/-mPtgDfia1Tk/WJr-mjzvXtI/AAAAAAAEPiI/lrj0dH-g-YgPUu2zLB5X5Ob-u8VqbYYHQCLcB/s1600/essi-3.png",
+"page": "",
+"title": "",
+"score": 1,
+"file": "09b7824db21b.jpg",
+"size": [
+900,
+775
+]
+},
+{
+"img": "https://i2021.otzovik.com/2021/04/06/11746170/img/1887380_57798597.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "8a93bd242fc1.jpg",
+"size": [
+600,
+1553
+]
+},
+{
+"img": "https://i2021.otzovik.com/2021/04/09/11762506/img/1890468_80946129.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "0cddfe63c832.jpg",
+"size": [
+600,
+1367
+]
+},
+{
+"img": "https://www.tablicakalorijnosti.ru/file/image/foodstuff/b9b00884c4d94f5e8376158169584376/1630a08b67cc4081b2a06798acecdc2d",
+"page": "",
+"title": "",
+"score": 0,
+"file": "84d2971c256d.jpg",
+"size": [
+716,
+957
+]
+},
+{
+"img": "https://i2021.otzovik.com/2021/04/06/11746170/img/1887380_24061715.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "dfb397be5497.jpg",
+"size": [
+600,
+1368
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-eda/13912834/836f1818af5edf6b0131f90d7d0f449e/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "df97d3b8653a.jpg",
+"size": [
+1195,
+664
+]
+}
+],
+"zn_r1563": [
+{
+"img": "https://images.uzum.uz/cie2v856sfhndlbp9eug/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "fecbcabeb642.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://images.uzum.uz/chpj8mbltlh4bk4kg4sg/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "6601cb895d65.jpg",
+"size": [
+1080,
+1440
+]
+},
+{
+"img": "https://uzshop.ru/image/cache/catalog/product/pripravy/mampar/priprava-dlya-mampara-600x450.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "9fa4d8a67b2a.jpg",
+"size": [
+600,
+450
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-eda/13802765/332489cd908394da45d2d167ce0e399e/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "35d2450b04b5.jpg",
+"size": [
+1400,
+1400
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-eda/14440961/0a88108dfee5c51ee8e49c5ba99bbff6/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "3904d1700a78.jpg",
+"size": [
+1400,
+1400
+]
+},
+{
+"img": "https://images.uzum.uz/cm0lg09uf2i84h4p5smg/original.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ff41ad1f2959.jpg",
+"size": [
+1080,
+1440
+]
+}
+],
+"zn_r2048": [
+{
+"img": "https://images.deal.by/461014176_w640_h640_nektar-rich-apelsinovyj.jpg",
+"page": "",
+"title": "",
+"score": 1,
+"file": "cd8acf17c4e9.jpg",
+"size": [
+1000,
+1001
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-q/7152494750.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "6143513caf1e.jpg",
+"size": [
+952,
+1200
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/1958255/fbPpwmjY8DZDL2YaSYpp9Q.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "4823bde5114f.jpg",
+"size": [
+1600,
+1200
+]
+},
+{
+"img": "https://www.wwine.ru/upload/iblock/059/059c1293e697be4e9cd7c85f9ace5695.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "9577e5a85fc7.jpg",
+"size": [
+800,
+800
+]
+},
+{
+"img": "https://cdn.metro-cc.ru/ru/ru_pim_266189001001_03.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "ed92991145b6.jpg",
+"size": [
+1280,
+998
+]
+},
+{
+"img": "https://bigstirka.com/image/cachewebp/catalog/import_files/ef/efe2e8ee335711eda279d847328ea924_506a78d7359b11eda279d847328ea924-500x500.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "b21883ce0a4b.jpg",
+"size": [
+500,
+500
+]
+}
+]
+},
+"off_info": {},
+"no_candidates": [],
+"not_reached": []
+}
