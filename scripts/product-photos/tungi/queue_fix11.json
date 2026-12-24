@@ -1,0 +1,206 @@
+[
+ {
+  "id": "an_13866",
+  "name": "Coca-Cola Zero shisha butilka 0,25 L",
+  "bc": "",
+  "brand": "Coca-Cola",
+  "queries": [
+   "Coca-Cola Zero стекло 0,25 л",
+   "Coca-Cola Zero glass bottle 250 ml",
+   "Кока-Кола Зеро 0.25 стеклянная бутылка"
+  ],
+  "cat": "ICHIMLIK"
+ },
+ {
+  "id": "zn_r4247",
+  "name": "Blanc Bleu Karlovy 0,5 L",
+  "bc": "",
+  "brand": "Blanc Bleu",
+  "queries": [
+   "Blanc Bleu Karlovy 0,5 л",
+   "Бланк Блю Карловы 0,5",
+   "Blanc Bleu Karlovy Vary 0.5 L"
+  ],
+  "cat": "ICHIMLIK"
+ },
+ {
+  "id": "an_20065",
+  "name": "Брест-Литовск масло сливочное 82,5% 400 г",
+  "bc": "",
+  "brand": "Брест-Литовск",
+  "queries": [
+   "Брест-Литовск масло сливочное 82,5% 400 г",
+   "Brest-Litovsk butter 82.5% 400 g",
+   "Брест-Литовское масло 400 г"
+  ],
+  "cat": "SUT_TUXUM"
+ },
+ {
+  "id": "zn_r4040",
+  "name": "Sultan Al Shabab освежитель воздуха 300 мл",
+  "bc": "",
+  "brand": "Sultan Al Shabab",
+  "queries": [
+   "Sultan Al Shabab освежитель воздуха 300 мл",
+   "Sultan Al Shabab air freshener 300 ml",
+   "Султан Аль Шабаб освежитель"
+  ],
+  "cat": "MAISHIY_KIMYO"
+ },
+ {
+  "id": "zn_r6279",
+  "name": "Show жидкая крем-краска для обуви 75 мл",
+  "bc": "",
+  "brand": "Show",
+  "queries": [
+   "Show жидкая крем-краска для обуви 75 мл",
+   "Show крем краска для обуви жидкая",
+   "Show shoe cream liquid 75 ml"
+  ],
+  "cat": "MAISHIY_KIMYO"
+ },
+ {
+  "id": "zn_r4193",
+  "name": "Nestogen Premium 4 300 г",
+  "bc": "",
+  "brand": "Nestogen",
+  "queries": [
+   "Nestogen Premium 4 300 г",
+   "Нестожен Премиум 4 300 г",
+   "Nestogen 4 300g"
+  ],
+  "cat": "BOLALAR"
+ },
+ {
+  "id": "zn_r4221",
+  "name": "Palmera мыло универсальное 170 г",
+  "bc": "",
+  "brand": "Palmera",
+  "queries": [
+   "Palmera мыло универсальное 170 г",
+   "Пальмера хозяйственное мыло 72% 170",
+   "Palmera universal soap 170 g"
+  ],
+  "cat": "MAISHIY_KIMYO"
+ },
+ {
+  "id": "an_23812",
+  "name": "Angel дрожжи сухие быстродействующие 500 г",
+  "bc": "",
+  "brand": "Angel",
+  "queries": [
+   "Angel дрожжи сухие 500 г",
+   "Angel instant dry yeast 500 g",
+   "Ангел дрожжи 500 г"
+  ],
+  "cat": "YORMA_DON"
+ },
+ {
+  "id": "an_24038",
+  "name": "Chistin отбеливатель",
+  "bc": "",
+  "brand": "Chistin",
+  "queries": [
+   "Chistin отбеливатель",
+   "Чистин отбеливатель спрей",
+   "Chistin oqartiruvchi"
+  ],
+  "cat": "MAISHIY_KIMYO"
+ },
+ {
+  "id": "zl_17992",
+  "name": "Bucheron молочный шоколад с миндалём 100 г",
+  "bc": "",
+  "brand": "Bucheron",
+  "queries": [
+   "Bucheron молочный шоколад с миндалем 100 г",
+   "Бушерон молочный миндаль 100 г",
+   "Bucheron milk chocolate almond 100g"
+  ],
+  "cat": "SHIRINLIK_GAZAK"
+ },
+ {
+  "id": "an_20902",
+  "name": "Nayral пенка 150 мл",
+  "bc": "",
+  "brand": "Nayral",
+  "queries": [
+   "Nayral пенка 150 мл",
+   "Nayral мусс пенка для умывания 150",
+   "Nayral foam 150 ml"
+  ],
+  "cat": "GIGIYENA"
+ },
+ {
+  "id": "zn_r285",
+  "name": "Flavis апельсин пэт 1,25 л",
+  "bc": "",
+  "brand": "Flavis",
+  "queries": [
+   "Flavis апельсин 1,25 л",
+   "Flavis апельсиновый 1.25 л ПЭТ",
+   "Flavis orange 1.25 L"
+  ],
+  "cat": "ICHIMLIK"
+ },
+ {
+  "id": "zl_22409",
+  "name": "A'SU негазированный клубника киви 1 л",
+  "bc": "",
+  "brand": "A'SU",
+  "queries": [
+   "A'SU клубника киви 1 л негазированная",
+   "Асу клубника-киви 1 л",
+   "ASU strawberry kiwi 1 L"
+  ],
+  "cat": "ICHIMLIK"
+ },
+ {
+  "id": "zl_12283",
+  "name": "Renovator краска-спрей для замши и нубука 100 мл",
+  "bc": "",
+  "brand": "Renovator",
+  "queries": [
+   "Renovator краска для замши и нубука 100 мл",
+   "Реноватор спрей для замши 100 мл",
+   "Renovator suede nubuck spray 100 ml"
+  ],
+  "cat": "MAISHIY_KIMYO"
+ },
+ {
+  "id": "zl_21635",
+  "name": "Limoo Sof Mojito пэт 0,5 л",
+  "bc": "",
+  "brand": "Limoo",
+  "queries": [
+   "Limoo Mojito 0,5 л",
+   "Limoo Sof мохито 0.5",
+   "Лимоо мохито 0,5 л"
+  ],
+  "cat": "ICHIMLIK"
+ },
+ {
+  "id": "zn_r1516",
+  "name": "Желанное масло подсолнечное 2 л",
+  "bc": "",
+  "brand": "Желанное",
+  "queries": [
+   "Желанное масло подсолнечное 2 л",
+   "Jelannoye подсолнечное масло 2 л",
+   "масло Желанное 2л"
+  ],
+  "cat": "YORMA_DON"
+ },
+ {
+  "id": "zn_r6978",
+  "name": "Avon Senses лосьон-спрей для тела гвоздика и дерево 100 мл",
+  "bc": "",
+  "brand": "Avon",
+  "queries": [
+   "Avon Senses лосьон-спрей для тела 100 мл",
+   "Avon Senses body mist clove wood 100 ml",
+   "Avon лосьон спрей для тела Senses"
+  ],
+  "cat": "GIGIYENA"
+ }
+]
