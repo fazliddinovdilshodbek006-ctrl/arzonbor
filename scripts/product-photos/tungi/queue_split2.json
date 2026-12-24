@@ -1,0 +1,218 @@
+[
+ {
+  "id": "sp_s1223_bs_10473",
+  "name": "Nestle Fruita Vitals персик 0,25 л",
+  "bc": "",
+  "brand": "Nestle",
+  "queries": [
+   "Fruita Vitals персик 0,25 л",
+   "Nestle Fruita Vitals peach 250 ml",
+   "Фруктовый нектар Fruita Vitals персик 250 мл"
+  ],
+  "cat": "ICHIMLIK"
+ },
+ {
+  "id": "sp_s1223_p_ce8a41f0edad4bd0a865",
+  "name": "Черноголовка Тархун 1 л",
+  "bc": "",
+  "brand": "Chernogolovka",
+  "queries": [
+   "Черноголовка Тархун 1 л",
+   "Черноголовка Тархун 1л бутылка",
+   "Chernogolovka Tarhun 1 L"
+  ],
+  "cat": "ICHIMLIK"
+ },
+ {
+  "id": "sp_s1223_zl_12169",
+  "name": "Чистин для труб 500 г",
+  "bc": "",
+  "brand": "Chistin",
+  "queries": [
+   "Чистин средство для прочистки труб 500 г",
+   "Chistin для труб гранулы 500 г",
+   "Чистин труб 500г"
+  ],
+  "cat": "MAISHIY_KIMYO"
+ },
+ {
+  "id": "sp_s1223_zl_20628",
+  "name": "Nesquik Шоколадные волны 210 г",
+  "bc": "",
+  "brand": "Nesquik",
+  "queries": [
+   "Nesquik Шоколадные волны 210 г",
+   "Nesquik Choco Waves 210 g",
+   "Несквик шоколадные волны завтрак 210"
+  ],
+  "cat": "SHIRINLIK_GAZAK"
+ },
+ {
+  "id": "sp_s1223_zl_22019",
+  "name": "Sadaf айран 2,5% 0,4 кг",
+  "bc": "",
+  "brand": "Sadaf",
+  "queries": [
+   "Sadaf ayron 0,4",
+   "Sadaf айран 400 г бутылка",
+   "Sadaf sut ayron"
+  ],
+  "cat": "SUT_TUXUM"
+ },
+ {
+  "id": "sp_s1223_zl_22742",
+  "name": "Tanho кетчуп острый 460 г",
+  "bc": "",
+  "brand": "Tanho",
+  "queries": [
+   "Tanho ketchup achchiq 460",
+   "Tanho кетчуп острый 460 г",
+   "Tanho ketchup"
+  ],
+  "cat": "YORMA_DON"
+ },
+ {
+  "id": "sp_s1223_zn_r7448",
+  "name": "Nescafe Gold 47 г",
+  "bc": "",
+  "brand": "Nescafe",
+  "queries": [
+   "Nescafe Gold 47 г",
+   "Nescafe Gold 47g пакет",
+   "Нескафе Голд 47 г"
+  ],
+  "cat": "ICHIMLIK"
+ },
+ {
+  "id": "sp_s1223b_pepsimax",
+  "name": "Pepsi 1,75 л",
+  "bc": "",
+  "brand": "Pepsi",
+  "queries": [
+   "Pepsi 1,75 л бутылка",
+   "Pepsi 1.75 L",
+   "Пепси 1,75"
+  ],
+  "cat": "ICHIMLIK"
+ },
+ {
+  "id": "sp_s1223_bs_21595",
+  "name": "Oolong 110 зеленый чай 400 г",
+  "bc": "",
+  "brand": "",
+  "queries": [
+   "Oolong tea 110 400 г",
+   "Улун 110 чай 400 г",
+   "Oolong Tea 110 400g"
+  ],
+  "cat": "ICHIMLIK"
+ },
+ {
+  "id": "sp_s1223_an_17939",
+  "name": "Семечки Mega 100 г",
+  "bc": "",
+  "brand": "Mega",
+  "queries": [
+   "семечки Mega 100 г",
+   "Mega семечки жареные 100",
+   "Mega semechki 100 g"
+  ],
+  "cat": "SHIRINLIK_GAZAK"
+ },
+ {
+  "id": "sp_s1223_bs_13419",
+  "name": "Шорле манго 0,5 л",
+  "bc": "",
+  "brand": "",
+  "queries": [
+   "шорле манго 0,5 л",
+   "Schorle mango 0.5",
+   "напиток шорле манго"
+  ],
+  "cat": "ICHIMLIK"
+ },
+ {
+  "id": "sp_s1223_bs_21472",
+  "name": "Красотка лак для волос 200 мл",
+  "bc": "",
+  "brand": "Krasotka",
+  "queries": [
+   "Красотка лак для волос 200 мл",
+   "лак для волос Красотка 200",
+   "Krasotka лак"
+  ],
+  "cat": "GIGIYENA"
+ },
+ {
+  "id": "sp_s1223_p_8052d96b559f49c7a3f3",
+  "name": "Do Re Mi освежитель воздуха 250 мл",
+  "bc": "",
+  "brand": "Do Re Mi",
+  "queries": [
+   "Do Re Mi освежитель воздуха 250 мл",
+   "DoReMi air freshener 250 ml",
+   "До Ре Ми освежитель"
+  ],
+  "cat": "MAISHIY_KIMYO"
+ },
+ {
+  "id": "sp_s1223_zl_12293",
+  "name": "Saj вазелин 100 мл Иран",
+  "bc": "",
+  "brand": "Saj",
+  "queries": [
+   "Saj vaseline 100 ml",
+   "Saj вазелин 100 мл",
+   "Saj petroleum jelly"
+  ],
+  "cat": "GIGIYENA"
+ },
+ {
+  "id": "sp_s1223_zl_14068",
+  "name": "Asl фунчоза 400 г",
+  "bc": "",
+  "brand": "Asl",
+  "queries": [
+   "Asl funchoza 400 g",
+   "Asl фунчоза 400",
+   "Asl funchoza"
+  ],
+  "cat": "YORMA_DON"
+ },
+ {
+  "id": "sp_s1223_zn_r3065",
+  "name": "Sunny Ness персик банка 0,24 л",
+  "bc": "",
+  "brand": "Sunny Ness",
+  "queries": [
+   "Sunny Ness peach 240 ml",
+   "Sunny Ness персик 0,24",
+   "Sunny Ness can peach"
+  ],
+  "cat": "ICHIMLIK"
+ },
+ {
+  "id": "sp_s1223_zn_r5120",
+  "name": "Совушка сырок ассорти 40 г",
+  "bc": "",
+  "brand": "Sovushka",
+  "queries": [
+   "Совушка сырок 40 г",
+   "Совушка глазированный сырок",
+   "Sovushka sirok 40 g"
+  ],
+  "cat": "SUT_TUXUM"
+ },
+ {
+  "id": "sp_s1223_zn_r260",
+  "name": "YJF кекс 250 г",
+  "bc": "",
+  "brand": "YJF",
+  "queries": [
+   "YJF кекс 250 г",
+   "YJF cake 250 g",
+   "YJF keks"
+  ],
+  "cat": "SHIRINLIK_GAZAK"
+ }
+]
