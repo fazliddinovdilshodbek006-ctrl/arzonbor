@@ -169,6 +169,7 @@ const uz = {
     productPrices: 'Mahsulotlar narxi',
     outOfStock: "yo'q",
     productColumn: 'Mahsulot',
+    otherStores: "Savatingizdagi mahsulotlar bu do'konlarda yo'q",
   },
   search: {
     placeholder: 'Mahsulot nomi',
@@ -456,6 +457,7 @@ const ru: Copy = {
     productPrices: 'Цены на товары',
     outOfStock: 'нет',
     productColumn: 'Товар',
+    otherStores: 'Товаров из вашей корзины здесь нет',
   },
   search: {
     placeholder: 'Название товара',
@@ -741,6 +743,7 @@ const en: Copy = {
     productPrices: 'Item prices',
     outOfStock: 'n/a',
     productColumn: 'Product',
+    otherStores: 'None of your cart items are sold here',
   },
   search: {
     placeholder: 'Product name',
