@@ -1,0 +1,34 @@
+-- Photo fixes round 3 (Dec 24): exact-size photos for 18 size-labelled cards, correct variant for Bars tuna in oil,
+-- 3 cleaner photos, 10 photos with another site's watermark removed. Guarded: only rows still on the old photo change.
+UPDATE "Product" SET "imageUrl"='https://arzonbor-miniapp.vercel.app/products/an_19840_ex.webp' WHERE "id"='an_19840' AND "imageUrl"='https://arzonbor-miniapp.vercel.app/products/an_19840_sz.webp';
+UPDATE "Product" SET "imageUrl"='https://arzonbor-miniapp.vercel.app/products/an_19919_ex.webp' WHERE "id"='an_19919' AND "imageUrl"='https://arzonbor-miniapp.vercel.app/products/an_19919_sz.webp';
+UPDATE "Product" SET "imageUrl"='https://arzonbor-miniapp.vercel.app/products/an_20905_ex.webp' WHERE "id"='an_20905' AND "imageUrl"='https://arzonbor-miniapp.vercel.app/products/an_20905_sz.webp';
+UPDATE "Product" SET "imageUrl"='https://arzonbor-miniapp.vercel.app/products/an_20961_ex.webp' WHERE "id"='an_20961' AND "imageUrl"='https://arzonbor-miniapp.vercel.app/products/an_20961_sz.webp';
+UPDATE "Product" SET "imageUrl"='https://arzonbor-miniapp.vercel.app/products/an_23471_ex.webp' WHERE "id"='an_23471' AND "imageUrl"='https://arzonbor-miniapp.vercel.app/products/an_23471_sz.webp';
+UPDATE "Product" SET "imageUrl"='https://arzonbor-miniapp.vercel.app/products/bs_10544_ex.webp' WHERE "id"='bs_10544' AND "imageUrl"='https://arzonbor-miniapp.vercel.app/products/bs_10544_sz.webp';
+UPDATE "Product" SET "imageUrl"='https://arzonbor-miniapp.vercel.app/products/bs_10638_ex.webp' WHERE "id"='bs_10638' AND "imageUrl"='https://arzonbor-miniapp.vercel.app/products/bs_10638_sz.webp';
+UPDATE "Product" SET "imageUrl"='https://arzonbor-miniapp.vercel.app/products/bs_11206_ex.webp' WHERE "id"='bs_11206' AND "imageUrl"='https://arzonbor-miniapp.vercel.app/products/bs_11206_sz.webp';
+UPDATE "Product" SET "imageUrl"='https://arzonbor-miniapp.vercel.app/products/bs_21397_ex.webp' WHERE "id"='bs_21397' AND "imageUrl"='https://arzonbor-miniapp.vercel.app/products/bs_21397_sz.webp';
+UPDATE "Product" SET "imageUrl"='https://arzonbor-miniapp.vercel.app/products/zl_10491_ex.webp' WHERE "id"='zl_10491' AND "imageUrl"='https://arzonbor-miniapp.vercel.app/products/zl_10491_sz.webp';
+UPDATE "Product" SET "imageUrl"='https://arzonbor-miniapp.vercel.app/products/zl_11352_ex.webp' WHERE "id"='zl_11352' AND "imageUrl"='https://arzonbor-miniapp.vercel.app/products/zl_11352_sz.webp';
+UPDATE "Product" SET "imageUrl"='https://arzonbor-miniapp.vercel.app/products/zl_16923_ex.webp' WHERE "id"='zl_16923' AND "imageUrl"='https://arzonbor-miniapp.vercel.app/products/zl_16923_sz.webp';
+UPDATE "Product" SET "imageUrl"='https://arzonbor-miniapp.vercel.app/products/zl_20401_ex.webp' WHERE "id"='zl_20401' AND "imageUrl"='https://arzonbor-miniapp.vercel.app/products/zl_20401_sz.webp';
+UPDATE "Product" SET "imageUrl"='https://arzonbor-miniapp.vercel.app/products/zl_20766_ex.webp' WHERE "id"='zl_20766' AND "imageUrl"='https://arzonbor-miniapp.vercel.app/products/zl_20766_sz.webp';
+UPDATE "Product" SET "imageUrl"='https://arzonbor-miniapp.vercel.app/products/zl_20825_ex.webp' WHERE "id"='zl_20825' AND "imageUrl"='https://arzonbor-miniapp.vercel.app/products/zl_20825_sz.webp';
+UPDATE "Product" SET "imageUrl"='https://arzonbor-miniapp.vercel.app/products/zl_21063_ex.webp' WHERE "id"='zl_21063' AND "imageUrl"='https://arzonbor-miniapp.vercel.app/products/zl_21063_sz.webp';
+UPDATE "Product" SET "imageUrl"='https://arzonbor-miniapp.vercel.app/products/zl_22927_ex.webp' WHERE "id"='zl_22927' AND "imageUrl"='https://arzonbor-miniapp.vercel.app/products/zl_22927_sz.webp';
+UPDATE "Product" SET "imageUrl"='https://arzonbor-miniapp.vercel.app/products/zn_r2340_ex.webp' WHERE "id"='zn_r2340' AND "imageUrl"='https://arzonbor-miniapp.vercel.app/products/zn_r2340_sz.webp';
+UPDATE "Product" SET "imageUrl"='https://arzonbor-miniapp.vercel.app/products/zl_22248_ex.webp' WHERE "id"='zl_22248' AND "imageUrl"='https://arzonbor-miniapp.vercel.app/products/zl_22248.webp';
+UPDATE "Product" SET "imageUrl"='https://arzonbor-miniapp.vercel.app/products/an_20065_q.webp' WHERE "id"='an_20065' AND "imageUrl"='https://arzonbor-miniapp.vercel.app/products/an_20065.webp';
+UPDATE "Product" SET "imageUrl"='https://arzonbor-miniapp.vercel.app/products/an_24038_q.webp' WHERE "id"='an_24038' AND "imageUrl"='https://arzonbor-miniapp.vercel.app/products/an_24038.webp';
+UPDATE "Product" SET "imageUrl"='https://arzonbor-miniapp.vercel.app/products/zl_22409_q.webp' WHERE "id"='zl_22409' AND "imageUrl"='https://arzonbor-miniapp.vercel.app/products/zl_22409.webp';
+UPDATE "Product" SET "imageUrl"='https://arzonbor-miniapp.vercel.app/products/an_19447_c.webp' WHERE "id"='an_19447' AND "imageUrl"='https://arzonbor-miniapp.vercel.app/products/an_19447.webp';
+UPDATE "Product" SET "imageUrl"='https://arzonbor-miniapp.vercel.app/products/an_12005_c.webp' WHERE "id"='an_12005' AND "imageUrl"='https://arzonbor-miniapp.vercel.app/products/an_12005.webp';
+UPDATE "Product" SET "imageUrl"='https://arzonbor-miniapp.vercel.app/products/zn_r7750_c.webp' WHERE "id"='zn_r7750' AND "imageUrl"='https://arzonbor-miniapp.vercel.app/products/zn_r7750.webp';
+UPDATE "Product" SET "imageUrl"='https://arzonbor-miniapp.vercel.app/products/an_20008_c.webp' WHERE "id"='an_20008' AND "imageUrl"='https://arzonbor-miniapp.vercel.app/products/an_20008.webp';
+UPDATE "Product" SET "imageUrl"='https://arzonbor-miniapp.vercel.app/products/an_20018_c.webp' WHERE "id"='an_20018' AND "imageUrl"='https://arzonbor-miniapp.vercel.app/products/an_20018.webp';
+UPDATE "Product" SET "imageUrl"='https://arzonbor-miniapp.vercel.app/products/bs_10484_c.webp' WHERE "id"='bs_10484' AND "imageUrl"='https://arzonbor-miniapp.vercel.app/products/bs_10484.webp';
+UPDATE "Product" SET "imageUrl"='https://arzonbor-miniapp.vercel.app/products/zl_22966_c.webp' WHERE "id"='zl_22966' AND "imageUrl"='https://arzonbor-miniapp.vercel.app/products/zl_22966.webp';
+UPDATE "Product" SET "imageUrl"='https://arzonbor-miniapp.vercel.app/products/an_18289_c.webp' WHERE "id"='an_18289' AND "imageUrl"='https://arzonbor-miniapp.vercel.app/products/an_18289.webp';
+UPDATE "Product" SET "imageUrl"='https://arzonbor-miniapp.vercel.app/products/zn_r3714_c.webp' WHERE "id"='zn_r3714' AND "imageUrl"='https://arzonbor-miniapp.vercel.app/products/zn_r3714.webp';
+UPDATE "Product" SET "imageUrl"='https://arzonbor-miniapp.vercel.app/products/zl_20558_c.webp' WHERE "id"='zl_20558' AND "imageUrl"='https://arzonbor-miniapp.vercel.app/products/zl_20558_v2.webp';
