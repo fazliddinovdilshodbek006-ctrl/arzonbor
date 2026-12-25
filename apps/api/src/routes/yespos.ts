@@ -139,7 +139,10 @@ async function syncStore(c: YesposStoreConfig, catalogues: Map<string, Promise<Y
   // Too few matches means the codes don't line up (wrong store, branch or code field): never write then.
   if (rows.length === 0 || rows.length < known.size * 0.3) return { ...summary, ok: false, error: "Kodlar mos kelmadi: YESPOS_STORES dagi branch yoki code ni tekshiring" };
 
-  const opts = { markMissing: true };
+  // Price changes over 50% are held for a person to check, unless the store is
+  // listed in YESPOS_APPLY_SUSPICIOUS (comma list of store ids).
+  const applySuspicious = (process.env.YESPOS_APPLY_SUSPICIOUS ?? '').split(',').map((x) => x.trim()).includes(c.storeId);
+  const opts = { markMissing: true, applySuspicious };
   if (summary.mode === 'dry') {
     const plan = await planImport(c.storeId, rows, opts);
     return { ...summary, wouldUpdate: plan.dto.updated.length, unchanged: plan.dto.unchanged, suspicious: plan.dto.suspicious.length, wouldMarkMissing: plan.dto.missing.length, safety: plan.dto.safety, samples: plan.dto.updated.slice(0, 20) };
