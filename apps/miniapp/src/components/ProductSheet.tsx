@@ -47,23 +47,48 @@ export function ProductSheet({ product, onOpenOther, onBack, onClose }: ProductS
   const [similar, setSimilar] = useState<ProductWithFromPriceDto[]>([]);
   const [history, setHistory] = useState<ProductPriceHistoryDto[]>([]);
   const [sortBy, setSortBy] = useState<ProductStoreSort>('price');
+  // Flavours of one product share one card (David, 25 Dec 2026): the shopper
+  // picks a flavour here, and the store prices below are that flavour's.
+  const [variants, setVariants] = useState<ProductWithFromPriceDto[]>([]);
+  const [variantId, setVariantId] = useState<string | null>(null);
+  const shown = variants.find((v) => v.id === variantId) ?? product;
 
   useEffect(() => {
     let cancelled = false;
-    // Opening a similar product reuses this sheet: clear the last product's
-    // stores and look-alikes so they don't show under the new name while loading.
-    setPrices(null);
+    setVariants([]);
+    setVariantId(null);
     setSimilar([]);
-    api.getProductPrices(product.id).then((p) => !cancelled && setPrices(p)).catch(() => !cancelled && setPrices([]));
     api.getStores().then((s) => !cancelled && setStores(s)).catch(() => {});
-    setHistory([]);
-    setSortBy('price');
-    api.getPriceHistory(product.id).then((h) => !cancelled && setHistory(h)).catch(() => {});
     api.getAlternatives(product.id).then((list) => !cancelled && setSimilar(list.filter((p) => p.inStock))).catch(() => {});
+    if ((product.variantCount ?? 1) > 1 || product.familyId) {
+      api
+        .getVariants(product.id)
+        .then((list) => {
+          if (cancelled || list.length < 2) return;
+          setVariants(list);
+          // Open on the flavour the shopper tapped, else the cheapest in stock.
+          setVariantId((list.find((v) => v.id === product.id && (product.variantCount ?? 1) <= 1) ?? list[0]).id);
+        })
+        .catch(() => {});
+    }
     return () => {
       cancelled = true;
     };
   }, [product.id]);
+
+  useEffect(() => {
+    let cancelled = false;
+    // Opening a similar product (or another flavour) reuses this sheet: clear
+    // the last one's stores so they don't show under the new name while loading.
+    setPrices(null);
+    api.getProductPrices(shown.id).then((p) => !cancelled && setPrices(p)).catch(() => !cancelled && setPrices([]));
+    setHistory([]);
+    setSortBy('price');
+    api.getPriceHistory(shown.id).then((h) => !cancelled && setHistory(h)).catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [shown.id]);
 
   const fullName = localizedProductName(product, language);
   const { title, size, details } = splitProductName(fullName);
@@ -75,9 +100,9 @@ export function ProductSheet({ product, onOpenOther, onBack, onClose }: ProductS
   const unitSuffix = product.unit === 'kg' ? ` / ${t.qty.kg}` : product.unit === 'litr' ? ` / ${t.qty.litr}` : '';
 
   return (
-    <Sheet title={productCategoryLabel(product.category, language)} onClose={onClose} onBack={onBack} footer={<QuantityStepper product={product} block />}>
+    <Sheet title={productCategoryLabel(product.category, language)} onClose={onClose} onBack={onBack} footer={<QuantityStepper product={shown} block />}>
       <div className="product-sheet-photo">
-        <ProductImage src={product.imageUrl} alt={fullName} category={product.category} size={200} radius={18} corner={<PriceChangeCorner change={product.priceChange} />} />
+        <ProductImage src={shown.imageUrl ?? product.imageUrl} alt={fullName} category={product.category} size={200} radius={18} corner={<PriceChangeCorner change={shown.priceChange} />} />
       </div>
 
       <div style={{ fontSize: 20, fontWeight: 900, lineHeight: 1.25, marginTop: 14 }}>
@@ -86,8 +111,22 @@ export function ProductSheet({ product, onOpenOther, onBack, onClose }: ProductS
       </div>
       {details && <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--color-muted-dark)', lineHeight: 1.4, marginTop: 4 }}>{details}</div>}
 
+      {variants.length > 1 && (
+        <>
+          <div className="product-sheet-heading">{t.product.flavours}</div>
+          <div className="product-sheet-variants">
+            {variants.map((v) => (
+              <button key={v.id} className={`chip${v.id === shown.id ? ' active' : ''}`} onClick={() => setVariantId(v.id)} style={{ opacity: v.inStock ? 1 : 0.55 }}>
+                <span>{v.variantLabel ?? t.product.flavourNotGiven}</span>
+                {v.inStock && v.fromPrice != null && <span className="product-sheet-variant-price">{formatSum(v.fromPrice)}</span>}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+
       <div style={{ marginTop: 10 }}>
-        <PriceLabel product={product} size={24} />
+        <PriceLabel product={shown} size={24} />
       </div>
 
       <div className="product-sheet-note">
@@ -178,7 +217,7 @@ export function ProductSheet({ product, onOpenOther, onBack, onClose }: ProductS
         </div>
       )}
 
-      <PriceHistoryChart key={product.id} histories={history} unitSuffix={unitSuffix} />
+      <PriceHistoryChart key={shown.id} histories={history} unitSuffix={unitSuffix} />
 
       {similar.length > 0 && (
         <>

@@ -94,6 +94,10 @@ const uz = {
   },
   product: {
     storePrices: "Do'konlardagi narxlar",
+    flavours: "Ta'mlar",
+    flavourNotGiven: "Ta'mi yozilmagan",
+    flavourCount: (n: number) => `${n} xil ta'm`,
+    chooseFlavour: "Ta'mni tanlash",
     updated: (date: string) => `yangilangan ${date}`,
     updatedJustNow: 'hozirgina yangilangan',
     updatedHoursAgo: (n: number) => `${n} soat oldin yangilangan`,
@@ -383,6 +387,10 @@ const ru: Copy = {
   },
   product: {
     storePrices: 'Цены в магазинах',
+    flavours: 'Вкусы',
+    flavourNotGiven: 'Вкус не указан',
+    flavourCount: (n: number) => `${n} вкус${n % 10 === 1 && n % 100 !== 11 ? '' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'а' : 'ов'}`,
+    chooseFlavour: 'Выбрать вкус',
     updated: (date) => `обновлено ${date}`,
     updatedJustNow: 'обновлено только что',
     updatedHoursAgo: (n) => `обновлено ${n} ч назад`,
@@ -670,6 +678,10 @@ const en: Copy = {
   },
   product: {
     storePrices: 'Prices in stores',
+    flavours: 'Flavours',
+    flavourNotGiven: 'Flavour not given',
+    flavourCount: (n: number) => `${n} flavours`,
+    chooseFlavour: 'Choose flavour',
     updated: (date) => `updated ${date}`,
     updatedJustNow: 'updated just now',
     updatedHoursAgo: (n) => `updated ${n} h ago`,
