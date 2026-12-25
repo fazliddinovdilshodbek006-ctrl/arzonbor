@@ -207,6 +207,18 @@ export interface ImportOptionsDto {
    * answer stay held back (no card, no price) and are asked again next time.
    */
   reviewChoices?: Record<string, 'same' | 'new'>;
+  /**
+   * New rows are settled without a person (the admin upload page): every kind
+   * of goods goes to its section, names are written in Uzbek, the same product
+   * is joined and other flavours share its card (see apps/api/src/import/autoPlan.ts).
+   */
+  auto?: boolean;
+  /**
+   * With `auto`: "known" only does the rows whose code is already known and
+   * lists the rest in ImportPlanDto.pending; the page then sends those in parts
+   * with "new". A request on Vercel has 60 seconds.
+   */
+  part?: 'known' | 'new';
 }
 
 export interface ImportLineDto {
@@ -223,6 +235,10 @@ export interface ImportLineDto {
   otherPrice?: number;
   /** How a new row was tied to a product: by the master base (store code already mapped) or by its name. */
   via?: 'master' | 'name' | 'review';
+  /** New products: the name it gets in the app. */
+  appName?: string;
+  /** New products: the card it joins as another flavour. */
+  flavourOf?: string;
   /** The master-base barcode it was tied to (or gets, for a new product). */
   barcode?: string;
   /** Review rows: what leaves the doubt (price far apart, only one name gives the size, kg against litres, words differ). */
@@ -255,6 +271,10 @@ export interface ImportPlanDto {
    * (ImportOptionsDto.reviewChoices). productId is empty when the other one is a row of this file.
    */
   review: ImportLineDto[];
+  /** Rows not added: the price can't be right, or the name can't be read. */
+  held?: ImportLineDto[];
+  /** With ImportOptionsDto.part "known": positions of the rows still to be settled. */
+  pending?: number[];
   /** Rows without a price, or repeated codes. */
   skipped: number;
   /** The safety check: "block" issues stop writing until ticked (ImportOptionsDto.confirm). */

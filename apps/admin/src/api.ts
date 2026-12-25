@@ -146,7 +146,7 @@ export const api = {
     request<PartnerAccountDto>(`/admin/partners/${id}`, { method: 'PUT', body: JSON.stringify(b) }),
   importPreview: (storeId: string, rows: ImportRowDto[], options: ImportOptionsDto) =>
     request<ImportPlanDto>('/import/preview', { method: 'POST', body: JSON.stringify({ storeId, rows, options }) }),
-  importApply: (storeId: string, rows: ImportRowDto[], options: ImportOptionsDto, columns: SavedMapping) =>
+  importApply: (storeId: string, rows: ImportRowDto[], options: ImportOptionsDto, columns?: SavedMapping) =>
     request<ImportResultDto>('/import/apply', { method: 'POST', body: JSON.stringify({ storeId, rows, options, columns }) }),
   uploadPrepared: (store: PreparedStoreDto, rows: PreparedRowDto[]) =>
     request<PreparedResultDto>('/import/prepared', { method: 'POST', body: JSON.stringify({ store, rows }) }),

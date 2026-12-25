@@ -180,6 +180,9 @@ function getSpellIndex(): Map<string, [string, string]> {
   return spellIndex;
 }
 
+/** Goods sold by the litre or kilo: "гель 2,1 мл" is 2.1 litres. */
+const LIQUID = /гел|gel|порош|poro|kukun|масл|maslo|yog'|напит|napit|сок |вода|suv|шамп|жидк|кондиц|dishwash|персил|persil|ariel/i;
+
 export interface CleanChange {
   kind: 'prefix' | 'unit' | 'brand' | 'spelling';
   from: string;
@@ -206,7 +209,13 @@ export function cleanProductName(
   s = s.split(/\s+/).filter(Boolean).join(' ').replace(/^[\s,.\-/]+|[\s,.\-/]+$/g, '');
   if (s !== original) changes.push({ kind: 'prefix', from: original, to: s });
 
-  const withUnits = s.replace(UNIT_RX, (_m, n: string, u: string) => `${fmtNum(n)} ${UNIT_CANON.get(u.toLowerCase()) ?? u}`);
+  const withUnits = s.replace(UNIT_RX, (_m, n: string, u: string) => {
+    const unit = UNIT_CANON.get(u.toLowerCase()) ?? u;
+    // "0,5 ml" on a bottle is half a litre, "0,4 g" of anything is 400 grams
+    const v = Number(n.replace(',', '.'));
+    const tiny = (/^0[.,]\d/.test(n) && v >= 0.1) || (v < 10 && (/[.,]\d{3}$/.test(n) || (/[.,]\d/.test(n) && LIQUID.test(s))));
+    return `${fmtNum(n)} ${tiny && unit === 'ml' ? 'l' : tiny && unit === 'g' ? 'kg' : unit}`;
+  });
   if (withUnits !== s) changes.push({ kind: 'unit', from: s, to: withUnits });
   s = fixCase(withUnits);
 
@@ -382,8 +391,42 @@ function dropDefaultFlavor(a: Set<string>, b: Set<string>): void {
   }
 }
 
+const LCS_MASKS = new Int32Array(128 * 8);
+const LCS_ROW = new Int32Array(8);
+/**
+ * Longest common subsequence, 32 letters at a time (bit-parallel): the same
+ * number as the plain table, many times faster, so a store file with tens of
+ * thousands of rows can be compared inside one request.
+ */
 function lcs(a: string, b: string): number {
-  if (!a.length || !b.length) return 0;
+  const n = a.length;
+  const m = b.length;
+  if (!n || !m) return 0;
+  const w = (n + 31) >> 5;
+  if (w > 8 || !isAscii(a) || !isAscii(b)) return lcsTable(a, b);
+  for (let i = 0; i < n; i++) LCS_MASKS[a.charCodeAt(i) * 8 + (i >> 5)] |= 1 << (i & 31);
+  for (let k = 0; k < w; k++) LCS_ROW[k] = -1;
+  for (let j = 0; j < m; j++) {
+    const at = b.charCodeAt(j) * 8;
+    let carry = 0;
+    for (let k = 0; k < w; k++) {
+      const s = LCS_ROW[k];
+      const u = s & LCS_MASKS[at + k];
+      const sum = (s >>> 0) + (u >>> 0) + carry;
+      carry = sum > 0xffffffff ? 1 : 0;
+      LCS_ROW[k] = (sum | 0) | (s & ~u);
+    }
+  }
+  let zeros = 0;
+  for (let i = 0; i < n; i++) if (!((LCS_ROW[i >> 5] >>> (i & 31)) & 1)) zeros++;
+  for (let i = 0; i < n; i++) LCS_MASKS[a.charCodeAt(i) * 8 + (i >> 5)] = 0;
+  return zeros;
+}
+function isAscii(s: string): boolean {
+  for (let i = 0; i < s.length; i++) if (s.charCodeAt(i) > 127) return false;
+  return true;
+}
+function lcsTable(a: string, b: string): number {
   let prev = new Array<number>(b.length + 1).fill(0);
   for (let i = 1; i <= a.length; i++) {
     const cur = new Array<number>(b.length + 1).fill(0);
@@ -398,16 +441,27 @@ export function similarity(a: string, b: string): number {
   return (200 * lcs(a, b)) / (a.length + b.length);
 }
 const sortRatio = (a: string[], b: string[]) => similarity([...a].sort().join(' '), [...b].sort().join(' '));
-function setRatio(a: Set<string>, b: Set<string>): number {
-  const inter = [...a].filter((x) => b.has(x)).sort();
-  const da = [...a].filter((x) => !b.has(x)).sort();
-  const db = [...b].filter((x) => !a.has(x)).sort();
-  if (inter.length && (!da.length || !db.length)) return 100;
-  const t0 = inter.join(' ');
-  const t1 = [t0, da.join(' ')].filter(Boolean).join(' ');
-  const t2 = [t0, db.join(' ')].filter(Boolean).join(' ');
-  return Math.max(similarity(t0, t1), similarity(t0, t2), similarity(t1, t2));
+/** Compares two word sets; `a` and `b` are sorted. */
+function setRatio(a: string[], as: Set<string>, b: string[], bs: Set<string>): number {
+  let t0 = '';
+  let da = '';
+  let db = '';
+  for (const x of a) {
+    if (bs.has(x)) t0 += t0 ? ` ${x}` : x;
+    else da += da ? ` ${x}` : x;
+  }
+  for (const x of b) if (!as.has(x)) db += db ? ` ${x}` : x;
+  if (t0 && (!da || !db)) return 100;
+  const t1 = t0 && da ? `${t0} ${da}` : t0 || da;
+  const t2 = t0 && db ? `${t0} ${db}` : t0 || db;
+  // t0 opens both longer texts, so its own score needs no comparing
+  const lead = t0 ? Math.max((200 * t0.length) / (t0.length + t1.length), (200 * t0.length) / (t0.length + t2.length)) : 0;
+  return Math.max(lead, similarity(t1, t2));
 }
+const sorted = (s: Set<string>) => [...s].sort();
+
+/** similarity(a, b) >= min, without comparing words whose lengths already rule it out. */
+export const alike = (a: string, b: string, min: number) => 200 * Math.min(a.length, b.length) >= min * (a.length + b.length) && similarity(a, b) >= min;
 
 const numKey = (x: string) => {
   const s = x.replace(',', '.');
@@ -467,6 +521,15 @@ function sizesCompare(a: Array<{ v: string; c?: string }>, b: Array<{ v: string;
  * word with its twin, never to decide on its own.
  */
 export function soundKey(w: string): string {
+  let k = soundCache.get(w);
+  if (k === undefined) {
+    if (soundCache.size > 200_000) soundCache.clear();
+    soundCache.set(w, (k = soundOf(w)));
+  }
+  return k;
+}
+const soundCache = new Map<string, string>();
+function soundOf(w: string): string {
   return w
     .replace(/sh/g, '1')
     .replace(/ch/g, '2')
@@ -547,7 +610,7 @@ const soundSet = (s: Set<string>) => new Set([...s].map((w) => (w.length >= 4 ? 
  * A clearly different price (more than 50% apart) keeps them apart.
  */
 export class MatchIndex {
-  private items: Array<{ id: string; words: Set<string>; sound: Set<string>; pack: string | null; nums: string; sizes: Array<{ v: string; c?: string }>; prices: number[] }> = [];
+  private items: Array<{ id: string; words: Set<string>; sound: Set<string>; wordList: string[]; soundList: string[]; pack: string | null; nums: string; sizes: Array<{ v: string; c?: string }>; prices: number[] }> = [];
   private byWord = new Map<string, number[]>();
 
   constructor(catalogue: CatalogueItem[]) {
@@ -571,7 +634,8 @@ export class MatchIndex {
     const words = new Set(parts.words);
     if (!words.size) return;
     const sizes = nameSizes(key);
-    const i = this.items.push({ id, words, sound: soundSet(words), pack: parts.pack, nums: sizes.map((x) => x.v).join('|'), sizes, prices }) - 1;
+    const sound = soundSet(words);
+    const i = this.items.push({ id, words, sound, wordList: sorted(words), soundList: sorted(sound), pack: parts.pack, nums: sizes.map((x) => x.v).join('|'), sizes, prices }) - 1;
     for (const w of words) {
       if (DESCRIPTION.has(w) && words.size > 1) continue;
       // whole word, its first three letters (a misspelt word still finds it) and how it sounds (Koka = Coca)
@@ -594,6 +658,8 @@ export class MatchIndex {
       const set = new Set(words);
       if (!set.size) continue;
       const sound = soundSet(set);
+      const setList = sorted(set);
+      const soundList = sorted(sound);
       const sizes = nameSizes(key);
       const nums = sizes.map((x) => x.v).join('|');
       // candidate → how the sizes compare ('same' | 'unit' | 'one' = only one name gives a size)
@@ -612,8 +678,10 @@ export class MatchIndex {
       const scored = [...cand.keys()]
         .map((i) => {
           const it = this.items[i];
-          const sr = Math.max(setRatio(set, it.words), setRatio(sound, it.sound));
-          return { i, set: sr >= 70 ? sr : setRatio(foldTo(set, it.words), it.words) };
+          const sr = Math.max(setRatio(setList, set, it.wordList, it.words), setRatio(soundList, sound, it.soundList, it.sound));
+          if (sr >= 70) return { i, set: sr };
+          const folded = foldTo(set, it.words);
+          return { i, set: folded ? setRatio(sorted(folded), folded, it.wordList, it.words) : sr };
         })
         .filter((c) => c.set >= 70)
         // many names score 100 on the shared words alone; the closest whole name goes first
@@ -636,7 +704,7 @@ export class MatchIndex {
           // two different flavours or colours are never a misspelling of each other ("ok" white, "kok" green)
           const pair = [...onlyB].find(
             (v) =>
-              (similarity(w, v) >= 80 || (w.length >= 4 && v.length >= 4 && similarity(soundKey(w), soundKey(v)) >= 80)) &&
+              (alike(w, v, 80) || (w.length >= 4 && v.length >= 4 && alike(soundKey(w), soundKey(v), 80))) &&
               !(FLAVOR_OF.has(w) && FLAVOR_OF.has(v)),
           );
           if (pair) {
@@ -662,7 +730,7 @@ export class MatchIndex {
         // Zero or Light on one side only: maybe the same drink written short, maybe not — a person decides
         const sugarWords = diff.filter((d) => !DESCRIPTION.has(d));
         const sugarOnly = sugarWords.length > 0 && sugarWords.every((d) => d === 'zero' || d === 'light');
-        const risky = diff.some((d) => PURPOSE.has(d) || [...PURPOSE].some((u) => u.length > 3 && similarity(d, u) >= 88));
+        const risky = diff.some(isPurposeWord);
         const common = [...set].filter((w) => item.words.has(w) && !DESCRIPTION.has(w));
         // a flavour alone doesn't tie two names: "Malinali pechenye" is not "Malina"
         const anchored = [...common, ...misspelt].some((w) => !FLAVOR_OF.has(w) && !DESCRIPTION.has(w));
@@ -737,21 +805,39 @@ export class MatchIndex {
   }
 }
 
-/** Each word of `a` that the other name spells another way ("femili" / "family") takes that spelling. */
-function foldTo(a: Set<string>, b: Set<string>): Set<string> {
-  const out = new Set<string>();
-  for (const w of a) {
-    if (b.has(w) || w.length < 4) {
-      out.add(w);
-      continue;
-    }
-    const v = [...b].find((x) => x.length >= 4 && !a.has(x) && (similarity(w, x) >= 80 || similarity(soundKey(w), soundKey(x)) >= 80));
-    out.add(v ?? w);
+/** A purpose or flavour word, or one misspelt ("bolalr"). */
+const purposeCache = new Map<string, boolean>();
+function isPurposeWord(d: string): boolean {
+  let r = purposeCache.get(d);
+  if (r === undefined) {
+    if (purposeCache.size > 200_000) purposeCache.clear();
+    r = PURPOSE.has(d) || [...PURPOSE].some((u) => u.length > 3 && similarity(d, u) >= 88);
+    purposeCache.set(d, r);
   }
-  return out;
+  return r;
 }
 
-function lookupKeys(w: string): string[] {
+/** `a` with each word the other name spells another way ("femili" / "family") in that spelling; null when none is. */
+function foldTo(a: Set<string>, b: Set<string>): Set<string> | null {
+  let changed = false;
+  const out = new Set<string>();
+  for (const w of a) {
+    let v: string | undefined;
+    if (w.length >= 4 && !b.has(w)) {
+      for (const x of b) {
+        if (x.length >= 4 && !a.has(x) && (alike(w, x, 80) || alike(soundKey(w), soundKey(x), 80))) {
+          v = x;
+          changed = true;
+          break;
+        }
+      }
+    }
+    out.add(v ?? w);
+  }
+  return changed ? out : null;
+}
+
+export function lookupKeys(w: string): string[] {
   if (w.length < 4) return [w];
   const sound = soundKey(w);
   // the consonants alone, so a vowel written another way still finds it ("Femili" / "Family")

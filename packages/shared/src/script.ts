@@ -18,7 +18,7 @@
  */
 
 // Raise when the rules or the built-in dictionary change: every product is rebuilt automatically.
-export const NAMES_VERSION = 3;
+export const NAMES_VERSION = 4;
 
 const APOSTROPHES = /[‘’ʻʼ`´′‛]/g;
 

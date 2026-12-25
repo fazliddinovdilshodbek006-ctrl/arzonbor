@@ -2,13 +2,16 @@ import { randomUUID } from 'node:crypto';
 import { Prisma, type ProductCategory } from '@prisma/client';
 import {
   MatchIndex,
+  buildProductNameForms,
   buildSearchKey,
   checkImportSafety,
   classifyProduct,
   cleanProductName,
+  fixShopSpelling,
   guessKnownCategory,
   importKey,
   parseSavedMapping,
+  productCategoryLabel,
   unconfirmedBlockers,
   type ImportLineDto,
   type ImportOptionsDto,
@@ -18,6 +21,7 @@ import {
   type ProductCategoryId,
 } from '@arzonbor/shared';
 import { prisma } from '../db.js';
+import { planNewRows, type AutoRow, type FamilyPlan } from './autoPlan.js';
 import { loadNameContext, refreshOutdatedNames } from '../names/pipeline.js';
 import { planChangeStates, priceKey, writePriceHistory, type PriceChange } from '../pricing/history.js';
 
@@ -81,6 +85,9 @@ interface NewProduct {
   /** The master product it is (existing), or a new barcode to add to the base. */
   barcode: string;
   newMaster: { section: string; subsection: string } | null;
+  /** The flavour card it stands on. */
+  familyId?: string | null;
+  variantLabel?: string | null;
 }
 
 interface Plan {
@@ -92,6 +99,8 @@ interface Plan {
   newLinks: Array<{ storeCode: string; barcode: string }>;
   missingPriceIds: string[];
   presentPriceIds: string[];
+  /** Flavour cards to open before the products. */
+  families: FamilyPlan[];
 }
 
 /**
@@ -103,6 +112,8 @@ interface Plan {
  *    joined to the same product of another store when there is one (and the
  *    store code added to the master base), otherwise a new product — added to
  *    the master base with the next barcode, marked "tekshirilmagan" (not checked yet, internal only);
+ *    (with opts.auto these rows are settled in autoPlan.ts instead: nothing is
+ *    left out for its kind, names are written in Uzbek, flavours share a card);
  *  - this store's products absent from the file → "rastada yo'q";
  *  - the safety check over all of it.
  * Stock numbers in the file are ignored: stores sell goods they never entered
@@ -115,7 +126,7 @@ export async function planImport(storeId: string, input: ImportRowDto[], opts: I
   const ctx = await loadNameContext();
   const own = await prisma.price.findMany({
     where: { storeId },
-    select: { id: true, amount: true, externalCode: true, inStock: true, productId: true, product: { select: { name: true } } },
+    select: { id: true, amount: true, externalCode: true, inStock: true, productId: true, product: { select: { name: true, nameOriginal: true } } },
   });
   const byCode = new Map(own.filter((p) => p.externalCode).map((p) => [p.externalCode!, p]));
   const ownProducts = new Set(own.map((p) => p.productId));
@@ -150,12 +161,15 @@ export async function planImport(storeId: string, input: ImportRowDto[], opts: I
       nameLatin: true,
       nameCyrillic: true,
       nameRu: true,
+      category: true,
+      familyId: true,
+      variantLabel: true,
       prices: { select: { amount: true, storeId: true } },
     },
   });
   // every form of the name takes part: a store writing "Qahva qora karta" meets "КОФЕ ЧЕРНАЯ КАРТА"
   const index = new MatchIndex(
-    catalogue.map((c) => ({
+    (opts.auto ? [] : catalogue).map((c) => ({
       id: c.id,
       name: c.name,
       names: [c.nameOriginal, c.nameLatin, c.nameCyrillic, c.nameRu].filter((n): n is string => !!n),
@@ -193,12 +207,17 @@ export async function planImport(storeId: string, input: ImportRowDto[], opts: I
     skipped: 0,
     safety: [],
   };
-  const plan: Plan = { dto, priceUpdates: [], linkPrices: [], newProducts: [], newLinks: [], missingPriceIds: [], presentPriceIds: [] };
+  const plan: Plan = { dto, priceUpdates: [], linkPrices: [], newProducts: [], newLinks: [], missingPriceIds: [], presentPriceIds: [], families: [] };
 
   const seenCodes = new Set<string>();
   const seenNames = new Set<string>(own.map((p) => p.product.name.toLowerCase()));
+  // the store's own wording too: a part sent twice, or a name repeated in a later part, is not new
+  if (opts.auto) for (const p of own) if (p.product.nameOriginal) seenNames.add(cleanProductName(fixShopSpelling(p.product.nameOriginal), ctx.brands).toLowerCase());
   const joined = new Set<string>();
-  for (const raw of input) {
+  /** Rows nobody has seen yet, settled after the loop (autoPlan.ts). */
+  const fresh: AutoRow[] = [];
+  const pending: number[] = [];
+  for (const [at, raw] of input.entries()) {
     const name = String(raw.name ?? '').trim();
     const fileCode = raw.code != null && String(raw.code).trim() ? String(raw.code).trim() : null;
     const price = typeof raw.price === 'number' && Number.isFinite(raw.price) ? Math.round(raw.price) : null;
@@ -267,6 +286,12 @@ export async function planImport(storeId: string, input: ImportRowDto[], opts: I
         });
         continue;
       }
+    }
+
+    if (opts.auto) {
+      if (opts.part === 'known') pending.push(at);
+      else fresh.push({ code, name, price, byWeight: isWeight(raw.unit) });
+      continue;
     }
 
     const clean = cleanProductName(name, ctx.brands);
@@ -357,7 +382,46 @@ export async function planImport(storeId: string, input: ImportRowDto[], opts: I
     });
   }
 
-  if (opts.markMissing !== false) {
+  if (opts.part === 'known') dto.pending = pending;
+  if (fresh.length) {
+    const auto = planNewRows(dto, fresh, catalogue, {
+      storeId,
+      brands: ctx.brands,
+      dict: ctx.dict,
+      choices,
+      ownProducts,
+      joined,
+      seenNames,
+      barcodeOf: (id) => barcodeByProduct.get(id),
+    });
+    plan.families = auto.families;
+    for (const l of auto.links) {
+      plan.linkPrices.push(l);
+      const barcode = barcodeByProduct.get(l.productId);
+      if (barcode && l.code) plan.newLinks.push({ storeCode: l.code, barcode });
+    }
+    for (const p of auto.created) {
+      barcodeCursor = nextBarcode(barcodeCursor);
+      plan.newProducts.push({
+        id: p.id,
+        name: p.name,
+        original: p.original,
+        unit: p.byWeight ? 'kg' : 'dona',
+        category: p.category,
+        isApproximate: p.byWeight && (p.category === 'MEVA_SABZAVOT' || p.category === 'GOSHT_KOLBASA'),
+        barcode: barcodeCursor,
+        newMaster: { section: MASTER_SECTION[p.category], subsection: p.category === 'ANIQLANMAGAN' ? 'Tekshirilmagan' : productCategoryLabel(p.category) },
+        familyId: p.familyId,
+        variantLabel: p.label,
+        amount: p.amount,
+        code: p.code,
+      });
+    }
+  }
+
+  // the parts of a big file each hold only some rows: absence means nothing there
+  const wholeFile = opts.part !== 'new';
+  if (opts.markMissing !== false && wholeFile) {
     const present = new Set(plan.presentPriceIds);
     for (const p of own) {
       if (!present.has(p.id) && p.inStock) {
@@ -367,6 +431,7 @@ export async function planImport(storeId: string, input: ImportRowDto[], opts: I
     }
   }
 
+  if (!wholeFile) return plan;
   dto.safety = checkImportSafety({
     rows: input.length,
     skipped: dto.skipped,
@@ -427,6 +492,21 @@ export async function applyImport(storeId: string, input: ImportRowDto[], opts: 
     await prisma.price.updateMany({ where: { id: { in: part }, inStock: false }, data: { inStock: true } });
   }
 
+  // Flavour cards first; a product that stood alone moves onto its new card.
+  for (const part of chunk(plan.families, 500)) {
+    await prisma.productFamily.createMany({
+      data: part.map((f) => ({ id: f.id, name: f.name, nameCyrillic: buildProductNameForms(f.name).nameCyrillic })),
+      skipDuplicates: true,
+    });
+  }
+  const anchors = plan.families.flatMap((f) => (f.anchor ? [{ ...f.anchor, familyId: f.id }] : []));
+  for (const part of chunk(anchors, 500)) {
+    const values = part.map((a) => Prisma.sql`(${a.productId}, ${a.familyId}, ${a.label}::text)`);
+    await prisma.$executeRaw`
+      UPDATE "Product" AS p SET "familyId" = v.fam, "variantLabel" = COALESCE(p."variantLabel", v.label)
+      FROM (VALUES ${Prisma.join(values)}) AS v(id, fam, label) WHERE p.id = v.id AND p."familyId" IS NULL`;
+  }
+
   for (const part of chunk(plan.newProducts, 500)) {
     await prisma.product.createMany({
       data: part.map((p) => ({
@@ -438,6 +518,8 @@ export async function applyImport(storeId: string, input: ImportRowDto[], opts: 
         isApproximate: p.isApproximate,
         searchKey: buildSearchKey([p.name, p.original]),
         searchExtra: p.original === p.name ? '' : p.original.toLowerCase(),
+        familyId: p.familyId ?? null,
+        variantLabel: p.variantLabel ?? null,
       })),
       skipDuplicates: true,
     });
