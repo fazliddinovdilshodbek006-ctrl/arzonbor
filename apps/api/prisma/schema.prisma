@@ -345,3 +345,14 @@ model PartnerNote {
 
   @@index([partnerId, productId])
 }
+
+/// Store codes switched from an old price file's codes to YesPos codes (undo record).
+model YesposRelink {
+  id        Int      @id @default(autoincrement())
+  storeId   String
+  oldCode   String
+  newCode   String
+  createdAt DateTime @default(now())
+
+  @@index([storeId])
+}

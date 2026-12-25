@@ -32,6 +32,27 @@ on:
         description: 'Oxirgi yangilangan soat (zanjir uchun, Toshkent: YYYY-MM-DD-HH)'
         type: string
         default: ''
+      task:
+        description: "sync = narx yangilash; ping = kalit qaysi filiallarni ochishi; relink = eski fayl kodlarini YesPos kodlariga nom bo'yicha almashtirish"
+        type: choice
+        options: [sync, ping, relink]
+        default: sync
+      key_env:
+        description: 'ping uchun: kalit nomi (YESPOS_KEY_...)'
+        type: string
+        default: ''
+      branch:
+        description: "ping uchun: filial raqami (bo'sh = faqat filiallar ro'yxati)"
+        type: string
+        default: ''
+      store:
+        description: "relink uchun: do'kon id (masalan zelen-neoclassic)"
+        type: string
+        default: ''
+      prefix:
+        description: "relink uchun: eski mahsulot id boshi (masalan zn_)"
+        type: string
+        default: ''
 
 permissions:
   actions: write
@@ -52,9 +73,30 @@ jobs:
           DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry || false }}
           LOOP: ${{ github.event_name == 'schedule' || inputs.loop == true }}
           LAST: ${{ inputs.last }}
+          TASK: ${{ inputs.task || 'sync' }}
+          KEY_ENV: ${{ inputs.key_env }}
+          BRANCH: ${{ inputs.branch }}
+          STORE: ${{ inputs.store }}
+          PREFIX: ${{ inputs.prefix }}
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ -z "$SECRET" ]; then echo "ARZONBOR_SYNC_SECRET hali qo'yilmagan, o'tkazib yuborildi"; exit 0; fi
+          API=https://arzonbor-api.vercel.app
+          # Diagnostics print counts and branch names only (this repo's logs are public).
+          if [ "$TASK" = ping ]; then
+            deep=0; [ -n "$BRANCH" ] && deep=1
+            curl -sS --max-time 120 -G "$API/yespos/ping" -H "X-Sync-Secret: $SECRET" \
+              --data-urlencode "keyEnv=$KEY_ENV" --data-urlencode "deep=$deep" --data-urlencode "branch=$BRANCH" -o out.json -w 'http=%{http_code}\n'
+            jq '{steps: [.steps[]? | {name, ok, ms, error, info: (if (.info|type)=="object" then (.info|del(.sample)) else .info end)}], error}' out.json || head -c 300 out.json
+            exit 0
+          fi
+          if [ "$TASK" = relink ]; then
+            curl -sS --max-time 120 -X POST "$API/yespos/relink" -H "X-Sync-Secret: $SECRET" -H 'Content-Type: application/json' \
+              -d "$(jq -n --arg s "$STORE" --arg p "$PREFIX" --argjson d "$DRY" '{storeId: $s, prefix: $p, dry: $d}')" -o out.json -w 'http=%{http_code}\n'
+            jq . out.json || head -c 300 out.json
+            jq -e '.ok' out.json > /dev/null
+            exit $?
+          fi
           sync_once() {
             code=$(curl -sS --max-time 120 -o out.json -w '%{http_code}' -X POST https://arzonbor-api.vercel.app/yespos/sync \
               -H "X-Sync-Secret: $SECRET" -H 'Content-Type: application/json' -d "{\"dry\": $DRY}" || echo 000)
