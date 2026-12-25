@@ -58,8 +58,10 @@ permissions:
   actions: write
   contents: read
 
+# Price syncs run one at a time; a ping or relink check runs beside them
+# instead of waiting hours behind the hourly chain.
 concurrency:
-  group: yespos-sync
+  group: yespos-${{ inputs.task == 'ping' && 'ping' || inputs.task == 'relink' && 'relink' || 'sync' }}
   cancel-in-progress: false
 
 jobs:
