@@ -27,7 +27,7 @@ const SUSPICIOUS_CHANGE = 0.5;
 const isWeight = (unit?: string | null) => !!unit && /^(кг|kg|кгр|килограмм|kilogramm?)\.?$/i.test(unit.trim());
 
 /** App section → the master base's section name (for products a file adds to the base). */
-const MASTER_SECTION: Record<ProductCategoryId, string> = {
+export const MASTER_SECTION: Record<ProductCategoryId, string> = {
   MEVA_SABZAVOT: 'Meva va sabzavot',
   SUT_TUXUM: 'Sut va tuxum',
   NON: 'Non va qandolat',

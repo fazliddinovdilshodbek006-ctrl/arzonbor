@@ -261,6 +261,60 @@ export interface ImportPlanDto {
   safety: Array<{ code: string; level: 'block' | 'warn'; message: string }>;
 }
 
+/**
+ * A new store's file that was already cleaned and matched by hand: every row
+ * says exactly what to do, so nothing is matched or guessed again.
+ */
+export interface PreparedRowDto {
+  /** The store's own product code. */
+  code: string;
+  /** The store's name for it, untouched. */
+  original: string;
+  price: number;
+  unit: 'dona' | 'kg';
+  /** The app product this row is the same as (only its price is added). */
+  sameAs?: string;
+  /** New products: the app name (Uzbek Latin) and section. */
+  name?: string;
+  category?: string;
+  /** Another flavour of this app product: shown on its card. */
+  flavourOf?: string;
+  /** New products that are flavours of one another share this key. */
+  familyKey?: string;
+  /** Card title of the family, this row's flavour, and the flavour of the `flavourOf` product. */
+  familyName?: string;
+  label?: string | null;
+  otherLabel?: string | null;
+}
+
+export interface PreparedStoreDto {
+  /** Lowercase id, e.g. "rayhon-market". */
+  id: string;
+  name: string;
+  address: string;
+  regionId: string;
+  workingHoursStart: string;
+  workingHoursEnd: string;
+  lat: number;
+  lng: number;
+}
+
+/** The file itself (.json), as the admin page reads it. */
+export interface PreparedFileDto {
+  kind: 'arzonbor-prepared-store';
+  version: 1;
+  store: PreparedStoreDto;
+  rows: PreparedRowDto[];
+}
+
+export interface PreparedResultDto {
+  /** Rows of this part whose price was already there (the part was sent twice). */
+  already: number;
+  linked: number;
+  flavours: number;
+  created: number;
+}
+
 export interface ImportResultDto {
   updated: number;
   linked: number;

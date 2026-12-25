@@ -1,8 +1,9 @@
 import type { FastifyInstance } from 'fastify';
-import type { ImportOptionsDto, ImportRowDto } from '@arzonbor/shared';
+import type { ImportOptionsDto, ImportRowDto, PreparedRowDto, PreparedStoreDto } from '@arzonbor/shared';
 import { requireAdmin } from '../auth/middleware.js';
 import { prisma } from '../db.js';
 import { SafetyStop, applyImport, planImport } from '../import/plan.js';
+import { applyPreparedPart } from '../import/prepared.js';
 import { applyMerges, findMerges, undoMerge } from '../import/dedupe.js';
 
 /** `columns`: the store's column choice to remember (SavedMapping from priceFile.ts; the old {field: header} shape is still accepted). */
@@ -48,6 +49,18 @@ export async function registerImportRoutes(app: FastifyInstance) {
       await prisma.store.update({ where: { id: req.body.storeId }, data: { importColumns: JSON.stringify(columns) } });
     }
     return result;
+  });
+
+  // A new store whose file was already cleaned and matched by hand, in parts of
+  // up to PREPARED_PART rows. Safe to send again: rows already there are skipped.
+  app.post<{ Body: { store: PreparedStoreDto; rows: PreparedRowDto[] } }>('/import/prepared', { bodyLimit: BODY_LIMIT }, async (req, reply) => {
+    if (!(await requireAdmin(req, reply))) return;
+    try {
+      return await applyPreparedPart(req.body?.store, req.body?.rows);
+    } catch (e) {
+      if ((e as { statusCode?: number }).statusCode === 400) return reply.code(400).send({ error: (e as Error).message });
+      throw e;
+    }
   });
 
   // The same product listed once per store: list the pairs, or merge them (apply: true).
