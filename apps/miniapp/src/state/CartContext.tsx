@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import type { ProductWithFromPriceDto } from '@arzonbor/shared';
 import { api } from '../api.js';
+import { haptic } from '../telegram.js';
 import { useAuth } from './AuthContext.js';
 
 interface LocalCartItem {
@@ -124,6 +125,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, [selectedStore]);
 
   const addToCart = (product: ProductWithFromPriceDto) => {
+    haptic('light');
     setItems((prev) => {
       const existing = prev.find((i) => i.product.id === product.id);
       if (existing) {

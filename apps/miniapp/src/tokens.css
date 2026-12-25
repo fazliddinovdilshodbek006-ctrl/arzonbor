@@ -867,3 +867,97 @@ button {
 .price-corner-up {
   background: #E5484D;
 }
+
+/* ---------- New Year look (seasonal.ts switches it on and off) ---------- */
+.ny-decor {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+}
+.top-header.ny-on > *:not(.ny-decor) {
+  position: relative;
+  z-index: 1;
+}
+.ny-flake {
+  position: absolute;
+  top: -8px;
+  border-radius: 50%;
+  background: #A9C2E0;
+  opacity: 0.75;
+  animation-name: ny-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+:root[data-theme='dark'] .ny-flake {
+  background: #ffffff;
+  opacity: 0.55;
+}
+@keyframes ny-fall {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(10px, 90px, 0); }
+  100% { transform: translate3d(-6px, 190px, 0); }
+}
+.ny-garland {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.ny-garland::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 1px dashed var(--color-border);
+}
+.ny-bulb {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: ny-twinkle 1.8s ease-in-out infinite;
+}
+.ny-bulb-0 { background: #E2574C; }
+.ny-bulb-1 { background: #F5B93C; }
+.ny-bulb-2 { background: #4E9B76; }
+.ny-bulb-3 { background: #5B8DEF; }
+@keyframes ny-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* Smoother taps: pressed cards and buttons give a little. */
+.card:active,
+.product-card:active,
+.chip:active,
+.btn:active {
+  transform: scale(0.98);
+}
+.card,
+.product-card,
+.chip,
+.btn {
+  transition: transform 120ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+/* People who turned motion off on their phone get a still screen. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .ny-flake {
+    display: none;
+  }
+}

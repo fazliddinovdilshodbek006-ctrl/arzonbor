@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, type ReactNode } from 'react';
-import { getTelegramWebApp } from '../telegram.js';
+import { getTelegramWebApp, syncTelegramColors } from '../telegram.js';
 
 export type Theme = 'light' | 'dark';
 
@@ -7,6 +7,7 @@ const THEME_KEY = 'arzonbor_theme';
 
 function applyTheme(theme: Theme): void {
   document.documentElement.setAttribute('data-theme', theme);
+  syncTelegramColors();
 }
 
 /**

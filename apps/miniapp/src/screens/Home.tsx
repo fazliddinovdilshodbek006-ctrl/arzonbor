@@ -7,6 +7,7 @@ import {
   ShoppingBasket,
   Store,
   Scale,
+  Gift,
 } from 'lucide-react';
 import type { ProductWithFromPriceDto } from '@arzonbor/shared';
 import { localizedProductName } from '../displayName.js';
@@ -20,6 +21,8 @@ import { splitProductName } from '../productName.js';
 import { ProductImage } from '../components/ProductImage.js';
 import { PhotosFootnote } from '../components/PhotosFootnote.js';
 import { BannerCarousel } from '../components/BannerCarousel.js';
+import { NewYearDecor } from '../components/NewYearDecor.js';
+import { isNewYearLook } from '../seasonal.js';
 
 interface HomeProps {
   cityId: string;
@@ -36,6 +39,7 @@ export function Home({ cityName, onGoToSearch, onGoToProfile, onOpenStoresList }
   const [loadFailed, setLoadFailed] = useState(false);
   const [retryTick, setRetryTick] = useState(0);
   const { t } = useLanguage();
+  const newYear = isNewYearLook();
 
   useEffect(() => {
     setProductsLoading(true);
@@ -52,7 +56,8 @@ export function Home({ cityName, onGoToSearch, onGoToProfile, onOpenStoresList }
 
   return (
     <div className="screen" style={{ background: 'var(--color-page-bg)' }}>
-      <div className="top-header">
+      <div className={`top-header${newYear ? ' ny-on' : ''}`}>
+        {newYear && <NewYearDecor />}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           {/* Only Namangan city has stores for now, so there is nothing to pick here (the old picker offered districts with no stores). */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 800, fontSize: 15, color: 'var(--color-ink)' }}>
@@ -77,6 +82,8 @@ export function Home({ cityName, onGoToSearch, onGoToProfile, onOpenStoresList }
         {/* Three banners, each a shortcut to what it talks about (six text-only ones were just noise). */}
         <BannerCarousel
           slides={[
+            // Holiday slide first while the New Year look is on (seasonal.ts).
+            ...(newYear ? [{ ...t.home.newYearBanner, gradient: 'linear-gradient(135deg, #B23A3A, #7E2A2A)', Icon: Gift, onClick: onGoToSearch }] : []),
             { ...t.home.bannersPrimary[0], gradient: 'linear-gradient(135deg, #2F6B4F, #245740)', Icon: SearchIcon, onClick: onGoToSearch },
             { ...t.home.bannersPrimary[1], gradient: 'linear-gradient(135deg, #F5B93C, #D6952A)', Icon: ShoppingBasket, onClick: onGoToSearch },
             { ...t.home.bannersSecondary[0], gradient: 'linear-gradient(135deg, #4E9B76, #2F6B4F)', Icon: Scale, onClick: onOpenStoresList },
