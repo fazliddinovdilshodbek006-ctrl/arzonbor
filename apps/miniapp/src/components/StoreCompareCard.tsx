@@ -52,8 +52,8 @@ export function StoreCompareCard({
           <Store size={19} />
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <span style={{ fontSize: 16, fontWeight: 900, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{store.name}</span>
+          <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', columnGap: 8, rowGap: 3 }}>
+            <span style={{ fontSize: 16, fontWeight: 900, minWidth: '3em', maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{store.name}</span>
             {isCheapest && <span className="best-badge">{t.storesList.bestPriceBadge}</span>}
           </div>
           <div className="store-compare-meta">

@@ -8,8 +8,7 @@ import {
   Store,
   Scale,
 } from 'lucide-react';
-import { SHOPPER_CATEGORIES, productCategoryLabel, type ProductCategoryId, type ProductWithFromPriceDto } from '@arzonbor/shared';
-import { CATEGORY_ICONS } from '../components/categoryIcons.js';
+import type { ProductWithFromPriceDto } from '@arzonbor/shared';
 import { localizedProductName } from '../displayName.js';
 import { api } from '../api.js';
 import { QuantityStepper } from '../components/QuantityStepper.js';
@@ -26,25 +25,30 @@ interface HomeProps {
   cityId: string;
   cityName: string;
   onGoToSearch: () => void;
-  /** A category tile: opens Search inside that category. */
-  onOpenCategory: (id: ProductCategoryId) => void;
   onGoToProfile: () => void;
   onOpenStoresList: () => void;
 }
 
-export function Home({ cityName, onGoToSearch, onOpenCategory, onGoToProfile, onOpenStoresList }: HomeProps) {
+export function Home({ cityName, onGoToSearch, onGoToProfile, onOpenStoresList }: HomeProps) {
   const [products, setProducts] = useState<ProductWithFromPriceDto[]>([]);
   const [productsLoading, setProductsLoading] = useState(true);
   const [drops, setDrops] = useState<ProductWithFromPriceDto[]>([]);
-  const { t, language } = useLanguage();
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [retryTick, setRetryTick] = useState(0);
+  const { t } = useLanguage();
 
   useEffect(() => {
+    setProductsLoading(true);
+    setLoadFailed(false);
     api.getFeaturedProducts()
       .then(setProducts)
-      .catch(() => setProducts([]))
+      .catch(() => {
+        setProducts([]);
+        setLoadFailed(true);
+      })
       .finally(() => setProductsLoading(false));
-    api.getPriceDrops().then((list) => setDrops(list.filter((p) => p.inStock)));
-  }, []);
+    api.getPriceDrops().then((list) => setDrops(list.filter((p) => p.inStock))).catch(() => setDrops([]));
+  }, [retryTick]);
 
   return (
     <div className="screen" style={{ background: 'var(--color-page-bg)' }}>
@@ -70,27 +74,6 @@ export function Home({ cityName, onGoToSearch, onOpenCategory, onGoToProfile, on
       </div>
 
       <div style={{ flex: 1, padding: '16px 20px 20px', display: 'flex', flexDirection: 'column', gap: 14 }}>
-        {/* Departments one tap away (before, they were only inside the Search tab). */}
-        <div className="no-scrollbar" style={{ display: 'flex', gap: 8, overflowX: 'auto', margin: '0 -20px', padding: '0 20px 2px' }}>
-          {SHOPPER_CATEGORIES.map((c) => {
-            const Icon = CATEGORY_ICONS[c.id];
-            return (
-              <button
-                key={c.id}
-                onClick={() => onOpenCategory(c.id)}
-                style={{ flex: 'none', width: 76, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, background: 'none', border: 'none', padding: 0, color: 'var(--color-ink)' }}
-              >
-                <span className="icon-tile" style={{ width: 52, height: 52, borderRadius: 16 }}>
-                  <Icon size={22} />
-                </span>
-                <span style={{ fontSize: 11.5, fontWeight: 700, lineHeight: 1.2, textAlign: 'center', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
-                  {productCategoryLabel(c.id, language)}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
         {/* Three banners, each a shortcut to what it talks about (six text-only ones were just noise). */}
         <BannerCarousel
           slides={[
@@ -128,6 +111,19 @@ export function Home({ cityName, onGoToSearch, onOpenCategory, onGoToProfile, on
           ))}
         </div>
         {!productsLoading && products.length > 0 && <PhotosFootnote style={{ marginTop: -6 }} />}
+        {/* With no connection Home was just empty rows; say so and offer to try again. */}
+        {!productsLoading && loadFailed && (
+          <div className="card" style={{ padding: 16, borderRadius: 20, textAlign: 'center' }}>
+            <div style={{ fontSize: 15, fontWeight: 900 }}>{t.search.loadError}</div>
+            <button
+              className="btn btn-primary"
+              style={{ marginTop: 12 }}
+              onClick={() => setRetryTick((n) => n + 1)}
+            >
+              {t.search.retry}
+            </button>
+          </div>
+        )}
 
         <button
           onClick={onOpenStoresList}

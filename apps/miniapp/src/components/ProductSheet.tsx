@@ -50,6 +50,10 @@ export function ProductSheet({ product, onOpenOther, onBack, onClose }: ProductS
 
   useEffect(() => {
     let cancelled = false;
+    // Opening a similar product reuses this sheet: clear the last product's
+    // stores and look-alikes so they don't show under the new name while loading.
+    setPrices(null);
+    setSimilar([]);
     api.getProductPrices(product.id).then((p) => !cancelled && setPrices(p)).catch(() => !cancelled && setPrices([]));
     api.getStores().then((s) => !cancelled && setStores(s)).catch(() => {});
     setHistory([]);
@@ -126,8 +130,10 @@ export function ProductSheet({ product, onOpenOther, onBack, onClose }: ProductS
                   <Store size={17} />
                 </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                    <span style={{ fontSize: 14, fontWeight: 800, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.storeName}</span>
+                  {/* Badges drop to a second line when the row is narrow, so they
+                      never squeeze the store's name down to nothing. */}
+                  <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', columnGap: 6, rowGap: 3 }}>
+                    <span style={{ fontSize: 14, fontWeight: 800, minWidth: '3em', maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.storeName}</span>
                     {cheapest && <span className="product-sheet-best">{t.storesList.bestPriceBadge}</span>}
                     {nearest && <span className="product-sheet-handy">{t.cart.nearestBadge}</span>}
                     {r.inStock && r.priceChange && (
@@ -145,7 +151,7 @@ export function ProductSheet({ product, onOpenOther, onBack, onClose }: ProductS
                     {freshness(r.updatedAt)}
                   </div>
                 </div>
-                <div style={{ flex: 'none', textAlign: 'right', fontSize: 15, fontWeight: 900, color: r.inStock ? 'var(--color-ink)' : 'var(--color-muted)' }}>
+                <div style={{ flex: '0 1 auto', maxWidth: '48%', textAlign: 'right', fontSize: 15, fontWeight: 900, color: r.inStock ? 'var(--color-ink)' : 'var(--color-muted)' }}>
                   {r.inStock ? (
                     <>
                       {formatSum(r.amount)} <span style={{ fontSize: 12, fontWeight: 700 }}>{t.common.currency}{unitSuffix}</span>
