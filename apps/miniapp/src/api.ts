@@ -4,6 +4,7 @@ import type {
   ProductPriceDto,
   ProductPageDto,
   ProductPriceHistoryDto,
+  ProductVariantsPageDto,
   ProductWithFromPriceDto,
   RegionNode,
   StoreDto,
@@ -113,6 +114,11 @@ export const api = {
     request<void>(`/products/${encodeURIComponent(productId)}/interest`, { method: 'POST', body: JSON.stringify({ source }) }).catch(() => {}),
   getProductPrices: (productId: string) =>
     remembered(`prices:${productId}`, 60_000, () => publicGet<ProductPriceDto[]>(`/products/${encodeURIComponent(productId)}/prices`)),
+  /** The flavours that share this product's card (an older server answers 404 → none). */
+  getVariants: (productId: string) =>
+    remembered(`variants:${productId}`, 60_000, () =>
+      publicGet<ProductVariantsPageDto>(`/products/${encodeURIComponent(productId)}/variants`).catch((): ProductVariantsPageDto => ({ title: null, items: [] })),
+    ),
   getPriceHistory: (productId: string) =>
     remembered(`history:${productId}`, 60_000, () =>
       publicGet<ProductPriceHistoryDto[]>(`/products/${encodeURIComponent(productId)}/price-history`),

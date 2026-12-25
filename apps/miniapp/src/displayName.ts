@@ -1,4 +1,4 @@
-import { localizedProductName as sharedLocalizedProductName, toUzbekLatin, toUzbekCyrillic, type ProductDto, type UzbekScript } from '@arzonbor/shared';
+import { type ProductWithFromPriceDto, localizedProductName as sharedLocalizedProductName, toUzbekLatin, toUzbekCyrillic, type ProductDto, type UzbekScript } from '@arzonbor/shared';
 
 /**
  * Product names on screen. Uzbek is shown in the script the person chose
@@ -20,4 +20,15 @@ export function localizedProductName(
   if (language !== 'uz') return sharedLocalizedProductName(product, language);
   if (displayScript === 'cyrillic') return product.nameCyrillic ?? toUzbekCyrillic(product.name);
   return product.nameLatin ?? toUzbekLatin(product.name);
+}
+
+/** One of the texts of a shared flavour card in the language and script on screen. */
+export function variantText<T extends string | null>(texts: { latin: T; cyrillic: T; ru: T; en: T }, language: 'uz' | 'ru' | 'en'): T {
+  if (language !== 'uz') return texts[language];
+  return displayScript === 'cyrillic' ? texts.cyrillic : texts.latin;
+}
+
+/** Name of a card in a list: without the flavour when the card holds several ("Dinay 0,5 L"). */
+export function cardName(product: ProductWithFromPriceDto, language: 'uz' | 'ru' | 'en'): string {
+  return product.variants ? variantText(product.variants.title, language) : localizedProductName(product, language);
 }

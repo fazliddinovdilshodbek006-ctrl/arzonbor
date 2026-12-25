@@ -14,3 +14,4 @@ export * from './priceFile.js';
 export * from './importSafety.js';
 export * from './priceChange.js';
 export * from './yespos.js';
+export * from './variants.js';

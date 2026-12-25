@@ -156,3 +156,77 @@
   color: inherit;
   cursor: pointer;
 }
+
+/* Flavours on a shared card */
+.variant-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.variant-chip {
+  min-height: 36px;
+  max-width: 100%;
+  border: 1.5px solid var(--color-border-strong);
+  background: none;
+  color: var(--color-ink);
+  border-radius: 12px;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+}
+
+.variant-chip.active {
+  border-color: var(--color-primary);
+  background: var(--color-primary-tint);
+  color: var(--color-primary);
+}
+
+.variant-chip-price {
+  margin-left: 6px;
+  font-weight: 700;
+  color: var(--color-muted-dark);
+  white-space: nowrap;
+}
+
+.product-sheet-flavour {
+  display: block;
+  max-width: 100%;
+  padding: 1px 0;
+  border: none;
+  background: none;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--color-primary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.product-sheet-cart-note {
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-muted-dark);
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.variant-count {
+  display: inline-block;
+  margin-left: 6px;
+  border-radius: 999px;
+  padding: 1px 8px;
+  background: var(--color-primary-tint);
+  color: var(--color-primary);
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.product-card .variant-count {
+  margin: 4px 0 0;
+}

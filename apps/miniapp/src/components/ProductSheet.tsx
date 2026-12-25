@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Info, MapPin, Store } from 'lucide-react';
-import { productCategoryLabel, type ProductPriceDto, type ProductPriceHistoryDto, type ProductWithFromPriceDto, type StoreDto } from '@arzonbor/shared';
+import { productCategoryLabel, type ProductPriceDto, type ProductPriceHistoryDto, type ProductVariantDto, type ProductVariantsPageDto, type ProductWithFromPriceDto, type StoreDto } from '@arzonbor/shared';
 import { api } from '../api.js';
-import { localizedProductName } from '../displayName.js';
+import { cardName, localizedProductName, variantText } from '../displayName.js';
 import { splitProductName } from '../productName.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { formatDay, formatPercent, formatSum } from '../i18n/format.js';
@@ -26,6 +26,9 @@ interface ProductSheetProps {
   onClose: () => void;
 }
 
+/** Same flavour, same key, however the name spells its capitals. */
+const flavourKey = (v: ProductVariantDto) => (v.label.latin ?? '').toLowerCase();
+
 /**
  * Everything about one product in one place: a large photo, the full
  * (untruncated) name, what it costs in each store, and what could replace it.
@@ -42,7 +45,11 @@ export function ProductSheet({ product, onOpenOther, onBack, onClose }: ProductS
     return t.product.updated(formatDay(iso, t.common.dayMonth) ?? '');
   };
   const { coords, refresh: refreshLocation } = useLocation();
-  const [prices, setPrices] = useState<ProductPriceDto[] | null>(null);
+  const [ownPrices, setOwnPrices] = useState<ProductPriceDto[] | null>(null);
+  const [variants, setVariants] = useState<ProductVariantsPageDto | null>(null);
+  // The flavour being looked at; null = all of them together. Opened from a
+  // shared card it starts with all, opened from the cart with that flavour.
+  const [flavour, setFlavour] = useState<string | null>(null);
   const [stores, setStores] = useState<StoreDto[]>([]);
   const [similar, setSimilar] = useState<ProductWithFromPriceDto[]>([]);
   const [history, setHistory] = useState<ProductPriceHistoryDto[]>([]);
@@ -52,20 +59,58 @@ export function ProductSheet({ product, onOpenOther, onBack, onClose }: ProductS
     let cancelled = false;
     // Opening a similar product reuses this sheet: clear the last product's
     // stores and look-alikes so they don't show under the new name while loading.
-    setPrices(null);
+    setOwnPrices(null);
     setSimilar([]);
-    api.getProductPrices(product.id).then((p) => !cancelled && setPrices(p)).catch(() => !cancelled && setPrices([]));
+    setVariants(null);
+    api.getProductPrices(product.id).then((p) => !cancelled && setOwnPrices(p)).catch(() => !cancelled && setOwnPrices([]));
+    api.getVariants(product.id).then((v) => {
+      if (cancelled) return;
+      const own = v.items.find((i) => i.id === product.id);
+      setFlavour(product.variants || !own ? null : flavourKey(own));
+      setVariants(v);
+    });
     api.getStores().then((s) => !cancelled && setStores(s)).catch(() => {});
-    setHistory([]);
     setSortBy('price');
-    api.getPriceHistory(product.id).then((h) => !cancelled && setHistory(h)).catch(() => {});
     api.getAlternatives(product.id).then((list) => !cancelled && setSimilar(list.filter((p) => p.inStock))).catch(() => {});
     return () => {
       cancelled = true;
     };
   }, [product.id]);
 
-  const fullName = localizedProductName(product, language);
+  // One chip per flavour; two products with the same flavour share a chip.
+  const flavours = useMemo(() => {
+    const byKey = new Map<string, ProductVariantDto[]>();
+    for (const v of variants?.items ?? []) byKey.set(flavourKey(v), [...(byKey.get(flavourKey(v)) ?? []), v]);
+    return [...byKey]
+      .map(([key, list]) => ({ key, list, from: Math.min(...list.map((v) => v.fromPrice ?? Infinity)) }))
+      .sort((a, b) => (a.from === b.from ? 0 : a.from - b.from));
+  }, [variants]);
+  const grouped = (variants?.items.length ?? 0) > 1;
+  const shownVariants = flavour === null ? (variants?.items ?? []) : (flavours.find((f) => f.key === flavour)?.list ?? []);
+  // What the photo, the chart and the cart button belong to: the opened product
+  // if it is among those shown, otherwise the cheapest one that is in stock.
+  const active: ProductWithFromPriceDto =
+    shownVariants.find((v) => v.id === product.id && v.inStock) ??
+    [...shownVariants].sort((a, b) => (a.fromPrice ?? 1e12) - (b.fromPrice ?? 1e12))[0] ??
+    product;
+  const labelOf = (v: ProductVariantDto) => variantText(v.label, language) ?? t.product.variantUnnamed;
+
+  useEffect(() => {
+    let cancelled = false;
+    setHistory([]);
+    api.getPriceHistory(active.id).then((h) => !cancelled && setHistory(h)).catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [active.id]);
+
+  const prices: Array<ProductPriceDto & { variant?: ProductVariantDto }> | null = grouped
+    ? shownVariants.flatMap((v) => v.prices.map((p) => ({ ...p, variant: v })))
+    : variants === null && product.variants
+      ? null
+      : ownPrices;
+
+  const fullName = grouped && variants?.title ? variantText(variants.title, language) : cardName(product, language);
   const { title, size, details } = splitProductName(fullName);
 
   // In stock first; the shopper picks cheapest first or nearest first.
@@ -75,9 +120,14 @@ export function ProductSheet({ product, onOpenOther, onBack, onClose }: ProductS
   const unitSuffix = product.unit === 'kg' ? ` / ${t.qty.kg}` : product.unit === 'litr' ? ` / ${t.qty.litr}` : '';
 
   return (
-    <Sheet title={productCategoryLabel(product.category, language)} onClose={onClose} onBack={onBack} footer={<QuantityStepper product={product} block />}>
+    <Sheet title={productCategoryLabel(product.category, language)} onClose={onClose} onBack={onBack} footer={
+      <div style={{ flex: 1, minWidth: 0 }}>
+        {grouped && <div className="product-sheet-cart-note">{t.product.variantInCart(localizedProductName(active, language))}</div>}
+        <QuantityStepper key={active.id} product={active} block />
+      </div>
+    }>
       <div className="product-sheet-photo">
-        <ProductImage src={product.imageUrl} alt={fullName} category={product.category} size={200} radius={18} corner={<PriceChangeCorner change={product.priceChange} />} />
+        <ProductImage src={active.imageUrl} alt={fullName} category={active.category} size={200} radius={18} corner={<PriceChangeCorner change={active.priceChange} />} />
       </div>
 
       <div style={{ fontSize: 20, fontWeight: 900, lineHeight: 1.25, marginTop: 14 }}>
@@ -87,13 +137,30 @@ export function ProductSheet({ product, onOpenOther, onBack, onClose }: ProductS
       {details && <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--color-muted-dark)', lineHeight: 1.4, marginTop: 4 }}>{details}</div>}
 
       <div style={{ marginTop: 10 }}>
-        <PriceLabel product={product} size={24} />
+        <PriceLabel product={active} size={24} />
       </div>
 
       <div className="product-sheet-note">
         <Info size={14} style={{ flex: 'none', marginTop: 1 }} />
         <span>{product.isApproximate ? t.search.variablePriceNote : t.common.photoNote}</span>
       </div>
+
+      {grouped && flavours.length > 1 && (
+        <>
+          <div className="product-sheet-heading">{t.product.variantsTitle}</div>
+          <div className="variant-chips">
+            <button className={`variant-chip${flavour === null ? ' active' : ''}`} aria-pressed={flavour === null} onClick={() => setFlavour(null)}>
+              {t.product.variantsAll}
+            </button>
+            {flavours.map((f) => (
+              <button key={f.key} className={`variant-chip${flavour === f.key ? ' active' : ''}`} aria-pressed={flavour === f.key} onClick={() => setFlavour(f.key)} style={{ opacity: f.from === Infinity ? 0.55 : 1 }}>
+                {labelOf(f.list[0])}
+                {f.from !== Infinity && <span className="variant-chip-price">{formatSum(f.from)}</span>}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
 
       <div className="product-sheet-heading">{t.product.storePrices}</div>
       {nearestId && (
@@ -122,10 +189,11 @@ export function ProductSheet({ product, onOpenOther, onBack, onClose }: ProductS
           {rows.map((r) => {
             const store = stores.find((s) => s.id === r.storeId);
             const km = coords && store?.lat != null && store?.lng != null ? distanceKm(coords, { lat: store.lat, lng: store.lng }) : null;
-            const cheapest = cheapestIds.includes(r.storeId);
+            // A store can sell several flavours: only its lowest price carries the badge.
+            const cheapest = cheapestIds.includes(r.storeId) && r.inStock && r.amount === Math.min(...inStockAmounts);
             const nearest = r.storeId === nearestId;
             return (
-              <div key={r.storeId} className="product-sheet-row" style={{ opacity: r.inStock ? 1 : 0.55 }}>
+              <div key={`${r.storeId}-${r.variant?.id ?? ''}`} className="product-sheet-row" style={{ opacity: r.inStock ? 1 : 0.55 }}>
                 <div className="icon-tile" style={{ width: 36, height: 36, borderRadius: 12, flex: 'none' }}>
                   <Store size={17} />
                 </div>
@@ -142,6 +210,9 @@ export function ProductSheet({ product, onOpenOther, onBack, onClose }: ProductS
                       </span>
                     )}
                   </div>
+                  {r.variant && flavour === null && flavours.length > 1 && (
+                    <button className="product-sheet-flavour" onClick={() => setFlavour(flavourKey(r.variant!))}>{labelOf(r.variant)}</button>
+                  )}
                   <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--color-muted)', marginTop: 1, display: 'flex', alignItems: 'center', gap: 3 }}>
                     {km != null && (
                       <>
@@ -178,14 +249,14 @@ export function ProductSheet({ product, onOpenOther, onBack, onClose }: ProductS
         </div>
       )}
 
-      <PriceHistoryChart key={product.id} histories={history} unitSuffix={unitSuffix} />
+      <PriceHistoryChart key={active.id} histories={history} unitSuffix={unitSuffix} />
 
       {similar.length > 0 && (
         <>
           <div className="product-sheet-heading">{t.search.similarProductsTitle}</div>
           <div className="product-sheet-list">
             {similar.map((p) => {
-              const name = localizedProductName(p, language);
+              const name = cardName(p, language);
               return (
                 <div key={p.id} className="product-sheet-row">
                   <button className="product-sheet-open" onClick={() => onOpenOther(p)}>

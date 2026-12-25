@@ -9,7 +9,7 @@ import {
   Scale,
 } from 'lucide-react';
 import type { ProductWithFromPriceDto } from '@arzonbor/shared';
-import { localizedProductName } from '../displayName.js';
+import { cardName } from '../displayName.js';
 import { api } from '../api.js';
 import { QuantityStepper } from '../components/QuantityStepper.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
@@ -146,9 +146,9 @@ export function Home({ cityName, onGoToSearch, onGoToProfile, onOpenStoresList }
  * across the whole row whether a name takes one line or three.
  */
 function ProductCard({ product }: { product: ProductWithFromPriceDto }) {
-  const { language } = useLanguage();
+  const { t, language } = useLanguage();
   const { openProduct } = useProductDetails();
-  const fullName = localizedProductName(product, language);
+  const fullName = cardName(product, language);
   const { title, size, details } = splitProductName(fullName);
 
   return (
@@ -160,6 +160,7 @@ function ProductCard({ product }: { product: ProductWithFromPriceDto }) {
           {size && <span className="product-size"> {size}</span>}
         </div>
         {details && <div className="product-card-details">{details}</div>}
+        {product.variants && <span className="variant-count">{t.product.variantsCount(product.variants.count)}</span>}
       </div>
       <div style={{ marginTop: 10 }}>
         <PriceLabel product={product} size={18} />

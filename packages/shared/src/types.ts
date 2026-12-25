@@ -117,8 +117,29 @@ export interface ProductWithFromPriceDto extends ProductDto {
   priceChange?: PriceChangeDto | null;
   inStock: boolean;
   isFeatured: boolean;
+  /** Set in lists when this card stands for several flavours of one product (see variants.ts). */
+  variants?: ProductVariantsDto;
   /** Cart refresh only: the old ids of cards that were merged into this one. */
   replacesIds?: string[];
+}
+
+export interface ProductVariantsDto {
+  /** How many different flavours or kinds the card holds. */
+  count: number;
+  /** The card's name without a flavour, in each language of the app. */
+  title: { latin: string; cyrillic: string; ru: string; en: string };
+}
+
+/** One flavour on a shared card (GET /products/:id/variants). */
+export interface ProductVariantDto extends ProductWithFromPriceDto {
+  label: { latin: string | null; cyrillic: string | null; ru: string | null; en: string | null };
+  prices: ProductPriceDto[];
+}
+
+/** All flavours on a shared card; no items when the product stands alone. */
+export interface ProductVariantsPageDto {
+  title: ProductVariantsDto['title'] | null;
+  items: ProductVariantDto[];
 }
 
 /** One page of a category (GET /products?category=…&take=…). */

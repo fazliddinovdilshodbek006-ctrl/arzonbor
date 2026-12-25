@@ -140,6 +140,7 @@ model Product {
   @@index([needsReview])
   @@index([namesVersion])
   @@index([barcode])
+  variant       ProductVariant?
 }
 
 /// How much shoppers looked for a product, one row per product per day:
@@ -379,4 +380,16 @@ model YesposRelinkPlan {
   appliedAt DateTime?
 
   @@index([storeId])
+}
+
+/// Flavours of one product shown as a single card: same brand, same size, about
+/// the same price. Every flavour stays its own product; deleting rows here (or a
+/// whole groupId) splits the card again. Names are worked out in packages/shared/src/variants.ts.
+model ProductVariant {
+  productId String   @id
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  groupId   String
+  createdAt DateTime @default(now())
+
+  @@index([groupId])
 }

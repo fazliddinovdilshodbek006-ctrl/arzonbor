@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, SlidersHorizontal, Search as SearchIcon, X } from 'lucide-react';
 import { SHOPPER_CATEGORIES, productCategoryLabel, type ProductCategoryId, type ProductWithFromPriceDto, type StoreDto } from '@arzonbor/shared';
-import { localizedProductName } from '../displayName.js';
+import { cardName } from '../displayName.js';
 import { api } from '../api.js';
 import { QuantityStepper } from '../components/QuantityStepper.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
@@ -440,12 +440,13 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
           {visibleResults.map((p) => (
             <div key={p.id} className="card" style={{ padding: 14 }}>
               <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
-                <ProductImage src={p.imageUrl} alt={localizedProductName(p, language)} isApproximate={p.isApproximate} category={p.category} size={56} radius={12} onClick={() => openProduct(p, isSearching ? 'search' : 'open')} corner={<PriceChangeCorner change={p.priceChange} compact />} />
+                <ProductImage src={p.imageUrl} alt={cardName(p, language)} isApproximate={p.isApproximate} category={p.category} size={56} radius={12} onClick={() => openProduct(p, isSearching ? 'search' : 'open')} corner={<PriceChangeCorner change={p.priceChange} compact />} />
                 {/* The text opens the product: full name, price in every store, similar products. */}
                 <div style={{ flex: 1, minWidth: 0 }} onClick={() => openProduct(p, isSearching ? 'search' : 'open')}>
-                  <div style={{ fontSize: 14, fontWeight: 800, lineHeight: 1.3, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{localizedProductName(p, language)}</div>
+                  <div style={{ fontSize: 14, fontWeight: 800, lineHeight: 1.3, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{cardName(p, language)}</div>
                   <div style={{ fontSize: 12, color: 'var(--color-muted)', marginTop: 2 }}>
                     {t.search.storesCount(p.storeCount)}
+                    {p.variants && <span className="variant-count">{t.product.variantsCount(p.variants.count)}</span>}
                   </div>
                   <div style={{ marginTop: 4 }}>
                     <PriceLabel product={p} size={16} />
