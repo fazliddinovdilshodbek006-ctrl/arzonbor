@@ -1,4 +1,4 @@
-import type { BrandEntry, DashboardStatsDto, ImportOptionsDto, ImportPlanDto, ImportResultDto, ImportRowDto, GlossaryEntry, ProductCategoryId, ProductWithFromPriceDto, SavedMapping } from '@arzonbor/shared';
+import type { BrandEntry, DashboardStatsDto, ImportOptionsDto, ImportPlanDto, ImportResultDto, ImportRowDto, GlossaryEntry, PreparedResultDto, PreparedRowDto, PreparedStoreDto, ProductCategoryId, ProductWithFromPriceDto, SavedMapping } from '@arzonbor/shared';
 
 const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:4000';
 const TOKEN_KEY = 'arzonbor_admin_token';
@@ -148,6 +148,8 @@ export const api = {
     request<ImportPlanDto>('/import/preview', { method: 'POST', body: JSON.stringify({ storeId, rows, options }) }),
   importApply: (storeId: string, rows: ImportRowDto[], options: ImportOptionsDto, columns: SavedMapping) =>
     request<ImportResultDto>('/import/apply', { method: 'POST', body: JSON.stringify({ storeId, rows, options, columns }) }),
+  uploadPrepared: (store: PreparedStoreDto, rows: PreparedRowDto[]) =>
+    request<PreparedResultDto>('/import/prepared', { method: 'POST', body: JSON.stringify({ store, rows }) }),
   findDuplicates: () => request<{ pairs: Array<{ reason: string; from: { name: string }; into: { name: string } }> }>('/import/merge-duplicates', { method: 'POST', body: '{}' }),
   mergeDuplicates: () => request<{ merged: number }>('/import/merge-duplicates', { method: 'POST', body: JSON.stringify({ apply: true }) }),
   getMerges: () => request<MergeDto[]>('/import/merges'),

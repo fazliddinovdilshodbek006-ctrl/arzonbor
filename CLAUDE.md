@@ -65,6 +65,8 @@ Fastify app (`src/index.ts`) registers one route module per resource under `src/
 
 **Pricing abstraction** (`src/pricing/priceSource.ts`): `PriceSource` interface with `getPrices(productId)`. `DatabasePriceSource` (reads the `Price` table) is the only implementation. For speed, `GET /products/:id/prices` currently reads the `Price` table directly in one query (with store names); route it through the price source again when POS prices arrive. `PosPriceSource` is a deliberate stub (throws) for a planned direct POS-by-IP integration — `Store.priceSource` (`MANUAL`/`POS`) and `Store.posIp` already exist in the schema for this, but no POS protocol is implemented. When adding POS support, implement it behind this same interface and dispatch on `Store.priceSource`; don't special-case it in route handlers.
 
+**New stores**: a file that was cleaned and matched by hand goes in through the admin "Fayl yuklash" page as a prepared `.json` (`PreparedFileDto` in `types.ts`, written by `src/import/prepared.ts`): the store, linked prices, flavour cards, new products and master-base rows, in parts of 1000, safe to send again. Store files hold partners' names and prices and this repo is public: never commit them.
+
 **Data model** (`prisma/schema.prisma`): `Region` (self-referential tree) → `Store` → `Price` ← `Product`; `User` → `CartItem` → `Product`. Notable constraints: `Price` is unique per `(productId, storeId)`; `CartItem` is unique per `(userId, productId)` (so "add to cart" is an upsert that sets quantity, not an increment).
 
 ### Frontends (`apps/miniapp`, `apps/admin`)

@@ -12,6 +12,7 @@ import {
 } from '@arzonbor/shared';
 import { Link } from 'react-router-dom';
 import { api, type AdminStoreDto } from '../api.js';
+import { PreparedUpload } from '../components/PreparedUpload.js';
 import { FIELDS, readSheet, toRows, unknownCsv, type Field, type SheetData } from '../importFile.js';
 
 const SOURCE_LABEL = { saved: 'eslab qolingan', header: 'sarlavhasidan', content: "ichidagi ma'lumotdan" } as const;
@@ -404,6 +405,8 @@ export function Import() {
           </button>
         </div>
       )}
+
+      <PreparedUpload />
     </div>
   );
 }
