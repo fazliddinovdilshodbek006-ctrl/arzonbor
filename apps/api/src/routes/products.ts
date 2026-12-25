@@ -41,6 +41,24 @@ function toProductDto(product: Product & { prices: Price[] }) {
   };
 }
 
+const PRICE_STORE = { store: { select: { name: true, pricesCheckedAt: true } } } as const;
+
+/** One product's prices for the store list on its card, cheapest first. */
+function toPriceList(rows: Array<Price & { store: { name: string; pricesCheckedAt: Date | null } | null }>) {
+  return rows
+    .map((row) => ({
+      storeId: row.storeId,
+      storeName: row.store?.name ?? 'Noma’lum do’kon',
+      amount: row.amount,
+      currency: row.currency,
+      inStock: row.inStock,
+      // How fresh the price is: its own change, or the store's last full check if newer.
+      updatedAt: new Date(Math.max(row.updatedAt.getTime(), row.store?.pricesCheckedAt?.getTime() ?? 0)).toISOString(),
+      priceChange: shownPriceChange(row),
+    }))
+    .sort((a, b) => a.amount - b.amount);
+}
+
 type LoadedProduct = Product & { prices: Price[] };
 
 /**
@@ -87,7 +105,8 @@ async function collapseFamilies(list: LoadedProduct[]) {
       storeCount: inStockStores.size,
       storeIds: [...new Set(group.flatMap((m) => m.prices.map((pr) => pr.storeId)))],
       variantLabel: null,
-      variantCount: group.length,
+      // two stores' rows of the same flavour count once
+      variantCount: new Set(group.map((m) => (m.variantLabel ?? '').toLowerCase())).size,
     });
   }
   return out;
@@ -211,7 +230,8 @@ async function categoryPage(q: CategoryPageQuery) {
       FROM (
         -- one row per flavour family (or per product without one), shown
         -- by its cheapest in-stock flavour
-        SELECT (array_agg(m."id" ORDER BY (m.mp IS NULL), m.mp, m."id"))[1] AS id, min(m.mp) AS mp
+        -- the price is the family's lowest over all its flavours, as the card shows it
+        SELECT (array_agg(m."id" ORDER BY (m.mp IS NULL), m.mp, m."id"))[1] AS id, coalesce(min(f.mp), min(m.mp)) AS mp
           FROM (
             SELECT p."id", p."familyId", min(pr."amount") FILTER (WHERE pr."inStock") AS mp
               FROM "Product" p
@@ -221,6 +241,13 @@ async function categoryPage(q: CategoryPageQuery) {
                      SELECT 1 FROM "Price" s WHERE s."productId" = p."id" AND s."storeId" = ANY(${storeIds}::text[])))
              GROUP BY p."id"
           ) m
+          LEFT JOIN (
+            SELECT p2."familyId", min(pr2."amount") FILTER (WHERE pr2."inStock") AS mp
+              FROM "Product" p2
+              JOIN "Price" pr2 ON pr2."productId" = p2."id"
+             WHERE p2."familyId" IS NOT NULL
+             GROUP BY p2."familyId"
+          ) f ON f."familyId" = m."familyId"
          GROUP BY coalesce(m."familyId", m."id")
       ) x
      WHERE (${minPrice}::int IS NULL OR x.mp >= ${minPrice}::int)
@@ -456,16 +483,16 @@ export async function registerProductRoutes(app: FastifyInstance) {
     return (await collapseFamilies(others)).sort((a, b) => Number(b.inStock) - Number(a.inStock));
   });
 
-  // Every flavour of the product's family, in stock and cheapest first.
+  // Every flavour of the product's family with its price in each store, in stock and cheapest first.
   // Empty when the product has no other flavours.
   app.get<{ Params: { id: string } }>('/products/:id/variants', async (req, reply) => {
     const product = await prisma.product.findUnique({ where: { id: req.params.id }, select: { familyId: true } });
     if (!product) return reply.code(404).send({ error: 'Mahsulot topilmadi' });
     if (!product.familyId) return [];
-    const members = await prisma.product.findMany({ where: { familyId: product.familyId }, include: { prices: true } });
+    const members = await prisma.product.findMany({ where: { familyId: product.familyId }, include: { prices: { include: PRICE_STORE } } });
     if (members.length < 2) return [];
     return members
-      .map(toProductDto)
+      .map((m) => ({ ...toProductDto(m), prices: toPriceList(m.prices) }))
       .sort(
         (a, b) =>
           Number(b.inStock) - Number(a.inStock) ||
@@ -487,25 +514,10 @@ export async function registerProductRoutes(app: FastifyInstance) {
     reply.code(204);
   });
 
-  app.get<{ Params: { id: string } }>('/products/:id/prices', async (req) => {
+  app.get<{ Params: { id: string } }>('/products/:id/prices', async (req) =>
     // One database trip (it used to be three in a row).
-    const priceRows = await prisma.price.findMany({
-      where: { productId: req.params.id },
-      include: { store: { select: { name: true, pricesCheckedAt: true } } },
-    });
-    return priceRows
-      .map((row) => ({
-        storeId: row.storeId,
-        storeName: row.store?.name ?? 'Noma’lum do’kon',
-        amount: row.amount,
-        currency: row.currency,
-        inStock: row.inStock,
-        // How fresh the price is: its own change, or the store's last full check if newer.
-        updatedAt: new Date(Math.max(row.updatedAt.getTime(), row.store?.pricesCheckedAt?.getTime() ?? 0)).toISOString(),
-        priceChange: shownPriceChange(row),
-      }))
-      .sort((a, b) => a.amount - b.amount);
-  });
+    toPriceList(await prisma.price.findMany({ where: { productId: req.params.id }, include: PRICE_STORE })),
+  );
 
   // Each store's price over time, for the chart on the big product card.
   app.get<{ Params: { id: string } }>('/products/:id/price-history', async (req) => {

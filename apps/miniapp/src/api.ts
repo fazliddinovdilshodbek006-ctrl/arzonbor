@@ -4,6 +4,7 @@ import type {
   ProductPriceDto,
   ProductPageDto,
   ProductPriceHistoryDto,
+  ProductVariantDto,
   ProductWithFromPriceDto,
   RegionNode,
   StoreDto,
@@ -101,7 +102,7 @@ export const api = {
   /** Every flavour of the product's family (empty for an ordinary product). */
   getVariants: (productId: string) =>
     remembered(`variants:${productId}`, 60_000, () =>
-      publicGet<ProductWithFromPriceDto[]>(`/products/${encodeURIComponent(productId)}/variants`),
+      publicGet<ProductVariantDto[]>(`/products/${encodeURIComponent(productId)}/variants`),
     ),
   getCategoryCounts: () =>
     remembered('category-counts', 10 * 60_000, () => publicGet<Record<string, number>>('/products/category-counts')),
