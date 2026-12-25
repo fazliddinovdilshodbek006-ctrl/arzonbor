@@ -29,22 +29,30 @@ const yesposStores = () => parseYesposStores(process.env.YESPOS_STORES, process.
 
 /**
  * One-time switch of a store's codes from an old price file's own codes (e.g.
- * row numbers "r123") to its YesPos codes, by exact product name, so the
- * hourly sync can match the store's prices. The old file's names come from the
- * store's own products (id = prefix + code), or from the merge record when
- * that product was later joined with another; otherwise the product's name.
- * Only names that occur once on both sides are switched. dry = report only.
+ * row numbers "r123") to its YesPos codes, so the hourly sync can match the
+ * store's prices. source 'name' (default): by exact product name; the old
+ * file's names come from the store's own products (id = prefix + code), or
+ * from the merge record when that product was later joined with another;
+ * otherwise the product's name. Only names that occur once on both sides are
+ * switched. source 'plan': the pairs in YesposRelinkPlan not yet applied,
+ * checked by hand against YesposCatalog. Every run saves the store's priced
+ * YesPos catalogue in YesposCatalog. dry = report only.
  */
-async function relinkStore(c: YesposStoreConfig, prefix: string, dry: boolean) {
+async function relinkStore(c: YesposStoreConfig, prefix: string, dry: boolean, source: 'name' | 'plan') {
   const key = process.env[c.keyEnv];
   if (!key) return { storeId: c.storeId, ok: false, error: `${c.keyEnv} sozlanmagan` };
   const [products, info] = await Promise.all([yesposProducts(key, c.branch), yesposBranchInfo(key, c.branch)]);
-  const priced = new Set(info.filter((i) => i.price > 0).map((i) => i.product_id));
+  const priceOf = new Map(info.filter((i) => i.price > 0).map((i) => [i.product_id, Math.round(i.price)]));
+  const seen = new Set<string>();
   const theirs = products
-    .filter((p) => priced.has(p.id))
-    .map((p) => ({ code: yesposCode(p, c.code), name: p.name }))
-    .filter((p): p is { code: string; name: string } => !!p.code && !!p.name);
+    .filter((p) => priceOf.has(p.id))
+    .map((p) => ({ code: yesposCode(p, c.code), name: (p.name ?? '').trim(), price: priceOf.get(p.id)! }))
+    .filter((p): p is { code: string; name: string; price: number } => !!p.code && !!p.name && !seen.has(p.code) && !!seen.add(p.code));
   const theirCodes = new Set(theirs.map((t) => t.code));
+  await prisma.$transaction([
+    prisma.yesposCatalog.deleteMany({ where: { storeId: c.storeId } }),
+    prisma.yesposCatalog.createMany({ data: theirs.map((t) => ({ storeId: c.storeId, ...t })) }),
+  ]);
   const rows = await prisma.$queryRaw<Array<{ code: string; name: string | null }>>`
     SELECT p."externalCode" AS code,
       COALESCE(own."nameOriginal",
@@ -55,20 +63,39 @@ async function relinkStore(c: YesposStoreConfig, prefix: string, dry: boolean) {
     LEFT JOIN "Product" own ON own.id = ${prefix} || p."externalCode"
     WHERE p."storeId" = ${c.storeId} AND p."externalCode" IS NOT NULL`;
   const alreadyYespos = rows.filter((r) => theirCodes.has(r.code)).length;
-  const ours = rows.filter((r) => !theirCodes.has(r.code) && r.name).map((r) => ({ code: r.code, name: r.name! }));
   const usedCodes = new Set(rows.map((r) => r.code));
-  const { pairs, ambiguous, unmatched } = matchCodesByName(ours, theirs);
-  const safe = pairs.filter((p) => !usedCodes.has(p.newCode));
+
+  let safe: Array<{ oldCode: string; newCode: string }>;
+  let ambiguous = 0, unmatched = 0, planIds: number[] = [], rejected = 0;
+  if (source === 'plan') {
+    const plan = await prisma.yesposRelinkPlan.findMany({ where: { storeId: c.storeId, appliedAt: null }, orderBy: { id: 'asc' } });
+    const oldSeen = new Set<string>(), newSeen = new Set<string>();
+    safe = [];
+    for (const r of plan) {
+      // Old code still on a price, new code priced in YesPos and not on any price yet, each used once.
+      const okRow = usedCodes.has(r.oldCode) && !theirCodes.has(r.oldCode) && theirCodes.has(r.newCode) && !usedCodes.has(r.newCode)
+        && !oldSeen.has(r.oldCode) && !newSeen.has(r.newCode);
+      if (!okRow) { rejected++; continue; }
+      oldSeen.add(r.oldCode); newSeen.add(r.newCode);
+      safe.push({ oldCode: r.oldCode, newCode: r.newCode });
+      planIds.push(r.id);
+    }
+  } else {
+    const ours = rows.filter((r) => !theirCodes.has(r.code) && r.name).map((r) => ({ code: r.code, name: r.name! }));
+    const m = matchCodesByName(ours, theirs);
+    safe = m.pairs.filter((p) => !usedCodes.has(p.newCode));
+    ambiguous = m.ambiguous; unmatched = m.unmatched;
+  }
   const summary = {
     storeId: c.storeId,
     ok: true,
     mode: dry ? 'dry' : 'apply',
+    source,
     yesposWithPrice: theirs.length,
     ourCodes: rows.length,
     alreadyYespos,
     matched: safe.length,
-    ambiguous,
-    unmatched,
+    ...(source === 'plan' ? { rejected } : { ambiguous, unmatched }),
     matchedShare: rows.length ? Math.round(((safe.length + alreadyYespos) / rows.length) * 100) : 0,
   };
   if (dry || safe.length === 0) return summary;
@@ -82,6 +109,7 @@ async function relinkStore(c: YesposStoreConfig, prefix: string, dry: boolean) {
       WHERE l."storeId" = ${c.storeId} AND l."storeCode" = v.old
         AND NOT EXISTS (SELECT 1 FROM "MasterLink" x WHERE x."storeId" = ${c.storeId} AND x."storeCode" = v.new)`,
     prisma.yesposRelink.createMany({ data: safe.map((p) => ({ storeId: c.storeId, oldCode: p.oldCode, newCode: p.newCode })) }),
+    prisma.yesposRelinkPlan.updateMany({ where: { id: { in: planIds } }, data: { appliedAt: new Date() } }),
   ]);
   return summary;
 }
@@ -142,13 +170,13 @@ export async function registerYesposRoutes(app: FastifyInstance) {
     return { at: new Date().toISOString(), stores: results, ok: results.every((r) => r.ok) };
   });
 
-  app.post<{ Body: { storeId?: string; prefix?: string; dry?: boolean } | undefined }>('/yespos/relink', async (req, reply) => {
+  app.post<{ Body: { storeId?: string; prefix?: string; dry?: boolean; source?: string } | undefined }>('/yespos/relink', async (req, reply) => {
     if (!fromScheduler(req) && !isAdminRequest(req)) return reply.code(401).send({ error: 'Unauthorized' });
     const c = yesposStores().find((s) => s.storeId === req.body?.storeId);
     if (!c) return reply.code(404).send({ error: 'Bu do\'kon YESPOS_STORES / YESPOS_STORES_EXTRA da yo\'q' });
     const prefix = String(req.body?.prefix ?? '');
     if (!/^[a-z0-9_]{0,10}$/.test(prefix)) return reply.code(400).send({ error: 'prefix noto\'g\'ri' });
-    return relinkStore(c, prefix, req.body?.dry !== false);
+    return relinkStore(c, prefix, req.body?.dry !== false, req.body?.source === 'plan' ? 'plan' : 'name');
   });
 
   // Same check for the scheduler secret: reports which step stalls (host, branch list) and how long it takes.

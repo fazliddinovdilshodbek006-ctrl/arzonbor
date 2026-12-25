@@ -33,9 +33,9 @@ on:
         type: string
         default: ''
       task:
-        description: "sync = narx yangilash; ping = kalit qaysi filiallarni ochishi; relink = eski fayl kodlarini YesPos kodlariga nom bo'yicha almashtirish"
+        description: "sync = narx yangilash; ping = kalit qaysi filiallarni ochishi; relink = eski fayl kodlarini YesPos kodlariga nom bo'yicha almashtirish; relink-plan = qo'lda tekshirilgan juftlarni almashtirish"
         type: choice
-        options: [sync, ping, relink]
+        options: [sync, ping, relink, relink-plan]
         default: sync
       key_env:
         description: 'ping uchun: kalit nomi (YESPOS_KEY_...)'
@@ -61,7 +61,7 @@ permissions:
 # Price syncs run one at a time; a ping or relink check runs beside them
 # instead of waiting hours behind the hourly chain.
 concurrency:
-  group: yespos-${{ inputs.task == 'ping' && 'ping' || inputs.task == 'relink' && 'relink' || 'sync' }}
+  group: yespos-${{ inputs.task == 'ping' && 'ping' || startsWith(inputs.task, 'relink') && 'relink' || 'sync' }}
   cancel-in-progress: false
 
 jobs:
@@ -92,9 +92,10 @@ jobs:
             jq '{steps: [.steps[]? | {name, ok, ms, error, info: (if (.info|type)=="object" then (.info|del(.sample)) else .info end)}], error}' out.json || head -c 300 out.json
             exit 0
           fi
-          if [ "$TASK" = relink ]; then
+          if [ "$TASK" = relink ] || [ "$TASK" = relink-plan ]; then
+            src=name; [ "$TASK" = relink-plan ] && src=plan
             curl -sS --max-time 120 -X POST "$API/yespos/relink" -H "X-Sync-Secret: $SECRET" -H 'Content-Type: application/json' \
-              -d "$(jq -n --arg s "$STORE" --arg p "$PREFIX" --argjson d "$DRY" '{storeId: $s, prefix: $p, dry: $d}')" -o out.json -w 'http=%{http_code}\n'
+              -d "$(jq -n --arg s "$STORE" --arg p "$PREFIX" --argjson d "$DRY" --arg src "$src" '{storeId: $s, prefix: $p, dry: $d, source: $src}')" -o out.json -w 'http=%{http_code}\n'
             jq . out.json || head -c 300 out.json
             jq -e '.ok' out.json > /dev/null
             exit $?
