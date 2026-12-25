@@ -345,3 +345,38 @@ model PartnerNote {
 
   @@index([partnerId, productId])
 }
+
+/// Store codes switched from an old price file's codes to YesPos codes (undo record).
+model YesposRelink {
+  id        Int      @id @default(autoincrement())
+  storeId   String
+  oldCode   String
+  newCode   String
+  createdAt DateTime @default(now())
+
+  @@index([storeId])
+}
+
+/// A store's YesPos catalogue as last read by /yespos/relink (priced products only).
+model YesposCatalog {
+  storeId String
+  code    String
+  name    String
+  price   Int
+  takenAt DateTime @default(now())
+
+  @@id([storeId, code])
+}
+
+/// Code switches checked by hand, applied by /yespos/relink with source 'plan'.
+model YesposRelinkPlan {
+  id        Int       @id @default(autoincrement())
+  storeId   String
+  oldCode   String
+  newCode   String
+  note      String?
+  createdAt DateTime  @default(now())
+  appliedAt DateTime?
+
+  @@index([storeId])
+}
