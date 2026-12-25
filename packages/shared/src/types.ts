@@ -127,6 +127,11 @@ export interface ProductWithFromPriceDto extends ProductDto {
   variantCount?: number;
 }
 
+/** One flavour of a family, with its price in every store (GET /products/:id/variants). */
+export interface ProductVariantDto extends ProductWithFromPriceDto {
+  prices: ProductPriceDto[];
+}
+
 /** One page of a category (GET /products?category=…&take=…). */
 export interface ProductPageDto {
   items: ProductWithFromPriceDto[];
