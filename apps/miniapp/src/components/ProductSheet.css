@@ -156,3 +156,22 @@
   color: inherit;
   cursor: pointer;
 }
+
+/* Flavours of one product: a row of chips that wraps, each with its cheapest price. */
+.product-sheet-variants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.product-sheet-variants .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-transform: capitalize;
+}
+.product-sheet-variant-price {
+  font-size: 11px;
+  font-weight: 800;
+  opacity: 0.75;
+}

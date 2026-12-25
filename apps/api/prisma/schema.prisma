@@ -132,6 +132,14 @@ model Product {
   barcode       String?
   // Where the barcode came from, e.g. "roshen:name-match".
   barcodeSource String?
+  // Flavours of one product (same brand and size) share a family: the Mini App
+  // shows the family as one card with the flavours listed inside (David,
+  // 25 Dec 2026). Each flavour keeps its own card, prices and history.
+  familyId      String?
+  family        ProductFamily? @relation(fields: [familyId], references: [id], onDelete: SetNull)
+  // The flavour shown inside the family card ("qulupnay", "olma va nok").
+  // Null when the store wrote no flavour.
+  variantLabel  String?
   prices        Price[]
   cartItems     CartItem[]
   interest      ProductInterest[]
@@ -140,6 +148,17 @@ model Product {
   @@index([needsReview])
   @@index([namesVersion])
   @@index([barcode])
+  @@index([familyId])
+}
+
+/// One product in several flavours, shown as a single card in the Mini App.
+model ProductFamily {
+  id           String    @id @default(cuid())
+  /// The name without the flavour, in Uzbek Latin ("Tip-Top sharbat 1 L").
+  name         String
+  nameCyrillic String?
+  products     Product[]
+  createdAt    DateTime  @default(now())
 }
 
 /// How much shoppers looked for a product, one row per product per day:

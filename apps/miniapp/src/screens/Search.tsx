@@ -446,12 +446,19 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
                   <div style={{ fontSize: 14, fontWeight: 800, lineHeight: 1.3, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{localizedProductName(p, language)}</div>
                   <div style={{ fontSize: 12, color: 'var(--color-muted)', marginTop: 2 }}>
                     {t.search.storesCount(p.storeCount)}
+                    {(p.variantCount ?? 1) > 1 && <> · {t.product.flavourCount(p.variantCount!)}</>}
                   </div>
                   <div style={{ marginTop: 4 }}>
                     <PriceLabel product={p} size={16} />
                   </div>
                 </div>
-                <QuantityStepper product={p} size="sm" />
+                {(p.variantCount ?? 1) > 1 ? (
+                  <button className="chip" style={{ flex: 'none' }} onClick={() => openProduct(p, isSearching ? 'search' : 'open')}>
+                    {t.product.chooseFlavour}
+                  </button>
+                ) : (
+                  <QuantityStepper product={p} size="sm" />
+                )}
               </div>
             </div>
           ))}

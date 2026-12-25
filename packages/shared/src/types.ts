@@ -119,6 +119,12 @@ export interface ProductWithFromPriceDto extends ProductDto {
   isFeatured: boolean;
   /** Cart refresh only: the old ids of cards that were merged into this one. */
   replacesIds?: string[];
+  /** Set when this card is one flavour of a family (see GET /products/:id/variants). */
+  familyId?: string | null;
+  /** The flavour, when the card is one flavour of a family; null if the store wrote none. */
+  variantLabel?: string | null;
+  /** In lists: how many flavours this card stands for (1 for an ordinary product). */
+  variantCount?: number;
 }
 
 /** One page of a category (GET /products?category=…&take=…). */

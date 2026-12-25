@@ -146,7 +146,7 @@ export function Home({ cityName, onGoToSearch, onGoToProfile, onOpenStoresList }
  * across the whole row whether a name takes one line or three.
  */
 function ProductCard({ product }: { product: ProductWithFromPriceDto }) {
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
   const { openProduct } = useProductDetails();
   const fullName = localizedProductName(product, language);
   const { title, size, details } = splitProductName(fullName);
@@ -160,12 +160,19 @@ function ProductCard({ product }: { product: ProductWithFromPriceDto }) {
           {size && <span className="product-size"> {size}</span>}
         </div>
         {details && <div className="product-card-details">{details}</div>}
+        {(product.variantCount ?? 1) > 1 && <div className="product-card-details">{t.product.flavourCount(product.variantCount!)}</div>}
       </div>
       <div style={{ marginTop: 10 }}>
         <PriceLabel product={product} size={18} />
       </div>
       <div style={{ marginTop: 10 }}>
-        <QuantityStepper product={product} block />
+        {(product.variantCount ?? 1) > 1 ? (
+          <button className="chip" style={{ width: '100%' }} onClick={() => openProduct(product)}>
+            {t.product.chooseFlavour}
+          </button>
+        ) : (
+          <QuantityStepper product={product} block />
+        )}
       </div>
     </div>
   );

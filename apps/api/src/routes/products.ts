@@ -35,7 +35,62 @@ function toProductDto(product: Product & { prices: Price[] }) {
     inStock: inStock.length > 0,
     // "Arzonladi" / "Qimmatladi": the latest change of the cheapest in-stock price
     priceChange: inStock[0] ? shownPriceChange(inStock[0]) : null,
+    familyId: product.familyId,
+    variantLabel: product.variantLabel,
+    variantCount: 1,
   };
+}
+
+type LoadedProduct = Product & { prices: Price[] };
+
+/**
+ * Lists show one card per flavour family (David, 25 Dec 2026): the first
+ * member in the list's order stands for the family, with the family's name,
+ * its cheapest in-stock price over all flavours, and every store that has
+ * any flavour. Products without a family pass through unchanged.
+ */
+async function collapseFamilies(list: LoadedProduct[]) {
+  const familyIds = [...new Set(list.map((p) => p.familyId).filter((id): id is string => !!id))];
+  if (familyIds.length === 0) return list.map(toProductDto);
+  const [families, members] = await Promise.all([
+    prisma.productFamily.findMany({ where: { id: { in: familyIds } } }),
+    prisma.product.findMany({ where: { familyId: { in: familyIds } }, include: { prices: true } }),
+  ]);
+  const familyById = new Map(families.map((f) => [f.id, f]));
+  const membersOf = new Map<string, LoadedProduct[]>();
+  for (const m of members) membersOf.set(m.familyId!, [...(membersOf.get(m.familyId!) ?? []), m]);
+  const seen = new Set<string>();
+  const out: ReturnType<typeof toProductDto>[] = [];
+  for (const p of list) {
+    if (!p.familyId) {
+      out.push(toProductDto(p));
+      continue;
+    }
+    if (seen.has(p.familyId)) continue;
+    seen.add(p.familyId);
+    const family = familyById.get(p.familyId);
+    const group = membersOf.get(p.familyId) ?? [p];
+    if (!family || group.length < 2) {
+      out.push(toProductDto(p));
+      continue;
+    }
+    const base = toProductDto({ ...p, prices: group.flatMap((m) => m.prices) });
+    const inStockStores = new Set(group.flatMap((m) => m.prices.filter((pr) => pr.inStock).map((pr) => pr.storeId)));
+    out.push({
+      ...base,
+      name: family.name,
+      nameLatin: family.name,
+      nameCyrillic: family.nameCyrillic,
+      nameRu: null,
+      nameEn: null,
+      imageUrl: p.imageUrl ?? group.find((m) => m.imageUrl)?.imageUrl ?? null,
+      storeCount: inStockStores.size,
+      storeIds: [...new Set(group.flatMap((m) => m.prices.map((pr) => pr.storeId)))],
+      variantLabel: null,
+      variantCount: group.length,
+    });
+  }
+  return out;
 }
 
 /**
@@ -97,8 +152,8 @@ async function findProducts(tokens: string[], skip = 0, take = SEARCH_PAGE, cate
   // only mention it (biscuits "sut ta'mli", smetana "Sadaf sut").
   const typeRank = rankByType(scored.map((x) => x.p), tokens);
 
-  return scored
-    .map(({ p, score }) => ({ dto: toProductDto(p), score, type: typeRank.get(p) ?? 1 }))
+  const ranked = scored
+    .map(({ p, score }) => ({ p, dto: toProductDto(p), score, type: typeRank.get(p) ?? 1 }))
     // main match first, then closer match, then found in the product's own name,
     // then in stock, then sold in more stores (more to compare, and what most
     // shoppers mean), then cheaper. A–Z of the store's raw name (mixed Latin and
@@ -112,9 +167,16 @@ async function findProducts(tokens: string[], skip = 0, take = SEARCH_PAGE, cate
         b.dto.storeCount - a.dto.storeCount ||
         (a.dto.fromPrice ?? Infinity) - (b.dto.fromPrice ?? Infinity) ||
         a.dto.name.localeCompare(b.dto.name),
-    )
-    .slice(skip, skip + take)
-    .map((x) => x.dto);
+    );
+  // One card per flavour family: its best-ranked flavour holds the place.
+  const seenFamilies = new Set<string>();
+  const unique = ranked.filter((x) => {
+    if (!x.p.familyId) return true;
+    if (seenFamilies.has(x.p.familyId)) return false;
+    seenFamilies.add(x.p.familyId);
+    return true;
+  });
+  return collapseFamilies(unique.slice(skip, skip + take).map((x) => x.p));
 }
 
 /** Results per page for a typed search; the Mini App asks for the next page with ?skip=. */
@@ -147,13 +209,19 @@ async function categoryPage(q: CategoryPageQuery) {
   const rows = await prisma.$queryRaw<Array<{ id: string; total: bigint }>>`
     SELECT x.id, count(*) OVER () AS total
       FROM (
-        SELECT p."id", min(pr."amount") FILTER (WHERE pr."inStock") AS mp
-          FROM "Product" p
-          LEFT JOIN "Price" pr ON pr."productId" = p."id"
-         WHERE p."category"::text = ANY(${categories}::text[])
-           AND (cardinality(${storeIds}::text[]) = 0 OR EXISTS (
-                 SELECT 1 FROM "Price" s WHERE s."productId" = p."id" AND s."storeId" = ANY(${storeIds}::text[])))
-         GROUP BY p."id"
+        -- one row per flavour family (or per product without one), shown
+        -- by its cheapest in-stock flavour
+        SELECT (array_agg(m."id" ORDER BY (m.mp IS NULL), m.mp, m."id"))[1] AS id, min(m.mp) AS mp
+          FROM (
+            SELECT p."id", p."familyId", min(pr."amount") FILTER (WHERE pr."inStock") AS mp
+              FROM "Product" p
+              LEFT JOIN "Price" pr ON pr."productId" = p."id"
+             WHERE p."category"::text = ANY(${categories}::text[])
+               AND (cardinality(${storeIds}::text[]) = 0 OR EXISTS (
+                     SELECT 1 FROM "Price" s WHERE s."productId" = p."id" AND s."storeId" = ANY(${storeIds}::text[])))
+             GROUP BY p."id"
+          ) m
+         GROUP BY coalesce(m."familyId", m."id")
       ) x
      WHERE (${minPrice}::int IS NULL OR x.mp >= ${minPrice}::int)
        AND (${maxPrice}::int IS NULL OR x.mp <= ${maxPrice}::int)
@@ -166,7 +234,7 @@ async function categoryPage(q: CategoryPageQuery) {
     : [];
   const byId = new Map(products.map((p) => [p.id, p]));
   return {
-    items: ids.flatMap((id) => (byId.has(id) ? [toProductDto(byId.get(id)!)] : [])),
+    items: await collapseFamilies(ids.flatMap((id) => (byId.has(id) ? [byId.get(id)!] : []))),
     // null only when asking past the end: the list has no more pages
     total: total ?? skip,
   };
@@ -225,7 +293,7 @@ export async function registerProductRoutes(app: FastifyInstance) {
         if (order.length === 0) return [];
         const found = await prisma.product.findMany({ where: { id: { in: order } }, include: { prices: true } });
         const byId = new Map(found.map((p) => [p.id, p]));
-        return order.flatMap((id) => (byId.has(id) ? [toProductDto(byId.get(id)!)] : [])).filter((p) => p.priceChange?.direction === 'down');
+        return (await collapseFamilies(order.flatMap((id) => (byId.has(id) ? [byId.get(id)!] : [])))).filter((p) => p.priceChange?.direction === 'down');
       }
       if (!featured && !category && !ids && !isAdminRequest(req)) {
         return reply.code(400).send({ error: 'featured, category or ids is required' });
@@ -241,7 +309,7 @@ export async function registerProductRoutes(app: FastifyInstance) {
         const order = await homeProductIds();
         const rows = await prisma.product.findMany({ where: { id: { in: order } }, include: { prices: true } });
         const byId = new Map(rows.map((p) => [p.id, p]));
-        return order.flatMap((id) => (byId.has(id) ? [toProductDto(byId.get(id)!)] : []));
+        return collapseFamilies(order.flatMap((id) => (byId.has(id) ? [byId.get(id)!] : [])));
       }
       // Mini App category browsing, one page at a time (?take=&skip=), cheapest
       // in-stock first, with the shopper's price and store filters applied
@@ -382,9 +450,28 @@ export async function registerProductRoutes(app: FastifyInstance) {
     if (picked.length === 0) return [];
     const rows = await prisma.product.findMany({ where: { id: { in: picked } }, include: { prices: true } });
     const byId = new Map(rows.map((p) => [p.id, p]));
-    return picked
-      .flatMap((id) => (byId.has(id) ? [toProductDto(byId.get(id)!)] : []))
-      .sort((a, b) => Number(b.inStock) - Number(a.inStock));
+    const self = await prisma.product.findUnique({ where: { id: target.id }, select: { familyId: true } });
+    // Other flavours of the same product are listed as flavours, not as look-alikes.
+    const others = picked.flatMap((id) => (byId.has(id) ? [byId.get(id)!] : [])).filter((p) => !self?.familyId || p.familyId !== self.familyId);
+    return (await collapseFamilies(others)).sort((a, b) => Number(b.inStock) - Number(a.inStock));
+  });
+
+  // Every flavour of the product's family, in stock and cheapest first.
+  // Empty when the product has no other flavours.
+  app.get<{ Params: { id: string } }>('/products/:id/variants', async (req, reply) => {
+    const product = await prisma.product.findUnique({ where: { id: req.params.id }, select: { familyId: true } });
+    if (!product) return reply.code(404).send({ error: 'Mahsulot topilmadi' });
+    if (!product.familyId) return [];
+    const members = await prisma.product.findMany({ where: { familyId: product.familyId }, include: { prices: true } });
+    if (members.length < 2) return [];
+    return members
+      .map(toProductDto)
+      .sort(
+        (a, b) =>
+          Number(b.inStock) - Number(a.inStock) ||
+          (a.fromPrice ?? Infinity) - (b.fromPrice ?? Infinity) ||
+          (a.variantLabel ?? '').localeCompare(b.variantLabel ?? ''),
+      );
   });
 
   // A shopper opened this product (from search, the cart, Home...). Counts
