@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseYesposStores, yesposRows } from '../src/yespos.ts';
+import { matchCodesByName, parseYesposStores, yesposNameKey, yesposRows } from '../src/yespos.ts';
 
 const products = [
   { id: 549, name: 'Coca-cola 0.5L ', sku: '10523' },
@@ -45,4 +45,28 @@ test('YESPOS_APPLY switches listed stores to writing', () => {
   assert.deepEqual(parseYesposStores(raw).map((c) => c.mode), ['dry', 'dry']);
   assert.deepEqual(parseYesposStores(raw, ' zelen ').map((c) => c.mode), ['apply', 'dry']);
   assert.deepEqual(parseYesposStores(raw, '').map((c) => c.mode), ['dry', 'dry']);
+});
+
+test('YESPOS_STORES_EXTRA adds stores', () => {
+  const raw = '[{"storeId":"zelen","keyEnv":"YESPOS_KEY_ZELEN","branch":2}]';
+  const extra = '[{"storeId":"zelen-neoclassic","keyEnv":"YESPOS_KEY_ZELEN_NEO","branch":5}]';
+  assert.deepEqual(parseYesposStores(raw, '', extra).map((c) => c.storeId), ['zelen', 'zelen-neoclassic']);
+  assert.deepEqual(parseYesposStores('', '', extra).map((c) => c.branch), [5]);
+});
+
+test('old file codes pair with YesPos codes by exact name only', () => {
+  assert.equal(yesposNameKey('  Kaija  «Тунец» 160 г '), yesposNameKey('kaija "тунец" 160 г'));
+  const r = matchCodesByName(
+    [{ code: 'r1', name: 'Coca-Cola 1.5 л' }, { code: 'r2', name: 'Non' }, { code: 'r3', name: 'Non' }, { code: 'r4', name: 'Pepsi 1 л' }],
+    [{ code: '101', name: 'COCA-COLA 1.5 Л' }, { code: '102', name: 'non' }, { code: '103', name: 'Fanta' }],
+  );
+  assert.deepEqual(r.pairs, [{ oldCode: 'r1', newCode: '101' }]);
+  assert.equal(r.ambiguous, 2);
+  assert.equal(r.unmatched, 1);
+});
+
+test('a paused store is marked', () => {
+  const [c] = parseYesposStores('', '', '[{"storeId":"n","keyEnv":"YESPOS_KEY_N","branch":1,"paused":true}]');
+  assert.equal(c.paused, true);
+  assert.equal(parseYesposStores('[{"storeId":"z","keyEnv":"YESPOS_KEY_Z","branch":1}]')[0].paused, undefined);
 });
