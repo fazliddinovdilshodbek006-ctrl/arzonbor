@@ -90,6 +90,7 @@ const uz = {
       { title: 'Yaqin atrofdagi do\'konlar', subtitle: 'Joylashuvingizga eng yaqinini topamiz' },
       { title: 'Tez orada yangiliklar', subtitle: 'ArzonBor doim yangi imkoniyatlar ustida ishlaydi' },
     ],
+    newYearBanner: { title: 'Yangi yilingiz muborak!', subtitle: "Bayram dasturxoni uchun eng arzon narxlarni toping" },
   },
   product: {
     storePrices: "Do'konlardagi narxlar",
@@ -378,6 +379,7 @@ const ru: Copy = {
       { title: 'Магазины рядом с вами', subtitle: 'Находим ближайшие к вашему местоположению' },
       { title: 'Скоро новые возможности', subtitle: 'ArzonBor постоянно развивается' },
     ],
+    newYearBanner: { title: 'С Новым годом!', subtitle: 'Найдите самые низкие цены для праздничного стола' },
   },
   product: {
     storePrices: 'Цены в магазинах',
@@ -664,6 +666,7 @@ const en: Copy = {
       { title: 'Stores near you', subtitle: 'We find the ones closest to your location' },
       { title: 'More features coming soon', subtitle: 'ArzonBor keeps getting better' },
     ],
+    newYearBanner: { title: 'Happy New Year!', subtitle: 'Find the lowest prices for your holiday table' },
   },
   product: {
     storePrices: 'Prices in stores',

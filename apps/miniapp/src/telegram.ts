@@ -62,6 +62,11 @@ interface TelegramWebApp {
   openTelegramLink?(url: string): void;
   requestContact?(callback: (shared: boolean, response?: { status?: string; response?: string }) => void): void;
   HapticFeedback?: { impactOccurred(style: string): void };
+  /** Bot API 6.1+: colours of Telegram's own header and the area behind the page. */
+  setHeaderColor?(color: string): void;
+  setBackgroundColor?(color: string): void;
+  /** Bot API 7.7+: stops a downward swipe in a list from closing the app. */
+  disableVerticalSwipes?(): void;
 }
 
 declare global {
@@ -80,6 +85,39 @@ export function initTelegram(): void {
   webApp.ready();
   webApp.expand();
   leaveFullscreen(webApp);
+  // Scrolling a long list down used to pull the whole app closed.
+  if (webApp.disableVerticalSwipes && (!webApp.isVersionAtLeast || webApp.isVersionAtLeast('7.7'))) {
+    webApp.disableVerticalSwipes();
+  }
+  syncTelegramColors();
+}
+
+/**
+ * Paints Telegram's own top bar and backdrop in the app's colours, so the
+ * black (or blue) Telegram header no longer sits on top of a light page.
+ * Call after the theme changes.
+ */
+export function syncTelegramColors(): void {
+  const webApp = getTelegramWebApp();
+  if (!webApp || (webApp.isVersionAtLeast && !webApp.isVersionAtLeast('6.1'))) return;
+  const css = getComputedStyle(document.documentElement);
+  const surface = css.getPropertyValue('--color-surface').trim();
+  const page = css.getPropertyValue('--color-page-bg').trim();
+  try {
+    if (surface.startsWith('#')) webApp.setHeaderColor?.(surface);
+    if (page.startsWith('#')) webApp.setBackgroundColor?.(page);
+  } catch {
+    // older clients refuse custom colours; Telegram's own then stay
+  }
+}
+
+/** A light tap the phone can feel (adding to the cart, picking a store). Silent outside Telegram. */
+export function haptic(style: 'light' | 'medium' = 'light'): void {
+  try {
+    getTelegramWebApp()?.HapticFeedback?.impactOccurred(style);
+  } catch {
+    // not supported
+  }
 }
 
 /**
