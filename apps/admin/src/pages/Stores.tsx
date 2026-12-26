@@ -149,7 +149,7 @@ export function Stores() {
       </div>
 
       {showForm && (
-        <form className="card" onSubmit={handleAdd} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+        <form className="card stack-sm" onSubmit={handleAdd} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
           <input className="input" placeholder="Nomi" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
           <input className="input" placeholder="Brend" required value={form.brand} onChange={(e) => setForm({ ...form, brand: e.target.value })} />
           <input className="input" placeholder="Manzil" required value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} style={{ gridColumn: '1 / -1' }} />

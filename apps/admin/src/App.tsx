@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AdminAuthProvider, useAdminAuth } from './state/AdminAuthContext.js';
+import { useTableLabels } from './components/useTableLabels.js';
 import { Sidebar } from './components/Sidebar.js';
 import { Login } from './pages/Login.js';
 import { Dashboard } from './pages/Dashboard.js';
@@ -15,6 +16,7 @@ import { PartnerPanel } from './partner/PartnerPanel.js';
 
 function ProtectedLayout({ children }: { children: React.ReactNode }) {
   const { isAuthenticated } = useAdminAuth();
+  useTableLabels();
   if (!isAuthenticated) return <Navigate to="/login" replace />;
   return (
     <div className="admin-shell">

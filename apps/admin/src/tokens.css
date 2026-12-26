@@ -56,6 +56,24 @@ a {
   height: fit-content;
 }
 
+.sidebar-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px 20px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar-current,
+.sidebar-toggle {
+  display: none;
+}
+
 .sidebar-link {
   display: flex;
   align-items: center;
@@ -194,4 +212,185 @@ td {
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+
+.input {
+  max-width: 100%;
+}
+
+/* Wide tables scroll inside their own card, never the whole page. */
+:has(> table) {
+  overflow-x: auto;
+}
+
+/* Tablets, phones on their side, and Chrome's "desktop site" on a phone:
+   the menu becomes a bar at the top. */
+@media (max-width: 1024px) {
+  .admin-shell {
+    flex-direction: column;
+    gap: 12px;
+    padding: 0 12px 24px;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    width: auto;
+    margin: 0 -12px;
+    padding: 8px 12px;
+    border-radius: 0 0 18px 18px;
+    box-shadow: 0 2px 10px rgba(27, 29, 31, 0.07);
+    height: auto;
+    max-height: 100vh;
+    max-height: 100dvh;
+    overflow-y: auto;
+  }
+
+  .sidebar-head {
+    padding: 0;
+  }
+
+  .sidebar-current {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    text-align: right;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-muted-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .sidebar-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border: none;
+    border-radius: 12px;
+    background: var(--color-primary-tint);
+    color: var(--color-primary-hover);
+  }
+
+  .sidebar-nav {
+    display: none;
+  }
+
+  .sidebar.open .sidebar-nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    padding: 8px 0;
+  }
+
+  .main-content {
+    width: 100%;
+  }
+
+  .stat-card-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+}
+
+/* Phones held upright: one column, and each table row is a small card. */
+@media (max-width: 700px) {
+  .stack-sm {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .stack-sm > * {
+    grid-column: auto !important;
+    min-width: 0;
+  }
+
+  .card {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .btn {
+    height: auto;
+    min-height: 44px;
+    padding: 8px 16px;
+  }
+
+  /* Smaller letters make the browser zoom in when a box is tapped. */
+  .main-content .input {
+    font-size: 16px !important;
+    min-height: 40px;
+  }
+
+  .login-card {
+    width: calc(100% - 24px);
+    padding: 24px 18px;
+  }
+
+  .admin-shell table,
+  .admin-shell tbody,
+  .admin-shell tr,
+  .admin-shell td {
+    display: block;
+    width: 100%;
+  }
+
+  .admin-shell thead {
+    display: none;
+  }
+
+  .admin-shell tbody tr {
+    padding: 10px 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .admin-shell td {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    padding: 5px 0;
+    border-top: none;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-shell td:empty {
+    display: none;
+  }
+
+  .admin-shell td[data-label]:not([data-label=''])::before {
+    content: attr(data-label);
+    flex: 0 0 96px;
+    color: var(--color-muted);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  /* The boxes' widths are set for a wide screen in the pages themselves. */
+  .main-content .input:not([type='checkbox']) {
+    width: 100% !important;
+    margin-left: 0 !important;
+  }
+
+  .admin-shell td > .input {
+    flex: 1 1 150px;
+    width: auto !important;
+    min-width: 0;
+  }
+
+  .admin-shell td input:not(.input):not([type='checkbox']) {
+    min-height: 40px;
+    padding: 0 10px !important;
+    border: 1.5px solid var(--color-border) !important;
+    border-radius: 10px;
+    font-size: 16px !important;
+  }
+
+  .admin-shell td:first-child {
+    font-size: 14px;
+    font-weight: 800;
+  }
 }

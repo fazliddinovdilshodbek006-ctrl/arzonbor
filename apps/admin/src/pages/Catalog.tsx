@@ -107,7 +107,7 @@ export function Catalog() {
       )}
 
       {showForm && (
-        <form className="card" onSubmit={handleAdd} style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 10 }}>
+        <form className="card stack-sm" onSubmit={handleAdd} style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 10 }}>
           <input className="input" placeholder="Mahsulot nomi" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
           <input className="input" placeholder="O'lchov (1kg, 1L, ...)" required value={form.unit} onChange={(e) => setForm({ ...form, unit: e.target.value })} />
           <input
