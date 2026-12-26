@@ -33,7 +33,7 @@
   --radius-lg: 20px;
   --radius-xl: 26px;
 
-  --font-family: 'Nunito', -apple-system, sans-serif;
+  --font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   /* Fallback until BottomTabBar measures its real height on mount. */
   --tab-bar-height: 78px;
 
@@ -928,24 +928,22 @@ button {
   transition: transform 120ms ease, background-color 160ms ease, box-shadow 160ms ease;
 }
 
-/* People who turned motion off on their phone get a still screen. */
+/* People who turned motion off: lights stop blinking and taps don't shrink
+   (the snow itself falls slower and thinner, see Snowfall). Nothing else is
+   switched off, so the app looks the same on every phone. */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  .ny-bulb {
+    animation: none;
   }
-  .snowfall,
-  .snow-capped::before,
-  .snow-capped::after {
-    display: none;
+  .card:active,
+  .product-card:active,
+  .chip:active,
+  .btn:active {
+    transform: none;
   }
 }
 
-/* Snow over the whole app: above headers and the tab bar, under open sheets. */
+/* Holiday snow (stops at the banners or the page header, see Snowfall); above headers, under open sheets. */
 .snowfall {
   position: fixed;
   inset: 0;
