@@ -12,27 +12,31 @@ import {
 } from '@arzonbor/shared';
 import { Link } from 'react-router-dom';
 import { api, type AdminStoreDto } from '../api.js';
+import { PreparedUpload } from '../components/PreparedUpload.js';
 import { FIELDS, readSheet, toRows, unknownCsv, type Field, type SheetData } from '../importFile.js';
 
 const SOURCE_LABEL = { saved: 'eslab qolingan', header: 'sarlavhasidan', content: "ichidagi ma'lumotdan" } as const;
 
+/** New rows per request. */
+const PART = 1000;
+
 const fmt = (n: number | null | undefined) => (n == null ? '—' : n.toLocaleString('ru-RU').replace(/,/g, ' '));
 
-type Tab = 'review' | 'linked' | 'created' | 'updated' | 'suspicious' | 'unknown' | 'excluded' | 'missing';
+type Tab = 'review' | 'linked' | 'created' | 'updated' | 'suspicious' | 'unknown' | 'held' | 'missing';
 type Choices = Record<string, 'same' | 'new'>;
 const TABS: Array<{ id: Tab; label: string; hint: string }> = [
   {
     id: 'review',
-    label: 'Tekshirish kerak',
-    hint: "Bazadagi mahsulotga o'xshaydi, lekin nomi, hajmi yoki narxi aniq bir xil emas. \"Bir xil\" — o'sha kartochkaga qo'shiladi, \"Boshqa\" — yangi kartochka ochiladi. Belgilanmaganlar uchun hech narsa yozilmaydi, keyingi faylda yana so'raladi.",
+    label: 'Narxi keskin farq',
+    hint: "Nomi va hajmi bazadagi mahsulot bilan bir xil, lekin narxi 70% dan ko'p farq qiladi. \"Bir xil\": o'sha kartochkaga qo'shiladi, \"Boshqa\": yangi kartochka ochiladi. Belgilanmasa, hech narsa yozilmaydi.",
   },
-  { id: 'linked', label: "Boshqa do'kon bilan bog'landi", hint: "Bu mahsulot boshqa do'konda ham bor — ilovada bitta kartochkada solishtiriladi." },
-  { id: 'created', label: 'Yangi mahsulot', hint: "Katalogda yo'q — yangi mahsulot sifatida qo'shiladi va asosiy bazaga yangi shtrix-kod bilan \"tekshirilmagan\" deb yoziladi (ilovada \"yangi\" belgisi chiqmaydi)." },
+  { id: 'linked', label: "Boshqa do'kon bilan bog'landi", hint: "Brendi va hajmi bir xil, narxi yaqin: ilovada bitta kartochkada solishtiriladi." },
+  { id: 'created', label: 'Yangi mahsulot', hint: "Nomi tozalangan, bo'limi topilgan holda qo'shiladi. Faqat ta'mi boshqa bo'lsa, o'sha mahsulotning kartochkasiga ta'm bo'lib tushadi." },
   { id: 'updated', label: "Narxi o'zgardi", hint: "Bu do'konda bor mahsulotning narxi yangilanadi." },
-  { id: 'suspicious', label: 'Shubhali narx', hint: "Narx 50% dan ko'p o'zgargan — faylda xato bo'lishi mumkin. Belgilamasangiz, eski narx qoladi." },
-  { id: 'unknown', label: 'Nimaligi noaniq', hint: "Nomidan nima ekani bilinmaydi. Ro'yxatni do'konga yuborib so'rang." },
-  { id: 'excluded', label: 'Oziq-ovqat emas', hint: "O'yinchoq, elektronika, kanstovar, idish-tovoq — ilovaga qo'shilmaydi." },
-  { id: 'missing', label: "Faylda yo'q", hint: "Bu do'konda bor edi, yangi faylda yo'q — \"rastada yo'q\" deb belgilanadi." },
+  { id: 'suspicious', label: 'Shubhali narx', hint: "Narx 50% dan ko'p o'zgargan, faylda xato bo'lishi mumkin. Belgilamasangiz, eski narx qoladi." },
+  { id: 'unknown', label: "Bo'limi noaniq", hint: "Qo'shiladi va qidiruvda chiqadi, lekin nomidan nima ekani bilinmagani uchun \"Aniqlanmagan\" bo'limida turadi. Ro'yxatni do'konga yuborib so'rang." },
+  { id: 'held', label: "Qo'shilmaydi", hint: "Narxi noto'g'ri (100 so'mdan past yoki 999 999 kabi) yoki nomini o'qib bo'lmaydi." },
+  { id: 'missing', label: "Faylda yo'q", hint: "Bu do'konda bor edi, yangi faylda yo'q: \"rastada yo'q\" deb belgilanadi." },
 ];
 
 const WHY: Record<string, string> = {
@@ -59,7 +63,10 @@ function Lines({ tab, lines, choices, choose }: { tab: Tab; lines: ImportLineDto
             {tab === 'review' && <th>Qaror</th>}
             {tab === 'linked' && <th>Qanday topildi</th>}
             {(tab === 'updated' || tab === 'suspicious') && <th>Eski narx</th>}
-            {(tab === 'created' || tab === 'excluded') && <th>Bo'lim</th>}
+            {(tab === 'created' || tab === 'unknown') && <th>Ilovadagi nomi</th>}
+            {tab === 'created' && <th>Bo'lim</th>}
+            {tab === 'created' && <th>Kimning kartochkasida</th>}
+            {tab === 'held' && <th>Sababi</th>}
           </tr>
         </thead>
         <tbody>
@@ -99,7 +106,10 @@ function Lines({ tab, lines, choices, choose }: { tab: Tab; lines: ImportLineDto
                 </td>
               )}
               {(tab === 'updated' || tab === 'suspicious') && <td>{fmt(l.oldPrice)}</td>}
-              {(tab === 'created' || tab === 'excluded') && <td>{l.label}</td>}
+              {(tab === 'created' || tab === 'unknown') && <td>{l.appName}</td>}
+              {tab === 'created' && <td>{l.label ?? 'Aniqlanmagan'}</td>}
+              {tab === 'created' && <td style={{ color: 'var(--color-muted)' }}>{l.flavourOf ?? ''}</td>}
+              {tab === 'held' && <td>{l.label}</td>}
             </tr>
           ))}
         </tbody>
@@ -131,7 +141,9 @@ export function Import() {
       else delete next[code];
       return next;
     });
-  const [options, setOptions] = useState<ImportOptionsDto>({ includeUnknown: false, applySuspicious: false, markMissing: true });
+  const [options, setOptions] = useState<ImportOptionsDto>({ auto: true, applySuspicious: false, markMissing: true })
+  /** Rows settled so far, while a big file goes through in parts. */
+  const [progress, setProgress] = useState<[number, number] | null>(null);
   const [plan, setPlan] = useState<ImportPlanDto | null>(null);
   const [result, setResult] = useState<ImportResultDto | null>(null);
   const [tab, setTab] = useState<Tab>('linked');
@@ -181,12 +193,31 @@ export function Import() {
     unsureColumns: detection?.unsure.filter((f) => !handPicked.includes(f)).map((f) => FIELDS.find((x) => x.id === f)!.label),
   });
 
+  const partsOf = (at: number[]) => Array.from({ length: Math.ceil(at.length / PART) }, (_, i) => at.slice(i * PART, (i + 1) * PART).map((k) => rows[k]));
+
+  // Known products first (whole file, quick), then the new ones in parts: the server stops any request after 60 seconds.
+  const previewInParts = async (): Promise<ImportPlanDto> => {
+    const all = await api.importPreview(storeId, rows, { ...options, ...columnNotes(), part: 'known' });
+    const todo = all.pending ?? [];
+    all.held = [];
+    let done = 0;
+    for (const part of partsOf(todo)) {
+      setProgress([done, todo.length]);
+      const p = await api.importPreview(storeId, part, { ...options, part: 'new', reviewChoices: choices });
+      for (const k of ['review', 'linked', 'created', 'unknown'] as const) all[k].push(...p[k]);
+      all.held.push(...(p.held ?? []));
+      all.skipped += p.skipped;
+      done += part.length;
+    }
+    return all;
+  };
+
   const preview = async () => {
     setBusy('preview');
     setError('');
     setResult(null);
     try {
-      const p = await api.importPreview(storeId, rows, { ...options, ...columnNotes(), reviewChoices: choices });
+      const p = await previewInParts();
       setPlan(p);
       setConfirmed([]);
       setTab(p.review.length ? 'review' : p.linked.length ? 'linked' : p.updated.length ? 'updated' : 'created');
@@ -194,6 +225,7 @@ export function Import() {
       setError((e as Error).message);
     } finally {
       setBusy('');
+      setProgress(null);
     }
   };
 
@@ -202,14 +234,24 @@ export function Import() {
     setError('');
     try {
       const mapping = buildSavedMapping(sheet!.headers, sheet!.rows, cols, rows.length);
-      setResult(await api.importApply(storeId, rows, { ...options, ...columnNotes(), confirm: confirmed, reviewChoices: choices }, mapping));
+      const sum = await api.importApply(storeId, rows, { ...options, ...columnNotes(), confirm: confirmed, part: 'known' }, mapping);
+      const todo = plan?.pending ?? [];
+      let done = 0;
+      for (const part of partsOf(todo)) {
+        setProgress([done, todo.length]);
+        const r = await api.importApply(storeId, part, { ...options, part: 'new', markMissing: false, reviewChoices: choices });
+        for (const k of ['linked', 'created', 'heldForReview'] as const) sum[k] += r[k];
+        done += part.length;
+      }
+      setResult(sum);
       setChoices({});
       setPlan(null);
       api.getStores().then(setStores).catch(() => {});
     } catch (e) {
-      setError((e as Error).message);
+      setError(`${(e as Error).message} Tugmani yana bosing: yozilganlari takrorlanmaydi, qolganidan davom etadi.`);
     } finally {
       setBusy('');
+      setProgress(null);
     }
   };
 
@@ -222,16 +264,17 @@ export function Import() {
     a.click();
   };
 
+  const progressText = progress ? ` ${fmt(progress[0])} / ${fmt(progress[1])}` : '';
   const counts: Record<Tab, number> = plan
-    ? { review: plan.review.length, linked: plan.linked.length, created: plan.created.length, updated: plan.updated.length, suspicious: plan.suspicious.length, unknown: plan.unknown.length, excluded: plan.excluded.length, missing: plan.missing.length }
-    : { review: 0, linked: 0, created: 0, updated: 0, suspicious: 0, unknown: 0, excluded: 0, missing: 0 };
+    ? { review: plan.review.length, linked: plan.linked.length, created: plan.created.length, updated: plan.updated.length, suspicious: plan.suspicious.length, unknown: plan.unknown.length, held: plan.held?.length ?? 0, missing: plan.missing.length }
+    : { review: 0, linked: 0, created: 0, updated: 0, suspicious: 0, unknown: 0, held: 0, missing: 0 };
 
   return (
     <div className="main-content">
       <h1 style={{ fontSize: 20, fontWeight: 900, margin: 0 }}>Fayl yuklash</h1>
       <div style={{ color: 'var(--color-muted)', fontSize: 14, maxWidth: 760 }}>
-        Do'konning mahsulotlar faylini (Excel yoki CSV) yuklang. Nomlar o'zi tozalanadi, bo'limlarga ajratiladi va boshqa do'konlardagi bir
-        xil mahsulot bilan bog'lanadi. Avval nima o'zgarishini ko'rasiz, keyin tasdiqlaysiz. Qoldiq soniga qaralmaydi.
+        Do'konning xom faylini (Excel yoki CSV) yuklang: krillcha, lotincha, xato yozilgan nomlar o'zi tozalanadi, bo'limi topiladi va boshqa
+        do'konlardagi bir xil mahsulot bilan bog'lanadi. Avval nima o'zgarishini ko'rasiz, keyin tasdiqlaysiz. Qoldiq soniga qaralmaydi.
       </div>
 
       <div className="card" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
@@ -315,10 +358,6 @@ export function Import() {
               mahsulotlarni "rastada yo'q" qilish
             </label>
             <label>
-              <input type="checkbox" checked={!!options.includeUnknown} onChange={(e) => setOptions({ ...options, includeUnknown: e.target.checked })} />{' '}
-              Nimaligi noaniqlarni ham qo'shish
-            </label>
-            <label>
               <input type="checkbox" checked={!!options.applySuspicious} onChange={(e) => setOptions({ ...options, applySuspicious: e.target.checked })} />{' '}
               Shubhali narxlarni ham qo'llash
             </label>
@@ -329,7 +368,7 @@ export function Import() {
             disabled={!!busy || missingRequired.length > 0 || rows.length === 0}
             onClick={preview}
           >
-            {busy === 'preview' ? 'Hisoblanmoqda… (bir necha soniya)' : '4. Nima o\'zgarishini ko\'rish'}
+            {busy === 'preview' ? `Hisoblanmoqda…${progressText} (sahifani yopmang)` : '4. Nima o\'zgarishini ko\'rish'}
           </button>
           {missingRequired.length > 0 && (
             <div style={{ color: 'var(--color-danger)', fontSize: 13 }}>Tanlang: {missingRequired.map((f) => f.label).join(', ')}</div>
@@ -370,7 +409,7 @@ export function Import() {
             </button>
           )}
           <div style={{ maxHeight: 460, overflow: 'auto' }}>
-            <Lines key={tab} tab={tab} lines={plan[tab]} choices={choices} choose={choose} />
+            <Lines key={tab} tab={tab} lines={plan[tab] ?? []} choices={choices} choose={choose} />
           </div>
           {plan.safety.length > 0 && (
             <div style={{ display: 'grid', gap: 8, padding: 12, borderRadius: 10, background: 'var(--color-surface-alt)' }}>
@@ -400,10 +439,12 @@ export function Import() {
             disabled={!!busy || plan.safety.some((x) => x.level === 'block' && !confirmed.includes(x.code))}
             onClick={apply}
           >
-            {busy === 'apply' ? 'Yozilmoqda…' : '5. Tasdiqlash va ilovaga qo\'shish'}
+            {busy === 'apply' ? `Yozilmoqda…${progressText} (sahifani yopmang)` : '5. Tasdiqlash va ilovaga qo\'shish'}
           </button>
         </div>
       )}
+
+      <PreparedUpload />
     </div>
   );
 }

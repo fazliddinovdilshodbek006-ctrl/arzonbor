@@ -1,0 +1,44 @@
+/**
+ * What a product is, by the words Namangan shops really write: Russian, Uzbek
+ * and English, both scripts, with their usual misspellings ("мьло", "уйинчок",
+ * "пиркулит"). Collected by reading a 25,000-row store file line by line.
+ * Used by sectionLearner.ts beside importData.ts and the catalogue itself.
+ *
+ * Written with plain \\b and \\w; kindRegex() makes them work for Cyrillic.
+ */
+import type { ProductCategoryId } from './categories.js';
+
+/** The name opens with the kind: nothing else in the name can change it. */
+export const HEAD_KINDS: Array<[ProductCategoryId, string]> = [
+  ['OYINCHOQLAR', "^(игруш|игрук|иргуш|у[йи]+нч|учинч|uyinch|o'yinch)"],
+  ['SHIRINLIK_GAZAK', "^(печ[её]н|pechen|шоколад(?!.*(паста|молоко|напит|чудо))|конфет|вафл|чипс|chips|сухарик|морож[её]н|мароженое|жеват|батончик|карамель|мармелад|зефир|халва)"],
+  ['MAISHIY_KIMYO', "^(стиральн|освежител|моющее|чистящ|кондиционер для бел|хоз\\w* м)"],
+  ['HAYVONLAR', "^(наполнител|корм для)"],
+  ['MEVA_SABZAVOT', "^финик"],
+  ['ICHIMLIK', "^(напит|napit|сок (?!выж)|cok |sok |вода |энергет)"],
+  ['GIGIYENA', "^(шамп(?!инь)|shamp(?!in)|краска для волос|зубная|гель для душ|гел для душ|дезодорант|антиперспирант|бальзам|расч[её]ск|жидкое мыло|туалетная (бумага|мыло))"],
+];
+
+/** The kind stands anywhere in the name; the first rule that fits decides. */
+export const NAME_KINDS: Array<[ProductCategoryId, string]> = [
+  ['MAISHIY_KIMYO', "крем (для|краска|блеск).{0,12}(обув|замш)|крем-(краска|блеск)|туфли крем|tufli (krem|cho)|\\bshov\\b|шов (беc?сцв|корич|серий|ок|синий|чер)|краска .{0,14}(обув|замш)|антискоч|паша? ?клей|пашш?а|сичкон|sichqon|мыш(е|и)ловк|mouse glue|моусе|чернитель|автошамп|для посуд|мытя посуд|мытья посуд|для чистк|чистол\\b|чистолюб|chistol|стекло чист|ойнак|oynak|для унитаз|для туалета|освежит|освижит|асвиж|дихлаф|дихдоф|порашок|парашок|гел (персил|юмош|yumosh|лоск|комет|аос|aos|sorti|сорти|delete|делете|бим|модерн)|гел[ь]? (лоск|losk|мейфу)|gel (tala|bim|bravo|alo|blanko|biomaster|bio master)|вернел|vernel|антизас|анти.?засор|пятно(водит|вывод)|туалетн\\w* (блок|утенок)|подвесн\\w+ блок|welln?ax|москуитал|mosquito|mosquital|kir oqart|хужалик моллари|гилам|gilam|gilom|sim ?cho|сим (счет|чет|губ)|cillit|спрей (анти жир|gecko|абс|для чистки)|концентрат lamm|капля анти|нежная пена апр|capsula|kapsula|kopum|yetis|yumos|персил|persil|мыло хоз|хоз\\w* мыло|хозяственное|kir sovun|parfum\\w* для стир|парфюм для стир|кассета (рефт|вики)|пластины от|фумигат|vim suyuq|шпатл"],
+  ['MAISHIY_KIMYO', "губка(?!.*(макияж|банн|душ|тела))|gupka|gubka|перчат|перчакт|qo'lqop|тряпк|трянка|микрофиб|дево?а? (делф|кич|нис)"],
+  ['GIGIYENA', "губка.*(макияж|банн|тела)|макияж|банн\\w+ губк|мочалк|чумилиш|зуб[аоу]\\s?чи|зубочист|zubach|ухочис|ухачис|ux?h?achisk|uxchisk|носов\\w+ плат|депл?ил|деплятор|деполат|вазелин|спрей для (тел|ног)|perfum|for men\\b|олд сп|old spi|стик (олд|для муж)|хна\\b|басма|туалетн\\w+ мь|мьло|одекалон|шампун(?!.*(ковр|авто))|презерв|полотенца (?!кийим)|салф[её]т|салфенк|сафлет"],
+  ['BOLALAR', "детск\\w* (?!.*(игр|слаем|lol|puzzle|доск|планш|трактор|санок|велос|самок|сувенир))(мьло|мыло|шамп|крем|паст|пюр|каш|вазел|питан|смес|масл|зубн|гел|печен|салф|пелен|кос)|(мыло|мьло|шамп\\w+|крем|паста|масло|салфетк\\w|печен\\w+|пюре|каша|зубн\\w+ .{0,14}|тиш \\w+|сок|чай) .{0,18}(детс|детей|кидс|\\bkids|\\bbaby|бэби|бабй|болалар)|rokc baby|rock baby|sut (idish|bakal)|сут идиш|идиш сут|фрукто ?няня|когда я?в[ыи]р|соска|soska|camera (селик|smooth|детс|mimi|sut)|prsipka|прсипка|monilac|nestogen|malyuk|nutrilak|чумилиш туплам\\w+ юмол|бутьлка детс|aiybo|goodcare|тиш (чот|чет|счет)\\w* .*(уйин|игруш|детс|бола)"],
+  ['ELEKTRONIKA', "батар|batar|bateri|батерейк|удинит|удлин|удиит|лампоч|фонар|fanar|\\bfanar|zaryad|зарядн|зарйад|наушн|headset|head set|каллак|kallak|пир?куи?рит|пи[рк]\\w*кули?т|пиркулит|вентил|ventil|винтел|вител|ветрил|калонк|kalonka|kalonla|колонк|микраф|\\bфен\\b|\\bfen\\b|dazmol|дазмол(?!.*(ч[ое]т|чут|счет))|утюг|машинк\\w* .*(vgr|geemy|kemei|kemai|htc|hair|mac|yachen|vintage|dts|feihong|fb-)|мошинка|professional hair|блок питан|dayson|кипит|чоппер|соков?.?выж|флешка|микроволн|тефал\\w* .*(вит|vi-tek|bosch|emer|емер|сониф|0,8)|тефал сониф|isitgich|иситгич|ручной плисос|infinix|тройник|progemei|планш|электро (патр|вилк|чайн)|iphone"],
+  ['UY_BUYUMLARI', "\\bsoat|\\bсоат|будилник|budilnik|кийим кечак|\\bнаск|\\bнос(ки|ок)|тасбех|сувин|suvin|подарочн?\\w* (к[ао]роб|пак)|подар\\w+ к[ао]роп|каробка|фольг|фолг|фалга|falga|мусор|chiqindi|чикинди|спички|свеч|candle|зажиг|зажг|zajig|фергам|fergam|пергам|пленка пищ|плйонка|чашка|лошка|бакал|bakal|термоз|termoz|занжир|илмо[кқ]|ilmoq|зонт|zontik|тахтач|козон|qozon|паличк|палочки кит|котенир|вешалк|ilgich|илгич|турсу|турсук|yilpig|аргамчи|открив|закрива|сузогич|каструл|бардак ст|полис|manти козон|галтак|дастурх|сочик вак|спрель"],
+  ['OYINCHOQLAR', "туп\\b(?!.*сичк)|top\\b.*uyi|дрон|dron\\b|moshina|mosshina|мошина(?!.*балон)|мошина пресе|kamaz|айикча|ayiqcha|robot strive|пул?т(ли)?\\b.*\\d|бассейн|слаем|slay?m|шашка|puzzle|надувной|spinner|уйинчок|игрука|иргуш|sanok|санок|copnet|маша тик|model cars|taxi mex|metro mex|lamborg|sport car|копток"],
+  ['KANSTOVARLAR', "фламаст|пламаст|plamast|кундалик|журнал|jurnal|notebook|note bbok|гуашь|албом|калкул|kankul|канкул|файл\\b|\\bfayl|тачилк|заметка|цветная бум|rangli qog|деловой|ckoch|\\bkley\\b|кисточка наб|тетрад|бумага svet|kalam|давтар|абакус|\\bчут\\b"],
+  ['NON', "торт\\b(?!.*(вафел|сахар|кислот))|\\btort\\b|пирож|пироже|прирож|pirojn|медовик|medovik|напал|напол|napoleo|napolyo|korjik|булич|bulich|bulochk|булочк|бублик|bublik|патир|patir|самса|сомса|somsa|asma qatl|qatlama|рогалик|multi ?ca?ke?|sharlot|перашки|бородинск|ржаной|батон (чуд|кеп|ка)|хлебц|крендельк|кулча|пицца тор|основа для пицц"],
+  ['MEVA_SABZAVOT', "хурмо(?!.*(напит|кола|печен|сирка))|xurmo(?!.*(pech))|курмо|финик|мева (олма|манг|кив|авак|памел|крепс|гол|лайм|узу|пин|анж|drak|qovun)|meva (kivi|ana|bexi)|фрукты (кок|пам|кулуп)|пиёз|шолгом|кашнич|kashnich|авакад|помидор .?(тип|ос)|pomidor os|pamidor kg|памидор ч|дракон кизил|dragon meva|имбир 125|грейфрут|голубика|салат барги|sliva oddiy|хандалак"],
+  ['SHIRINLIK_GAZAK', "асал(?!.*(сикоя|шамп))|asal\\b|asal[li]|assal|macun|варен(?!.*(сгу|колб|свек))|варённ|varen|джем|\\bжем\\b|muroba|murabb|падвил|povidl|кукруз|кукуруз\\w* (мега|k|раз|super|xrus|bam|fresh)|kukuru|кришк|kreshki|крешк|криеш|кириеш|semichka|semishka|семичк|смечки|тыква|qovoq|ковок|хруст|xrust|чак.?чак|чак чук|паклав|paxlav|паxлав|баклав|baklava|гажжак|yong|ёнгок|енгок|qandol|кандол|маршм|marshm|mallow|мармал|курас|куруас|куруас|кремини|ulker(?!.*мед)|улкер|eti\\b|halley|албени|chocotel|cokokr|kreshk|чупс|chups|bubble gum|оладьи|муса пист|ирис яш|ириска|какао паста|пон.?пон|ponchik|панки|panki|холодец_|кокосовая стру|kokos str|semechk|кунгабок|kungaboqar|мороз|morojna|марож|муз ?ка|rojok|муз\\b"],
+  ['SUT_TUXUM', "\\bsir(ok|og)|сырок|сирок|курт\\b|qurt\\b|qurut|маргар|margar|сузма|suzma|сариг ?[её]г|сарийог|sariyo[gq]|sarig'?`?y|sariq ?yo|sariqyo|сари ёг|сливоч?ное масло|масло (слив|дом|садаф|раш|softm|buono)|сем[еи]тан|qattiq|ryajenk|кат+ик|катык|qatiq|молочные продукты|моццар|mozza|csh |сыр плав|плавленный|сулугун|suluguni|йог|егурт|творож|tvorojn|айрон"],
+  ['YORMA_DON', "тушен|tushon|тушёнк|тушонк|готовый завт|сухой завт|хлопья|tuzlama|макорон|макарон|makaron|кетчуп(?!.*чеет)|kechup|ketshup|маянез|мойонез|соленн?[оыа]е?|сален|халапен|xalapen|jalapen|jalepen|жалеп|gerkin|патисс?он|patison|тамат|томат(?!.*(хлебц|чипс|суха|хруст|багет))|пинчуз|pinchuz|финчуз|дулта|ток барг|тог барг|ток дулма|ванилин|osh tuz|шин bowl|shin bowl|приправ|приправич|спецы|масла\\b|yog 1|paxta yo|пахта (ег|йо)|йоги|ананас (tropik|dole|marinel|green|консер)|oasis ananas|консерв|зафарон|saffron|зираворлар|шампин|грыб|грыби|оливки|olivka|olives|coус|sirko\\b|лимон кисл|лимонная|кислот.*лимон|limon kisl|сахар(?!.*(без|печен|орб|жев))|сахор|cахар|oq ?qand|pechak|печак|кунжут|kunjud|макка|makka chig|rollton|роллтон|ramyon|цезар"],
+  ['GOSHT_KOLBASA', "сагбан|sherin (?!.*(sir|shok|конф))|шахская|shaxskaya|дудланган|dudlangan|краковск|доктор|доктрос|сосиск|саси?ск|тифтел|нарезка|narezka|товук гуш|кой гуши|от гушт|мезбон|изхор|манти \\w|манти$|чучвар|chuchvar|пельмен|pelmen|катлет|голубц|фрикад|горбушк|сельд|селед|сеьд|килька|kilka|тунец|скумб|skumb|шпрот|shprot|щпрот|кийма|парвоз|казы|qazi\\b|tovuq bold|окороч|okoroch|indeyka|крыл[оы] |голен|цыплен|мол тил|осетров|ирка люкс|наггетс|рыбачка"],
+  ['HAYVONLAR', "кош(ек|ка|ки)|вискас|фелих|cat stick|мир меат кош"],
+];
+
+const LETTER = '[\\p{L}\\p{N}_]';
+/** JavaScript's \\b and \\w only know Latin letters. */
+export const kindRegex = (pattern: string) =>
+  new RegExp(pattern.split('\\b').join(`(?:(?<=${LETTER})(?!${LETTER})|(?<!${LETTER})(?=${LETTER}))`).split('\\w').join(LETTER), 'iu');
