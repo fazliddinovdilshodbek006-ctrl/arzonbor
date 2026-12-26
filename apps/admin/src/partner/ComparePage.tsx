@@ -171,7 +171,7 @@ export function ComparePage({ stores }: { stores: { id: string; short: string }[
             <section className="card cp-comp">
               <h2>Kim bilan solishtirganda</h2>
               <div className="cp-table-wrap">
-                <table className="cp-table">
+                <table className={`cp-table${stores.length < 2 ? ' one' : ''}`}>
                   <thead>
                     <tr><th>Raqobatchi</th><th>Umumiy</th><th>Arzon</th><th>Teng</th><th>Qimmat</th></tr>
                   </thead>

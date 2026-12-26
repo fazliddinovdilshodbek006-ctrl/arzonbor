@@ -94,7 +94,7 @@ function PartnerShell({ onLogout }: { onLogout: () => void }) {
     <div className="hk">
       <header className="hk-head">
         <div>
-          <div className="hk-brand">ArzonBor · Do'konlaringiz paneli</div>
+          <div className="hk-brand">ArzonBor · {me && me.stores.length < 2 ? me.stores[0]?.name : "Do'konlaringiz paneli"}</div>
           <div className="hk-hello">{me ? `Assalomu alaykum, ${me.name}` : 'Yuklanmoqda…'}</div>
         </div>
         <button className="btn-link hk-logout" onClick={onLogout}>Chiqish</button>
@@ -114,7 +114,7 @@ function PartnerShell({ onLogout }: { onLogout: () => void }) {
       {me && tab === 'problems' && !overview && <div className="card hk-loading">Tekshiriladigan mahsulotlar tayyorlanmoqda… (bir necha soniya)</div>}
       {me && overview && tab === 'problems' && (
         <>
-          <StoreLegend stores={me.stores} />
+          {me.stores.length > 1 && <StoreLegend stores={me.stores} />}
           <ProblemsTab o={overview} stores={me.stores} onCount={countDelta} />
         </>
       )}
@@ -155,7 +155,9 @@ const KIND_INFO: Record<ProblemKind, { title: string; short: string; hint: strin
 type Answer = { answer: PartnerNote['answer']; otherId?: string; text?: string };
 
 function ProblemsTab({ o, stores, onCount }: { o: Overview; stores: Store[]; onCount: (k: ProblemKind, d: number) => void }) {
-  const [kind, setKind] = useState<ProblemKind>('pair');
+  /** One shop: nothing to compare between branches, only names to explain. */
+  const single = stores.length < 2;
+  const [kind, setKind] = useState<ProblemKind>(single ? 'unclear' : 'pair');
   const [show, setShow] = useState<'open' | 'done'>('open');
   const [storeId, setStoreId] = useState('');
   const [q, setQ] = useState('');
@@ -242,24 +244,26 @@ function ProblemsTab({ o, stores, onCount }: { o: Overview; stores: Store[]; onC
 
   return (
     <div className="hk-body">
-      <div className="hk-kinds">
+      {!single && <div className="hk-kinds">
         {(Object.keys(KIND_INFO) as ProblemKind[]).map((k) => (
           <button key={k} className={`hk-kind ${kind === k ? 'on' : ''}`} onClick={() => setKind(k)}>
             <b>{KIND_INFO[k].short}</b>
             <span>{num(o.problemCounts[k].open)}</span>
           </button>
         ))}
-      </div>
+      </div>}
 
-      <div className="hk-hint">{KIND_INFO[kind].hint}</div>
+      <div className="hk-hint">
+        {single ? "Bu mahsulotlarning nomidan nimaligi va hajmi bilinmaydi. Nima ekanini yozib yuboring: xaridor ularni qidirib topadigan bo'ladi." : KIND_INFO[kind].hint}
+      </div>
 
       <div className="hk-filters">
         <input className="input" type="search" placeholder="Nomi bo'yicha qidirish" value={q} onChange={(e) => setQ(e.target.value)} />
         <div className="hk-filter-row">
-          <select className="input" value={storeId} onChange={(e) => setStoreId(e.target.value)}>
+          {!single && <select className="input" value={storeId} onChange={(e) => setStoreId(e.target.value)}>
             <option value="">Barcha filiallar</option>
             {stores.map((s) => <option key={s.id} value={s.id}>{s.short}</option>)}
-          </select>
+          </select>}
           <div className="hk-seg">
             <button className={show === 'open' ? 'on' : ''} onClick={() => setShow('open')}>Kutilmoqda</button>
             <button className={show === 'done' ? 'on' : ''} onClick={() => setShow('done')}>Javob berilgan</button>
@@ -363,7 +367,7 @@ function ProblemCard({ p, stores, onAnswer, onUndo }: { p: Problem; stores: Stor
             {p.kind === 'unclear' && (
               <>
                 <button className="btn btn-primary" onClick={() => setMode(mode === 'comment' ? '' : 'comment')}>Nima ekanini yozish</button>
-                {p.product.prices.length === 1 && (
+                {stores.length > 1 && p.product.prices.length === 1 && (
                   <button className="btn btn-outline" onClick={() => setMode(mode === 'link' ? '' : 'link')}>Boshqa filialdagiga bog'lash</button>
                 )}
               </>

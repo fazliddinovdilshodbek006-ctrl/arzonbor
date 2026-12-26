@@ -241,6 +241,8 @@ export async function analyseStores(storeIds: string[]): Promise<Analysis> {
       problems.push({
         kind: 'unclear',
         product: p.dto,
+        // one store: the ones even we could not place in a section come first
+        ...(stores.length < 2 ? { ratio: p.category === 'ANIQLANMAGAN' ? 1 : 0 } : {}),
         why: "Nomidan nimaligi va hajmi tushunarsiz. Mahsulot turini va o'lchamini yozib qo'ying (masalan: \"pechenye 200 g\").",
       });
     }
