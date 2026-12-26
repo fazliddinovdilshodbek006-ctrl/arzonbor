@@ -45,7 +45,7 @@ export function BannerCarousel({ slides, intervalMs = 4500, snowy = false }: Ban
 
   return (
     <div>
-      <div className={snowy ? 'snow-capped' : undefined}>
+      <div className={snowy ? 'snow-capped' : undefined} data-snow-floor={snowy ? '' : undefined}>
       <div
         ref={trackRef}
         onScroll={handleScroll}

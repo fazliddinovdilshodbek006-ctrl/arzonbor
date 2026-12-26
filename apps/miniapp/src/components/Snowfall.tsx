@@ -1,12 +1,30 @@
 import { useEffect, useRef } from 'react';
 
 /**
- * Holiday snow over the whole app (seasonal.ts switches it on). Flakes of
- * different sizes fall at different speeds and sway a little, so near ones
- * pass quickly and far ones drift; a light wind turns now and then. Kept
- * sparse on purpose, never takes taps, pauses when the app is in the
- * background and is not drawn at all for people who turned motion off.
+ * Holiday snow at the top of each page (seasonal.ts switches it on). It falls
+ * only down to the "snow floor": the bottom of the Home banners
+ * ([data-snow-floor]), or the bottom of the page header elsewhere, and a
+ * flake that reaches it is gone (it has settled), so nothing falls over the
+ * product lists. Flakes of different sizes fall at different speeds and sway
+ * a little; a light wind turns now and then. Never takes taps, pauses when
+ * the app is in the background, and falls slower and thinner for people who
+ * turned motion off (Android's battery saver does that too).
  */
+
+/** Where the snow stops on the current screen, in px from the top of the window. */
+function snowFloor(): number {
+  const banner = document.querySelector('[data-snow-floor]');
+  if (banner) {
+    const r = banner.getBoundingClientRect();
+    if (r.bottom > 0) return r.bottom;
+  }
+  const header = document.querySelector('.top-header, .page-header');
+  if (header) {
+    const r = header.getBoundingClientRect();
+    if (r.bottom > 0) return r.bottom;
+  }
+  return 0;
+}
 interface Flake {
   x: number;
   y: number;
@@ -17,7 +35,7 @@ interface Flake {
   alpha: number;
 }
 
-const COUNT = 46;
+const COUNT = 40;
 
 function makeFlake(w: number, h: number, anywhere: boolean): Flake {
   const r = 0.8 + Math.random() ** 2 * 2.8; // mostly small, a few big near ones
@@ -36,7 +54,7 @@ export function Snowfall() {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     const canvas = ref.current;
     const ctx = canvas?.getContext('2d');
     if (!canvas || !ctx) return;
@@ -54,7 +72,8 @@ export function Snowfall() {
     resize();
     window.addEventListener('resize', resize);
 
-    const flakes = Array.from({ length: COUNT }, () => makeFlake(w, h, true));
+    const flakes = Array.from({ length: calm ? 16 : COUNT }, () => makeFlake(w, Math.max(snowFloor(), 1), true));
+    const pace = calm ? 0.45 : 1;
     let wind = 0;
     let windTarget = 0;
     let last = performance.now();
@@ -69,23 +88,34 @@ export function Snowfall() {
       wind += (windTarget - wind) * dt * 0.4;
 
       const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const floor = Math.min(snowFloor(), h);
       ctx.clearRect(0, 0, w, h);
+      if (floor <= 0) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, w, floor);
+      ctx.clip();
       for (const f of flakes) {
-        f.y += f.speed * dt;
-        f.x += (wind * (f.r / 3.6) + Math.cos(t * 0.8 + f.phase) * f.sway * 0.35) * dt;
-        if (f.y > h + 6 || f.x < -10 || f.x > w + 10) Object.assign(f, makeFlake(w, h, false));
+        f.y += f.speed * pace * dt;
+        f.x += (wind * (f.r / 3.6) + Math.cos(t * 0.8 + f.phase) * f.sway * 0.35) * pace * dt;
+        // Reached the banner (or the header's edge): it settles there and a new one starts at the top.
+        if (f.y > floor - f.r || f.x < -10 || f.x > w + 10) Object.assign(f, makeFlake(w, floor, false));
         const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 1.6);
         // On the light theme pure white vanishes against the page, so the flakes get a cool grey-blue edge.
-        const core = dark ? `rgba(255,255,255,${f.alpha})` : `rgba(236,243,252,${f.alpha})`;
+        const core = dark ? `rgba(255,255,255,${f.alpha})` : `rgba(228,237,250,${f.alpha})`;
         const edge = dark ? 'rgba(255,255,255,0)' : 'rgba(150,172,200,0)';
         g.addColorStop(0, core);
-        g.addColorStop(0.55, dark ? `rgba(255,255,255,${f.alpha * 0.6})` : `rgba(170,190,215,${f.alpha * 0.55})`);
+        g.addColorStop(0.55, dark ? `rgba(255,255,255,${f.alpha * 0.6})` : `rgba(140,165,200,${f.alpha * 0.7})`);
         g.addColorStop(1, edge);
         ctx.fillStyle = g;
         ctx.beginPath();
         ctx.arc(f.x, f.y, f.r * 1.6, 0, Math.PI * 2);
         ctx.fill();
       }
+      ctx.restore();
       raf = requestAnimationFrame(frame);
     };
 
