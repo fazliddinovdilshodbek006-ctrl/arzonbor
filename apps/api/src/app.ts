@@ -14,6 +14,7 @@ import { registerRateLimit } from './auth/rateLimit.js';
 import { registerPartnerRoutes } from './routes/partner.js';
 import { registerPartnerAdminRoutes } from './routes/partnerAdmin.js';
 import { registerYesposRoutes } from './routes/yespos.js';
+import { registerWatchRoutes } from './routes/watches.js';
 import { registerPublicCache } from './publicCache.js';
 
 export async function buildApp() {
@@ -40,6 +41,7 @@ export async function buildApp() {
   await registerDictionaryRoutes(app);
   await registerImportRoutes(app);
   await registerYesposRoutes(app);
+  await registerWatchRoutes(app);
 
   return app;
 }

@@ -21,6 +21,15 @@ export async function sendMessage(chatId: string | number, text: string): Promis
   await callTelegram('sendMessage', { chat_id: chatId, text });
 }
 
+/** A message with one button that opens the Mini App at `url` (plain message when url is null). */
+export async function sendMessageWithButton(chatId: string | number, text: string, buttonText: string, url: string | null): Promise<void> {
+  await callTelegram('sendMessage', {
+    chat_id: chatId,
+    text,
+    ...(url ? { reply_markup: { inline_keyboard: [[{ text: buttonText, web_app: { url } }]] } } : {}),
+  });
+}
+
 export async function setupMenuButton(): Promise<void> {
   if (!env.miniappUrl) {
     console.warn('MINIAPP_URL is not set — skipping mini app menu button setup.');

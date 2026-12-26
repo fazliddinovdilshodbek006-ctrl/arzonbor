@@ -81,6 +81,7 @@ export function Home({ cityName, onGoToSearch, onGoToProfile, onOpenStoresList }
       <div style={{ flex: 1, padding: '16px 20px 20px', display: 'flex', flexDirection: 'column', gap: 14 }}>
         {/* Three banners, each a shortcut to what it talks about (six text-only ones were just noise). */}
         <BannerCarousel
+          snowy={newYear}
           slides={[
             // Holiday slide first while the New Year look is on (seasonal.ts).
             ...(newYear ? [{ ...t.home.newYearBanner, gradient: 'linear-gradient(135deg, #B23A3A, #7E2A2A)', Icon: Gift, onClick: onGoToSearch }] : []),

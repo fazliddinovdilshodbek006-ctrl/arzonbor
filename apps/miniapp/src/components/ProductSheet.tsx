@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Info, MapPin, Store } from 'lucide-react';
+import { Bell, BellRing, Info, MapPin, Share2, Store } from 'lucide-react';
 import { productCategoryLabel, type ProductPriceDto, type ProductPriceHistoryDto, type ProductVariantDto, type ProductWithFromPriceDto, type StoreDto } from '@arzonbor/shared';
 import { api } from '../api.js';
 import { localizedProductName } from '../displayName.js';
@@ -16,6 +16,9 @@ import { ProductImage } from './ProductImage.js';
 import { QuantityStepper } from './QuantityStepper.js';
 import { Sheet } from './Sheet.js';
 import './ProductSheet.css';
+import { useAuth } from '../state/AuthContext.js';
+import { useWatch } from '../state/watches.js';
+import { getTelegramInitData, haptic, productLink, requestBotWriteAccess, shareText } from '../telegram.js';
 
 interface ProductSheetProps {
   product: ProductWithFromPriceDto;
@@ -153,6 +156,8 @@ export function ProductSheet({ product, onOpenOther, onBack, onClose }: ProductS
         <PriceLabel product={shown} size={24} />
       </div>
 
+      <ProductActions productId={shown.id} name={localizedProductName(shown, language)} fromPrice={shown.fromPrice} />
+
       <div className="product-sheet-note">
         <Info size={14} style={{ flex: 'none', marginTop: 1 }} />
         <span>{product.isApproximate ? t.search.variablePriceNote : t.common.photoNote}</span>
@@ -270,5 +275,49 @@ export function ProductSheet({ product, onOpenOther, onBack, onClose }: ProductS
         </>
       )}
     </Sheet>
+  );
+}
+
+/**
+ * "Arzonlashsa xabar berish" (the bot writes when the lowest price drops) and
+ * "Ulashish" (send the card to a chat; the link opens the app on this product).
+ */
+function ProductActions({ productId, name, fromPrice }: { productId: string; name: string; fromPrice: number | null }) {
+  const { t } = useLanguage();
+  const { user } = useAuth();
+  const inTelegram = getTelegramInitData() != null;
+  const { watching, toggle } = useWatch(productId, Boolean(user));
+  const [note, setNote] = useState<string | null>(null);
+
+  const onWatch = async () => {
+    if (!user || !inTelegram) {
+      setNote(t.product.watchNeedsTelegram);
+      return;
+    }
+    haptic('light');
+    if (!watching) await requestBotWriteAccess();
+    const ok = await toggle();
+    setNote(ok ? (watching ? null : t.product.watchHint) : t.product.watchFailed);
+  };
+
+  const onShare = () => {
+    const text = fromPrice != null ? t.product.shareText(name, formatSum(fromPrice)) : name;
+    void shareText(text, productLink(productId));
+  };
+
+  return (
+    <>
+      <div className="product-sheet-actions">
+        <button className={`chip${watching ? ' active' : ''}`} aria-pressed={watching} onClick={() => void onWatch()}>
+          {watching ? <BellRing size={15} /> : <Bell size={15} />}
+          <span>{watching ? t.product.watching : t.product.watch}</span>
+        </button>
+        <button className="chip" onClick={onShare} aria-label={t.product.share}>
+          <Share2 size={15} />
+          <span>{t.product.share}</span>
+        </button>
+      </div>
+      {note && <div className="product-sheet-action-note">{note}</div>}
+    </>
   );
 }

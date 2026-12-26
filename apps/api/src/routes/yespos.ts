@@ -3,6 +3,7 @@ import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { matchCodesByName, parseYesposStores, yesposCode, yesposRows, type YesposProduct, type YesposStoreConfig } from '@arzonbor/shared';
 import { isAdminRequest } from '../auth/middleware.js';
 import { prisma } from '../db.js';
+import { notifyPriceWatches } from './watches.js';
 import { SafetyStop, applyImport, planImport } from '../import/plan.js';
 import { yesposBranchInfo, yesposBranches, yesposPing, yesposProducts } from '../pricing/yespos.js';
 
@@ -170,7 +171,16 @@ export async function registerYesposRoutes(app: FastifyInstance) {
         results.push({ storeId: s.storeId, ok: false, error: (e as Error).message });
       }
     }
-    return { at: new Date().toISOString(), stores: results, ok: results.every((r) => r.ok) };
+    // Price-drop alerts ride on the hourly sync (daytime only, see notifyPriceWatches).
+    let watches: { sent: number; checked: number } | { error: string } | null = null;
+    if (!req.body?.dry && !req.body?.storeId) {
+      try {
+        watches = await notifyPriceWatches(req.log);
+      } catch (e) {
+        watches = { error: (e as Error).message };
+      }
+    }
+    return { at: new Date().toISOString(), stores: results, ok: results.every((r) => r.ok), watches };
   });
 
   app.post<{ Body: { storeId?: string; prefix?: string; dry?: boolean; source?: string } | undefined }>('/yespos/relink', async (req, reply) => {

@@ -35,9 +35,11 @@ interface SearchProps {
   initialCategory?: ProductCategoryId | null;
   /** Where "back" leads once there is nothing left to go back to here (set when opened from home). */
   onBackToHome?: () => void;
+  /** False while another tab is showing (the screen stays mounted so its place is kept). */
+  active?: boolean;
 }
 
-export function Search({ autoFocus = false, initialCategory = null, onBackToHome }: SearchProps) {
+export function Search({ autoFocus = false, initialCategory = null, onBackToHome, active = true }: SearchProps) {
   const fresh = autoFocus || initialCategory != null;
   const [query, setQuery] = useState(() => (fresh ? '' : lastView.query));
   const [focused, setFocused] = useState(false);
@@ -263,7 +265,7 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
   };
   // Inside a category or a search Telegram's own header shows "Back"
   // instead of the close button; on the plain grid it is the close button again.
-  useTelegramBackButton(goBack, showResults);
+  useTelegramBackButton(goBack, showResults && active);
 
   // The animated "Guruch… Sut…" examples only make sense on the empty start
   // screen — inside a category they looked like something the user had typed.
