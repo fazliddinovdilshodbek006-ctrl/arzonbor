@@ -127,6 +127,10 @@ export const api = {
   addToCart: (productId: string, quantity = 1) =>
     request<CartItemDto>('/cart', { method: 'POST', body: JSON.stringify({ productId, quantity }) }),
   removeFromCart: (productId: string) => request<void>(`/cart/${productId}`, { method: 'DELETE' }),
+  /** Products the shopper asked to hear about when they get cheaper. */
+  getWatches: () => request<string[]>('/watches'),
+  watchProduct: (productId: string) => request<{ ok: boolean }>(`/watches/${encodeURIComponent(productId)}`, { method: 'PUT' }),
+  unwatchProduct: (productId: string) => request<{ ok: boolean }>(`/watches/${encodeURIComponent(productId)}`, { method: 'DELETE' }),
   authTelegram: (initData: string) =>
     request<AuthResponse>('/auth/telegram', { method: 'POST', body: JSON.stringify({ initData }) }),
   shareContact: (initData: string, contact: string | null) =>

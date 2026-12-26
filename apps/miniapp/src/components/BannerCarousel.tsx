@@ -13,9 +13,11 @@ export interface BannerSlide {
 interface BannerCarouselProps {
   slides: BannerSlide[];
   intervalMs?: number;
+  /** Holiday look: snow settles on the top edge now and then (seasonal.ts). */
+  snowy?: boolean;
 }
 
-export function BannerCarousel({ slides, intervalMs = 4500 }: BannerCarouselProps) {
+export function BannerCarousel({ slides, intervalMs = 4500, snowy = false }: BannerCarouselProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
 
@@ -43,6 +45,7 @@ export function BannerCarousel({ slides, intervalMs = 4500 }: BannerCarouselProp
 
   return (
     <div>
+      <div className={snowy ? 'snow-capped' : undefined}>
       <div
         ref={trackRef}
         onScroll={handleScroll}
@@ -111,6 +114,7 @@ export function BannerCarousel({ slides, intervalMs = 4500 }: BannerCarouselProp
             </div>
           </div>
         ))}
+      </div>
       </div>
       {slides.length > 1 && (
         <div style={{ display: 'flex', justifyContent: 'center', gap: 5, marginTop: 8 }}>

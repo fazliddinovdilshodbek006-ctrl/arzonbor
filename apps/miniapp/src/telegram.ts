@@ -39,7 +39,7 @@ interface TelegramWebApp {
   isVersionAtLeast?(version: string): boolean;
   onEvent?(event: string, cb: () => void): void;
   initData: string;
-  initDataUnsafe: { user?: TelegramWebAppUser };
+  initDataUnsafe: { user?: TelegramWebAppUser; start_param?: string };
   themeParams: TelegramThemeParams;
   colorScheme: 'light' | 'dark';
   BackButton: {
@@ -67,6 +67,8 @@ interface TelegramWebApp {
   setBackgroundColor?(color: string): void;
   /** Bot API 7.7+: stops a downward swipe in a list from closing the app. */
   disableVerticalSwipes?(): void;
+  /** Bot API 6.9+: asks the shopper to let the bot write to them. */
+  requestWriteAccess?(callback?: (allowed: boolean) => void): void;
 }
 
 declare global {
@@ -290,4 +292,38 @@ export async function shareText(text: string, link = 'https://t.me/Arzon_bor_bot
   } catch {
     return false;
   }
+}
+
+/** Link that opens the Mini App straight on one product (used when sharing a card). */
+export function productLink(productId: string): string {
+  return `https://t.me/Arzon_bor_bot?startapp=p_${productId}`;
+}
+
+/**
+ * The product a shared link or a bot message asked to open: `startapp=p_<id>`
+ * from a t.me link, or `?product=<id>` from the bot's button. Read once.
+ */
+export function takeStartProductId(): string | null {
+  const fromLink = getTelegramWebApp()?.initDataUnsafe.start_param;
+  if (fromLink?.startsWith('p_')) return fromLink.slice(2);
+  try {
+    const fromUrl = new URLSearchParams(window.location.search).get('product');
+    if (fromUrl) return fromUrl;
+  } catch {
+    // no URL search params
+  }
+  return null;
+}
+
+/** Asks Telegram to let the bot message the shopper (needed for price alerts). Resolves true when allowed or not needed. */
+export function requestBotWriteAccess(): Promise<boolean> {
+  const webApp = getTelegramWebApp();
+  if (!webApp?.requestWriteAccess || (webApp.isVersionAtLeast && !webApp.isVersionAtLeast('6.9'))) return Promise.resolve(true);
+  return new Promise((resolve) => {
+    try {
+      webApp.requestWriteAccess!((allowed) => resolve(allowed));
+    } catch {
+      resolve(true);
+    }
+  });
 }

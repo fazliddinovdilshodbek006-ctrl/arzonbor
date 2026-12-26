@@ -21,6 +21,10 @@ const CYRILLIC_TO_LATIN: Record<string, string> = {
 export function normalizeSearchText(text: string): string {
   let s = text.toLowerCase();
   s = [...s].map((ch) => CYRILLIC_TO_LATIN[ch] ?? ch).join('');
+  // Accents off (after the Cyrillic map, so й/ў are already letters): the
+  // dot in Turkish "Çi̇kolata" used to split the word and let "cola" match a
+  // chocolate; "Ülker", "Turşu" lost their first or middle letter.
+  s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
   s = s
     .replace(/['‘’ʻʼ`´]/g, '') // o' / g' and every apostrophe variant
     .replace(/q/g, 'k') // qatiq / катик

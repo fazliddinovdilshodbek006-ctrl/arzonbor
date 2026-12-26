@@ -299,7 +299,25 @@ model User {
   otpCode      String?
   otpExpiresAt DateTime?
   cartItems    CartItem[]
+  priceWatches PriceWatch[]
   createdAt    DateTime   @default(now())
+}
+
+/// "Narx tushsa xabar ber": a shopper follows a product; when its lowest
+/// in-stock price goes below basePrice the bot writes to them once and the
+/// new price becomes the base. productId has no foreign key on purpose:
+/// card merges delete products with raw SQL.
+model PriceWatch {
+  id         String    @id @default(cuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId  String
+  basePrice  Int?
+  notifiedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@unique([userId, productId])
+  @@index([productId])
 }
 
 model CartItem {

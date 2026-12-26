@@ -1,13 +1,16 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ProductCategoryId } from '@arzonbor/shared';
 import { AuthProvider } from './state/AuthContext.js';
 import { CartProvider } from './state/CartContext.js';
 import { CartFlyProvider } from './state/CartFlyContext.js';
-import { ProductDetailsProvider } from './state/ProductDetailsContext.js';
+import { ProductDetailsProvider, useProductDetails } from './state/ProductDetailsContext.js';
+import { Snowfall } from './components/Snowfall.js';
+import { isNewYearLook } from './seasonal.js';
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext.js';
 import { LocationProvider, useLocation } from './state/LocationContext.js';
 import { ThemeProvider } from './state/ThemeContext.js';
-import { initTelegram } from './telegram.js';
+import { initTelegram, takeStartProductId } from './telegram.js';
+import { api } from './api.js';
 import { useScrollReset } from './hooks/useScrollReset.js';
 import { BottomTabBar, type MainTab } from './components/BottomTabBar.js';
 import { LanguageSelect } from './screens/LanguageSelect.js';
@@ -40,7 +43,14 @@ function AppShell() {
   // How Search was opened from the home screen (search box or a category
   // shortcut); null when it was opened from the tab bar.
   const [searchStart, setSearchStart] = useState<{ focus: boolean; category: ProductCategoryId | null } | null>(null);
+  // Search stays mounted once opened, so going to the cart and back finds the
+  // same results, pages and scroll position. A fresh start from Home (search
+  // box) gets a new screen via searchKey.
+  const [searchKey, setSearchKey] = useState(0);
+  const [searchVisited, setSearchVisited] = useState(false);
+  const searchScrollY = useRef(0);
   const changeTab = (next: MainTab) => {
+    if (tab === 'search') searchScrollY.current = window.scrollY;
     setSearchStart(null);
     setTab(next);
   };
@@ -48,6 +58,16 @@ function AppShell() {
   const city = CITY;
 
   useScrollReset([screen.kind, screen.kind === 'onboarding' ? screen.step : null, tab, storesListOpen]);
+  useEffect(() => {
+    if (tab !== 'search') return;
+    setSearchVisited(true);
+    // Back on Search from another tab: return to where the list was.
+    if (!searchStart && searchScrollY.current > 0) {
+      const y = searchScrollY.current;
+      requestAnimationFrame(() => window.scrollTo(0, y));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tab]);
 
   useEffect(() => {
     initTelegram();
@@ -56,6 +76,23 @@ function AppShell() {
     refreshLocation();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Opened from a shared product link or a price-drop message: show that
+  // product as soon as the main screen is up (after onboarding for a newcomer).
+  const { openProduct } = useProductDetails();
+  const startProduct = useRef(takeStartProductId());
+  useEffect(() => {
+    if (screen.kind !== 'main' || !startProduct.current) return;
+    const id = startProduct.current;
+    startProduct.current = null;
+    api
+      .getProductsByIds([id])
+      .then((list) => {
+        if (list[0]) openProduct(list[0]);
+      })
+      .catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [screen.kind]);
 
   const completeOnboarding = () => {
     localStorage.setItem(ONBOARDING_KEY, 'true');
@@ -110,14 +147,24 @@ function AppShell() {
           cityName={city.name}
           onGoToSearch={() => {
             setSearchStart({ focus: true, category: null });
+            setSearchKey((k) => k + 1);
+            searchScrollY.current = 0;
             setTab('search');
           }}
           onGoToProfile={() => changeTab('profile')}
           onOpenStoresList={() => setStoresListOpen(true)}
         />
       )}
-      {tab === 'search' && (
-        <Search autoFocus={searchStart?.focus} initialCategory={searchStart?.category} onBackToHome={() => changeTab('home')} />
+      {(tab === 'search' || searchVisited) && (
+        <div style={{ display: tab === 'search' ? 'contents' : 'none' }}>
+          <Search
+            key={searchKey}
+            active={tab === 'search'}
+            autoFocus={searchStart?.focus}
+            initialCategory={searchStart?.category}
+            onBackToHome={() => changeTab('home')}
+          />
+        </div>
       )}
       {tab === 'cart' && <Cart onGoToSearch={() => changeTab('search')} onOpenStoresList={() => setStoresListOpen(true)} />}
       {tab === 'profile' && <Profile onConnectPhone={() => setScreen({ kind: 'login-phone' })} />}
@@ -140,6 +187,7 @@ export function App() {
                   <div className="app-shell">
                     <AppShell />
                   </div>
+                  {isNewYearLook() && <Snowfall />}
                 </ProductDetailsProvider>
               </CartFlyProvider>
             </CartProvider>

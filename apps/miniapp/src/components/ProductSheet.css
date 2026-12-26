@@ -199,3 +199,22 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+.product-sheet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.product-sheet-actions .chip {
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.product-sheet-action-note {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-muted);
+  margin-top: 6px;
+}
