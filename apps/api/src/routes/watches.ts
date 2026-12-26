@@ -20,10 +20,13 @@ const formatSum = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
  * Writes to every shopper whose followed product is now cheaper than the
  * price they last saw, once per drop; the new price becomes the base so the
  * next message comes only after a further drop. Runs after each hourly price
- * sync (7:00–22:00 Tashkent), so nobody is messaged at night. Never throws.
+ * sync and writes only between 8:00 and 22:00 Tashkent time.
  */
 export async function notifyPriceWatches(log?: { warn: (o: object, m: string) => void }): Promise<{ sent: number; checked: number }> {
   let sent = 0;
+  // Quiet hours: the sync also runs late in the evening; drops seen then are sent next morning.
+  const hour = (new Date().getUTCHours() + 5) % 24; // Tashkent is UTC+5 all year
+  if (hour < 8 || hour >= 22) return { sent, checked: 0 };
   const watches = await prisma.priceWatch.findMany({
     include: { user: { select: { telegramId: true } } },
     orderBy: { createdAt: 'asc' },
