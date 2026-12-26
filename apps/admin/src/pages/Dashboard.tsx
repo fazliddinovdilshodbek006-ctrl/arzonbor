@@ -40,7 +40,7 @@ export function Dashboard() {
         <StatCard label="Faol foydalanuvchilar" value={stats.activeUsers.toLocaleString('uz-UZ')} />
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr', gap: 14 }}>
+      <div className="stack-sm" style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr', gap: 14 }}>
         <div className="card">
           <div style={{ fontSize: 13, fontWeight: 800, color: 'var(--color-muted)', marginBottom: 10 }}>
             Haftalik narx yangilanishlari

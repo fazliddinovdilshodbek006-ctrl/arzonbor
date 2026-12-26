@@ -277,7 +277,7 @@ export function Import() {
         do'konlardagi bir xil mahsulot bilan bog'lanadi. Avval nima o'zgarishini ko'rasiz, keyin tasdiqlaysiz. Qoldiq soniga qaralmaydi.
       </div>
 
-      <div className="card" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+      <div className="card stack-sm" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
         <label style={{ display: 'grid', gap: 6, fontWeight: 800, fontSize: 13 }}>
           1. Do'kon
           <select className="input" value={storeId} onChange={(e) => setStoreId(e.target.value)}>
@@ -309,7 +309,7 @@ export function Import() {
           <div style={{ fontWeight: 800, fontSize: 13 }}>
             3. Ustunlar {saved ? "(bu do'kon uchun avvalgi tanlov eslab qolingan)" : '(o\'zi topildi — xato bo\'lsa, o\'zgartiring)'}
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
+          <div className="stack-sm" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
             {FIELDS.map((f) => (
               <label key={f.id} style={{ display: 'grid', gap: 4, fontSize: 13, fontWeight: 700 }}>
                 {f.label}
