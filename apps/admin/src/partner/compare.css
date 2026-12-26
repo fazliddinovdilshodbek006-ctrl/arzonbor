@@ -67,6 +67,12 @@
 .cp-rule { font-size: 12px; line-height: 1.55; color: var(--color-muted-dark); margin: 4px 2px 0; }
 
 @media (max-width: 520px) {
+  /* All five columns fit a phone: "Qimmat" must not hide past the edge. */
+  .cp-table { font-size: 12px; }
+  .cp-table th, .cp-table td { padding-left: 3px; padding-right: 3px; }
+  .cp-table td:first-child { min-width: 0; }
+  .cp-table td small { white-space: normal; font-size: 10px; }
+
   .cp-selects { grid-template-columns: 1fr 1fr; }
   .cp-selects label:last-child { grid-column: span 2; }
   .cp-three b { font-size: 22px; }
