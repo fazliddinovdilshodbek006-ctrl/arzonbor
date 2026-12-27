@@ -1,0 +1,17 @@
+p_0b76fb76652ebf3c5988 2 keep
+p_0fac18729543ea325db5 2 keep
+p_15b71f299c6b15017ca1 1 keep
+p_424ed35c42fd4b3211d1 4 keep
+p_443df837c61004b3083a 0 keep
+p_484c5884b4a277b771d3 0 keep
+p_59860521d27a134b6ea6 0 keep
+p_676a46c0e56c0d174fc3 3 keep
+p_7074837f6682614b0aa3 2 keep
+p_822feb04a1bf785f7865 4 keep
+p_906c649093dcd1dd2e8c 3 keep
+p_a3e55457a664c176b28d 3 keep
+p_a5c60a20283533c2d3a2 1 keep
+p_b21b7121c86bf04eebe2 0 keep
+p_c7eedd300e78f5665254 0 keep
+p_de786e979afbba7d019c 4 keep
+p_fdfea08b4f7f88e1b40b 3 keep
