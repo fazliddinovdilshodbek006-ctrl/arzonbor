@@ -1,0 +1,14 @@
+p_0080e9a79cf94749ba5e 1 keep
+p_35b7f6a69a958715668e 1 keep
+p_42214f52834e57489cd9 1 keep
+p_59730f23acd0462aa227 0 keep
+p_7502534b18371a97a080 1 keep
+p_7cea0624633b58ae449c 0 keep
+p_88ef408c10b36eb2ef2d 2 keep
+p_92ad63258f24ce7cea3c 0 keep
+p_ad6aa34ec9c29708d4ac 2 keep
+p_ada675746015d17cedcb 0 keep
+p_d04bf970c60f7a442ae3 1 keep
+p_d94ae012ec34ffdc8765 2 keep
+p_e21a010c29da585ec551 1 keep
+p_fe966413e177356beb2f 5 keep
