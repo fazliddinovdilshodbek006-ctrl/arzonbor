@@ -1,0 +1,656 @@
+{
+"job": {
+"mode": "search",
+"batch": "ry05",
+"start": 1200,
+"end": 1500,
+"queue": "queue_rayhon.json"
+},
+"stats": {
+"yandex": 15,
+"yandex_captcha": 0,
+"bing": 0,
+"errors": 0
+},
+"cands": {
+"p_b53aa6a0ac2cc90ac15d": [
+{
+"img": "https://mgurman.ru/images/thumbs/0004790_ketup-heinz-soricej-doj-pak-350g_550.jpeg",
+"page": "",
+"title": "",
+"score": 1,
+"file": "9437a3783a4a.jpg",
+"size": [
+489,
+550
+]
+},
+{
+"img": "https://puddostavka.ru/upload/iblock/54f/ig8fgw0zj4eb6b3upd4v4hpf6w24fys9.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "006990a5758c.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://cdn.metro-cc.ru/ru/ru_pim_374655001003_01.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "9bc8dc884cfc.jpg",
+"size": [
+633,
+900
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/4034173/img_id6206442269726877874.jpeg/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "9b680e1530e1.jpg",
+"size": [
+1147,
+2000
+]
+},
+{
+"img": "https://bm14.ru/upload/iblock/4d5/z858949bpqsofru5vj3bddb4gtdaf4z1.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "1de73da238d7.jpg",
+"size": [
+1106,
+1899
+]
+},
+{
+"img": "https://cdn.metro-cc.ru/ru/ru_pim_374655001001_06.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "46514f217e9e.jpg",
+"size": [
+707,
+1280
+]
+}
+],
+"p_b333eae3136cac718847": [
+{
+"img": "https://cdn.allotta.io/image/upload/v1783922493/dxp-images/heinz/products/00013000001809-pickle-flavored-ketchup/marketing-view-color-front_content-hub-13561563_003d424b3aecf03713ec01b49abffaac.png",
+"page": "",
+"title": "",
+"score": 1,
+"file": "52efd2fbde6e.jpg",
+"size": [
+2400,
+2400
+]
+},
+{
+"img": "https://imgproxy.sbermarket.ru/imgproxy/size-680-680/czM6Ly9jb250ZW50LWltYWdlcy1wcm9kL3Byb2R1Y3RzLzEzNzU0OC9vcmlnaW5hbC8xLzIwMjItMTAtMTRUMTElM0EzMyUzQTQxLjU4MzYyOCUyQjAwJTNBMDAvMTM3NTQ4XzEuanBn.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f6e352459131.jpg",
+"size": [
+680,
+680
+]
+},
+{
+"img": "https://tsx.x5static.net/i/800x800-fit/xdelivery/files/1c/08/641f46e54ab01d9a2e5b3eb08acb.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "efbb7468b6b0.jpg",
+"size": [
+466,
+800
+]
+},
+{
+"img": "https://imgproxy.sbermarket.ru/imgproxy/size-500-500/czM6Ly9jb250ZW50LWltYWdlcy1wcm9kL3Byb2R1Y3RzLzEzNzU0OC9vcmlnaW5hbC8yLzIwMjItMTAtMTRUMTElM0EzMyUzQTQxLjg0NTE2MCUyQjAwJTNBMDAvMTM3NTQ4XzIuanBn.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c20cee684753.jpg",
+"size": [
+500,
+500
+]
+},
+{
+"img": "https://basket-01.wbbasket.ru/vol140/part14025/14025025/images/big/1.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "49695dd16b3f.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1/6010379989.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f5aca92d45a9.jpg",
+"size": [
+1196,
+1077
+]
+}
+],
+"p_790f55993d069975de77": [
+{
+"img": "https://bliznetsy24.ru/upload/iblock/39b/qk025d4ljme2no7gofzkm9jiy671n69w.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f09730b359b1.jpg",
+"size": [
+1000,
+1000
+]
+},
+{
+"img": "https://alania-market.ru/image/cache/catalog/konservy-sousy-pripravy/ketchupy-tomat-sousy/3/95669723-1-1200x1200.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "3f9b078c358f.jpg",
+"size": [
+1200,
+1200
+]
+},
+{
+"img": "https://resources.cdn-kaspi.kz/img/m/p/h04/hd3/63856913711134.jpg?format=gallery-large",
+"page": "",
+"title": "",
+"score": 0,
+"file": "c0e4d75fd6f3.jpg",
+"size": [
+864,
+1495
+]
+},
+{
+"img": "https://2ch.life/sad/src/7951/16260740891560.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "34819c36ef71.jpg",
+"size": [
+600,
+900
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-b/6019171091.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "d5fa6fe89966.jpg",
+"size": [
+815,
+1400
+]
+},
+{
+"img": "https://www.abri-kos.ru/upload/iblock/e66/e6610faf752b291e8c4193136d93495d.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "55f37f6a6587.jpg",
+"size": [
+338,
+554
+]
+}
+],
+"p_007e641de302c91f0b7c": [
+{
+"img": "http://cdn.allotta.io/image/upload/v1777615260/dxp-images/heinz/products/00057000013165-tomato-ketchup/marketing-view-color-front_content-hub-13474263_387e056ac421e8f9e062381c442fb907.png",
+"page": "",
+"title": "",
+"score": 1,
+"file": "c89248abf8e6.jpg",
+"size": [
+2400,
+2400
+]
+},
+{
+"img": "https://cdn.metro-cc.ru/ru/ru_pim_284979001001_06.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "77311ac3adb5.jpg",
+"size": [
+707,
+1280
+]
+},
+{
+"img": "https://io.activecloud.com/static-green-market/1400x1400-1007441.jpg?id=5145&version=1",
+"page": "",
+"title": "",
+"score": 0,
+"file": "b38d8a8c99f8.jpg",
+"size": [
+1400,
+1400
+]
+},
+{
+"img": "https://cdn.metro-cc.ru/ru/ru_pim_284979001003_01.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "30fb045bdd9d.jpg",
+"size": [
+1110,
+900
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-b/c1000/6257449943.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "5de18fca4a35.jpg",
+"size": [
+800,
+800
+]
+},
+{
+"img": "https://static.parma.am/origin/product/1024/02404(1).jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "9340c9a5f68b.jpg",
+"size": [
+1024,
+1024
+]
+}
+],
+"p_dcb8b3067b4e953660ad": [
+{
+"img": "https://ir.ozone.ru/s3/multimedia-f/6591668379.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "97beb5a36368.jpg",
+"size": [
+2461,
+2461
+]
+},
+{
+"img": "https://ir.ozone.ru/s3/multimedia-1-s/9053895196.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "8b6df7d9c7bf.jpg",
+"size": [
+750,
+1000
+]
+},
+{
+"img": "https://avatars.mds.yandex.net/get-eda/3507285/6f5b9c0a0005ea66eee2557f67d826b6/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "00deabbb0586.jpg",
+"size": [
+960,
+930
+]
+},
+{
+"img": "https://main-cdn.sbermegamarket.ru/hlr-system/252/472/600/112/701/9/100029933915b0.jpeg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "86ec443b7043.jpg",
+"size": [
+451,
+956
+]
+},
+{
+"img": "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/1030594/a6ewCiBCpDYgFqFlU9hg.JPG",
+"page": "",
+"title": "",
+"score": 0,
+"file": "f99f4b0b7f39.jpg",
+"size": [
+900,
+1200
+]
+},
+{
+"img": "https://cdn-irec.r-99.com/sites/default/files/imagecache/copyright1/user-images/1611103/s5roezhdaQuX61U0wZ40Q.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "4d124589028b.jpg",
+"size": [
+900,
+1200
+]
+}
+]
+},
+"off_info": {},
+"no_candidates": [],
+"not_reached": [
+"p_ea196931856a3dd677c4",
+"p_7ea7d806c0de3b54c09e",
+"p_d8c19caffe8ed3bf90ca",
+"p_fb951cf1f80d99a330e5",
+"p_1b966803a102a9230e29",
+"p_7854332c2ec6e797f6b5",
+"p_a51f550c80a4877d89c8",
+"p_bfb688d47b5d840cb8f6",
+"p_2425a243f3a93619c337",
+"p_722823b57c3264395ddc",
+"p_a34f910f787a798cb66d",
+"p_953470d1b5c7b22fc743",
+"p_7fd18d7364fc1e0fe371",
+"p_831629d79e540d7ac147",
+"p_8e249fb4724da33d948a",
+"p_388f4d5848cfde1315fd",
+"p_5bbeb4a564283ef1baf4",
+"p_cade3c4d7a21de0979bd",
+"p_cb3bfd8f0c5ef3448d00",
+"p_1f9436aa836bb2fb5e87",
+"p_a22791f23eb71524fca8",
+"p_8267836856609e949f12",
+"p_4da035a057dbd8a02a09",
+"p_0e19179b491b963e8cf3",
+"p_9051ad51df55ea3b042c",
+"p_ca316338a55991d5c776",
+"p_7b96195aa14c8fa45126",
+"p_0ddc6038d4ab39e66b8b",
+"p_590f23035b43e6fa827a",
+"p_66c4009d4d3b2b726090",
+"p_e4ba3ff6c6f10b490a83",
+"p_fbab41584c667eb28d96",
+"p_b6d0fe75c5dfd67c8a59",
+"p_4389b5946abb81e907aa",
+"p_731cc502a670393e40da",
+"p_f5c2d593fe8a5fc13abb",
+"p_72b732ea3cad54b76c00",
+"p_64e367b29058c52c00f6",
+"p_1191f3dd212b5b9337e5",
+"p_1ba57b85cabfde999440",
+"p_6ec856a07bf0e8dbbf8c",
+"p_96aa6572d223340df4e2",
+"p_692304d72f70cdd562d5",
+"p_765dd68836ab32cdf5ba",
+"p_5d1fa4e396a9afa750eb",
+"p_e554dd683bf01d0f8b69",
+"p_2f358a0fe73cd9b590ee",
+"p_08e004395716fe0d47a6",
+"p_41de672e513b7f51c2e3",
+"p_19db596eee35abb0b619",
+"p_0742c38f644b8a3a4d6f",
+"p_f5b28010c53391d43ceb",
+"p_2cbae686bb86184b9454",
+"p_f6fa7651821bb23040fe",
+"p_53ae09313b780f979944",
+"p_5ad647592e03f16aaaa1",
+"p_5b40e2d859a38b7fcd6b",
+"p_0dd614827c313bdfa2fa",
+"p_79ac6b69bba6b15f979f",
+"p_540af6aec63fa0e5ac0b",
+"p_885b2f9668e8e81c12ce",
+"p_84b7b3f39ec19cfccf97",
+"p_b21fcf601f3047f07735",
+"p_e79503c58e488485f2c5",
+"p_bd5b426c1754565ebc34",
+"p_0ca6b827d274295d98e5",
+"p_d5485a9ef878638d507d",
+"p_5cdf4f3501084f9416e9",
+"p_439b282a37f2b0bc13a1",
+"p_33e26106df2d3f44a960",
+"p_7df06cb6ac9c9f7fefca",
+"p_f10424aa3723e9f7d8e2",
+"p_e9d4051a728384f493b2",
+"p_702ea5b339ac85fdd578",
+"p_86aea3a147c967f2f9d8",
+"p_a5fc22310bf82b49dcc0",
+"p_c51cb9f6684e0009c21c",
+"p_34bc5cd50ba8955fbb1e",
+"p_5bf88b69e9fca2319e9f",
+"p_92840d4ef69eaf071f54",
+"p_4056db5c44f0968e7ad8",
+"p_005be317dda0c492d65b",
+"p_212ffb6df49bf82f01ae",
+"p_8d6363c13cfb2fed31b2",
+"p_7ab20f956cafe3629a8d",
+"p_e753ae84bf8a8509671f",
+"p_7d65f90acd6b14eac067",
+"p_892b503a994f3bf9e9fd",
+"p_9c15281d43eb1be5409d",
+"p_9594ac57ec4ae6bb8064",
+"p_36f1f7250c15c4f3f5a7",
+"p_f3336cf769e000a1cb12",
+"p_8eab1e8f9f6f77389bd9",
+"p_a16a57ed25c9723d14ce",
+"p_8cfed6ade93e1b907d29",
+"p_b5428fc688f5ce9729b8",
+"p_02372e5f7ecf30a2a839",
+"p_6d3195efc6f8915df74f",
+"p_2bbb946514ee1d1600b3",
+"p_dd829063c93153ddb2a7",
+"p_3b3f648b117c629b7916",
+"p_1ca68c88ff4f71fb17c7",
+"p_257dec3854375032408c",
+"p_80971546e3a22d00b8b6",
+"p_8ccb55c9ea92332cc863",
+"p_54f52e4de7eb6c3cb23e",
+"p_e0482a0b477d1b1779e7",
+"p_d4d33d1775f7d9a1beec",
+"p_58b71f0b09d199e84cc8",
+"p_af67e4845e6ad777da6b",
+"p_537596e9df2c31b03981",
+"p_5a003923da9e573cfefd",
+"p_8c1c1bc355255617251b",
+"p_6ed4fd2c08a175ced1fb",
+"p_a67bf59e52bff869f89f",
+"p_4ebabc3fc20be85e1d4a",
+"p_34a3bdd9515cc9238571",
+"p_0114123df5fec7563067",
+"p_b29950e7939c9d58999b",
+"p_cef6ae706ad8a93ae127",
+"p_a5b5fa822f2572145391",
+"p_4990b546cd206a4697fd",
+"p_cfec36524b3d5afa0a7a",
+"p_898835247cbd09de788c",
+"p_2548106daa327d0fcd7c",
+"p_26f837a1dc491eeaa508",
+"p_cebc1408ab4f813431d4",
+"p_5774a6dcad3d9e1b1d6c",
+"p_7466eb839c0eb7fbdeb4",
+"p_84f566ac9d5b0515e864",
+"p_5bfb2a70e4c6c956a788",
+"p_3133e173847f5e45221c",
+"p_7c5df4c8afbae4d2f8fc",
+"p_8115c41e5034e047f2b9",
+"p_eb3087863e6f718cf43c",
+"p_db594bcaf959e14ce638",
+"p_88049e3220c28dfea942",
+"p_68389947895320640e58",
+"p_64aa4a9c09f186c3e815",
+"p_f7b87ca549f9dc8e56b1",
+"p_26827e5bed186e2bf2bb",
+"p_9933ba13d89ddb48450a",
+"p_4ee5f978620cb729ce32",
+"p_09df12102b6698c81345",
+"p_9a7b51d97feec2f2c22b",
+"p_2279fd98d273a1adc7e4",
+"p_13006e66797059f97a31",
+"p_84e17ffb4831e89b1e0f",
+"p_1674fe5d7f32ec7458c2",
+"p_8cb27a9cf42785c54197",
+"p_10d8c1132dd8a9b5e6a9",
+"p_d55065642af11273f043",
+"p_99d11ed383069f58e81b",
+"p_445bb5fda7576066882a",
+"p_da92e5cded81a5d105a4",
+"p_092c1d8ed051b8dbfe9c",
+"p_e4322d64e991a0190b4c",
+"p_7ac05bd1c88813890449",
+"p_a11b8769638a35f56bec",
+"p_29e32e507850991e13ce",
+"p_155926279e43b1dbf538",
+"p_75040a7391a89ad3aba0",
+"p_89f0642e3baf1064ff8b",
+"p_518d74a9ecbcefd2e143",
+"p_c3df39f946b83826f845",
+"p_837f8c9a479ca503cf20",
+"p_798ff03310b674be70ce",
+"p_3749ab52e261c4cf5204",
+"p_632fcde07c4ff6068de0",
+"p_589bd53d5d1d5b95b8a3",
+"p_f4af13ee8f7c85f60bd6",
+"p_4a4c30d63d242dc63220",
+"p_91a26b22a51fb7d3bf2f",
+"p_fe5e6e4bcf8407692bb8",
+"p_15cea61972b242783af7",
+"p_3557547dc82054351258",
+"p_18b9ad5080abbd72b7cf",
+"p_d814ee1b6d20ba3bc0be",
+"p_453f4a7f831e69e9fda6",
+"p_0eba0fe15ab84bad3d53",
+"p_0386dfaf01367cb47f61",
+"p_6a18720ff26beafa8ed4",
+"p_be67159c8a9522c24386",
+"p_25f20fc63b8de99d63ab",
+"p_320ce322ca0e929c9513",
+"p_d4f546fa0918ad349d2a",
+"p_7531c44352b49a1820da",
+"p_c26e6fbfe7c9d5ccc809",
+"p_db9d720d261dd50ef8e5",
+"p_7a3a39df6e7eaea6ec9f",
+"p_ca68c6d69ccad7574491",
+"p_56f8c5d4d646961c5f78",
+"p_1460570b3491f38c8731",
+"p_e37a6bdea5fd63c9eb99",
+"p_b60b5f33a70a58384154",
+"p_c60ce9de997fb42be014",
+"p_77de574b45ef7b3796c0",
+"p_f0834c27e19f2d9bd7dd",
+"p_d0d2770dd3bd3505e69f",
+"p_cee5c8f77167c286b06d",
+"p_0d68fbd11ca3021560b7",
+"p_6029cacfebae8095ef96",
+"p_6a1f7d0341e005b97ea5",
+"p_6a4d5578c15c3d45f949",
+"p_e8afed7cbda869c2efaf",
+"p_ab30df16a1f4c0d67642",
+"p_03a732b8796de9f314b7",
+"p_1fdc0ca701f4599d9b61",
+"p_09fa3d396a23c5d9adbb",
+"p_e8c7694ff31643514915",
+"p_43037085d9c808ea45de",
+"p_7290c8f2a4f19f312593",
+"p_438f2037e77fc41038be",
+"p_51f8ed1b6d75d2ac8fe4",
+"p_762d2859fdadebee21f9",
+"p_c9094cacb82a95b7aac9",
+"p_2761aa0edac44987e1f6",
+"p_ce33ea0d8f7547847be6",
+"p_1bd49b3c02262d64f241",
+"p_fef37e3e3835b6a9881d",
+"p_9dd3a4b839b679599ff5",
+"p_cbde3cbf48a7eafa249c",
+"p_a04bb30543a269844cf5",
+"p_761cca448e352594bff4",
+"p_9751eb551c636d6f3eba",
+"p_27c0334627a3b89836ac",
+"p_20f13f54c85532fb094c",
+"p_90c29e6fc21b8041844b",
+"p_0d493318072564000d6c",
+"p_d43ecf9498897043cd56",
+"p_17f8b5c7280932ba9545",
+"p_1e60b461d16d391231cd",
+"p_535f35dd0561c4d6e95d",
+"p_dd969c8af4320290fa38",
+"p_14098d01100db397fef6",
+"p_058c277b2c070b661c62",
+"p_1e8e8458e4f9f4f40489",
+"p_7af2801498927e593046",
+"p_9c97a3c9a41d5de48a30",
+"p_1bef49f719d8736ef7a7",
+"p_f164eb370f90936bc4bc",
+"p_cea8b2c70f4ccbbd2ca7",
+"p_6d4db5591f3c2e09c964",
+"p_f2164611f60665b99e1d",
+"p_a3275edeee6a315408b6",
+"p_89c1ab375fce21e64c02",
+"p_40ecfc8c68d99f387fa1",
+"p_6cd065f902553d221929",
+"p_d403e7d0a908819c6440",
+"p_e3a957f2cc93fe8e8c2f",
+"p_a7ebdec6a6d873dade0c",
+"p_1d1cd243fb489c6130d5",
+"p_eef2e545683b5242b577",
+"p_4b4c0da562bafb984352",
+"p_5e40ebf3b7bea1f600ba",
+"p_f2acd5877f4e94e529b8",
+"p_eba956bbd5929ad951a2",
+"p_f7e79e35b36da74940e5",
+"p_0bfbe9b28719735317e3",
+"p_687b7685bb9bbc1933e5",
+"p_8301cada0f84523b2376",
+"p_fae16ab304073b18a967",
+"p_a55d315ffb59260f0034",
+"p_bd987a83e79b0bea31ba",
+"p_06b3868e289205ee8a0b",
+"p_07a099cedb7c329bbf5c",
+"p_3a796d967eb6aecfa853",
+"p_a79afccd2eac71fd86b8",
+"p_314b94bba1cacc570e61",
+"p_13ccfe23924ecafa11cc",
+"p_49d73bcb112b979622db",
+"p_8a895a43d2aabf086b9a",
+"p_74c5b0c9419e2a17c8f1",
+"p_253c7a0140237bb78ee9",
+"p_15e3b0ba9276468b57fb",
+"p_03779a48cb406516157e",
+"p_cc12c7aa7145dac19d1e",
+"p_e21cbc934b06ea6fe5b0",
+"p_ae609771a38c68e1d1ad",
+"p_5695778bbef5e6aa3c7a",
+"p_3dc2f33ce0fb72eabcea",
+"p_fb89cebd068888ed65bb",
+"p_d7f584382c8dd328a954",
+"p_a7721268ace49aa89ad8",
+"p_ecbb65d3e4f9c4965583",
+"p_2f50b596283828a297f1",
+"p_b6211e9704b2f07a8866",
+"p_fb34d994df80e46bbc68",
+"p_27f3a08f5e3a89a965c7",
+"p_8ff1f65321c2ac59873d",
+"p_18decc2277b6af0aa8ed",
+"p_5c9f763e88c4f6223907",
+"p_033f0ce0e3cfda9a6742",
+"p_5764e3ea167a6a3febff",
+"p_d6380d52aee7015569f0"
+]
+}
