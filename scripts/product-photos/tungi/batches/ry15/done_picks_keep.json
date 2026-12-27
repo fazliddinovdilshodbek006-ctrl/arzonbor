@@ -1,0 +1,25 @@
+{
+"done": [
+{
+"id": "p_c7db978d89731bfabadc",
+"source": "https://cdn.api.lenta.com/resample/webp/900x900/photo/732287/d6a3714d-9e18-4918-96c3-d1c55446c0f5.png",
+"img": "https://cdn.api.lenta.com/resample/webp/900x900/photo/732287/d6a3714d-9e18-4918-96c3-d1c55446c0f5.png"
+},
+{
+"id": "p_7462e27299fb16511081",
+"source": "https://images.uzum.uz/d53b52rs2tab83s7dfk0/original.jpg",
+"img": "https://images.uzum.uz/d53b52rs2tab83s7dfk0/original.jpg"
+},
+{
+"id": "p_4adbc964a583b26167bf",
+"source": "https://ir.ozone.ru/multimedia/1016862666.jpg",
+"img": "https://ir.ozone.ru/multimedia/1016862666.jpg"
+},
+{
+"id": "p_67f65a2624fb05055fad",
+"source": "https://ir.ozone.ru/s3/multimedia-1-l/7311214713.jpg",
+"img": "https://ir.ozone.ru/s3/multimedia-1-l/7311214713.jpg"
+}
+],
+"failed": []
+}
