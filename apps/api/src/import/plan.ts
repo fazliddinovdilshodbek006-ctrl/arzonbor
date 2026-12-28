@@ -130,11 +130,15 @@ export async function planImport(storeId: string, input: ImportRowDto[], opts: I
   });
   const byCode = new Map(own.filter((p) => p.externalCode).map((p) => [p.externalCode!, p]));
   const ownProducts = new Set(own.map((p) => p.productId));
+  // Every row is a code this store already has (the hourly YesPos sync sends only those):
+  // such rows only change prices, so the master base and the whole catalogue are not read.
+  // That catalogue is ~15 MB per read, and Neon's free plan counts every byte sent.
+  const onlyKnown = !opts.auto && input.length > 0 && input.every((r) => r.code != null && byCode.has(String(r.code).trim()));
 
   // The master base: this store's code → barcode, and barcode ↔ app product
   // (through any store's price row whose code the base maps).
-  const masterByCode = new Map((await prisma.masterLink.findMany({ where: { storeId }, select: { storeCode: true, barcode: true } })).map((l) => [l.storeCode, l.barcode]));
-  const barcodeProduct = await prisma.$queryRaw<Array<{ barcode: string; productId: string }>>`
+  const masterByCode = new Map((onlyKnown ? [] : await prisma.masterLink.findMany({ where: { storeId }, select: { storeCode: true, barcode: true } })).map((l) => [l.storeCode, l.barcode]));
+  const barcodeProduct = onlyKnown ? [] : await prisma.$queryRaw<Array<{ barcode: string; productId: string }>>`
     SELECT DISTINCT ON (l."barcode") l."barcode", p."productId"
     FROM "MasterLink" l JOIN "Price" p ON p."storeId" = l."storeId" AND p."externalCode" = l."storeCode"
     ORDER BY l."barcode", p."productId"`;
@@ -147,12 +151,12 @@ export async function planImport(storeId: string, input: ImportRowDto[], opts: I
     : [];
   const masterInfo = new Map(masterRows.map((m) => [m.barcode, m]));
   const lastBarcode =
-    (await prisma.$queryRaw<Array<{ max: string | null }>>`SELECT max("barcode") AS max FROM "MasterProduct" WHERE "barcode" ~ '^200[0-9]{10}$'`)[0]?.max ?? '2000000000008';
+    (onlyKnown ? undefined : (await prisma.$queryRaw<Array<{ max: string | null }>>`SELECT max("barcode") AS max FROM "MasterProduct" WHERE "barcode" ~ '^200[0-9]{10}$'`)[0]?.max) ?? '2000000000008';
   let barcodeCursor = lastBarcode;
 
   // Every priced product: what new rows may join (another store's), or
   // already have under another code (this store's — then the row is a repeat).
-  const catalogue = await prisma.product.findMany({
+  const catalogue = onlyKnown ? [] : await prisma.product.findMany({
     where: { prices: { some: {} } },
     select: {
       id: true,
@@ -182,13 +186,13 @@ export async function planImport(storeId: string, input: ImportRowDto[], opts: I
   // Codes this store listed twice that were merged into one card (reason 'instore', see dedupe.ts):
   // such a code in the file is that card again, never a new product.
   const mergedCodes = new Map(
-    (
+    (onlyKnown ? [] : (
       await prisma.$queryRaw<Array<{ code: string; intoId: string }>>`
         SELECT DISTINCT ON (code) code, "intoId" FROM (
           SELECT ("product"::json)->'price'->>'externalCode' AS code, "intoId", "createdAt"
           FROM "ProductMerge" WHERE "reason" = 'instore' AND ("product"::json)->'price'->>'storeId' = ${storeId}
         ) m WHERE code IS NOT NULL ORDER BY code, "createdAt" DESC`
-    ).map((r) => [r.code, r.intoId]),
+    )).map((r) => [r.code, r.intoId]),
   );
   const choices = opts.reviewChoices ?? {};
 
