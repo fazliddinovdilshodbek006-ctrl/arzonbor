@@ -1,1 +1,1 @@
-JOB = {"mode": "search", "batch": "rb01", "start": 0, "end": 300, "queue": "queue_rayhon2.json"}
+JOB = {"mode": "search", "batch": "rb02", "start": 300, "end": 700, "queue": "queue_rayhon2.json"}
