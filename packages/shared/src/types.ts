@@ -292,6 +292,8 @@ export interface PreparedRowDto {
   original: string;
   price: number;
   unit: 'dona' | 'kg';
+  /** The manufacturer's real barcode (realBarcode), when the store's file has it. */
+  barcode?: string;
   /** The app product this row is the same as (only its price is added). */
   sameAs?: string;
   /** New products: the app name (Uzbek Latin) and section. */

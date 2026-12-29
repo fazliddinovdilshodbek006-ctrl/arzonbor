@@ -10,6 +10,7 @@ import {
   detectColumns,
   findHeaderRow,
   isValidBarcode,
+  realBarcode,
   parseSavedMapping,
   type PriceField,
 } from '../src/priceFile.js';
@@ -37,6 +38,8 @@ test('barcode check digit', () => {
   assert.equal(isValidBarcode(5449000000996), true);
   assert.equal(isValidBarcode('5449000000995'), false);
   assert.equal(isValidBarcode('12345'), false);
+  assert.equal(realBarcode('5449000000996'), '5449000000996');
+  assert.equal(realBarcode('2000000000008'), null); // a shop's own label
 });
 
 test('columns by header: selling price, not cost price', () => {
