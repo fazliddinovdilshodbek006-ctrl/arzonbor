@@ -207,10 +207,13 @@ def search_one(item, cdir):
                 seen.add(c['img'])
                 found.append(c)
     name_keys = [w for w in norm_words(item.get('name') or '') if not w.isdigit() and len(w) > 2]
+    skip = set(item.get('skip') or [])
+    first, second = (bing, yandex) if item.get('engine') == 'bing' else (yandex, bing)
     for q in queries:
-        res = yandex(q)
+        res = first(q)
         if not res:
-            res = bing(q)
+            res = second(q)
+        res = [r for r in res if r[0] not in skip]
         by_code = bool(item.get('bc')) and q == item['bc']
         for img, pg, t in res:
             if not img.startswith('http') or img in seen:
