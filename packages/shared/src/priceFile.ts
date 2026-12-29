@@ -63,6 +63,15 @@ export function isValidBarcode(v: unknown): boolean {
   return (10 - (sum % 10)) % 10 === check;
 }
 
+/**
+ * The manufacturer's own barcode, or null. 13 digits that open with 2 are a
+ * shop's own label (weighed goods, till numbers), so they name no product.
+ */
+export function realBarcode(v: unknown): string | null {
+  const s = typeof v === 'number' ? String(Math.round(v)) : text(v);
+  return /^\d{8}$|^\d{12,13}$/.test(s) && isValidBarcode(s) && !/^2\d{12}$/.test(s) && !/^0+$/.test(s) ? s : null;
+}
+
 /** What a column holds, from a sample of its cells. Shares are of the filled cells. */
 export interface ColumnShape {
   /** Share of all sampled rows that have something in this column. */

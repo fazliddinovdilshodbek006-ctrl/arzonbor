@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { ProductCategory } from '@prisma/client';
-import { buildSearchKey, buildProductNameForms, type PreparedResultDto, type PreparedRowDto, type PreparedStoreDto, type ProductCategoryId } from '@arzonbor/shared';
+import { buildSearchKey, buildProductNameForms, realBarcode, type PreparedResultDto, type PreparedRowDto, type PreparedStoreDto, type ProductCategoryId } from '@arzonbor/shared';
 import { prisma } from '../db.js';
 import { loadExceptions, refreshOutdatedNames } from '../names/pipeline.js';
 import { writePriceHistory } from '../pricing/history.js';
@@ -32,6 +32,7 @@ export function checkPreparedPart(store: PreparedStoreDto, rows: PreparedRowDto[
     codes.add(r.code);
     if (!Number.isInteger(r.price) || r.price < 50 || r.price > 100_000_000) throw fail(`${at}narxi noto'g'ri`);
     if (r.unit !== 'dona' && r.unit !== 'kg') throw fail(`${at}birligi noto'g'ri`);
+    if (r.barcode != null && realBarcode(r.barcode) !== r.barcode) throw fail(`${at}shtrix-kodi noto'g'ri`);
     if (r.sameAs) {
       if (same.has(r.sameAs)) throw fail(`${at}bitta mahsulotga ikki narx`);
       same.add(r.sameAs);
@@ -103,6 +104,23 @@ export async function applyPreparedPart(store: PreparedStoreDto, rows: PreparedR
         await tx.product.updateMany({ where: { id, familyId: null }, data: { familyId: a.familyId, variantLabel: a.label } });
       }
 
+      // Real barcodes: kept on new products, filled in on known ones that had
+      // none. A code some product already has is never given to a second one.
+      const codes = fresh.flatMap((r) => (r.barcode ? [r.barcode] : []));
+      const taken = new Set(
+        codes.length ? (await tx.product.findMany({ where: { barcode: { in: codes } }, select: { barcode: true } })).map((p) => p.barcode) : [],
+      );
+      const barcodeFor = new Map<string, string>();
+      for (const r of fresh) {
+        if (!r.barcode || taken.has(r.barcode)) continue;
+        taken.add(r.barcode);
+        barcodeFor.set(r.code, r.barcode);
+      }
+      for (const r of fresh) {
+        const barcode = r.sameAs ? barcodeFor.get(r.code) : undefined;
+        if (barcode) await tx.product.updateMany({ where: { id: r.sameAs, barcode: null }, data: { barcode, barcodeSource: `${storeId}:file` } });
+      }
+
       if (added.length) {
         await tx.product.createMany({
           data: added.map((r) => {
@@ -122,6 +140,8 @@ export async function applyPreparedPart(store: PreparedStoreDto, rows: PreparedR
               isApproximate: r.unit === 'kg' && (category === 'MEVA_SABZAVOT' || category === 'GOSHT_KOLBASA'),
               searchKey: buildSearchKey([name, r.original]),
               searchExtra: r.original.toLowerCase(),
+              barcode: barcodeFor.get(r.code) ?? null,
+              barcodeSource: barcodeFor.has(r.code) ? `${storeId}:file` : null,
               familyId: familyOf.get(r.code) ?? null,
               variantLabel: familyOf.has(r.code) ? (r.label ?? null) : null,
             };
