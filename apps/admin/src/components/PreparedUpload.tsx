@@ -1,56 +1,29 @@
-import { useState } from 'react';
-import type { PreparedFileDto, PreparedResultDto } from '@arzonbor/shared';
-import { api } from '../api.js';
+import { useEffect, useSyncExternalStore } from 'react';
+import type { PreparedFileDto } from '@arzonbor/shared';
+import { chooseFile, forgetUpload, getUpload, resumeUpload, startUpload, subscribeUpload } from '../preparedUploader.js';
 
-/** Rows per request; the server takes at most this many (PREPARED_PART in the API). */
-const PART = 1000;
 const fmt = (n: number) => n.toLocaleString('ru-RU').replace(/,/g, ' ');
 
 /**
  * Loads a new store from a prepared file (.json): names, sections and matches
- * were settled before, so nothing is guessed here. Sent in parts; if the
- * connection drops, pressing the button again carries on without duplicates.
+ * were settled before, so nothing is guessed here. The sending itself is in
+ * preparedUploader.ts and survives leaving the page.
  */
 export function PreparedUpload() {
-  const [data, setData] = useState<PreparedFileDto | null>(null);
-  const [done, setDone] = useState(0);
-  const [total, setTotal] = useState<PreparedResultDto | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
+  const { data, done, sum, status, error } = useSyncExternalStore(subscribeUpload, getUpload);
+  const busy = status === 'running';
+  const total = status === 'finished' ? sum : null;
+  useEffect(() => void resumeUpload(), []);
 
   const pick = async (file: File | undefined) => {
-    setData(null);
-    setTotal(null);
-    setDone(0);
-    setError('');
+    chooseFile(null);
     if (!file) return;
     try {
       const d = JSON.parse(await file.text()) as PreparedFileDto;
       if (d.kind !== 'arzonbor-prepared-store' || d.version !== 1 || !d.store?.id || !Array.isArray(d.rows) || !d.rows.length) throw new Error('format');
-      setData(d);
+      chooseFile(d);
     } catch {
-      setError("Bu tayyorlangan do'kon fayli emas (.json).");
-    }
-  };
-
-  const upload = async () => {
-    if (!data) return;
-    setBusy(true);
-    setError('');
-    const sum: PreparedResultDto = { already: 0, linked: 0, flavours: 0, created: 0, junk: 0 };
-    let at = 0;
-    try {
-      for (; at < data.rows.length; at += PART) {
-        setDone(at);
-        const r = await api.uploadPrepared(data.store, data.rows.slice(at, at + PART));
-        for (const k of Object.keys(sum) as Array<keyof PreparedResultDto>) sum[k] += r[k] ?? 0;
-      }
-      setDone(data.rows.length);
-      setTotal(sum);
-    } catch (e) {
-      setError(`${(e as Error).message} (${fmt(at)} ta qator yozilgan). Tugmani yana bosing: qolgan joyidan davom etadi, takror qo'shilmaydi.`);
-    } finally {
-      setBusy(false);
+      chooseFile(null, "Bu tayyorlangan do'kon fayli emas (.json).");
     }
   };
 
@@ -71,12 +44,35 @@ export function PreparedUpload() {
           {fmt(flavours)} tasi ta'm bo'lib tushadi, {fmt(data.rows.length - same - flavours)} tasi yangi.
         </div>
       )}
-      {data && !total && (
-        <button className="btn btn-primary" style={{ width: 'auto', justifySelf: 'start' }} disabled={busy} onClick={upload}>
-          {busy ? `Yozilmoqda… ${fmt(done)} / ${fmt(data.rows.length)} (sahifani yopmang)` : "Ilovaga qo'shish"}
-        </button>
+      {busy && data && (
+        <div style={{ display: 'grid', gap: 6, fontSize: 14 }}>
+          <progress value={done} max={data.rows.length} style={{ width: '100%' }} />
+          <b>
+            Yozilmoqda… {fmt(done)} / {fmt(data.rows.length)}
+          </b>
+          <span style={{ color: 'var(--color-muted)', fontSize: 13 }}>
+            Boshqa bo'limga o'tsangiz ham davom etadi. Sahifa yopilib qolsa, shu yerga qaytib kiring: qolgan joyidan o'zi davom etadi.
+          </span>
+        </div>
       )}
-      {error && <div style={{ color: 'var(--color-danger)', fontSize: 13 }}>{error}</div>}
+      {data && !busy && !total && (
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <button className="btn btn-primary" style={{ width: 'auto' }} onClick={startUpload}>
+            {status === 'stopped' ? 'Davom ettirish' : "Ilovaga qo'shish"}
+          </button>
+          {status === 'stopped' && (
+            <button className="btn" style={{ width: 'auto' }} onClick={forgetUpload}>
+              Bu faylni bekor qilish
+            </button>
+          )}
+        </div>
+      )}
+      {error && (
+        <div style={{ color: 'var(--color-danger)', fontSize: 13 }}>
+          {error}
+          {status === 'stopped' && ` (${fmt(done)} ta qator yozilgan, takror qo'shilmaydi)`}
+        </div>
+      )}
       {total && (
         <div style={{ fontSize: 15 }}>
           <b>Tayyor.</b> {fmt(total.linked)} ta narx mavjud kartochkalarga, {fmt(total.flavours)} ta ta'm qo'shildi, {fmt(total.created)} ta yangi mahsulot
