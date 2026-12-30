@@ -38,15 +38,21 @@ const flavourKey = (v: ProductVariantDto) => (v.variantLabel ?? '').toLowerCase(
  */
 export function ProductSheet({ product, onOpenOther, onBack, onClose }: ProductSheetProps) {
   const { t, language } = useLanguage();
-  // How fresh a store's price is (David, 23 Dec 2026): hours for today, then "kecha", then the date.
+  // How fresh a store's price is (David, 23 and 30 Dec 2026): hours for today,
+  // "kecha", then "N kun oldin" for a month, then the date. A price a week old
+  // or older is shown in amber so shoppers don't take it as today's.
+  const STALE_DAYS = 7;
   const freshness = (iso: string) => {
     const at = new Date(iso);
     const hours = Math.floor((Date.now() - at.getTime()) / 3_600_000);
     if (hours < 1) return t.product.updatedJustNow;
     if (hours < 24) return t.product.updatedHoursAgo(hours);
     if (hours < 48) return t.product.updatedYesterday;
+    const days = Math.floor(hours / 24);
+    if (days <= 30) return t.product.updatedDaysAgo(days);
     return t.product.updated(formatDay(iso, t.common.dayMonth) ?? '');
   };
+  const isStale = (iso: string) => Date.now() - new Date(iso).getTime() >= STALE_DAYS * 86_400_000;
   const { coords, refresh: refreshLocation } = useLocation();
   const [prices, setPrices] = useState<ProductPriceDto[] | null>(null);
   const [stores, setStores] = useState<StoreDto[]>([]);
@@ -220,7 +226,7 @@ export function ProductSheet({ product, onOpenOther, onBack, onClose }: ProductS
                         <MapPin size={11} /> {t.cart.distanceAway(formatKm(km))} ·
                       </>
                     )}
-                    {freshness(r.updatedAt)}
+                    <span style={isStale(r.updatedAt) ? { color: 'var(--color-warning)' } : undefined}>{freshness(r.updatedAt)}</span>
                   </div>
                 </div>
                 <div style={{ flex: '0 1 auto', maxWidth: '48%', textAlign: 'right', fontSize: 15, fontWeight: 900, color: r.inStock ? 'var(--color-ink)' : 'var(--color-muted)' }}>
