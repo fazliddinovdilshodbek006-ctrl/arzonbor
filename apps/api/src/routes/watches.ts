@@ -1,4 +1,5 @@
 import type { FastifyInstance } from 'fastify';
+import { REAL_PRICE_FILTER } from '@arzonbor/shared';
 import { prisma } from '../db.js';
 import { requireUser } from '../auth/middleware.js';
 import { env } from '../env.js';
@@ -7,7 +8,7 @@ import { sendMessageWithButton } from '../telegram/bot.js';
 /** Lowest in-stock price of a product right now, or null when no store has it. */
 async function lowestPrice(productId: string): Promise<number | null> {
   const row = await prisma.price.findFirst({
-    where: { productId, inStock: true },
+    where: { productId, inStock: true, amount: REAL_PRICE_FILTER },
     orderBy: { amount: 'asc' },
     select: { amount: true },
   });
@@ -37,7 +38,8 @@ export async function notifyPriceWatches(log?: { warn: (o: object, m: string) =>
   const [products, prices] = await Promise.all([
     prisma.product.findMany({ where: { id: { in: productIds } }, select: { id: true, name: true, nameLatin: true } }),
     prisma.price.findMany({
-      where: { productId: { in: productIds }, inStock: true },
+      // a placeholder price (86 so'm, 999 999) must never send a "price dropped" message
+      where: { productId: { in: productIds }, inStock: true, amount: REAL_PRICE_FILTER },
       select: { productId: true, amount: true, store: { select: { name: true } } },
     }),
   ]);

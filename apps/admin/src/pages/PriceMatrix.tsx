@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Upload } from 'lucide-react';
+import { isJunkPrice } from '@arzonbor/shared';
 import { api, type AdminStoreDto } from '../api.js';
 import { ProductFilterBar, ProductPagerNav, useProductPage } from '../components/ProductPager.js';
 
@@ -58,7 +59,10 @@ export function PriceMatrix() {
         return amount === undefined ? null : { productId, storeId, amount };
       })
       .filter((e): e is { productId: string; storeId: string; amount: number } => e !== null);
-    if (entries.length) await api.putPriceMatrix(entries);
+    if (entries.length) {
+      const r = await api.putPriceMatrix(entries);
+      setNotice(r.skippedJunk?.length ? `${r.skippedJunk.length} ta narx soxta (999 999, 99 990 yoki 200 so'mdan past) bo'lgani uchun saqlanmadi.` : '');
+    }
     setDirty(new Set());
     setSaving(false);
   };
@@ -77,15 +81,16 @@ export function PriceMatrix() {
     if (entries.length === 0) return;
     setNotice('');
     try {
-      await api.putPriceMatrix(entries);
-      setNotice(`${entries.length} ta narx yuklandi.`);
+      const r = await api.putPriceMatrix(entries);
+      const junk = r.skippedJunk?.length ?? 0;
+      setNotice(`${r.updated} ta narx yuklandi.${junk ? ` ${junk} tasi soxta narx (999 999, 99 990 yoki 200 so'mdan past) bo'lgani uchun saqlanmadi.` : ''}`);
     } catch (e) {
       setNotice(`Yuklab bo'lmadi: ${e instanceof Error ? e.message : 'xato'} (fayldagi ID'larni tekshiring)`);
       return;
     }
     setMatrix((prev) => {
       const next = { ...prev };
-      for (const e of entries) next[key(e.productId, e.storeId)] = e.amount;
+      for (const e of entries) if (!isJunkPrice(e.amount)) next[key(e.productId, e.storeId)] = e.amount;
       return next;
     });
   };

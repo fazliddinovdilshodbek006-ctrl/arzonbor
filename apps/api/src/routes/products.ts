@@ -1,6 +1,6 @@
 import type { FastifyInstance } from 'fastify';
-import type { Price, Product } from '@prisma/client';
-import { PRODUCT_CATEGORIES, priceSteps, type ProductCategoryId, type ProductPriceHistoryDto } from '@arzonbor/shared';
+import { Prisma, type Price, type Product } from '@prisma/client';
+import { JUNK_PRICE_MAX, JUNK_PRICE_MIN, PLACEHOLDER_PRICES, PRODUCT_CATEGORIES, REAL_PRICE_FILTER, isJunkPrice, priceSteps, type ProductCategoryId, type ProductPriceHistoryDto } from '@arzonbor/shared';
 import { correctToken, guessProductCategory, pickAlternatives, rankByType, scoreSearchMatch, searchTokens, shouldHidePrefixOnlyMatches, shownPriceChange } from '@arzonbor/shared';
 import { prisma } from '../db.js';
 import { isAdminRequest, requireAdmin } from '../auth/middleware.js';
@@ -10,9 +10,11 @@ import { computeNameFields, loadNameContext, rebuildAllNames, refreshOutdatedNam
 
 /** Shapes a product (with its prices loaded) for the apps. Only in-stock prices count. */
 function toProductDto(product: Product & { prices: Price[] }) {
+  // A placeholder price (999 999, 86 so'm...) already in the database is never shown.
+  const prices = product.prices.filter((p) => !isJunkPrice(p.amount));
   // Cheapest first; among stores tied at that price, the one whose price
   // changed most recently first, so the corner mark shows that change.
-  const inStock = product.prices
+  const inStock = prices
     .filter((p) => p.inStock)
     .sort((a, b) => a.amount - b.amount || (b.changedAt?.getTime() ?? 0) - (a.changedAt?.getTime() ?? 0));
   return {
@@ -31,7 +33,7 @@ function toProductDto(product: Product & { prices: Price[] }) {
     currency: inStock[0]?.currency ?? 'UZS',
     storeCount: inStock.length,
     // every store that lists it (in stock or not), for the Mini App's store filter
-    storeIds: product.prices.map((p) => p.storeId),
+    storeIds: prices.map((p) => p.storeId),
     inStock: inStock.length > 0,
     // "Arzonladi" / "Qimmatladi": the latest change of the cheapest in-stock price
     priceChange: inStock[0] ? shownPriceChange(inStock[0]) : null,
@@ -43,9 +45,14 @@ function toProductDto(product: Product & { prices: Price[] }) {
 
 const PRICE_STORE = { store: { select: { name: true, pricesCheckedAt: true } } } as const;
 
+/** SQL condition: the price row `alias` holds a real price, not a placeholder (see isJunkPrice). */
+const realPriceSql = (alias: 'pr' | 'pr2' | 'p2') =>
+  Prisma.sql`(${Prisma.raw(`${alias}."amount"`)} BETWEEN ${JUNK_PRICE_MIN} AND ${JUNK_PRICE_MAX} AND ${Prisma.raw(`${alias}."amount"`)} <> ALL(${[...PLACEHOLDER_PRICES]}::int[]))`;
+
 /** One product's prices for the store list on its card, cheapest first. */
 function toPriceList(rows: Array<Price & { store: { name: string; pricesCheckedAt: Date | null } | null }>) {
   return rows
+    .filter((row) => !isJunkPrice(row.amount))
     .map((row) => ({
       storeId: row.storeId,
       storeName: row.store?.name ?? 'Noma’lum do’kon',
@@ -76,7 +83,7 @@ async function collapseFamilies(list: LoadedProduct[]) {
   ]);
   const familyById = new Map(families.map((f) => [f.id, f]));
   const membersOf = new Map<string, LoadedProduct[]>();
-  for (const m of members) membersOf.set(m.familyId!, [...(membersOf.get(m.familyId!) ?? []), m]);
+  for (const m of members) membersOf.set(m.familyId!, [...(membersOf.get(m.familyId!) ?? []), { ...m, prices: m.prices.filter((pr) => !isJunkPrice(pr.amount)) }]);
   const seen = new Set<string>();
   const out: ReturnType<typeof toProductDto>[] = [];
   for (const p of list) {
@@ -235,7 +242,7 @@ async function categoryPage(q: CategoryPageQuery) {
           FROM (
             SELECT p."id", p."familyId", min(pr."amount") FILTER (WHERE pr."inStock") AS mp
               FROM "Product" p
-              LEFT JOIN "Price" pr ON pr."productId" = p."id"
+              LEFT JOIN "Price" pr ON pr."productId" = p."id" AND ${realPriceSql('pr')}
              WHERE p."category"::text = ANY(${categories}::text[])
                AND (cardinality(${storeIds}::text[]) = 0 OR EXISTS (
                      SELECT 1 FROM "Price" s WHERE s."productId" = p."id" AND s."storeId" = ANY(${storeIds}::text[])))
@@ -244,7 +251,7 @@ async function categoryPage(q: CategoryPageQuery) {
           LEFT JOIN (
             SELECT p2."familyId", min(pr2."amount") FILTER (WHERE pr2."inStock") AS mp
               FROM "Product" p2
-              JOIN "Price" pr2 ON pr2."productId" = p2."id"
+              JOIN "Price" pr2 ON pr2."productId" = p2."id" AND ${realPriceSql('pr2')}
              WHERE p2."familyId" IS NOT NULL
              GROUP BY p2."familyId"
           ) f ON f."familyId" = m."familyId"
@@ -310,9 +317,10 @@ export async function registerProductRoutes(app: FastifyInstance) {
           SELECT pr."productId"
             FROM "Price" pr
            WHERE pr."inStock"
+             AND ${realPriceSql('pr')}
              AND pr."prevAmount" > pr."amount"
              AND pr."changedAt" > now() - interval '14 days'
-             AND pr."amount" = (SELECT min(p2."amount") FROM "Price" p2 WHERE p2."productId" = pr."productId" AND p2."inStock")
+             AND pr."amount" = (SELECT min(p2."amount") FROM "Price" p2 WHERE p2."productId" = pr."productId" AND p2."inStock" AND ${realPriceSql('p2')})
            GROUP BY pr."productId"
            ORDER BY max((pr."prevAmount" - pr."amount")::float / pr."prevAmount") DESC
            LIMIT 20`;
@@ -516,12 +524,12 @@ export async function registerProductRoutes(app: FastifyInstance) {
 
   app.get<{ Params: { id: string } }>('/products/:id/prices', async (req) =>
     // One database trip (it used to be three in a row).
-    toPriceList(await prisma.price.findMany({ where: { productId: req.params.id }, include: PRICE_STORE })),
+    toPriceList(await prisma.price.findMany({ where: { productId: req.params.id, amount: REAL_PRICE_FILTER }, include: PRICE_STORE })),
   );
 
   // Each store's price over time, for the chart on the big product card.
   app.get<{ Params: { id: string } }>('/products/:id/price-history', async (req) => {
-    const priceRows = await prisma.price.findMany({ where: { productId: req.params.id } });
+    const priceRows = await prisma.price.findMany({ where: { productId: req.params.id, amount: REAL_PRICE_FILTER } });
     if (priceRows.length === 0) return [];
     const [stores, history] = await Promise.all([
       prisma.store.findMany({ where: { id: { in: priceRows.map((p) => p.storeId) } }, select: { id: true, name: true } }),

@@ -37,13 +37,13 @@ export function PreparedUpload() {
     if (!data) return;
     setBusy(true);
     setError('');
-    const sum: PreparedResultDto = { already: 0, linked: 0, flavours: 0, created: 0 };
+    const sum: PreparedResultDto = { already: 0, linked: 0, flavours: 0, created: 0, junk: 0 };
     let at = 0;
     try {
       for (; at < data.rows.length; at += PART) {
         setDone(at);
         const r = await api.uploadPrepared(data.store, data.rows.slice(at, at + PART));
-        for (const k of Object.keys(sum) as Array<keyof PreparedResultDto>) sum[k] += r[k];
+        for (const k of Object.keys(sum) as Array<keyof PreparedResultDto>) sum[k] += r[k] ?? 0;
       }
       setDone(data.rows.length);
       setTotal(sum);
@@ -81,6 +81,7 @@ export function PreparedUpload() {
         <div style={{ fontSize: 15 }}>
           <b>Tayyor.</b> {fmt(total.linked)} ta narx mavjud kartochkalarga, {fmt(total.flavours)} ta ta'm qo'shildi, {fmt(total.created)} ta yangi mahsulot
           ochildi{total.already ? `, ${fmt(total.already)} tasi oldin yozilgan edi` : ''}.
+          {total.junk ? ` ${fmt(total.junk)} ta qator soxta narxi (999 999, 99 990 yoki 200 so'mdan past) uchun qo'shilmadi.` : ''}
         </div>
       )}
     </div>

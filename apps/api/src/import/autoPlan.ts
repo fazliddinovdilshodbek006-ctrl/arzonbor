@@ -6,6 +6,8 @@ import {
   cleanProductName,
   fixShopSpelling,
   importKey,
+  isJunkPrice,
+  junkPriceReason,
   isPlainWord,
   nameSizes,
   productCategoryLabel,
@@ -72,8 +74,8 @@ export interface AutoResult {
   families: FamilyPlan[];
 }
 
-/** Prices no till means: below 100 so'm, or a row of nines. */
-const badPrice = (p: number) => p < 100 || p > 50_000_000 || /^9{6,}$/.test(String(p));
+/** Prices no till means (placeholders, typos): see isJunkPrice in packages/shared/src/junkPrice.ts. */
+const badPrice = isJunkPrice;
 /** Nothing to read: digits and signs only, or one or two letters. */
 const unreadable = (name: string) => (name.match(/\p{L}/gu) ?? []).length < 3;
 
@@ -157,7 +159,7 @@ export function planNewRows(
   for (const row of rows) {
     const { code, name, price, byWeight } = row;
     if (badPrice(price) || unreadable(name)) {
-      dto.held.push({ code, name, price, label: badPrice(price) ? "narxi noto'g'ri" : "nomini o'qib bo'lmaydi" });
+      dto.held.push({ code, name, price, label: badPrice(price) ? junkPriceReason(price)! : "nomini o'qib bo'lmaydi" });
       continue;
     }
     const clean = cleanProductName(fixShopSpelling(name), opts.brands);

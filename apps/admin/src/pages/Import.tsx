@@ -35,7 +35,7 @@ const TABS: Array<{ id: Tab; label: string; hint: string }> = [
   { id: 'updated', label: "Narxi o'zgardi", hint: "Bu do'konda bor mahsulotning narxi yangilanadi." },
   { id: 'suspicious', label: 'Shubhali narx', hint: "Narx 50% dan ko'p o'zgargan, faylda xato bo'lishi mumkin. Belgilamasangiz, eski narx qoladi." },
   { id: 'unknown', label: "Bo'limi noaniq", hint: "Qo'shiladi va qidiruvda chiqadi, lekin nomidan nima ekani bilinmagani uchun \"Aniqlanmagan\" bo'limida turadi. Ro'yxatni do'konga yuborib so'rang." },
-  { id: 'held', label: "Qo'shilmaydi", hint: "Narxi noto'g'ri (100 so'mdan past yoki 999 999 kabi) yoki nomini o'qib bo'lmaydi." },
+  { id: 'held', label: "Qo'shilmaydi", hint: "Narxi noto'g'ri (200 so'mdan past yoki 99 990, 999 999 kabi soxta narx; bunday narx yozilmaydi, mahsulot eski narxida qoladi) yoki nomini o'qib bo'lmaydi." },
   { id: 'missing', label: "Faylda yo'q", hint: "Bu do'konda bor edi, yangi faylda yo'q: \"rastada yo'q\" deb belgilanadi." },
 ];
 
@@ -199,7 +199,7 @@ export function Import() {
   const previewInParts = async (): Promise<ImportPlanDto> => {
     const all = await api.importPreview(storeId, rows, { ...options, ...columnNotes(), part: 'known' });
     const todo = all.pending ?? [];
-    all.held = [];
+    all.held ??= [];
     let done = 0;
     for (const part of partsOf(todo)) {
       setProgress([done, todo.length]);

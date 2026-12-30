@@ -13,6 +13,7 @@ export * from './importRules.js';
 export * from './priceFile.js';
 export * from './importSafety.js';
 export * from './priceChange.js';
+export * from './junkPrice.js';
 export * from './yespos.js';
 export * from './autoMatch.js';
 export * from './kindData.js';
