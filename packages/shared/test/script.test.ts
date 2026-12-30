@@ -80,7 +80,14 @@ for (const [cyr, lat] of toLat) {
 test('brands keep their spelling in mixed names', () => {
   assert.equal(toUzbekCyrillic('Snickers сутли 48 g'), 'Snickers сутли 48 г');
   assert.equal(toUzbekCyrillic('Alpro бодомли 1 L'), 'Alpro бодомли 1 л');
-  assert.equal(toUzbekCyrillic('Coca-Cola 1,5 L'), 'Coca-Cola 1,5 л');
+});
+
+test('foreign words in Latin names are written as they are read', () => {
+  assert.equal(toUzbekCyrillic('Coca-Cola 1,5 L'), 'Кока-Кола 1,5 л');
+  assert.equal(toUzbekCyrillic('Air Fresh'), 'Эйр Фреш');
+  assert.equal(toUzbekCyrillic('Wellnax okean'), 'Велнакс океан');
+  assert.equal(toUzbekCyrillic('Colorex 1 L'), 'Колорекс 1 л'); // not in the list: letter by letter
+  assert.equal(toUzbekCyrillic('LED lampa 16 W'), 'LED лампа 16 W'); // acronyms stay
 });
 
 test('Latin/Cyrillic look-alike letters inside one word are fixed', () => {
