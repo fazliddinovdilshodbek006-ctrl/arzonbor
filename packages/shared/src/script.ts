@@ -17,8 +17,10 @@
  * owner adds in the admin panel.
  */
 
+import { FOREIGN_WORDS, readForeignWord } from './foreignWords.js';
+
 // Raise when the rules or the built-in dictionary change: every product is rebuilt automatically.
-export const NAMES_VERSION = 5;
+export const NAMES_VERSION = 6;
 
 const APOSTROPHES = /[‘’ʻʼ`´′‛]/g;
 
@@ -221,6 +223,21 @@ function latinWordToCyrillic(word: string, idx: ExceptionIndex): string {
   return applyCase(word, latinWordToCyrillicLower(lower));
 }
 
+/**
+ * A Latin word inside a Latin name: the owner's exceptions first, then foreign
+ * words as they are read, then the Uzbek letter rules. Acronyms and model
+ * names (LED, XQM, letters next to digits are separate tokens) stay in Latin.
+ */
+function foreignWordToCyrillic(word: string, idx: ExceptionIndex): string {
+  const lower = normalizeApostrophes(word).toLowerCase();
+  if (idx.latToCyr.has(lower)) return latinWordToCyrillic(word, idx);
+  const read = FOREIGN_WORDS.get(lower);
+  if (read && !/^[A-Z]{2,3}$/.test(word)) return applyCase(word, read);
+  if (!isForeignLatinWord(word)) return latinWordToCyrillic(word, idx);
+  if (/^[A-Z]{2,4}$/.test(word) || /[^A-Za-z']/.test(word) || word.length < 3) return word;
+  return applyCase(word, readForeignWord(word));
+}
+
 // ── Cyrillic → Latin ────────────────────────────────────────────────────────
 
 const CYR_VOWELS = 'аеёиоуэюяўыi';
@@ -411,9 +428,10 @@ function render(tokens: Token[], target: 'lat' | 'cyr', idx: ExceptionIndex): st
     const isCyr = CYR.test(t.text);
     if (target === 'lat') out += isCyr ? cyrillicWordToLatin(t.text, idx) : t.text;
     else if (isCyr || isForeignLatinWord(t.text) || (hasCyrillicWords && (/^[A-Z]/.test(t.text) || ENGLISH_WORDS.has(t.text.toLowerCase())))) {
-      out += t.text;
+      const mixed = isCyr || hasCyrillicWords;
+      out += mixed ? t.text : foreignWordToCyrillic(t.text, idx);
     }
-    else out += latinWordToCyrillic(t.text, idx);
+    else out += foreignWordToCyrillic(t.text, idx);
   }
   return out.replace(/\s+/g, ' ').trim();
 }
@@ -423,7 +441,7 @@ export function toUzbekLatin(text: string, exceptions?: ExceptionList): string {
   return render(prepare(text), 'lat', getIndex(exceptions));
 }
 
-/** Any text → Uzbek Cyrillic (brands with c/w and acronyms stay in Latin). */
+/** Any text → Uzbek Cyrillic (foreign words as they are read; acronyms stay in Latin). */
 export function toUzbekCyrillic(text: string, exceptions?: ExceptionList): string {
   return render(prepare(text), 'cyr', getIndex(exceptions));
 }
@@ -544,7 +562,8 @@ export const REVIEW_REASON_LABELS: Record<ReviewReason, string> = {
 
 /** One word in Uzbek Cyrillic (no name context: brands are not kept in Latin). */
 export function wordToCyrillic(word: string, exceptions?: ExceptionList): string {
-  return CYR.test(word) ? word : latinWordToCyrillic(word, getIndex(exceptions));
+  const idx = getIndex(exceptions);
+  return CYR.test(word) ? word : word.split(/(\s+)/).map((w) => (/[A-Za-z]/.test(w) ? foreignWordToCyrillic(w, idx) : w)).join('');
 }
 
 /** One word in Uzbek Latin. */

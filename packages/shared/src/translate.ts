@@ -143,8 +143,16 @@ export function compileDictionary(opts: {
 const RU_ADJ_ENDING = /(?:ый|ий|ой|ая|яя|ое|ее|ые|ие|ого|его|ому|ему|ую|юю|ым|им|ых|их|ыми|ими)$/i;
 const FLAVOR = new Set(['со вкусом', 'с вкусом']);
 
+// Latin words that only look like Russian ones: "LED lampa" is not ice (лёд), MAC is not poppy (мак),
+// and Zolotoy / Sladkiy / Mishka written in Latin are parts of brand names.
+const NOT_RUSSIAN = new Set(['led', 'mac', 'mak', 'mack', 'zolotoy', 'sladkiy', 'mishka']);
+const isLatinName = (words: string[]) => words.length === 1 && /^[A-Z]/.test(words[0]) && NOT_RUSSIAN.has(words[0].toLowerCase());
+// "jilet" (a waistcoat) folds to the same key as Gillette.
+const NOT_BRAND = new Set(['jilet']);
+
 /** The dictionary entry for Russian words: exact form first, then by stem (adjective vs noun by the ending). */
 function lookupRu(dict: CompiledDictionary, words: string[], folds: string[]): GlossaryEntry | undefined {
+  if (isLatinName(words)) return undefined;
   const exact = dict.ruExact.get(folds.join(' '));
   if (exact) return exact;
   // Latin words: exact forms only — by stem, names like "Salom" would match "салями"
@@ -274,7 +282,7 @@ export function translateProductName(name: string, dict: CompiledDictionary = ge
       const b = dict.brands.get(key);
       const first = tokens[i].text;
       // a lowercase dictionary word is not a brand ("pobeda" the word vs "Pobeda" the brand)
-      if (!b || (len === 1 && /^[a-zа-яё]/.test(first) && (dict.ru.has(ruStem(key)) || dict.uz.has(key)))) continue;
+      if (!b || (len === 1 && NOT_BRAND.has(first)) || (len === 1 && /^[a-zа-яё]/.test(first) && (dict.ru.has(ruStem(key)) || dict.uz.has(key)))) continue;
       pieces.push({ kind: 'brand', brand: b, source: tokens.slice(i, w.end + 1).map((x) => x.text).join('') });
       brand ??= b;
       for (const f of [b.latin, b.cyrillic, ...(b.aliases ?? [])]) searchWords.add(f);

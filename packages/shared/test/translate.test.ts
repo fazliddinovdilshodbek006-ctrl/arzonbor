@@ -88,3 +88,9 @@ test('Russian adjective agreement', () => {
   assert.equal(agreeAdjective('свежий', 'n'), 'свежее');
   assert.equal(agreeAdjective('русский', 'p'), 'русские');
 });
+
+test('Latin words that only look Russian are not translated', () => {
+  assert.match(t('Akfa LED lampa 18 W').uzLatin ?? '', /LED lampa/);
+  assert.doesNotMatch(t('Podvodka MAC').uzLatin ?? '', /ko'knor/);
+  assert.doesNotMatch(t('Novax jilet 3X').uzLatin ?? '', /Gillette/);
+});
