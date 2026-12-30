@@ -6,11 +6,11 @@
  *
  * A price is junk when:
  *  - it is 0 or less;
- *  - it is under 200 so'm (nothing in a shop costs less);
+ *  - it is under 100 so'm (a single chewing gum costs 100, nothing costs less);
  *  - it is over 50 million so'm (no grocery or household item costs that);
- *  - it is a row of nines, maybe ending in one 0, from 99 990 up
- *    (99 990, 99 999, 999 990, 999 999, 9 999 990, 9 999 999 ...).
- *    Smaller ones (9 990, 9 999) are ordinary prices and stay.
+ *  - it is a row of nines from 99 999 up (99 999, 999 999, 9 999 999), or a
+ *    row of nines ending in one 0 from 999 990 up (999 990, 9 999 990).
+ *    99 990, 9 990 and 9 999 are ordinary shop prices and stay.
  *
  * A junk price from a file or the YesPos sync is not written: the product
  * keeps its previous price (a new product is not added) and the row is listed
@@ -18,16 +18,17 @@
  */
 
 /** Prices under this are junk. */
-export const JUNK_PRICE_MIN = 200;
+export const JUNK_PRICE_MIN = 100;
 /** Prices over this are junk. */
 export const JUNK_PRICE_MAX = 50_000_000;
 /** The "row of nines" placeholders between the two limits, for database filters. */
-export const PLACEHOLDER_PRICES: readonly number[] = [99_990, 99_999, 999_990, 999_999, 9_999_990, 9_999_999];
+export const PLACEHOLDER_PRICES: readonly number[] = [99_999, 999_990, 999_999, 9_999_990, 9_999_999];
 
 /** True for a price that is a placeholder or a typo, never a real shop price (see above). */
 export function isJunkPrice(price: number): boolean {
   if (!Number.isFinite(price) || price < JUNK_PRICE_MIN || price > JUNK_PRICE_MAX) return true;
-  return price >= 99_990 && /^9+0?$/.test(String(Math.round(price)));
+  const digits = String(Math.round(price));
+  return (price >= 99_999 && /^9+$/.test(digits)) || (price >= 999_990 && /^9+0$/.test(digits));
 }
 
 /** Why a price is junk, in plain Uzbek for the admin lists, or null when it is fine. */

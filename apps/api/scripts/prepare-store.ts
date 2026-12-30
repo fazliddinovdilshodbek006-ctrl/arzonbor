@@ -36,7 +36,7 @@ for (const r of body) {
   const name = t(r[col.name]); const b = realBarcode(r[col.barcode]); const code = t(r[col.code]) || (b ?? ''); const price = Math.round(Number(t(r[col.price]).replace(/\s/g, '').replace(',', '.')));
   if (!name) { add('nomsiz'); continue; }
   if (!(price > 0)) { add('narxsiz'); continue; }
-  // 999 999, 99 990, 86 so'm kabi soxta narx: qo'shilmaydi, 4_qoshilmaydi.txt ga yoziladi
+  // 999 999, 999 990, 86 so'm kabi soxta narx: qo'shilmaydi, 4_qoshilmaydi.txt ga yoziladi
   if (isJunkPrice(price)) { add('narxi soxta'); junk.push(`${t(r[col.code])} | ${name} | ${price} | ${junkPriceReason(price)}`); continue; }
   if (!code) { add('kodsiz'); continue; }
   if (seen.has(code)) { add('kod takror'); continue; }

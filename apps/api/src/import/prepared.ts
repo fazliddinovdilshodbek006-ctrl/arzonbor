@@ -65,7 +65,7 @@ export async function applyPreparedPart(store: PreparedStoreDto, rows: PreparedR
   const own = await prisma.price.findMany({ where: { storeId }, select: { externalCode: true, productId: true } });
   const ownCodes = new Set(own.map((p) => p.externalCode));
   const ownProducts = new Set(own.map((p) => p.productId));
-  // A placeholder price (999 999, 99 990, 86 so'm...) is not written: the row is left out and counted.
+  // A placeholder price (999 999, 999 990, 86 so'm...) is not written: the row is left out and counted.
   const junk = rows.filter((r) => isJunkPrice(r.price));
   const fresh = rows.filter((r) => !isJunkPrice(r.price) && !ownCodes.has(r.code) && !(r.sameAs && ownProducts.has(r.sameAs)));
   const productIdOf = (r: PreparedRowDto) => r.sameAs ?? preparedProductId(storeId, r.code);

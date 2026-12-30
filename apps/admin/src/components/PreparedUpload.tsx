@@ -81,7 +81,7 @@ export function PreparedUpload() {
         <div style={{ fontSize: 15 }}>
           <b>Tayyor.</b> {fmt(total.linked)} ta narx mavjud kartochkalarga, {fmt(total.flavours)} ta ta'm qo'shildi, {fmt(total.created)} ta yangi mahsulot
           ochildi{total.already ? `, ${fmt(total.already)} tasi oldin yozilgan edi` : ''}.
-          {total.junk ? ` ${fmt(total.junk)} ta qator soxta narxi (999 999, 99 990 yoki 200 so'mdan past) uchun qo'shilmadi.` : ''}
+          {total.junk ? ` ${fmt(total.junk)} ta qator soxta narxi (999 999 kabi to'qqizlar yoki 100 so'mdan past) uchun qo'shilmadi.` : ''}
         </div>
       )}
     </div>
