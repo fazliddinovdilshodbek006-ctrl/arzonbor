@@ -217,5 +217,5 @@ export const api = {
   getProductPrices: (productId: string) =>
     request<{ storeId: string; storeName: string; amount: number }[]>(`/products/${productId}/prices`),
   putPriceMatrix: (entries: { productId: string; storeId: string; amount: number }[]) =>
-    request<{ updated: number }>('/prices/matrix', { method: 'PUT', body: JSON.stringify({ entries }) }),
+    request<{ updated: number; skippedJunk?: Array<{ productId: string; storeId: string; amount: number; reason: string | null }> }>('/prices/matrix', { method: 'PUT', body: JSON.stringify({ entries }) }),
 };

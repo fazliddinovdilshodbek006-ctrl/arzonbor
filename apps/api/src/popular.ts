@@ -1,3 +1,4 @@
+import { JUNK_PRICE_MAX, JUNK_PRICE_MIN, PLACEHOLDER_PRICES } from '@arzonbor/shared';
 import { prisma } from './db.js';
 
 /**
@@ -59,7 +60,8 @@ export async function popularProductIds(limit: number): Promise<string[]> {
        JOIN "Product" p ON p."id" = i."productId"
       WHERE i."day" > CURRENT_DATE - ${WINDOW_DAYS}
         AND p."imageUrl" IS NOT NULL
-        AND EXISTS (SELECT 1 FROM "Price" pr WHERE pr."productId" = p."id" AND pr."inStock")
+        AND EXISTS (SELECT 1 FROM "Price" pr WHERE pr."productId" = p."id" AND pr."inStock"
+                    AND pr."amount" BETWEEN ${JUNK_PRICE_MIN} AND ${JUNK_PRICE_MAX} AND pr."amount" <> ALL(ARRAY[${PLACEHOLDER_PRICES.join(',')}]))
       GROUP BY i."productId"
      HAVING SUM(i."points") >= ${MIN_POINTS}
       ORDER BY score DESC, i."productId"

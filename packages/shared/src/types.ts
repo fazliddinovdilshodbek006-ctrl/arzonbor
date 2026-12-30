@@ -335,6 +335,8 @@ export interface PreparedResultDto {
   linked: number;
   flavours: number;
   created: number;
+  /** Rows left out because their price is a placeholder (see isJunkPrice). */
+  junk: number;
 }
 
 export interface ImportResultDto {

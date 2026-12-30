@@ -5,7 +5,7 @@
  * The folder holds partners' data: keep it outside this public repo.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { MatchIndex, cleanProductName, detectColumns, findHeaderRow, getDefaultDictionary, importKey, nameSizes, nameWords, realBarcode, similarity, storeNameToUzbek } from '@arzonbor/shared';
+import { MatchIndex, cleanProductName, detectColumns, findHeaderRow, getDefaultDictionary, importKey, isJunkPrice, junkPriceReason, nameSizes, nameWords, realBarcode, similarity, storeNameToUzbek } from '@arzonbor/shared';
 import { planNewRows, type CatalogueRow } from '../src/import/autoPlan.js';
 const D = process.argv[2]; // ish papkasi: store.json, raw.json, export*.txt, qaror.json (ixtiyoriy)
 const J = (f: string) => JSON.parse(readFileSync(`${D}/${f}`, 'utf8'));
@@ -31,11 +31,13 @@ const picked = detectColumns(heads, body, null); const col: any = Object.fromEnt
 Object.assign(col, q.columns ?? {}); // ustun noto'g'ri topilsa: { "price": 8 }
 console.log('ustunlar', Object.fromEntries(Object.entries(col).map(([k, i]) => [k, heads[i as number]])), 'noaniq:', picked.unsure);
 const stat: Record<string, number> = { 'fayldagi qatorlar': body.length }; const add = (k: string) => { stat[k] = (stat[k] ?? 0) + 1; };
-const seen = new Set<string>(); const input: Array<{ code: string; name: string; price: number; byWeight: boolean }> = []; const bar = new Map<string, string>(); const barSeen = new Map<string, string[]>();
+const junk: string[] = []; const seen = new Set<string>(); const input: Array<{ code: string; name: string; price: number; byWeight: boolean }> = []; const bar = new Map<string, string>(); const barSeen = new Map<string, string[]>();
 for (const r of body) {
   const name = t(r[col.name]); const b = realBarcode(r[col.barcode]); const code = t(r[col.code]) || (b ?? ''); const price = Math.round(Number(t(r[col.price]).replace(/\s/g, '').replace(',', '.')));
   if (!name) { add('nomsiz'); continue; }
   if (!(price > 0)) { add('narxsiz'); continue; }
+  // 999 999, 99 990, 86 so'm kabi soxta narx: qo'shilmaydi, 4_qoshilmaydi.txt ga yoziladi
+  if (isJunkPrice(price)) { add('narxi soxta'); junk.push(`${t(r[col.code])} | ${name} | ${price} | ${junkPriceReason(price)}`); continue; }
   if (!code) { add('kodsiz'); continue; }
   if (seen.has(code)) { add('kod takror'); continue; }
   seen.add(code);
@@ -92,7 +94,7 @@ const T = (f: string, L: string[]) => { writeFileSync(`${D}/${f}`, L.join('\n'))
 T('1_boglangan.txt', dto.linked.map((l: any) => `${l.code} | ${l.name} | ${l.price} → ${show(l.productId)}${bar.has(l.code) && codeOf.has(l.productId) && bc13(bar.get(l.code)!) !== codeOf.get(l.productId) ? ' | SHTRIX-KODI BOSHQA' : ''}`));
 T('2_tam.txt', rows.filter((r) => r.flavourOf).map((r) => `${r.code} | ${r.original} | ${r.price} → ${show(r.flavourOf)} | ta'm: ${r.label ?? '-'}`));
 T('3_narxi_keskin.txt', dto.review.map((l: any) => `${l.code} | ${l.name} | ${l.price} → ${l.productId ?? ''} ${l.productName} (${l.otherPrice})`));
-T('4_qoshilmaydi.txt', dto.held.map((l: any) => `${l.code} | ${l.name} | ${l.price} | ${l.label}`));
+T('4_qoshilmaydi.txt', [...junk, ...dto.held.map((l: any) => `${l.code} | ${l.name} | ${l.price} | ${l.label}`)]);
 T('5_bolimi_noaniq.txt', rows.filter((r) => r.category === 'ANIQLANMAGAN').map((r) => `${r.code} | ${r.original} | ${r.price}`));
 T('8_kod_boyicha.txt', byCode);
 T('9_kod_ziddiyat.txt', clash);

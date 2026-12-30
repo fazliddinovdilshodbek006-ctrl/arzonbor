@@ -10,6 +10,8 @@ import {
   fixShopSpelling,
   guessKnownCategory,
   importKey,
+  isJunkPrice,
+  junkPriceReason,
   parseSavedMapping,
   productCategoryLabel,
   unconfirmedBlockers,
@@ -233,6 +235,13 @@ export async function planImport(storeId: string, input: ImportRowDto[], opts: I
     if (code) seenCodes.add(code);
 
     const existing = code ? byCode.get(code) : undefined;
+    // A placeholder price (999 999, 86 so'm...) never becomes the live price:
+    // the product keeps the price it had (and stays in stock), a new row is not added.
+    if (isJunkPrice(price)) {
+      if (existing) plan.presentPriceIds.push(existing.id);
+      (dto.held ??= []).push({ code, name, price, label: junkPriceReason(price)!, ...(existing ? { productId: existing.productId, productName: existing.product.name, oldPrice: existing.amount } : {}) });
+      continue;
+    }
     if (existing) {
       plan.presentPriceIds.push(existing.id);
       if (existing.amount === price) {

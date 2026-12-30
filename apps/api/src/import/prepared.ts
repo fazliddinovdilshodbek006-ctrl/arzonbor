@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { ProductCategory } from '@prisma/client';
-import { buildSearchKey, buildProductNameForms, realBarcode, type PreparedResultDto, type PreparedRowDto, type PreparedStoreDto, type ProductCategoryId } from '@arzonbor/shared';
+import { buildSearchKey, buildProductNameForms, isJunkPrice, realBarcode, type PreparedResultDto, type PreparedRowDto, type PreparedStoreDto, type ProductCategoryId } from '@arzonbor/shared';
 import { prisma } from '../db.js';
 import { loadExceptions, refreshOutdatedNames } from '../names/pipeline.js';
 import { writePriceHistory } from '../pricing/history.js';
@@ -65,7 +65,9 @@ export async function applyPreparedPart(store: PreparedStoreDto, rows: PreparedR
   const own = await prisma.price.findMany({ where: { storeId }, select: { externalCode: true, productId: true } });
   const ownCodes = new Set(own.map((p) => p.externalCode));
   const ownProducts = new Set(own.map((p) => p.productId));
-  const fresh = rows.filter((r) => !ownCodes.has(r.code) && !(r.sameAs && ownProducts.has(r.sameAs)));
+  // A placeholder price (999 999, 99 990, 86 so'm...) is not written: the row is left out and counted.
+  const junk = rows.filter((r) => isJunkPrice(r.price));
+  const fresh = rows.filter((r) => !isJunkPrice(r.price) && !ownCodes.has(r.code) && !(r.sameAs && ownProducts.has(r.sameAs)));
   const productIdOf = (r: PreparedRowDto) => r.sameAs ?? preparedProductId(storeId, r.code);
   const added = fresh.filter((r) => !r.sameAs);
   const exceptions = await loadExceptions();
@@ -196,7 +198,8 @@ export async function applyPreparedPart(store: PreparedStoreDto, rows: PreparedR
   await refreshOutdatedNames(PREPARED_PART).catch(() => 0);
 
   return {
-    already: rows.length - fresh.length,
+    already: rows.length - fresh.length - junk.length,
+    junk: junk.length,
     linked: fresh.length - added.length,
     flavours: added.filter((r) => r.flavourOf).length,
     created: added.filter((r) => !r.flavourOf).length,

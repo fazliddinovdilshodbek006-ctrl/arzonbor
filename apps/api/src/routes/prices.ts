@@ -1,4 +1,5 @@
 import type { FastifyInstance } from 'fastify';
+import { isJunkPrice, junkPriceReason } from '@arzonbor/shared';
 import { prisma } from '../db.js';
 import { requireAdmin } from '../auth/middleware.js';
 import { planChangeStates, writePriceHistory } from '../pricing/history.js';
@@ -8,7 +9,12 @@ export async function registerPriceRoutes(app: FastifyInstance) {
     Body: { entries: { productId: string; storeId: string; amount: number }[] };
   }>('/prices/matrix', async (req, reply) => {
     if (!(await requireAdmin(req, reply))) return;
-    const { entries } = req.body;
+    // A placeholder price (999 999, 99 990, under 200 so'm) is not saved; the old price stays.
+    const junk = req.body.entries.filter((e) => isJunkPrice(e.amount));
+    const entries = req.body.entries.filter((e) => !isJunkPrice(e.amount));
+    const skippedJunk = junk.map((e) => ({ ...e, reason: junkPriceReason(e.amount) }));
+    if (junk.length) req.log.warn({ skipped: skippedJunk }, 'junk prices skipped');
+    if (entries.length === 0) return { updated: 0, skippedJunk };
     // Only real changes go into the price history (and show "arzonladi" / "qimmatladi").
     const before = await prisma.price.findMany({
       where: { OR: entries.map((e) => ({ productId: e.productId, storeId: e.storeId })) },
@@ -28,6 +34,6 @@ export async function registerPriceRoutes(app: FastifyInstance) {
       ),
     );
     await writePriceHistory(changed, states, at, 'admin');
-    return { updated: entries.length };
+    return { updated: entries.length, skippedJunk };
   });
 }
