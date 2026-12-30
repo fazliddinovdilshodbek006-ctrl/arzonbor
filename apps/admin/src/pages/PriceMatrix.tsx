@@ -61,7 +61,7 @@ export function PriceMatrix() {
       .filter((e): e is { productId: string; storeId: string; amount: number } => e !== null);
     if (entries.length) {
       const r = await api.putPriceMatrix(entries);
-      setNotice(r.skippedJunk?.length ? `${r.skippedJunk.length} ta narx soxta (999 999, 99 990 yoki 200 so'mdan past) bo'lgani uchun saqlanmadi.` : '');
+      setNotice(r.skippedJunk?.length ? `${r.skippedJunk.length} ta narx soxta (999 999 kabi to'qqizlar yoki 100 so'mdan past) bo'lgani uchun saqlanmadi.` : '');
     }
     setDirty(new Set());
     setSaving(false);
@@ -83,7 +83,7 @@ export function PriceMatrix() {
     try {
       const r = await api.putPriceMatrix(entries);
       const junk = r.skippedJunk?.length ?? 0;
-      setNotice(`${r.updated} ta narx yuklandi.${junk ? ` ${junk} tasi soxta narx (999 999, 99 990 yoki 200 so'mdan past) bo'lgani uchun saqlanmadi.` : ''}`);
+      setNotice(`${r.updated} ta narx yuklandi.${junk ? ` ${junk} tasi soxta narx (999 999 kabi to'qqizlar yoki 100 so'mdan past) bo'lgani uchun saqlanmadi.` : ''}`);
     } catch (e) {
       setNotice(`Yuklab bo'lmadi: ${e instanceof Error ? e.message : 'xato'} (fayldagi ID'larni tekshiring)`);
       return;

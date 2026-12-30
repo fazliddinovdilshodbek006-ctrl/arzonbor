@@ -9,7 +9,7 @@ export async function registerPriceRoutes(app: FastifyInstance) {
     Body: { entries: { productId: string; storeId: string; amount: number }[] };
   }>('/prices/matrix', async (req, reply) => {
     if (!(await requireAdmin(req, reply))) return;
-    // A placeholder price (999 999, 99 990, under 200 so'm) is not saved; the old price stays.
+    // A placeholder price (999 999, 999 990, under 100 so'm) is not saved; the old price stays.
     const junk = req.body.entries.filter((e) => isJunkPrice(e.amount));
     const entries = req.body.entries.filter((e) => !isJunkPrice(e.amount));
     const skippedJunk = junk.map((e) => ({ ...e, reason: junkPriceReason(e.amount) }));
