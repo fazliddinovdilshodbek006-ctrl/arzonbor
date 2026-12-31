@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import {
   AutoMatcher,
+  CLEARLY_DIFFERENT,
   SectionLearner,
   classifyProduct,
   cleanProductName,
@@ -134,6 +135,10 @@ export function planNewRows(
   const newById = new Map<string, AutoNewProduct>();
   const families = new Map<string, FamilyPlan>();
   const cardOf = new Map<string, string>();
+  /** A card → its plain product (no flavour label, shown as "Oddiy"). */
+  const isPlainLabel = (label: string | null | undefined) => !label || label.split(/\s+/).every(isPlainWord);
+  const plainOf = new Map<string, string>();
+  for (const c of catalogue) if (c.familyId && isPlainLabel(c.variantLabel) && !plainOf.has(c.familyId)) plainOf.set(c.familyId, c.id);
   const res: AutoResult = { links: [], created: [], families: [] };
   dto.held ??= [];
 
@@ -154,6 +159,7 @@ export function planNewRows(
       own.familyId = id;
       own.label = targetLabel;
     } else card.anchor = { productId: targetId, label: targetLabel };
+    if (isPlainLabel(targetLabel)) plainOf.set(id, targetId);
     families.set(id, card);
     cardOf.set(targetId, id);
     return { familyId: id, label };
@@ -179,6 +185,19 @@ export function planNewRows(
     const label = section ? productCategoryLabel(section) : undefined;
 
     let match = matcher.find([clean, name, app], price, byWeight);
+    // a plain name ("Coca-Cola 0,5 L") matched as another flavour of a card that already has its
+    // plain product: that product or nothing, never a second plain one on the card — a person decides
+    if (match?.kind === 'flavour') {
+      const fam = newById.get(match.productId)?.familyId ?? byId.get(match.productId)?.familyId ?? cardOf.get(match.productId);
+      const plain = fam ? plainOf.get(fam) : undefined;
+      if (plain && plain !== match.productId && !flavourLabel(app, shownName(match.productId))) {
+        const theirs = newById.has(plain) ? [newById.get(plain)!.amount] : (byId.get(plain)?.prices ?? []).map((x) => x.amount);
+        const gap = theirs.length ? Math.min(...theirs.map((x) => Math.max(x / price, price / x))) : 1;
+        match = { productId: plain, kind: gap >= CLEARLY_DIFFERENT ? 'price' : 'review', gap };
+      } else if (plain === match.productId && !flavourLabel(app, shownName(plain))) {
+        match = { ...match, kind: 'review' };
+      }
+    }
     // one name but a clearly different price, or likely one product with a word apart: a person decides
     if (match?.kind === 'price' || match?.kind === 'review') {
       const choice = code ? opts.choices[code] : undefined;
@@ -226,6 +245,7 @@ export function planNewRows(
     };
     newById.set(product.id, product);
     res.created.push(product);
+    if (product.familyId && isPlainLabel(product.label) && !plainOf.has(product.familyId)) plainOf.set(product.familyId, product.id);
     matcher.add({ id: product.id, name: clean, names: [app, name], prices: [price], byWeight, category: product.category });
     const line = { code, name, price, label, appName: app, flavourOf: match ? shownName(match.productId) : undefined, via: 'name' as const };
     dto.created.push(line);
