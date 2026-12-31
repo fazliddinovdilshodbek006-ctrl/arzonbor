@@ -8,6 +8,7 @@ import {
   buildSearchKey,
   compileDictionary,
   translateProductName,
+  fixGreenWord,
   type BrandEntry,
   type CompiledDictionary,
   type ExceptionList,
@@ -124,7 +125,8 @@ export async function loadNameContext(): Promise<NameContext> {
 export function computeNameFields(p: NameSource, ctx: NameContext): NameFields {
   // Store names are tidied first (extra prefixes, ALL CAPS, glued units,
   // common misspellings, brand spellings); the store's text stays in nameOriginal.
-  const name = cleanProductName(p.name, ctx.brands);
+  // an earlier name may say ko'kat (greens) in a tea or colour name: it means green there
+  const name = fixGreenWord(cleanProductName(p.name, ctx.brands));
   const forms = buildProductNameForms(name, ctx.exceptions);
   const tr = translateProductName(name, ctx.dict);
 

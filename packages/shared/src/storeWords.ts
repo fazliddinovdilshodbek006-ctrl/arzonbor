@@ -350,7 +350,7 @@ export const SHOP_STEMS = pairs([
   "комплект=to'plam|комплекс=kompleks|гилам=gilam|хояйств=xo'jalik|хужалик=xo'jalik|моллар=mollari|хозяйсив=xo'jalik|президентск=prezident|хуросон=xuroson",
   "кулчалар=kulchalar|кулчали=kulchali|юлдуз=yulduz|йонгок=yong'oq|бебий=baby|педал=pedal|ракета=raketa|самолёт=samolyot|автобус=avtobus|копток=koptok",
   "фарту=fartuk|пирамид=piramida|страна=mamlakat|единорог=yakkashox|тутунли=tutunli|карта=karta|карте=karta|папка=papka|кирмизи=qizil|малочн=sutli",
-  "молочн=sutli|молоян=sutli|слиочн=qaymoqli|птичк=qushcha|настояш=haqiqiy|шашлик=shashlik|корова=sigir|крылышк=qanotcha|крылышек=qanotcha|тузсиз=tuzsiz",
+  "молочн=sutli|молоян=sutli|слиочн=qaymoqli|птичк=qushcha|настояш=haqiqiy|шашлик=shashlik|корова=sigir|крылышк=qanotcha|крылышек=qanotcha|тузсиз=tuzsiz|туксиз=tuksiz|тукли=tukli|рукола=rukola|руккола=rukola|рукла=rukola",
   "музкаймок=muzqaymoq|каймокли=qaymoqli|мороженн=muzqaymoq|веселая=quvnoq|пальца=barmoq|ограничен=cheklangan|голод=och|грядок=polizdan|вата=paxta",
   "молодеж=yoshlar|рождествен=rojdestvo|перечн=qalampirli|шакарли=shakarli|шакароп=shakarob|рогачев=rogachev|горшоч=ko'zacha|земля=yer|ферма=ferma",
   "томчи=tomchi|сузма=suzma|электрот=elektr|електр=elektr|посуцд=idish|ойнали=oynali|бардак=bokal|брикет=briket|фалга=folga|прожектор=projektor",

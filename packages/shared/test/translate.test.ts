@@ -14,7 +14,7 @@ const cases: Array<[string, { uz?: string | null; cyr?: string | null; ru?: stri
   // Russian adjective after the noun → before it in Uzbek
   ['Сыр плавленый President 400 g', { uz: 'Eritilgan pishloq President 400 g', ru: 'Сыр плавленый Президент 400 г', brand: 'President' }],
   ['Сок яблочный 1 л', { uz: 'Olmali sharbat 1 L', ru: 'Сок яблочный 1 л' }],
-  ['Чай зеленый Lipton 25 шт', { uz: "Ko'k choy Lipton 25 dona", cyr: 'Кўк чой Липтон 25 дона' }],
+  ['Чай зеленый Lipton 25 шт', { uz: 'Yashil choy Lipton 25 dona', cyr: 'Яшил чой Липтон 25 дона' }],
   // Russian prepositions → Uzbek postpositions
   ['Йогурт со вкусом клубники 2,5% 100 г', { uz: "Qulupnay ta'mli yogurt 2,5% 100 g" }],
   ['Шоколад молочный с орехами Alpen Gold 90 g', { uz: "Yong'oq bilan sutli shokolad Alpen Gold 90 g", brand: 'Alpen Gold' }],

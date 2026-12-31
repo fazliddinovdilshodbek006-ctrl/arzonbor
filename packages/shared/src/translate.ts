@@ -32,6 +32,8 @@ import {
   type Token,
 } from './script.js';
 import { normalizeSearchText } from './search.js';
+import { HERB_WORDS, PRODUCE_SYNONYMS } from './importData.js';
+import { classifyProduct } from './importRules.js';
 
 // ── Dictionary ──────────────────────────────────────────────────────────────
 
@@ -150,10 +152,19 @@ const isLatinName = (words: string[]) => words.length === 1 && /^[A-Z]/.test(wor
 // "jilet" (a waistcoat) folds to the same key as Gillette.
 const NOT_BRAND = new Set(['jilet']);
 
+/**
+ * A Russian word typed in Latin the way tills spell it: "-yy" for "-ый"
+ * ("zelyonyy" = "зелёный"), "yo" for "ё" after a consonant ("zelyonaya" = "зеленая").
+ */
+const latinRuForm = (f: string) => f.replace(/([^aeiou])yo/g, '$1e').replace(/y[iy]$/, 'iy');
+
 /** The dictionary entry for Russian words: exact form first, then by stem (adjective vs noun by the ending). */
 function lookupRu(dict: CompiledDictionary, words: string[], folds: string[]): GlossaryEntry | undefined {
   if (isLatinName(words)) return undefined;
-  const exact = dict.ruExact.get(folds.join(' '));
+  const latinOnly = !words.some((w) => /[\u0400-\u04FF]/.test(w));
+  // only for "green" for now: other Latin-typed Russian words keep their earlier reading
+  const green = latinOnly && folds.some((f) => /^zel[eiy]?[aeiouy]?n/.test(f));
+  const exact = dict.ruExact.get(folds.join(' ')) ?? (green ? dict.ruExact.get(folds.map(latinRuForm).join(' ')) : undefined);
   if (exact) return exact;
   // Latin words: exact forms only — by stem, names like "Salom" would match "салями"
   if (!words.some((w) => /[\u0400-\u04FF]/.test(w))) return undefined;
@@ -162,6 +173,68 @@ function lookupRu(dict: CompiledDictionary, words: string[], folds: string[]): G
   if (list.length === 1 || words.length > 1) return list[0];
   const looksAdj = RU_ADJ_ENDING.test(words[0]) || /(?:iy|yy|aya|oye|oe|ie|ye|ogo|uyu|oy)$/i.test(words[0]);
   return list.find((e) => !!e.adj === looksAdj) ?? list[0];
+}
+
+// ── "Green": greens, green tea or the colour ────────────────────────────────
+
+const TEA_WORDS = new Set(['chay', 'choy', 'choyi', 'chai', 'tea', 'teas', 'chaj', 'чай', 'чой'].map(fold));
+const TEA_BRANDS = new Set(['lipton', 'ahmad', 'akbar', 'greenfield', 'richard', 'tess', 'curtis', 'alokozay', 'impra', 'maitre', 'hilltop', 'beta'].map(fold));
+/** The till's produce mark ("OV."), herbs, vegetables and "a bunch": "zelen" next to these is greens. */
+const GREENS_WORDS = new Set(
+  [
+    'ov', 'ов', 'ovoshi', 'sabzavot', 'meva', 'мева', 'bazilik', 'shpinat', 'kinza', 'yalpiz', 'myata', 'puchok', 'пучок', 'bog', 'boglam', 'salat',
+    'tarxun', 'tarhun', 'тархун', 'jag', 'jagjag', 'otquloq', 'shavel', 'щавель', 'sholgom', 'шолгом', 'lavlagi', 'turp', 'rediska', 'sabzi',
+    'olma', 'nok', 'limon', 'apelsin', 'mandarin', 'banan', 'uzum', 'anor', 'gilos', 'olcha', 'shaftoli', "o'rik", 'qovun', 'tarvuz', 'kivi', 'xurmo', 'behi', 'anjir',
+    ...HERB_WORDS,
+    ...Object.entries(PRODUCE_SYNONYMS).flatMap(([k, v]) => [k, ...v]),
+  ]
+    .filter((w) => !w.includes(' '))
+    .map(fold),
+);
+// "pushti" (pink) and tuxum / guruch / non and the like are not greens
+for (const w of ['pushti', 'rozoviy', 'roziviy', 'tuxum', 'tuhum', 'guruch', 'ris', 'non', 'xleb', 'gosht', 'myaso', 'tovuq']) GREENS_WORDS.delete(fold(w));
+const GREEN_WORD = /^(?:zel[eyio]n|зел[её]н|ko['‘’ʻʼ`]?kat|кўкат)/i;
+const FILLER = /^(?:kg|кг|sht|шт|dona|дона|fr|фр|ov|ов|g|г|gr|гр)$/i;
+
+/** Words that make "green" a label or a colour, never greens ("Zelyonaya marka"). */
+const COLOUR_HINTS = new Set(['marka', 'марка', 'rang', 'rangli', 'cvet', 'tsvet', 'цвет'].map(fold));
+
+/**
+ * How "зелень / зелёный / zelen / ko'kat" reads in this name.
+ *  - 'tea': with tea it is green tea ("yashil choy", "Asad zelen tea");
+ *  - 'greens': produce greens — the till's "OV." mark, a herb or vegetable, a
+ *    name that is only "zelen", or a name the section rules put among produce;
+ *  - 'colour': a name the rules put elsewhere (a pen, a lamp) or a label
+ *    ("Beryozovaya rosha zelenaya marka");
+ *  - 'unknown': nothing in the name says which.
+ */
+export function greenReading(name: string): 'greens' | 'tea' | 'colour' | 'unknown' {
+  const words = name.split(/[^\p{L}\d'‘’ʻʼ`]+/u).filter(Boolean);
+  const folded = words.map((w) => fold(w));
+  if (folded.some((w) => TEA_WORDS.has(w) || TEA_BRANDS.has(w))) return 'tea';
+  if (folded.some((w) => GREENS_WORDS.has(w))) return 'greens';
+  if (folded.some((w) => COLOUR_HINTS.has(w))) return 'colour';
+  // nothing but "zelen" (and the till's marks / units): a bunch of greens
+  const rest = words.filter((w) => !GREEN_WORD.test(w) && !FILLER.test(w) && !/^\d/.test(w));
+  if (!rest.length) return words.some((w) => GREEN_WORD.test(w)) ? 'greens' : 'unknown';
+  const cls = classifyProduct(rest.join(' '));
+  if (!cls) return 'unknown';
+  return cls.section === 'MEVA_SABZAVOT' ? 'greens' : 'colour';
+}
+
+/**
+ * A name that already says "ko'kat" (greens) where it can only mean green —
+ * with tea or as a colour ("Asad ko'kat Tea", "Beryozovaya rosha ko'kat
+ * marka") — gets "yashil" instead. Produce names keep it.
+ */
+export function fixGreenWord(name: string): string {
+  if (!/k[oо]['‘’ʻʼ`]?kat|кўкат/i.test(name)) return name;
+  const reading = greenReading(name);
+  // a name that doesn't say what it is keeps the store's word
+  if (reading === 'greens' || reading === 'unknown') return name;
+  return name
+    .replace(/(?<!\p{L})(k)o['‘’ʻʼ`]?kat(?!\p{L})/giu, (_m, k: string) => (k === 'K' ? 'Yashil' : 'yashil'))
+    .replace(/(?<!\p{L})(к)ўкат(?!\p{L})/giu, (_m, k: string) => (k === 'К' ? 'Яшил' : 'яшил'));
 }
 
 let defaultDictionary: CompiledDictionary | null = null;
@@ -250,6 +323,7 @@ function classifyUnknown(word: string, nameLanguage: string, hasCyrillicWords: b
 export function translateProductName(name: string, dict: CompiledDictionary = getDefaultDictionary()): NameTranslation {
   const tokens: Token[] = prepare(name);
   const language = detectNameLanguage(name);
+  const green = greenReading(name);
   const hasCyrillicWords = tokens.some((t) => t.kind === 'word' && /[\u0400-\u04FF]/.test(t.text));
   const pieces: Piece[] = [];
   const searchWords = new Set<string>();
@@ -369,6 +443,15 @@ export function translateProductName(name: string, dict: CompiledDictionary = ge
         pick = { entry: ruEntry, side: 'ru' };
       } else if (uzEntry) pick = { entry: uzEntry, side: 'uz' };
       if (!pick) continue;
+      // "зелень" / "ko'kat" is greens only among produce; with tea or as a colour it is green (yashil),
+      // also where an earlier name already wrote ko'kat ("Asad ko'kat tea")
+      // Where the name doesn't say what it is, the Russian noun "зелень" and a word already
+      // written in Uzbek stay greens; the till's short "zelen" / "зелен" is the colour.
+      const plainGreens = pick.side === 'uz' || /зелень/i.test(source);
+      if (pick.entry.ru === 'зелень' && green !== 'greens' && !(green === 'unknown' && plainGreens)) {
+        const colour = dict.ruExact.get(fold('зеленый'));
+        if (colour) pick = { entry: colour, side: 'ru' };
+      }
       if (FLAVOR.has(pick.entry.ru) && pick.side === 'ru') {
         pieces.push({ kind: 'prep', op: 'flavor', source });
       } else {
