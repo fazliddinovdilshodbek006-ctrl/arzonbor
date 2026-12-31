@@ -14,6 +14,7 @@ import { localizedProductName } from '../displayName.js';
 import { api } from '../api.js';
 import { QuantityStepper } from '../components/QuantityStepper.js';
 import { useCart } from '../state/CartContext.js';
+import { addButtonStyle } from '../designPrefs.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { PriceLabel } from '../components/PriceLabel.js';
 import { PriceChangeCorner } from '../components/PriceChangeCorner.js';
@@ -173,13 +174,13 @@ function ProductCard({ product }: { product: ProductWithFromPriceDto }) {
   const { title, size, details } = splitProductName(fullName);
   const family = (product.variantCount ?? 1) > 1;
   const inCart = items.some((i) => i.product.id === product.id);
+  const plus = addButtonStyle() === 'plus';
 
   return (
     <div className="product-card">
       <div style={{ position: 'relative' }}>
         <ProductImage src={product.imageUrl} alt={fullName} isApproximate={product.isApproximate} category={product.category} width={136} height={136} radius={12} onClick={() => openProduct(product)} corner={<PriceChangeCorner change={product.priceChange} />} />
-        {/* A round "+" on the photo's corner; a flavour card opens to pick one instead. */}
-        {!family && !inCart && (
+        {plus && !family && !inCart && (
           <div style={{ position: 'absolute', right: 6, bottom: 6 }}>
             <QuantityStepper product={product} size="sm" icon />
           </div>
@@ -191,15 +192,22 @@ function ProductCard({ product }: { product: ProductWithFromPriceDto }) {
           {size && <span className="product-size"> {size}</span>}
         </div>
         {details && <div className="product-card-details">{details}</div>}
-        {family && <div className="product-card-details" style={{ color: 'var(--color-primary)', fontWeight: 600 }}>{t.product.flavourCount(product.variantCount!)} ›</div>}
+        {family && <div className="product-card-details" style={{ color: 'var(--color-primary)', fontWeight: 600 }}>{t.product.flavourCount(product.variantCount!)}</div>}
       </div>
       <div style={{ marginTop: 8, padding: '0 4px' }} onClick={() => openProduct(product)}>
         <PriceLabel product={product} size={16} />
       </div>
-      {!family && inCart && (
-        <div style={{ marginTop: 8 }}>
-          <QuantityStepper product={product} size="sm" block />
-        </div>
+      {/* "Savatga" under every card (David asked for it back); a flavour card opens to pick one. */}
+      {family ? (
+        <button className="chip" style={{ width: '100%', height: 40, marginTop: 8 }} onClick={() => openProduct(product)}>
+          {t.product.chooseFlavour}
+        </button>
+      ) : (
+        (!plus || inCart) && (
+          <div style={{ marginTop: 8 }}>
+            <QuantityStepper product={product} size="sm" block />
+          </div>
+        )
       )}
     </div>
   );

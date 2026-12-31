@@ -6,6 +6,7 @@ import { useCartFly } from '../state/CartFlyContext.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { formatQuantityNumber, isWeighedUnit, quantityStep, unitShortLabel } from '../i18n/format.js';
 import { QuantitySheet } from './QuantitySheet.js';
+import { addButtonStyle } from '../designPrefs.js';
 
 interface QuantityStepperProps {
   product: ProductWithFromPriceDto;
@@ -15,7 +16,7 @@ interface QuantityStepperProps {
   block?: boolean;
   /** The row has its own delete button (cart): keep a plain minus here, greyed out at the smallest amount. */
   separateRemove?: boolean;
-  /** A round "+" until the product is in the cart (lists and cards), instead of the "Savatga" bar. */
+  /** May show a round "+" instead of "Savatga" when that style is picked (designPrefs). */
   icon?: boolean;
 }
 
@@ -38,7 +39,7 @@ export function QuantityStepper({ product, size = 'md', block = false, separateR
   const height = size === 'md' ? 44 : 40;
   const inStock = product.inStock !== false;
 
-  if (quantity === 0 && icon) {
+  if (quantity === 0 && icon && addButtonStyle() === 'plus') {
     const d = size === 'md' ? 40 : 36;
     return (
       <button
