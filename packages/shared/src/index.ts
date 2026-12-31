@@ -22,3 +22,4 @@ export * from './sectionLearner.js';
 export * from './storeName.js';
 export * from './mergeChain.js';
 export * from './searchExtraClean.js';
+export * from './variesByStore.js';

@@ -32,3 +32,18 @@ export function splitProductName(name: string): ProductNameParts {
   if (UNIT_ONLY.test(details)) return { title: rest.slice(0, comma).trim(), size, details: '' };
   return { title: rest.slice(0, comma).trim(), size, details };
 }
+
+/**
+ * Detail text with packaging words taken out ("PET butilka", "qutida",
+ * "shisha idishda", "ПЭТ бутылка"); empty when nothing else is left. Cards
+ * use it so names stay short (David, 31 Dec 2026).
+ */
+const PACKAGING = /(?<![\p{L}\d])(?:pet|plastik|shisha|temir|alyumin|karton|tetra\s?pak|doy-?pak|d\/p|vakuumda|vakuum|butilka(?:da)?|banka(?:da)?|qutida|quti|paketda|paket|idishda|idish|qadoqda|qadoq|пэт|пластик|стекло|стеклянн\S*|ж\/б|бутылк\S*|банк\S*|коробк\S*|пакет\S*|упаковк\S*|тетрапак|дой-?пак)(?![\p{L}\d])/giu;
+
+export function withoutPackaging(details: string): string {
+  return details
+    .split(/,\s*/)
+    .map((part) => part.replace(PACKAGING, '').replace(/\s{2,}/g, ' ').trim())
+    .filter((part) => part.length > 1)
+    .join(', ');
+}

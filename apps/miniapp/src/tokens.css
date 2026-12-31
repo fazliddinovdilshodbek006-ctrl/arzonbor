@@ -1148,3 +1148,39 @@ select {
 .brand-logo-night { display: none !important; }
 :root[data-theme='dark'] .brand-logo-day { display: none !important; }
 :root[data-theme='dark'] .brand-logo-night { display: block !important; }
+
+/* The inline "i" beside a cart line's price (components/VariesMark.tsx). */
+.varies-mark {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 50%;
+  background: none;
+  color: var(--color-muted);
+  font: italic 700 10px/1 Georgia, 'Times New Roman', serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Content scrolling under the sticky header fades out instead of being cut
+   on a hard line just under the garland (David's screenshots, 31 Dec 2026). */
+.top-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 16px;
+  background: linear-gradient(var(--color-page-bg), transparent);
+  pointer-events: none;
+}
+
+/* Some Android phones (Samsung, in Telegram) leave a thin strip under the tab
+   bar where the page scrolling behind showed through; the bar's colour now
+   carries on below it. A shadow, not a pseudo-element, so the page doesn't
+   get taller. */
+.tab-bar {
+  box-shadow: 0 40px 0 var(--color-surface), 0 76px 0 var(--color-surface);
+}

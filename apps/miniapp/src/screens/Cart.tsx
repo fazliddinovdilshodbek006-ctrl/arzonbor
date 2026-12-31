@@ -15,6 +15,8 @@ import { useLanguage } from '../i18n/LanguageContext.js';
 import { formatSum } from '../i18n/format.js';
 import { ProductImage } from '../components/ProductImage.js';
 import { QuantityStepper } from '../components/QuantityStepper.js';
+import { variesByStore } from '@arzonbor/shared';
+import { VariesMark } from '../components/VariesMark.js';
 import { localizedProductName } from '../displayName.js';
 
 export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => void; onOpenStoresList: () => void }) {
@@ -174,10 +176,11 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
                 {selected && <Check size={14} color="var(--color-on-primary)" strokeWidth={3} />}
                 </span>
               </button>
-              <ProductImage src={product.imageUrl} alt={localizedProductName(product, language)} isApproximate={product.isApproximate} category={product.category} size={52} radius={12} onClick={() => openProduct(product)} />
+              <ProductImage src={product.imageUrl} alt={localizedProductName(product, language)} category={product.category} size={52} radius={12} onClick={() => openProduct(product)} />
               <div style={{ flex: 1, minWidth: 0 }} onClick={() => openProduct(product)}>
                 <div style={{ fontSize: 14, fontWeight: 600, lineHeight: 1.3, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{name}</div>
-                <div style={{ fontSize: 12, fontWeight: 600, color: unitPrice ? 'var(--color-primary)' : 'var(--color-muted)', marginTop: 2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                <div style={{ display: 'flex', alignItems: 'center', marginTop: 2 }}>
+                <div style={{ fontSize: 12, fontWeight: 600, color: unitPrice ? 'var(--color-primary)' : 'var(--color-muted)', minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {unitPrice
                     ? product.unit === 'kg'
                       ? t.common.perKg(formatSum(unitPrice))
@@ -188,6 +191,8 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
                   {selectedStore && atChosen == null && unitPrice != null && (
                     <span style={{ color: 'var(--color-warning)' }}> · {t.cart.notAtChosen(selectedStore.storeName)}</span>
                   )}
+                </div>
+                {variesByStore(product) && <VariesMark />}
                 </div>
               </div>
               <button
