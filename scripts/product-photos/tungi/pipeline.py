@@ -502,7 +502,8 @@ def run_regrade(job):
                 if not m:
                     raise ValueError('no image on page')
                 url = html.unescape(m.group(1))
-            b = fetch(url, binary=True, timeout=25)
+            time.sleep(4)
+            b = fetch(url, binary=True, timeout=25, headers={'User-Agent': 'ArzonBor-photo-helper/1.0 (https://github.com/fazliddinovdilshodbek006-ctrl/arzonbor)'})
             im = Image.open(io.BytesIO(b))
             if im.mode in ('RGBA', 'LA', 'P'):
                 im = im.convert('RGBA')
