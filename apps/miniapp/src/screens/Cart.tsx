@@ -99,17 +99,17 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
     return (
       <div className="screen" style={{ background: 'var(--color-page-bg)' }}>
         <div className="page-header">
-          <h2 style={{ fontSize: 22, fontWeight: 900, margin: 0 }}>{t.cart.title}</h2>
+          <h2 style={{ fontSize: 22, fontWeight: 700, margin: 0 }}>{t.cart.title}</h2>
         </div>
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0 32px', textAlign: 'center' }}>
           <div style={{ width: 96, height: 96, background: 'var(--color-neutral-tile)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-muted)' }}>
             <ShoppingBag size={38} />
           </div>
-          <h2 style={{ fontSize: 22, fontWeight: 900, margin: '18px 0 10px' }}>{t.cart.emptyTitle}</h2>
+          <h2 style={{ fontSize: 22, fontWeight: 700, margin: '18px 0 10px' }}>{t.cart.emptyTitle}</h2>
           <p style={{ fontSize: 14, color: 'var(--color-muted)', lineHeight: 1.5 }}>{t.cart.emptyBody}</p>
           <button
             onClick={onGoToSearch}
-            style={{ marginTop: 18, height: 52, padding: '0 26px', background: 'var(--color-primary)', color: 'var(--color-on-primary)', border: 'none', borderRadius: 16, fontWeight: 800, fontSize: 15 }}
+            style={{ marginTop: 18, height: 52, padding: '0 26px', background: 'var(--color-primary)', color: 'var(--color-on-primary)', border: 'none', borderRadius: 16, fontWeight: 600, fontSize: 15 }}
           >
             {t.cart.findProducts}
           </button>
@@ -121,19 +121,19 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
   return (
     <div className="screen" style={{ background: 'var(--color-page-bg)' }}>
       <div className="page-header" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
-        <h2 style={{ fontSize: 22, fontWeight: 900, margin: 0 }}>{t.cart.title}</h2>
+        <h2 style={{ fontSize: 22, fontWeight: 700, margin: 0 }}>{t.cart.title}</h2>
         <div style={{ display: 'flex', alignItems: 'center' }}>
         {selectedLines.length > 0 && (
           <button
             onClick={shareList}
-            style={{ display: 'flex', alignItems: 'center', gap: 6, height: 40, padding: '0 10px', background: 'none', border: 'none', color: 'var(--color-primary)', fontWeight: 800, fontSize: 14 }}
+            style={{ display: 'flex', alignItems: 'center', gap: 6, height: 40, padding: '0 10px', background: 'none', border: 'none', color: 'var(--color-primary)', fontWeight: 600, fontSize: 14 }}
           >
             <Share2 size={16} /> {t.cart.share}
           </button>
         )}
         <button
           onClick={() => setConfirmClear(true)}
-          style={{ display: 'flex', alignItems: 'center', gap: 6, height: 40, padding: '0 12px', marginRight: -6, background: 'none', border: 'none', color: 'var(--color-danger)', fontWeight: 800, fontSize: 14 }}
+          style={{ display: 'flex', alignItems: 'center', gap: 6, height: 40, padding: '0 12px', marginRight: -6, background: 'none', border: 'none', color: 'var(--color-danger)', fontWeight: 600, fontSize: 14 }}
         >
           <Trash2 size={16} /> {t.cart.clear}
         </button>
@@ -174,8 +174,8 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
               </button>
               <ProductImage src={product.imageUrl} alt={localizedProductName(product, language)} isApproximate={product.isApproximate} category={product.category} size={52} radius={12} onClick={() => openProduct(product)} />
               <div style={{ flex: 1, minWidth: 0 }} onClick={() => openProduct(product)}>
-                <div style={{ fontSize: 14, fontWeight: 800, lineHeight: 1.3, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{name}</div>
-                <div style={{ fontSize: 12, fontWeight: 800, color: unitPrice ? 'var(--color-primary)' : 'var(--color-muted)', marginTop: 2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                <div style={{ fontSize: 14, fontWeight: 600, lineHeight: 1.3, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{name}</div>
+                <div style={{ fontSize: 12, fontWeight: 600, color: unitPrice ? 'var(--color-primary)' : 'var(--color-muted)', marginTop: 2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {unitPrice
                     ? product.unit === 'kg'
                       ? t.common.perKg(formatSum(unitPrice))
@@ -196,7 +196,7 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
                 <Trash2 size={18} />
               </button>
               <div style={{ flexBasis: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, paddingLeft: 32 }}>
-                <div style={{ fontSize: 14, fontWeight: 900, whiteSpace: 'nowrap' }}>
+                <div style={{ fontSize: 14, fontWeight: 700, whiteSpace: 'nowrap' }}>
                   {/* Always the line's sum (the amount is in the stepper next to it): with one item this row used to be empty on the left. */}
                   {lineTotal != null ? `${formatSum(lineTotal)} ${t.common.currency}` : ''}
                 </div>
@@ -222,25 +222,25 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
               <Store size={16} />
             </div>
             <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontSize: 11, fontWeight: 800, color: 'var(--color-muted-dark)' }}>{t.cart.selectedStoreLabel}</div>
-              <div style={{ fontSize: 13, fontWeight: 900, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--color-muted-dark)' }}>{t.cart.selectedStoreLabel}</div>
+              <div style={{ fontSize: 13, fontWeight: 700, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {selectedStore.storeName}
                 {chosenNow && ` · ${formatSum(chosenNow.total)} ${t.common.currency}`}
               </div>
               {chosenNow && chosenNow.available < selectedLines.length && (
-                <div style={{ fontSize: 11, fontWeight: 800, color: 'var(--color-warning)' }}>
+                <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--color-warning)' }}>
                   {t.storesList.availableCount(chosenNow.available, selectedLines.length)}
                 </div>
               )}
             </div>
-            <span style={{ fontSize: 12, fontWeight: 800, color: 'var(--color-primary)', flex: 'none', display: 'flex', alignItems: 'center', gap: 2 }}>
+            <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--color-primary)', flex: 'none', display: 'flex', alignItems: 'center', gap: 2 }}>
               {t.cart.changeStore} <ChevronRight size={14} />
             </span>
           </button>
         )}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-          <span style={{ fontSize: 18, fontWeight: 900 }}>{t.cart.subtotalLabel}</span>
-          <span style={{ fontSize: 18, fontWeight: 900 }}>
+          <span style={{ fontSize: 18, fontWeight: 700 }}>{t.cart.subtotalLabel}</span>
+          <span style={{ fontSize: 18, fontWeight: 700 }}>
             {chosenNow
               ? `${formatSum(chosenNow.total)} ${t.common.currency}`
               : plan
@@ -251,7 +251,7 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
         <div style={{ fontSize: 12, color: 'var(--color-muted)', marginTop: 2 }}>{t.cart.itemsCount(count)} · {t.cart.finalValueNote}</div>
         <button
           onClick={onOpenStoresList}
-          style={{ width: '100%', height: 56, marginTop: 14, background: 'var(--color-primary)', color: 'var(--color-on-primary)', border: 'none', borderRadius: 16, fontWeight: 800, fontSize: 15 }}
+          style={{ width: '100%', height: 56, marginTop: 14, background: 'var(--color-primary)', color: 'var(--color-on-primary)', border: 'none', borderRadius: 16, fontWeight: 600, fontSize: 15 }}
         >
           {t.cart.browseStores}
         </button>

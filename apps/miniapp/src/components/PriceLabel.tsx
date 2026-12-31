@@ -18,7 +18,7 @@ export function PriceLabel({ product, size = 18 }: PriceLabelProps) {
 
   if (!product.inStock || !product.fromPrice) {
     return (
-      <div style={{ fontSize: small + 1, fontWeight: 800, color: 'var(--color-muted)', lineHeight: 1.2 }}>
+      <div style={{ fontSize: small + 1, fontWeight: 600, color: 'var(--color-muted)', lineHeight: 1.2 }}>
         {!product.inStock ? t.common.outOfStock : t.common.noPrice}
       </div>
     );
@@ -32,9 +32,9 @@ export function PriceLabel({ product, size = 18 }: PriceLabelProps) {
 
   return (
     <div style={{ color: 'var(--color-primary)', lineHeight: 1.2, whiteSpace: 'nowrap' }}>
-      {before && <span style={{ fontSize: small, fontWeight: 700 }}>{before}</span>}
-      <span style={{ fontSize: size, fontWeight: 900, letterSpacing: -0.2 }}>{at >= 0 ? sum : full}</span>
-      {after && <span style={{ fontSize: small, fontWeight: 700 }}>{after}</span>}
+      {before && <span style={{ fontSize: small, fontWeight: 500 }}>{before}</span>}
+      <span style={{ fontSize: size, fontWeight: 700, letterSpacing: -0.2 }}>{at >= 0 ? sum : full}</span>
+      {after && <span style={{ fontSize: small, fontWeight: 500 }}>{after}</span>}
     </div>
   );
 }

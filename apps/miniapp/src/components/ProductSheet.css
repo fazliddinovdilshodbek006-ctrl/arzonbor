@@ -2,9 +2,7 @@
 .product-sheet-photo {
   display: flex;
   justify-content: center;
-  background: #fff;
-  border-radius: 20px;
-  padding: 10px;
+  padding: 4px 0;
 }
 
 .product-sheet-note {
@@ -20,13 +18,14 @@
 
 .product-sheet-heading {
   font-size: 16px;
-  font-weight: 900;
+  letter-spacing: -0.01em;
+  font-weight: 700;
   margin: 20px 0 10px;
 }
 
 .product-sheet-list {
   background: var(--color-surface-alt);
-  border-radius: 16px;
+  border-radius: var(--radius-md);
   padding: 2px 12px;
 }
 
@@ -38,18 +37,22 @@
   border-bottom: 1px solid var(--color-border);
 }
 
-.product-sheet-row:last-child {
+.product-sheet-row:last-child,
+.product-sheet-row:has(+ .product-sheet-more) {
   border-bottom: none;
+}
+.product-sheet-more {
+  border-top: 1px solid var(--color-border) !important;
 }
 
 .product-sheet-best {
   flex: none;
-  background: var(--color-amber);
+  background: var(--color-amber-tint);
   color: var(--color-on-amber);
   border-radius: 999px;
   padding: 1px 7px;
   font-size: 10px;
-  font-weight: 900;
+  font-weight: 700;
   white-space: nowrap;
 }
 
@@ -68,7 +71,7 @@
 
 .product-sheet-similar-name {
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.3;
   margin-bottom: 2px;
   display: -webkit-box;
@@ -93,7 +96,7 @@
   border-radius: 999px;
   padding: 4px 10px;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .price-history-store.active {
@@ -109,7 +112,7 @@
   border-radius: 999px;
   padding: 1px 7px;
   font-size: 10px;
-  font-weight: 900;
+  font-weight: 700;
   white-space: nowrap;
 }
 
@@ -120,7 +123,7 @@
   margin-top: 6px;
   padding: 0 2px;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--color-muted);
   line-height: 1.35;
   text-align: left;
@@ -134,15 +137,7 @@
 }
 
 .product-sheet-sort {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
   margin-bottom: 8px;
-}
-
-.product-sheet-sort .chip {
-  height: 36px;
-  cursor: pointer;
 }
 
 .price-history-compact {
@@ -157,12 +152,22 @@
   cursor: pointer;
 }
 
-/* Flavours of one product: a row of chips that wraps, each with its cheapest price. */
+/* Flavours of one product: one row of chips that scrolls sideways (wrapped,
+   a product with 14 flavours made the card very long — David, 31 Dec 2026). */
 .product-sheet-variants {
   display: flex;
-  flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 -16px 4px;
+  padding: 0 16px 2px;
+}
+.product-sheet-variants::-webkit-scrollbar {
+  display: none;
+}
+.product-sheet-variants > * {
+  flex: none;
+  white-space: nowrap;
 }
 .product-sheet-variants .chip {
   display: inline-flex;
@@ -171,28 +176,49 @@
 }
 .product-sheet-variant-price {
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 600;
   opacity: 0.75;
 }
 
-/* Which flavour a store's price is for, when all flavours are listed together. */
+/* A store's flavours and their prices, in one line under its name. */
+.product-sheet-store-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 3px;
+}
 .product-sheet-flavour {
-  display: block;
-  max-width: 100%;
-  padding: 1px 0;
+  padding: 0;
   border: none;
   background: none;
   font-size: 12px;
-  font-weight: 800;
-  color: var(--color-primary);
+  font-weight: 500;
+  color: var(--color-muted-dark);
   text-align: left;
   cursor: pointer;
+  white-space: nowrap;
+}
+.product-sheet-flavour span {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+/* "Yana N ta do'kon" under the store list. */
+.product-sheet-more {
+  display: block;
+  width: 100%;
+  padding: 12px 0;
+  border: none;
+  background: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-primary);
 }
 
 .product-sheet-cart-note {
   margin-bottom: 6px;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--color-muted-dark);
   text-align: center;
   overflow: hidden;
@@ -222,7 +248,7 @@
 }
 .product-sheet-action-note {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--color-muted);
   margin-top: 6px;
 }
@@ -243,7 +269,7 @@
 .product-sheet-store-name {
   min-width: 0;
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.3;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -253,16 +279,16 @@
 .product-sheet-store-price {
   flex: none;
   font-size: 15px;
-  font-weight: 900;
+  font-weight: 700;
   white-space: nowrap;
 }
 .product-sheet-store-price small {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 500;
 }
 .product-sheet-store-price.is-out {
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--color-muted);
 }
 .product-sheet-store-meta {
@@ -272,17 +298,13 @@
   gap: 4px 6px;
   margin-top: 3px;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--color-muted);
-}
-.product-sheet-store-meta .product-sheet-flavour {
-  display: inline;
-  width: auto;
 }
 .product-sheet-store-change {
   margin-top: 3px;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.35;
 }
 .product-sheet-store-change.is-down {
@@ -292,6 +314,6 @@
   color: var(--color-danger);
 }
 .product-sheet-store-change span {
-  font-weight: 700;
+  font-weight: 500;
   color: var(--color-muted);
 }

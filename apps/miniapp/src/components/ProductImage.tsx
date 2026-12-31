@@ -53,7 +53,7 @@ export function ProductImage({ src, alt, isApproximate, category, size = 96, wid
   };
 
   return (
-    <div ref={wrapRef} style={{ position: 'relative', width: w, height: h, flex: 'none' }}>
+    <div ref={wrapRef} style={{ position: 'relative', width: w, height: h, flex: 'none', background: 'var(--color-photo-bg)', borderRadius: radius, isolation: 'isolate' }}>
       {src && !failed ? (
         <img
           src={src}
@@ -69,7 +69,9 @@ export function ProductImage({ src, alt, isApproximate, category, size = 96, wid
                 }
               : toggleTip
           }
-          style={{ width: w, height: h, borderRadius: radius, objectFit: 'cover', display: 'block' }}
+          // The whole product on a soft tile: white photo backgrounds blend into
+          // it (multiply) instead of making bright white squares, and nothing is cropped.
+          style={{ width: w, height: h, borderRadius: radius, objectFit: 'contain', display: 'block', mixBlendMode: 'multiply', padding: Math.round(Math.min(w, h) * 0.06), boxSizing: 'border-box' }}
         />
       ) : (
         <div

@@ -55,7 +55,7 @@ export function QuantitySheet({ product, value, onSave, onClose }: QuantitySheet
         </button>
       }
     >
-      <div style={{ fontSize: 14, fontWeight: 800 }}>{localizedProductName(product, language)}</div>
+      <div style={{ fontSize: 14, fontWeight: 600 }}>{localizedProductName(product, language)}</div>
       <div style={{ fontSize: 13, color: 'var(--color-muted)', marginTop: 4 }}>{weighed ? t.qty.hintWeighed(unit) : t.qty.hintPcs}</div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 8, marginTop: 14 }}>
@@ -70,7 +70,7 @@ export function QuantitySheet({ product, value, onSave, onClose }: QuantitySheet
         })}
       </div>
 
-      <div style={{ fontSize: 13, fontWeight: 800, marginTop: 18, marginBottom: 8 }}>{t.qty.customLabel}</div>
+      <div style={{ fontSize: 13, fontWeight: 600, marginTop: 18, marginBottom: 8 }}>{t.qty.customLabel}</div>
       <div className="input-row">
         <input
           value={text}
@@ -82,10 +82,10 @@ export function QuantitySheet({ product, value, onSave, onClose }: QuantitySheet
           aria-label={t.qty.customLabel}
           className="text-input"
         />
-        <span style={{ fontWeight: 800, color: 'var(--color-muted-dark)' }}>{unit}</span>
+        <span style={{ fontWeight: 600, color: 'var(--color-muted-dark)' }}>{unit}</span>
       </div>
       {(error || (!valid && text.trim() !== '')) && (
-        <div style={{ fontSize: 12, color: 'var(--color-danger)', fontWeight: 700, marginTop: 6 }}>
+        <div style={{ fontSize: 12, color: 'var(--color-danger)', fontWeight: 500, marginTop: 6 }}>
           {weighed ? t.qty.invalidWeighed : t.qty.invalidPcs}
         </div>
       )}

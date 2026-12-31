@@ -34,7 +34,7 @@ export function LoginPhone({ onDone, onBack }: { onDone: () => void; onBack: () 
         </button>
       </div>
       <div style={{ flex: 1, padding: '0 24px' }}>
-        <h1 style={{ fontSize: 24, fontWeight: 900, margin: '0 0 8px', lineHeight: 1.25 }}>{t.loginPhone.title}</h1>
+        <h1 style={{ fontSize: 24, fontWeight: 700, margin: '0 0 8px', lineHeight: 1.25 }}>{t.loginPhone.title}</h1>
         <p style={{ fontSize: 14, color: 'var(--color-muted)', lineHeight: 1.5 }}>{t.loginPhone.body}</p>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16, marginTop: 20 }}>
@@ -44,7 +44,7 @@ export function LoginPhone({ onDone, onBack }: { onDone: () => void; onBack: () 
                 <Icon size={18} />
               </div>
               <div>
-                <div style={{ fontWeight: 800, fontSize: 15 }}>{title}</div>
+                <div style={{ fontWeight: 600, fontSize: 15 }}>{title}</div>
                 <div style={{ fontSize: 12, color: 'var(--color-muted)', marginTop: 3, lineHeight: 1.4 }}>{body}</div>
               </div>
             </div>
@@ -53,7 +53,7 @@ export function LoginPhone({ onDone, onBack }: { onDone: () => void; onBack: () 
       </div>
       <div style={{ padding: '16px 24px 26px' }}>
         {message && (
-          <div style={{ color: 'var(--color-danger)', fontSize: 13, fontWeight: 700, marginBottom: 10 }}>{message}</div>
+          <div style={{ color: 'var(--color-danger)', fontSize: 13, fontWeight: 500, marginBottom: 10 }}>{message}</div>
         )}
         <button
           className="btn btn-primary"

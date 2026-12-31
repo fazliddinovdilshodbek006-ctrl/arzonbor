@@ -27,7 +27,7 @@ export function LegalDocument({
         <button onClick={onBack} style={{ background: 'none', border: 'none', display: 'flex', padding: 0 }}>
           <ChevronLeft size={22} />
         </button>
-        <h1 style={{ fontSize: 18, fontWeight: 900, margin: 0 }}>{doc.title}</h1>
+        <h1 style={{ fontSize: 18, fontWeight: 700, margin: 0 }}>{doc.title}</h1>
       </div>
 
       <div style={{ flex: 1, overflowY: 'auto', padding: '16px 20px 20px' }}>
@@ -36,12 +36,12 @@ export function LegalDocument({
 
         {doc.sections.map((section) => (
           <div key={section.heading} style={{ marginBottom: 16 }}>
-            <div style={{ fontSize: 14, fontWeight: 800, marginBottom: 4 }}>{section.heading}</div>
+            <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 4 }}>{section.heading}</div>
             <p style={{ fontSize: 14, color: 'var(--color-muted-dark)', lineHeight: 1.55, margin: 0 }}>{section.body}</p>
           </div>
         ))}
 
-        <p style={{ fontSize: 13, fontWeight: 700, marginTop: 10 }}>{doc.contact}</p>
+        <p style={{ fontSize: 13, fontWeight: 500, marginTop: 10 }}>{doc.contact}</p>
       </div>
 
       <div style={{ padding: '0 20px 26px' }}>

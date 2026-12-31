@@ -31,7 +31,7 @@ function pinIcon(name: string, highlighted: boolean): L.DivIcon {
     iconSize: [0, 0],
     html: `
       <div style="position:absolute;left:0;top:0;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;cursor:pointer;">
-        <div style="background:${bg};color:${fg};font:800 12px/1.2 'Nunito',-apple-system,sans-serif;padding:7px 11px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.25);border:2px solid #fff;">
+        <div style="background:${bg};color:${fg};font:600 12px/1.2 'Inter',-apple-system,sans-serif;padding:7px 11px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.25);border:2px solid #fff;">
           ${escapeHtml(name)}
         </div>
         <div style="width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:7px solid ${bg};margin-top:-1px;"></div>

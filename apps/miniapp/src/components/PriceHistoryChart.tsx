@@ -49,12 +49,12 @@ export function PriceHistoryChart({ histories, unitSuffix }: { histories: Produc
         <button className="product-sheet-list price-history-compact" onClick={() => setOpen(true)}>
           <Sparkline steps={current.steps.slice(-8)} color={color(last)} />
           <span style={{ flex: 1, minWidth: 0, textAlign: 'left' }}>
-            <span style={{ display: 'block', fontSize: 12, fontWeight: 800, color: 'var(--color-muted-dark)' }}>
+            <span style={{ display: 'block', fontSize: 12, fontWeight: 600, color: 'var(--color-muted-dark)' }}>
               {current.storeName} · {day(last.startedAt)}
             </span>
-            <span style={{ display: 'block', fontSize: 13, fontWeight: 900, color: color(last) }}>{changeText(last)}</span>
+            <span style={{ display: 'block', fontSize: 13, fontWeight: 700, color: color(last) }}>{changeText(last)}</span>
           </span>
-          <span style={{ flex: 'none', fontSize: 12, fontWeight: 800, color: 'var(--color-primary)' }}>{t.product.historyDetails}</span>
+          <span style={{ flex: 'none', fontSize: 12, fontWeight: 600, color: 'var(--color-primary)' }}>{t.product.historyDetails}</span>
         </button>
       </>
     );
@@ -91,7 +91,7 @@ export function PriceHistoryChart({ histories, unitSuffix }: { histories: Produc
         </div>
       )}
       {steps.length < 2 ? (
-        <div className="product-sheet-list" style={{ padding: 12, fontSize: 13, fontWeight: 700, color: 'var(--color-muted-dark)' }}>
+        <div className="product-sheet-list" style={{ padding: 12, fontSize: 13, fontWeight: 500, color: 'var(--color-muted-dark)' }}>
           {t.product.noChangeInPeriod(formatSum(last.amount))}
         </div>
       ) : (
@@ -102,15 +102,15 @@ export function PriceHistoryChart({ histories, unitSuffix }: { histories: Produc
           <div className="product-sheet-list" style={{ marginTop: 8 }}>
             {[...steps].reverse().map((s, i) => (
               <div key={s.startedAt + i} className="product-sheet-row" style={{ padding: '8px 0' }}>
-                <div style={{ flex: 1, fontSize: 13, fontWeight: 700, color: 'var(--color-muted-dark)' }}>
+                <div style={{ flex: 1, fontSize: 13, fontWeight: 500, color: 'var(--color-muted-dark)' }}>
                   {day(s.startedAt)}
                   {i === 0 && <span style={{ color: 'var(--color-muted)' }}> · {t.product.priceNow}</span>}
                 </div>
                 <div style={{ textAlign: 'right' }}>
-                  <div style={{ fontSize: 14, fontWeight: 900 }}>
-                    {formatSum(s.amount)} <span style={{ fontSize: 11, fontWeight: 700 }}>{t.common.currency}{unitSuffix}</span>
+                  <div style={{ fontSize: 14, fontWeight: 700 }}>
+                    {formatSum(s.amount)} <span style={{ fontSize: 11, fontWeight: 500 }}>{t.common.currency}{unitSuffix}</span>
                   </div>
-                  <div style={{ fontSize: 11, fontWeight: 800, color: color(s) }}>{changeText(s)}</div>
+                  <div style={{ fontSize: 11, fontWeight: 600, color: color(s) }}>{changeText(s)}</div>
                 </div>
               </div>
             ))}

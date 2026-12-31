@@ -140,9 +140,9 @@ export function StoresList({ cityId, onBack }: StoresListProps) {
     return (
       <button key={s.id} className="card" onClick={() => setSheetStoreId(s.id)} style={{ padding: 14, textAlign: 'left', width: '100%', border: 'none', display: 'block' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
-          <div style={{ fontSize: 15, fontWeight: 900 }}>{s.name}</div>
+          <div style={{ fontSize: 15, fontWeight: 700 }}>{s.name}</div>
           {dist != null && (
-            <div style={{ fontSize: 12, fontWeight: 800, color: 'var(--color-primary)', flex: 'none' }}>
+            <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--color-primary)', flex: 'none' }}>
               {t.home.distanceLabel(formatKm(dist))}
             </div>
           )}
@@ -152,13 +152,13 @@ export function StoresList({ cityId, onBack }: StoresListProps) {
           <span style={{ fontSize: 13, color: 'var(--color-muted)' }}>{s.address}</span>
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--color-muted-dark)', fontWeight: 700 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--color-muted-dark)', fontWeight: 500 }}>
             <Clock size={13} /> {t.home.workingHoursLabel(s.workingHoursStart, s.workingHoursEnd)}
             <span className={`status-chip ${isOpenNow(s) ? 'open' : 'closed'}`} style={{ fontSize: 11, padding: '2px 8px' }}>
               {isOpenNow(s) ? t.store.openNow : t.store.closedNow}
             </span>
           </div>
-          <span style={{ display: 'flex', alignItems: 'center', gap: 2, fontSize: 12, fontWeight: 800, color: 'var(--color-primary)' }}>
+          <span style={{ display: 'flex', alignItems: 'center', gap: 2, fontSize: 12, fontWeight: 600, color: 'var(--color-primary)' }}>
             {t.store.details} <ChevronRight size={14} />
           </span>
         </div>
@@ -178,7 +178,7 @@ export function StoresList({ cityId, onBack }: StoresListProps) {
           <button onClick={onBack} aria-label={t.storesList.title} style={{ background: 'none', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', width: 44, height: 44, margin: '-11px -6px -11px -14px', padding: 0, color: 'var(--color-ink)' }}>
             <ChevronLeft size={22} />
           </button>
-          <h1 style={{ fontSize: 22, fontWeight: 900, margin: 0 }}>{t.storesList.title}</h1>
+          <h1 style={{ fontSize: 22, fontWeight: 700, margin: 0 }}>{t.storesList.title}</h1>
         </div>
         <div className="search-field">
           <SearchIcon size={17} color="var(--color-primary)" />
@@ -276,7 +276,7 @@ export function StoresList({ cityId, onBack }: StoresListProps) {
           )}
           {otherStores.length > 0 && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: visibleStores.length > 0 ? 18 : 0 }}>
-              <div style={{ fontSize: 12, fontWeight: 800, color: 'var(--color-muted)', padding: '0 2px' }}>{t.storesList.otherStores}</div>
+              <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--color-muted)', padding: '0 2px' }}>{t.storesList.otherStores}</div>
               {otherStores.map(plainCard)}
             </div>
           )}

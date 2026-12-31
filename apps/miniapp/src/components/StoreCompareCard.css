@@ -31,7 +31,7 @@
   row-gap: 2px;
   margin-top: 3px;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--color-muted);
 }
 
@@ -44,12 +44,12 @@
 
 .best-badge {
   flex: none;
-  background: var(--color-amber);
+  background: var(--color-amber-tint);
   color: var(--color-on-amber);
   border-radius: 999px;
   padding: 2px 8px;
   font-size: 11px;
-  font-weight: 900;
+  font-weight: 700;
   white-space: nowrap;
 }
 
@@ -71,7 +71,7 @@
   border: 1.5px solid var(--color-primary);
   background: var(--color-primary);
   color: var(--color-on-primary);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 14px;
   display: flex;
   align-items: center;
@@ -91,7 +91,7 @@
   border-radius: 12px;
   background: var(--color-surface-alt);
   color: var(--color-muted-dark);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 13px;
   display: flex;
   align-items: center;

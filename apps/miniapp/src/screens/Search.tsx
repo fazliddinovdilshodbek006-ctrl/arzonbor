@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronLeft, SlidersHorizontal, Search as SearchIcon, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, SlidersHorizontal, Search as SearchIcon, X } from 'lucide-react';
 import { SHOPPER_CATEGORIES, productCategoryLabel, type ProductCategoryId, type ProductWithFromPriceDto, type StoreDto } from '@arzonbor/shared';
 import { localizedProductName } from '../displayName.js';
 import { api } from '../api.js';
@@ -295,7 +295,7 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
     <div className="screen" style={{ background: 'var(--color-page-bg)' }}>
       <div className="top-header">
         <div className="search-field" style={{ position: 'relative' }}>
-          <SearchIcon size={17} color="var(--color-primary)" style={{ flex: 'none' }} />
+          <SearchIcon size={18} color="var(--color-muted)" style={{ flex: 'none' }} />
           <input
             ref={inputRef}
             value={query}
@@ -309,7 +309,7 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
           {query.length === 0 && (
             <div
               aria-hidden
-              style={{ position: 'absolute', left: 43, right: 12, top: 0, bottom: 0, display: 'flex', alignItems: 'center', pointerEvents: 'none', fontSize: 15, color: 'var(--color-muted)', whiteSpace: 'nowrap', overflow: 'hidden' }}
+              style={{ position: 'absolute', left: 42, right: 12, top: 0, bottom: 0, display: 'flex', alignItems: 'center', pointerEvents: 'none', fontSize: 15, color: 'var(--color-muted)', whiteSpace: 'nowrap', overflow: 'hidden' }}
             >
               {selectedCategory ? (
                 <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{t.search.searchInCategory(productCategoryLabel(selectedCategory, language))}</span>
@@ -342,7 +342,7 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 10 }}>
             <button
               onClick={goBack}
-              style={{ display: 'flex', alignItems: 'center', gap: 4, minWidth: 0, flex: 1, height: 40, background: 'none', border: 'none', padding: 0, color: 'var(--color-ink)', fontWeight: 800, fontSize: 14, textAlign: 'left' }}
+              style={{ display: 'flex', alignItems: 'center', gap: 4, minWidth: 0, flex: 1, height: 40, background: 'none', border: 'none', padding: 0, color: 'var(--color-ink)', fontWeight: 600, fontSize: 14, textAlign: 'left' }}
             >
               <ChevronLeft size={20} style={{ flex: 'none', marginLeft: -4 }} />
               <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
@@ -355,11 +355,11 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
               style={{
                 flex: 'none',
                 height: 40,
-                background: activeFilterCount > 0 ? 'var(--color-primary-tint)' : 'var(--color-surface-alt)',
-                border: activeFilterCount > 0 ? '1.5px solid var(--color-primary)' : '1.5px solid transparent',
+                background: activeFilterCount > 0 ? 'var(--color-primary-tint)' : 'var(--color-surface)',
+                border: activeFilterCount > 0 ? '1px solid var(--color-primary)' : '1px solid var(--color-border)',
                 color: activeFilterCount > 0 ? 'var(--color-primary)' : 'var(--color-ink)',
                 padding: '0 14px',
-                fontWeight: 800,
+                fontWeight: 600,
                 fontSize: 13,
                 display: 'flex',
                 alignItems: 'center',
@@ -374,9 +374,9 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
       </div>
 
       {!showResults ? (
-        <div style={{ flex: 1, padding: '16px 20px 20px', display: 'flex', flexDirection: 'column' }}>
-          <div style={{ fontSize: 16, fontWeight: 900, marginBottom: 10 }}>{t.search.categoriesTitle}</div>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+        <div style={{ flex: 1, padding: '8px 16px 20px', display: 'flex', flexDirection: 'column' }}>
+          <h2 className="section-title" style={{ marginBottom: 10 }}>{t.search.categoriesTitle}</h2>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 8 }}>
             {SHOPPER_CATEGORIES.map((c) => {
               const Icon = CATEGORY_ICONS[c.id];
               const count = categoryCounts.get(c.id);
@@ -384,15 +384,14 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
                 <button
                   key={c.id}
                   onClick={() => openCategory(c.id)}
-                  className="card"
-                  style={{ display: 'flex', alignItems: 'center', gap: 9, padding: '8px 10px', minHeight: 56, borderRadius: 16, textAlign: 'left', border: '1.5px solid var(--color-border)' }}
+                  className="card category-tile"
                 >
-                  <div className="icon-tile" style={{ width: 34, height: 34, borderRadius: 12, flex: 'none' }}>
-                    <Icon size={17} />
+                  <div className="icon-tile" style={{ width: 36, height: 36, borderRadius: 10, flex: 'none' }}>
+                    <Icon size={18} strokeWidth={1.9} />
                   </div>
                   <div style={{ minWidth: 0 }}>
-                    <div style={{ fontSize: 13, fontWeight: 800, lineHeight: 1.2, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{productCategoryLabel(c.id, language)}</div>
-                    {count != null && <div style={{ fontSize: 11, color: 'var(--color-muted)', marginTop: 1 }}>{t.search.categoryCount(count)}</div>}
+                    <div style={{ fontSize: 13, fontWeight: 600, lineHeight: 1.25, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{productCategoryLabel(c.id, language)}</div>
+                    {count != null && <div style={{ fontSize: 12, color: 'var(--color-muted)', marginTop: 2 }}>{t.search.categoryCount(count)}</div>}
                   </div>
                 </button>
               );
@@ -400,26 +399,26 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
           </div>
         </div>
       ) : (
-        <div style={{ flex: 1, padding: '12px 20px 20px', display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <div style={{ flex: 1, padding: '8px 16px 20px', display: 'flex', flexDirection: 'column', gap: 8 }}>
           {loading && visibleResults.length === 0 &&
             Array.from({ length: 5 }).map((_, i) => (
-              <div key={i} className="card" style={{ padding: 14, display: 'flex', gap: 14, alignItems: 'center' }}>
-                <div className="skeleton" style={{ width: 56, height: 56, borderRadius: 12, flex: 'none' }} />
+              <div key={i} className="card result-row">
+                <div className="skeleton" style={{ width: 64, height: 64, borderRadius: 12, flex: 'none' }} />
                 <div style={{ flex: 1 }}>
                   <div className="skeleton" style={{ width: '70%', height: 13, borderRadius: 6 }} />
                   <div className="skeleton" style={{ width: '40%', height: 11, borderRadius: 6, marginTop: 8 }} />
                   <div className="skeleton" style={{ width: '50%', height: 13, borderRadius: 6, marginTop: 8 }} />
                 </div>
-                <div className="skeleton" style={{ width: 84, height: 40, borderRadius: 12, flex: 'none' }} />
+                <div className="skeleton" style={{ width: 36, height: 36, borderRadius: '50%', flex: 'none' }} />
               </div>
             ))}
           {!loading && visibleResults.length === 0 && loadError && (
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', marginTop: 40, padding: '0 16px' }}>
-              <div style={{ fontSize: 16, fontWeight: 900 }}>{t.search.loadError}</div>
+              <div style={{ fontSize: 16, fontWeight: 700 }}>{t.search.loadError}</div>
               <button
                 onClick={() => setRetryTick((n) => n + 1)}
                 className="pill"
-                style={{ marginTop: 14, height: 40, padding: '0 18px', fontWeight: 800, fontSize: 13, background: 'var(--color-primary)', border: 'none', color: 'var(--color-on-primary)' }}
+                style={{ marginTop: 14, height: 40, padding: '0 18px', fontWeight: 600, fontSize: 13, background: 'var(--color-primary)', border: 'none', color: 'var(--color-on-primary)' }}
               >
                 {t.search.retry}
               </button>
@@ -430,48 +429,51 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
               <div style={{ width: 72, height: 72, borderRadius: '50%', background: 'var(--color-neutral-tile)', color: 'var(--color-muted)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 <SearchIcon size={28} />
               </div>
-              <div style={{ fontSize: 16, fontWeight: 900, marginTop: 14 }}>{t.search.noResults}</div>
+              <div style={{ fontSize: 16, fontWeight: 700, marginTop: 14 }}>{t.search.noResults}</div>
               <div style={{ fontSize: 13, color: 'var(--color-muted)', lineHeight: 1.5, marginTop: 6 }}>{t.search.noResultsHint}</div>
             </div>
           )}
           {!isSearching && visibleResults.length > 0 && (
-            <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--color-muted)', padding: '0 2px' }}>
+            <div style={{ fontSize: 12, fontWeight: 500, color: 'var(--color-muted)', padding: '0 2px' }}>
               {t.search.categoryCount(Math.max(categoryTotal, visibleResults.length))} · {t.search.sortedCheapestFirst}
             </div>
           )}
-          {visibleResults.map((p) => (
-            <div key={p.id} className="card" style={{ padding: 14 }}>
-              <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
-                <ProductImage src={p.imageUrl} alt={localizedProductName(p, language)} isApproximate={p.isApproximate} category={p.category} size={56} radius={12} onClick={() => openProduct(p, isSearching ? 'search' : 'open')} corner={<PriceChangeCorner change={p.priceChange} compact />} />
+          {visibleResults.map((p) => {
+            const family = (p.variantCount ?? 1) > 1;
+            const open = () => openProduct(p, isSearching ? 'search' : 'open');
+            return (
+              <div key={p.id} className="card result-row">
+                <ProductImage src={p.imageUrl} alt={localizedProductName(p, language)} isApproximate={p.isApproximate} category={p.category} size={64} radius={12} onClick={open} corner={<PriceChangeCorner change={p.priceChange} compact />} />
                 {/* The text opens the product: full name, price in every store, similar products. */}
-                <div style={{ flex: 1, minWidth: 0 }} onClick={() => openProduct(p, isSearching ? 'search' : 'open')}>
-                  <div style={{ fontSize: 14, fontWeight: 800, lineHeight: 1.3, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{localizedProductName(p, language)}</div>
-                  <div style={{ fontSize: 12, color: 'var(--color-muted)', marginTop: 2 }}>
+                <div style={{ flex: 1, minWidth: 0 }} onClick={open}>
+                  <div style={{ fontSize: 14, fontWeight: 500, lineHeight: 1.3, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{localizedProductName(p, language)}</div>
+                  <div style={{ fontSize: 12, color: 'var(--color-muted)', marginTop: 3 }}>
                     {t.search.storesCount(p.storeCount)}
-                    {(p.variantCount ?? 1) > 1 && <> · {t.product.flavourCount(p.variantCount!)}</>}
+                    {family && <> · {t.product.flavourCount(p.variantCount!)}</>}
                     {p.inStock && p.priceChange && <> · <PriceChangeText change={p.priceChange} /></>}
                   </div>
                   <div style={{ marginTop: 4 }}>
-                    <PriceLabel product={p} size={16} />
+                    <PriceLabel product={p} size={15} />
                   </div>
                 </div>
-                {(p.variantCount ?? 1) > 1 ? (
-                  <button className="chip" style={{ flex: 'none', height: 40, padding: '0 12px' }} onClick={() => openProduct(p, isSearching ? 'search' : 'open')}>
-                    {t.product.chooseFlavour}
+                {family ? (
+                  // A flavour card opens to pick one (the button said "Turini tanlash").
+                  <button className="row-open-btn" onClick={open} aria-label={t.product.chooseFlavour}>
+                    <ChevronRight size={20} />
                   </button>
                 ) : (
-                  <QuantityStepper product={p} size="sm" />
+                  <QuantityStepper product={p} size="sm" icon />
                 )}
               </div>
-            </div>
-          ))}
+            );
+          })}
           {hasMore && (
             <div ref={loadMoreRef} style={{ display: 'flex', justifyContent: 'center', padding: '6px 0' }}>
               <button
                 onClick={loadMore}
                 className="pill"
                 disabled={loadingMore}
-                style={{ height: 40, padding: '0 18px', fontWeight: 800, fontSize: 13, background: 'var(--color-surface-alt)', border: 'none', color: 'var(--color-ink)' }}
+                style={{ height: 40, padding: '0 18px', fontWeight: 600, fontSize: 13, background: 'var(--color-surface)', border: '1px solid var(--color-border)', color: 'var(--color-ink)' }}
               >
                 {loadingMore ? '…' : t.search.showMore}
               </button>
@@ -483,7 +485,7 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
                 onClick={loadMoreSearch}
                 className="pill"
                 disabled={searchLoadingMore}
-                style={{ height: 40, padding: '0 18px', fontWeight: 800, fontSize: 13, background: 'var(--color-surface-alt)', border: 'none', color: 'var(--color-ink)' }}
+                style={{ height: 40, padding: '0 18px', fontWeight: 600, fontSize: 13, background: 'var(--color-surface)', border: '1px solid var(--color-border)', color: 'var(--color-ink)' }}
               >
                 {searchLoadingMore ? '…' : t.search.showMore}
               </button>

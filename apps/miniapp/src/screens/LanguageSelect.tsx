@@ -37,7 +37,7 @@ export function LanguageSelect({ onContinue }: { onContinue: (choice: LanguageCh
         <div className="icon-tile" style={{ width: 64, height: 64 }}>
           <Globe size={28} />
         </div>
-        <h1 style={{ fontSize: 26, fontWeight: 900, margin: '18px 0 6px' }}>Tilni tanlang</h1>
+        <h1 style={{ fontSize: 26, fontWeight: 700, margin: '18px 0 6px' }}>Tilni tanlang</h1>
         <div style={{ fontSize: 13, color: 'var(--color-muted)' }}>Tilni tanlang · Choose a language</div>
 
         <div style={{ width: '100%', marginTop: 28, display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -50,7 +50,7 @@ export function LanguageSelect({ onContinue }: { onContinue: (choice: LanguageCh
                 onClick={() => setSelected(id)}
                 style={{ color: isSelected ? 'var(--color-primary)' : 'var(--color-ink)' }}
               >
-                <span style={{ display: 'flex', alignItems: 'center', gap: 12, fontWeight: 800, fontSize: 16 }}>
+                <span style={{ display: 'flex', alignItems: 'center', gap: 12, fontWeight: 600, fontSize: 16 }}>
                   <Flag />
                   {label}
                   {hint && <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--color-muted)' }}>{hint}</span>}

@@ -60,7 +60,7 @@ export function StoreSheet({ store, coords, cart, isSelected, onChoose, onBackTo
     <Sheet title={store.name} onClose={onClose} footer={footer}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
         <span className={`status-chip ${open ? 'open' : 'closed'}`}>{open ? t.store.openNow : t.store.closedNow}</span>
-        {dist != null && <span style={{ fontSize: 13, fontWeight: 800, color: 'var(--color-muted-dark)' }}>{t.store.distanceFromYou(formatKm(dist))}</span>}
+        {dist != null && <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--color-muted-dark)' }}>{t.store.distanceFromYou(formatKm(dist))}</span>}
       </div>
 
       {cart && (
@@ -80,10 +80,10 @@ export function StoreSheet({ store, coords, cart, isSelected, onChoose, onBackTo
             {isSelected ? <Check size={17} strokeWidth={3} /> : <ShoppingBag size={17} />}
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontSize: 12, fontWeight: 800, color: 'var(--color-muted-dark)' }}>{isSelected ? t.store.selected : t.store.yourCartHere}</div>
-            <div style={{ fontSize: 16, fontWeight: 900 }}>
+            <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--color-muted-dark)' }}>{isSelected ? t.store.selected : t.store.yourCartHere}</div>
+            <div style={{ fontSize: 16, fontWeight: 700 }}>
               {formatSum(cart.total)} {t.common.currency}
-              <span style={{ fontSize: 12, fontWeight: 800, color: 'var(--color-muted-dark)', marginLeft: 6 }}>
+              <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--color-muted-dark)', marginLeft: 6 }}>
                 {t.storesList.availableCount(cart.availableCount, cart.itemCount)}
               </span>
             </div>
@@ -91,7 +91,7 @@ export function StoreSheet({ store, coords, cart, isSelected, onChoose, onBackTo
         </div>
       )}
 
-      <div style={{ fontSize: 15, fontWeight: 900, marginTop: 18, marginBottom: 10 }}>{t.store.directionsTitle}</div>
+      <div style={{ fontSize: 15, fontWeight: 700, marginTop: 18, marginBottom: 10 }}>{t.store.directionsTitle}</div>
       {hasLocation ? (
         <>
           <div ref={mapBoxRef} style={{ borderRadius: 16, overflow: 'hidden', border: '1px solid var(--color-border)' }}>
@@ -154,7 +154,7 @@ export function StoreSheet({ store, coords, cart, isSelected, onChoose, onBackTo
               {t.store.preorderTitle}
               <span className="soon-badge">{t.store.soonBadge}</span>
             </div>
-            <div className="info-value" style={{ color: 'var(--color-muted)', fontWeight: 700, fontSize: 13 }}>{t.store.preorderSoon}</div>
+            <div className="info-value" style={{ color: 'var(--color-muted)', fontWeight: 500, fontSize: 13 }}>{t.store.preorderSoon}</div>
           </div>
         </div>
       </div>
