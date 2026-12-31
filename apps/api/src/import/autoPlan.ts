@@ -25,7 +25,8 @@ import {
  *    knows; when neither is sure the product waits in "Aniqlanmagan";
  *  - same brand, size and about the same price → that product's card; only the
  *    flavour differs → its own product on the same card;
- *  - one name but a clearly different price → held for a person;
+ *  - one name but a clearly different price, or likely the same product with
+ *    a word apart (produce's grade or origin, an unbranded pair) → held for a person;
  *  - a price or a name that can't be right → not added, listed.
  */
 
@@ -47,6 +48,8 @@ export interface CatalogueRow {
   familyId: string | null;
   variantLabel: string | null;
   prices: Array<{ amount: number; storeId: string }>;
+  /** Product.unit: "kg" = sold by the kilo. Left out when not known. */
+  unit?: string | null;
 }
 
 export interface FamilyPlan {
@@ -122,7 +125,7 @@ export function planNewRows(
   },
 ): AutoResult {
   const matcher = new AutoMatcher(
-    catalogue.map((c) => ({ id: c.id, name: c.name, names: [c.nameOriginal, c.nameLatin, c.nameCyrillic, c.nameRu], prices: c.prices.map((p) => p.amount) })),
+    catalogue.map((c) => ({ id: c.id, name: c.name, names: [c.nameOriginal, c.nameLatin, c.nameCyrillic, c.nameRu], prices: c.prices.map((p) => p.amount), byWeight: c.unit === 'kg' })),
   );
   const learner = new SectionLearner(
     catalogue.map((c) => ({ names: [c.name, c.nameOriginal, c.nameLatin, c.nameRu], section: c.category as ProductCategoryId })),
@@ -176,7 +179,8 @@ export function planNewRows(
     const label = section ? productCategoryLabel(section) : undefined;
 
     let match = matcher.find([clean, name, app], price, byWeight);
-    if (match?.kind === 'price') {
+    // one name but a clearly different price, or likely one product with a word apart: a person decides
+    if (match?.kind === 'price' || match?.kind === 'review') {
       const choice = code ? opts.choices[code] : undefined;
       if (choice === 'same') match = { ...match, kind: 'same' };
       else if (choice === 'new') match = null;
@@ -189,7 +193,8 @@ export function planNewRows(
           productId: byId.has(match.productId) ? match.productId : undefined,
           productName: shownName(match.productId),
           otherPrice: otherPrice(match.productId),
-          why: 'price',
+          why: match.kind === 'price' ? 'price' : 'words',
+          ...(match.diff?.length ? { diff: match.diff } : {}),
         });
         continue;
       }
@@ -221,7 +226,7 @@ export function planNewRows(
     };
     newById.set(product.id, product);
     res.created.push(product);
-    matcher.add({ id: product.id, name: clean, names: [app], prices: [price] });
+    matcher.add({ id: product.id, name: clean, names: [app, name], prices: [price], byWeight });
     const line = { code, name, price, label, appName: app, flavourOf: match ? shownName(match.productId) : undefined, via: 'name' as const };
     dto.created.push(line);
     if (!section) dto.unknown.push(line);

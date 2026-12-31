@@ -13,7 +13,7 @@
  * doubt is never joined: a wrong pair shows a shopper another product's price.
  */
 import { DESCRIPTION_WORDS, FLAVOR_SYNONYMS, PURPOSE_WORDS, VARIANT_WORDS } from './importData.js';
-import { alike, importKey, lookupKeys, matchParts, nameSizes, soundKey, type CatalogueItem } from './importRules.js';
+import { PRODUCE, alike, importKey, lookupKeys, matchParts, nameSizes, soundKey, type CatalogueItem } from './importRules.js';
 
 /** What kind of thing a word names, as importKey stems. Two names saying different kinds are never one product. */
 const TYPE_STEMS: Array<[type: string, pattern: string]> = [
@@ -132,7 +132,7 @@ const NEAR_SET = new Set(NEAR.map((x) => x.join('|')));
 /** Words that add nothing: pack, origin, standard, "assorted", "for", "with". */
 const NOISE = new Set([
   ...DESCRIPTION_WORDS,
-  ...'asorti asortiment asort masla iz so po dlya for d m p n k u gost gosti st sht sth prizma tba tbs tetrapak pak vakum kontrol dekoe dekaya dekiy dekie pitanie pitaniya produkt produkti izdelie izdeliya makaronie tovar tovari kancelyarskie bitovaya texnika sredstvo sredstva mitya posudi stirki volos vozduha belya so vkus vkusom vkusi aromat aromatom nacinkoy nacinka kusokami gotoviy brik brike briket eriydigan rastvorimiy rastvorimaya sublimirovaniy sublimaciyalangan listovoy bargli yulduzca zelezo jb sb banis banka bankada katta kadok kadokda karobka karobkada kutida zip doypak plitka plitocniy vesovoy vesovie tarozi yangi noviy novaya rosiya rasiya uzbekistan turkiya turciya hitoy kitay kitayskaya eron iran koreya hojathona suhaya suhoy kuruk uyga uy ribnie ribniy konservi klasiceskiy klasiceskaya klasiceskoe klasiceskie original orginal orijinal clasic klasik premium ananaviy tradicioniy naturalniy naturalnaya natural tabiy tabiiy sterilizovanoe pasterizovanoe yogli yogliligi tetiklantiruvci tuyimli umumiy universal universalniy sampuni dona dana'.split(' ').map((w) => importKey(w)),
+  ...'asorti asortiment asort masla iz so po dlya for d m p n k u gost gosti st sht sth prizma tba tbs tetrapak pak vakum kontrol dekoe dekaya dekiy dekie pitanie pitaniya produkt produkti izdelie izdeliya makaronie tovar tovari kancelyarskie bitovaya texnika sredstvo sredstva mitya posudi stirki volos vozduha belya so vkus vkusom vkusi aromat aromatom nacinkoy nacinka kusokami gotoviy brik brike briket eriydigan rastvorimiy rastvorimaya sublimirovaniy sublimaciyalangan listovoy bargli yulduzca zelezo jb sb banis banka bankada katta kadok kadokda karobka karobkada kutida zip doypak plitka plitocniy vesovoy vesovie tarozi yangi noviy novaya rosiya rasiya uzbekistan turkiya turciya hitoy kitay kitayskaya eron iran koreya hojathona suhaya suhoy kuruk uyga uy ribnie ribniy konservi klasiceskiy klasiceskaya klasiceskoe klasiceskie original orginal orijinal clasic klasik premium ananaviy tradicioniy naturalniy naturalnaya natural tabiy tabiiy sterilizovanoe pasterizovanoe yogli yogliligi tetiklantiruvci tuyimli umumiy universal universalniy sampuni dona dana kans kanc'.split(' ').map((w) => importKey(w)),
 ]);
 const FLAVOUR = new Map<string, string>();
 for (const [name, forms] of Object.entries(FLAVOR_SYNONYMS)) for (const f of [name, ...forms]) FLAVOUR.set(importKey(f), importKey(name));
@@ -156,6 +156,54 @@ const COMMON = new Set([
 ]);
 const isBrandWord = (w: string) => w.length >= 3 && !COMMON.has(w) && !/\d/.test(w);
 
+/** Fruit, as FLAVOR_SYNONYMS folds them: on a name with no kind of goods it is the fruit itself. */
+const FRUIT = new Set('apelsin limon uzum anor saftoli kulupnay olma nok olcha gilos malina mango ananas banan kokos kivi tarvuz qovun laym orik'.split(' ').map((w) => importKey(w)));
+/**
+ * Produce's grade, size and origin: "katta", "mayda", "arzon", "Turkiya". Two
+ * shops' "Apelsin" and "Apelsin Turkiya" may be one thing or two, so such a
+ * pair goes to a person, never straight to one card.
+ */
+const ORIGIN = new Set(
+  'mahalliy import rosiya rasiya uzbekistan ozbekiston turkiya turciya hitoy kitay eron iran koreya argentina polsa ukraina moldova tojikiston ozarbayjon azerbayjan afrika ispaniya egipet misr pakistan hindiston toskent'
+    .split(' ')
+    .map((w) => importKey(w)),
+);
+const QUAL = new Set([...'katta kata kicik kichik mayda yirik orta ortacha arzon arzoni kimmat kimmati aksiya aksia sort navi'.split(' ').map((w) => importKey(w)), ...ORIGIN]);
+/** Colours of produce: white and red onions are two products. */
+const COLOUR = new Map<string, string>();
+for (const [c, forms] of Object.entries({ ok: 'oq beliy belaya beloe', kizil: 'qizil krasniy krasnaya krasnoe kras', kora: 'qora cerniy cernaya', kok: "ko'k yashil zelyoniy zeleniy goluboe", sarik: 'sariq jeltiy jeltaya jelt', pusti: 'pushti' }))
+  for (const w of [c, ...forms.split(' ')]) COLOUR.set(importKey(w), c);
+const pick = (f: NameFeatures, set: Set<string> | Map<string, string>) => {
+  const all = [...f.words, ...f.flavours, ...f.quals.split(',')].filter((w) => set.has(w));
+  return [...new Set(set instanceof Map ? all.map((w) => set.get(w)!) : all)].sort().join();
+};
+/** Both say one and they say different ones. */
+const saysOther = (a: string, b: string) => !!a && !!b && a !== b;
+/** "Fruit", "vegetables": on a name that already says which fruit, only the till's section. */
+const SECTION_WORDS = new Set('meva mevasi mevalar sabzavot sabzavotlar ovos ovosi frukt frukti'.split(' ').map((w) => importKey(w)));
+/** A word saying the row is sold by the piece, bunch or pack (not by the kilo). */
+const PIECE_WORDS = new Set('st sht dona upk upak packa pack paket bog vog boglam boglamda bogli vogli boglamli vakum vakuum kadokli kadoklangan'.split(' '));
+
+/**
+ * How the name says it is sold, when it says it without a number: "KG" alone =
+ * by the kilo, "SHT", "dona", "bog'" (bunch), "pachka" = by the piece.
+ * "1 kg" or "10 dona" is a size, not this.
+ */
+export function unitHint(key: string): 'kg' | 'pc' | null {
+  const toks = key.split(/[\s,]+/).map((t) => t.replace(/^\.+|\.+$/g, '')).filter(Boolean);
+  let kg = false;
+  let pc = false;
+  toks.forEach((t, i) => {
+    // "1 шт", "1dona": one piece is a way of selling too
+    if (/^1(st|sht|dona)$/.test(t) || (t === '1' && /^(st|sht|dona)$/.test(toks[i + 1] ?? ''))) pc = true;
+    const afterNumber = i > 0 && /\d$/.test(toks[i - 1]);
+    if (afterNumber || /\d/.test(t)) return;
+    if (t === 'kg' || t === 'kilo' || t === 'kgli') kg = true;
+    else if (PIECE_WORDS.has(t)) pc = true;
+  });
+  return kg === pc ? null : kg ? 'kg' : 'pc';
+}
+
 const typeOf = (w: string) => {
   for (const [t, rx] of TYPES) if (rx.test(w)) return t;
   return null;
@@ -178,6 +226,16 @@ export interface NameFeatures {
   pack: string | null;
   sizes: Array<{ v: string; c?: string }>;
   nums: string;
+  /** Grade / origin words, sorted ("katta,turkiya"): see QUAL. */
+  quals: string;
+  /** "kg" or "pc" when the name says how it is sold (see unitHint). */
+  unit: 'kg' | 'pc' | null;
+  /**
+   * Fruit, vegetables, greens: no kind of goods, and a produce word or a fruit
+   * as the core. 'strict' = nothing else but grade words; 'loose' = other words
+   * too (a variety, a brand, "bog'li").
+   */
+  produce: 'strict' | 'loose' | null;
 }
 
 export function nameFeatures(name: string): NameFeatures {
@@ -214,17 +272,32 @@ export function nameFeatures(name: string): NameFeatures {
     words.push(w);
   }
   const sizes = nameSizes(key);
-  return { words, types, flavours, whom: [...whom].sort().join(), sizeWord, pack, sizes, nums: sizes.map((x) => x.v).join('|') };
+  const quals = [...new Set(parts.words.filter((w) => QUAL.has(w)))].sort().join();
+  const core = words.some((w) => PRODUCE.has(w)) || [...flavours].some((w) => FRUIT.has(w));
+  // "MEVA OLMA QIZIL", "мева нок лимонка": the till's section word in front of the fruit
+  if (core) for (let i = words.length - 1; i >= 0; i--) if (SECTION_WORDS.has(words[i])) words.splice(i, 1);
+  const produce = !core || types.size ? null : words.every((w) => PRODUCE.has(w) || QUAL.has(w)) ? 'strict' : 'loose';
+  return { words, types, flavours, whom: [...whom].sort().join(), sizeWord, pack, sizes, nums: sizes.map((x) => x.v).join('|'), quals, unit: unitHint(key), produce };
 }
 
 export interface AutoMatch {
   productId: string;
-  kind: 'same' | 'flavour' | 'price';
+  /**
+   * same → one product; flavour → its own product on the same card;
+   * price → one name, clearly different price; review → likely the same, but
+   * a word differs (grade, origin, "bog'li"): both wait for a person.
+   */
+  kind: 'same' | 'flavour' | 'price' | 'review';
   /** How many times dearer the dearer price is. */
   gap: number;
+  /** review / price: the words only one of the two names has. */
+  diff?: string[];
 }
 
 type Item = NameFeatures & { id: string; key: string; prices: number[] };
+
+/** From here on a likely pair is not even shown to a person. */
+const REVIEW_GAP = 1.3;
 
 /** From here on two prices are "clearly different" (the owner's 70–80%). */
 export const CLEARLY_DIFFERENT = 1.7;
@@ -269,6 +342,17 @@ function subtract(a: string[], b: string[], ownWord: (w: string) => boolean): { 
   return { a: [...left], b: [...right], shared };
 }
 
+/** The one way of selling all these names say, or null (none, or they disagree). */
+function oneUnit(names: string[]): 'kg' | 'pc' | null {
+  const said = new Set(names.map((n) => unitHint(importKey(n))).filter((u): u is 'kg' | 'pc' => !!u));
+  return said.size === 1 ? [...said][0] : null;
+}
+const symDiff = (a: string, b: string) => {
+  const x = new Set(a ? a.split(',') : []);
+  const y = new Set(b ? b.split(',') : []);
+  return [...[...x].filter((w) => !y.has(w)), ...[...y].filter((w) => !x.has(w))];
+};
+
 export class AutoMatcher {
   private items: Item[] = [];
   private byWord = new Map<string, number[]>();
@@ -286,14 +370,15 @@ export class AutoMatcher {
   add(c: CatalogueItem): void {
     const seen = new Set<string>();
     const used = new Set<string>();
-    for (const name of [c.name, ...(c.names ?? [])]) {
-      if (!name) continue;
+    const all = [c.name, ...(c.names ?? [])].filter((n): n is string => !!n);
+    const unit = c.byWeight ? 'kg' : oneUnit(all);
+    for (const name of all) {
       const key = importKey(name);
       if (!key || seen.has(key)) continue;
       seen.add(key);
       const f = nameFeatures(name);
       for (const w of f.words) used.add(w);
-      const i = this.items.push({ ...f, id: c.id, key, prices: c.prices }) - 1;
+      const i = this.items.push({ ...f, unit, id: c.id, key, prices: c.prices }) - 1;
       for (const w of f.words.slice(0, 2)) {
         if (!isBrandWord(w) || !f.types.size) continue;
         const kinds = this.brandKinds.get(w) ?? new Map<string, number>();
@@ -317,11 +402,12 @@ export class AutoMatcher {
   find(names: string[], price: number, byWeight = false, skip?: (productId: string) => boolean): AutoMatch | null {
     let best: { score: number; res: AutoMatch } | null = null;
     const done = new Set<string>();
+    const unit = byWeight ? 'kg' : oneUnit(names);
     for (const name of names) {
       const key = importKey(name);
       if (!key || done.has(key)) continue;
       done.add(key);
-      const f = nameFeatures(name);
+      const f = { ...nameFeatures(name), unit };
       const keys = f.words.length ? f.words : [...f.flavours, ...f.types].map((x) => `=${x}`);
       const cand = new Set<number>();
       for (const w of new Set(keys)) for (const k of w[0] === '=' ? [w] : lookupKeys(w)) for (const i of this.byWord.get(k) ?? []) cand.add(i);
@@ -329,7 +415,11 @@ export class AutoMatcher {
         const it = this.items[i];
         if (!it.prices.length || skip?.(it.id)) continue;
         if (!sameSizes(f, it)) continue;
-        if (f.whom !== it.whom || f.sizeWord !== it.sizeWord) continue;
+        // by the kilo against by the piece / bunch: never one product
+        if (f.unit && it.unit && f.unit !== it.unit) continue;
+        const produce = !!f.produce && !!it.produce;
+        // "kichik" / "katta": another product, except produce, where a person decides
+        if (f.whom !== it.whom || (f.sizeWord !== it.sizeWord && !produce)) continue;
         if (f.pack && it.pack && f.pack !== it.pack) continue;
         if (typesClash(f.types, it.types)) continue;
         const gap = Math.min(...it.prices.map((p) => ratio(price, p)), ratio(price, median(it.prices)));
@@ -337,13 +427,61 @@ export class AutoMatcher {
         const fa = [...f.flavours].filter((x) => !it.flavours.has(x));
         const fb = [...it.flavours].filter((x) => !f.flavours.has(x));
         const sized = measured(f) && measured(it);
-        const res = key === it.key && gap <= 1.2 && (sized || f.words.length > 1) ? 'same' : this.judge(f, it, d, fa, fb, gap, sized, byWeight);
+        const qualDiff = produce && (f.quals !== it.quals || f.sizeWord !== it.sizeWord);
+        let res: AutoMatch['kind'] | null;
+        if (key === it.key && gap <= 1.2 && (sized || f.words.length > 1 || produce)) res = 'same';
+        else if (produce && !sized) res = this.judgeProduce(f, it, d, fa, fb, gap, qualDiff, byWeight);
+        else {
+          res = this.judge(f, it, d, fa, fb, gap, sized, byWeight);
+          if (res === 'same' && qualDiff) res = gap <= REVIEW_GAP ? 'review' : null;
+        }
+        // one says "by the piece / bunch", the other doesn't say: a person checks it is the same way of selling
+        if (res === 'same' && produce && !f.unit !== !it.unit && (f.unit ?? it.unit) === 'pc') res = 'review';
         if (!res) continue;
-        const score = (res === 'same' ? 1000 : res === 'flavour' ? 500 : 0) + d.shared.length * 20 - (d.a.length + d.b.length) * 15 - (fa.length + fb.length) * 6 - (gap - 1) * 30;
-        if (!best || score > best.score) best = { score, res: { productId: it.id, kind: res, gap } };
+        const score = (res === 'same' ? 1000 : res === 'flavour' ? 500 : res === 'review' ? 100 : 0) + d.shared.length * 20 - (d.a.length + d.b.length) * 15 - (fa.length + fb.length) * 6 - (gap - 1) * 30;
+        const diff = res === 'review' || res === 'price' ? [...new Set([...d.a, ...d.b, ...fa, ...fb, ...symDiff(f.quals, it.quals), ...symDiff(f.sizeWord, it.sizeWord)])] : undefined;
+        if (!best || score > best.score) best = { score, res: { productId: it.id, kind: res, gap, ...(diff ? { diff } : {}) } };
       }
     }
     return best?.res ?? null;
+  }
+
+  /**
+   * Produce with no size in either name ("Shivit" / "Ukrop", "Pamidor roziviy"
+   * / "pomidor rozoviy"). The same words (any language) and grade, and the same
+   * way of selling → one product when the price is close; anything less sure
+   * (a grade, origin or extra word, or a price 30%–3x apart) → a person.
+   */
+  private judgeProduce(
+    f: NameFeatures,
+    it: Item,
+    d: { a: string[]; b: string[]; shared: string[] },
+    fa: string[],
+    fb: string[],
+    gap: number,
+    qualDiff: boolean,
+    byWeight: boolean,
+  ): AutoMatch['kind'] | null {
+    const equal = !d.a.length && !d.b.length && !fa.length && !fb.length;
+    if (equal && !qualDiff) {
+      const plain = f.produce === 'strict' && it.produce === 'strict';
+      // a variety's name ("Boyka", "Shoda") on both: as sure as plain produce when sold by the kilo
+      const sure = plain || (byWeight && d.shared.filter(isBrandWord).length + f.flavours.size > 0);
+      if (sure && gap <= REVIEW_GAP) return 'same';
+      if (gap < CLEARLY_DIFFERENT) return 'review';
+      // a bunch of greens in one shop can be twice the price of another's: still worth a look
+      return plain && gap < 3 ? 'price' : null;
+    }
+    if (gap > REVIEW_GAP) return null;
+    // white against red onion, Turkish against Iranian oranges: other things
+    if (saysOther(pick(f, COLOUR), pick(it, COLOUR)) || saysOther(pick(f, ORIGIN), pick(it, ORIGIN))) return null;
+    // tomato against cucumber, apple against pear: other things
+    if (d.a.some((w) => PRODUCE.has(w)) && d.b.some((w) => PRODUCE.has(w))) return null;
+    if ([...fa, ...fb].some((w) => FRUIT.has(w))) return null;
+    // they must share the thing itself, not only a grade word
+    const core = d.shared.some((w) => PRODUCE.has(w)) || [...f.flavours].some((w) => FRUIT.has(w) && it.flavours.has(w));
+    if (!core) return null;
+    return d.a.length + d.b.length + fa.length + fb.length <= 2 ? 'review' : null;
   }
 
   private judge(
@@ -359,8 +497,13 @@ export class AutoMatcher {
     const names = d.shared.filter(isBrandWord).length;
     const equal = !d.a.length && !d.b.length && !fa.length && !fb.length;
     if (equal) {
-      if (sized) return !names ? null : gap < CLEARLY_DIFFERENT ? 'same' : 'price';
-      if (byWeight) return names + f.flavours.size > 0 && gap <= 1.3 ? 'same' : null;
+      if (sized && names) return gap < CLEARLY_DIFFERENT ? 'same' : 'price';
+      // no brand in either ("Detskoe milo 160 g" / "мыло детское 160г"): the same kind and size, price close —
+      // likely one product, but "Motsarella 250 g" and "Cream cheese 250 g" look alike here too: a person decides
+      if (sized) return f.types.size && [...f.types].sort().join() === [...it.types].sort().join() && gap <= REVIEW_GAP ? 'review' : null;
+      // a drink is never sold by the kilo: "Persik nektar(in) kg" is fruit, not juice
+      const drink = [...f.types, ...it.types].some((t) => t === 'juice' || t === 'drink' || t === 'water');
+      if (byWeight) return names + f.flavours.size > 0 && gap <= 1.3 && !drink ? 'same' : null;
       // no size in either name: brand and kind must both be said, and the price about the same
       const kinds = f.types.size > 0 && it.types.size > 0;
       return (names >= 2 || (names === 1 && kinds)) && gap <= 1.2 ? 'same' : null;

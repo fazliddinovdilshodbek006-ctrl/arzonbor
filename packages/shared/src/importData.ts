@@ -241,7 +241,8 @@ export const PURPOSE_WORDS: string[] = ["aol", "kizlar", "ogil", "ogilar", "devo
 export const DESCRIPTION_WORDS: string[] = ["icimliklar", "tarkibli", "mineral", "sirin", "vitamin", "vitaminli", "c", "aluminiy", "alyumin", "alyuminiy", "banka", "butilka", "cay", "cistyasci", "clasic", "coy", "dlya", "dona", "energetik", "flakon", "gazlangan", "gazlanmagan", "icimlik", "karton", "katik", "kefir", "ketcup", "kg", "kgli", "klasik", "kofe", "konfet", "kuti", "li", "maonez", "metal", "moloko", "morojenoe", "moyusci", "napitok", "nev", "ogurt", "original", "pak", "paket", "pasta", "pecene", "pet", "pislok", "plastik", "plastmasa", "plombir", "polietilen", "polipropilen", "salfetki", "sarbat", "sir", "smetana", "sok", "sokolad", "sredstvo", "st", "stakan", "sut", "suv", "tali", "tami", "tamli", "tetra", "tovar", "vafli", "vlajnie", "vlajniy", "zubnaya"];
 
 /** Words ignored when comparing names. */
-export const FILLER_WORDS: string[] = ["b", "bilan", "dlya", "dona", "g", "gr", "i", "j", "kg", "l", "li", "lik", "ml", "na", "s", "sht", "tali", "ucun", "v", "va"];
+export const FILLER_WORDS: string[] = ["b", "bilan", "dlya", "dona", "fr", "g", "gr", "i", "j", "kg", "l", "li", "lik", "ml", "na", "ov", "s", "sht", "tali", "ucun", "v", "va"];
+// "ov" / "fr": a till's section mark in front of produce ("OV. KAPUSTA", "FR. OLMA" = ovoshi / frukti)
 
 /**
  * Flavour words in Uzbek, Russian and English that mean the same flavour:
@@ -314,6 +315,52 @@ export const PRODUCT_KIND_WORDS: Record<string, string[]> = {
   smetana: ["сметана"],
   yogurt: ["йогурт", "ogurt", "йўгурт"],
 };
+
+/**
+ * Produce and staple foods named in Uzbek, Russian or a local spelling: one
+ * thing, many words ("ukrop" = "shivit" = "ikrop"). [Uzbek form, other words]
+ * Only pairs that always mean the same thing go here; a word that can mean two
+ * things (smetana / qaymoq, no'xat / goroh) stays out, because two names that
+ * share a form here are taken as the same product when everything else agrees.
+ */
+export const PRODUCE_SYNONYMS: Record<string, string[]> = {
+  pomidor: ["pamidor", "помидор", "помидоры", "памидор", "pomidori", "pamidori", "tomat", "томат", "томаты", "tomati"],
+  pushti: ["розовый", "розовые", "rozoviy", "roziviy", "rozovi", "rozivi", "rozovie", "пушти"],
+  bodring: ["bodiring", "огурец", "огурцы", "ogurets", "ogurec", "ogurci", "ogursi", "бодринг"],
+  kartoshka: ["картошка", "картофель", "kartofel", "kartovka", "kartoska", "kartowka"],
+  piyoz: ["лук", "luk", "piyez", "пиёз"],
+  sabzi: ["морковь", "morkov", "морковка", "morkovka", "сабзи"],
+  shivit: ["укроп", "ukrop", "ikrop", "икроп", "ukrob", "шивит"],
+  kashnich: ["кинза", "kinza", "кашнич", "oshko'k", "oshkok", "oshkuk", "ошкўк", "ошкук", "kashnch"],
+  rayhon: ["базилик", "bazilik", "райхон", "rayxon", "reyhon", "reyxon"],
+  karam: ["капуста", "kapusta", "карам"],
+  sarimsoq: ["чеснок", "chesnok", "chisnok", "чеснок", "саримсоқ"],
+  qalampir: ["перец", "perets", "perec", "қалампир"],
+  qizilcha: ["свекла", "свёкла", "svekla", "sveklo", "lavlagi", "лавлаги", "қизилча"],
+  baqlajon: ["баклажан", "baklajan", "baklajon", "бақлажон"],
+  qovoq: ["тыква", "tikva", "қовоқ"],
+  turp: ["редька", "redka", "турп"],
+  ismaloq: ["шпинат", "shpinat", "исмалоқ"],
+  zanjabil: ["имбирь", "imbir", "имбир", "занжабил"],
+  rukola: ["рукола", "rukla", "rukkola"],
+  selderey: ["сельдерей", "selder", "selderey", "сельдер"],
+  petrushka: ["петрушка"],
+  rediska: ["редиска", "redis"],
+  mandarin: ["мандарин"],
+  greypfrut: ["грейпфрут", "грейфрут", "greyfrut", "grapefruit", "greypfrukt"],
+  pomelo: ["помело", "памелло", "pamelo", "pamella", "pamello"],
+  anjir: ["инжир", "injir", "анжир"],
+  behi: ["айва", "ayva", "bexi", "беҳи"],
+  avokado: ["авокадо", "avakado"],
+  tuxum: ["яйцо", "яйца", "yaytso", "yayco", "tuhum", "тухум"],
+  guruch: ["рис", "ris", "гуруч"],
+  non: ["хлеб", "xleb", "hleb", "нон"],
+  "go'sht": ["мясо", "myaso", "гўшт"],
+  tovuq: ["курица", "kuritsa", "kurica", "товуқ"],
+};
+
+/** Herbs: with one of these, "zelen" / "ko'kat" (greens) only repeats what the name says. */
+export const HERB_WORDS: string[] = ["shivit", "kashnich", "rayhon", "petrushka", "ismaloq", "rukola", "selderey", "jusay"];
 
 /**
  * Checked first, before IMPORT_RULES: products whose name says plainly what

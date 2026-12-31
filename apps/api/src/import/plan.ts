@@ -170,6 +170,7 @@ export async function planImport(storeId: string, input: ImportRowDto[], opts: I
       category: true,
       familyId: true,
       variantLabel: true,
+      unit: true,
       prices: { select: { amount: true, storeId: true } },
     },
   });

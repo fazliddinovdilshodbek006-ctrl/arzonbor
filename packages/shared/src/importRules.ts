@@ -26,6 +26,8 @@ import {
   PACKAGE_WORDS,
   BRAND_DEFAULT_FLAVOR,
   PRODUCT_KIND_WORDS,
+  PRODUCE_SYNONYMS,
+  HERB_WORDS,
   PRIORITY_RULES,
   type ImportGroup,
 } from './importData.js';
@@ -335,6 +337,26 @@ for (const [name, forms] of Object.entries(PRODUCT_KIND_WORDS)) {
   for (const f of forms) for (const w of importKey(f).split(' ')) if (w) KIND_OF.set(w, canon);
 }
 const DEFAULT_FLAVOR = new Map(Object.entries(BRAND_DEFAULT_FLAVOR).map(([b, f]) => [importKey(b), importKey(f)]));
+/** Produce word (any language / spelling) → its one Uzbek form, as importKey gives it. */
+const PRODUCE_OF = new Map<string, string>();
+for (const [name, forms] of Object.entries(PRODUCE_SYNONYMS)) {
+  const canon = importKey(name);
+  PRODUCE_OF.set(canon, canon);
+  for (const f of forms) {
+    const k = importKey(f);
+    if (k && !k.includes(' ')) PRODUCE_OF.set(k, canon);
+  }
+}
+/** The one-form produce words ("pomidor", "sivit", "kasnic"…). */
+export const PRODUCE = new Set(PRODUCE_OF.values());
+const HERB = new Set(HERB_WORDS.map(importKey));
+/** "zelen" / "ko'kat" next to a herb's name: the till's section word, not part of the name. */
+const GREENS = new Set(['zelen', 'zelenyy', 'kokat', 'kokati', 'kokatlar']);
+/** Produce written as two words, or with a word that adds nothing ("osh ko'k", "rayhon bargi"). */
+const PRODUCE_PHRASES: Array<[RegExp, string]> = [
+  [/(^| )os kok( |$)/g, '$1kasnic$2'],
+  [/(^| )(rayhon|bazilik|reyhon) bar(g|gi|gli|k)( |$)/g, '$1rayhon$4'],
+];
 
 /**
  * Words of a name as matching sees them: flavour words in any language fold to
@@ -352,12 +374,13 @@ export function matchParts(key: string): { words: string[]; pack: string | null 
   key = key.replace(/(^| )bez sahar[a-z]*/g, '$1zero').replace(/(^| )sugar ?fr(ee|i)\b/g, '$1zero');
   // a lone "z" closing a drink's name after its volume ("Koka Cola 0,5 l z") is how stores shorten Zero;
   // "z banka" / "z b" is the tin can, and a name without litres keeps "z" as nothing ("Elma Z")
+  for (const [rx, to] of PRODUCE_PHRASES) key = key.replace(rx, to);
   const zeroMark = /(^| )z$/.test(key) && nameSizes(key).some((x) => x.c === 'v');
   if (zeroMark) words.push('zero');
   // "0,5 л.zero": a word glued to the unit with a dot is still a word
   for (const raw of nameWords(key.replace(/([a-z])\.(?=[a-z])/g, '$1 '))) {
     let w = raw.replace(/\.+$/, '');
-    if (!w) continue;
+    if (!w || FILLER.has(w)) continue;
     if (w.length > 5 && w.endsWith('da') && (PACKAGE_OF.has(w.slice(0, -2)) || DESCRIPTION.has(w.slice(0, -2)))) w = w.slice(0, -2);
     const kind = PACKAGE_OF.get(w);
     if (kind) {
@@ -365,9 +388,11 @@ export function matchParts(key: string): { words: string[]; pack: string | null 
       continue;
     }
     if (w === 'j' || w === 'z') continue;
-    words.push(FLAVOR_OF.get(w) ?? KIND_OF.get(w) ?? w);
+    words.push(FLAVOR_OF.get(w) ?? KIND_OF.get(w) ?? PRODUCE_OF.get(w) ?? w);
   }
-  return { words: [...new Set(words)], pack: kinds.size === 1 ? [...kinds][0] : null };
+  const out = new Set(words);
+  if (words.some((w) => HERB.has(w))) for (const g of GREENS) out.delete(g);
+  return { words: [...out], pack: kinds.size === 1 ? [...kinds][0] : null };
 }
 
 /**
@@ -558,6 +583,8 @@ export interface CatalogueItem {
   names?: Array<string | null | undefined>;
   /** Prices other stores ask for it (so a match can be checked by price). */
   prices: number[];
+  /** Sold by the kilo (Product.unit "kg"); left out when unknown. */
+  byWeight?: boolean;
 }
 
 /**
