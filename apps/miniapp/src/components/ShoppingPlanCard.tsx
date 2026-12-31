@@ -87,7 +87,7 @@ export function ShoppingPlanCard({
         <>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
             <div style={{ fontSize: 12, fontWeight: 800, color: 'var(--color-muted-dark)' }}>{t.cart.planTitle}</div>
-            <span style={{ background: 'var(--color-amber)', color: 'var(--color-on-amber)', borderRadius: 999, padding: '2px 8px', fontSize: 11, fontWeight: 900 }}>
+            <span style={{ background: 'var(--color-primary-tint)', color: 'var(--color-primary)', borderRadius: 999, padding: '2px 8px', fontSize: 11, fontWeight: 900 }}>
               {t.cart.recommended}
             </span>
           </div>

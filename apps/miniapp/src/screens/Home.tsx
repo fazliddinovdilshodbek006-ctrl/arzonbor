@@ -175,7 +175,7 @@ function ProductCard({ product }: { product: ProductWithFromPriceDto }) {
       </div>
       <div style={{ marginTop: 10 }}>
         {(product.variantCount ?? 1) > 1 ? (
-          <button className="chip" style={{ width: '100%' }} onClick={() => openProduct(product)}>
+          <button className="chip" style={{ width: '100%', height: 44 }} onClick={() => openProduct(product)}>
             {t.product.chooseFlavour}
           </button>
         ) : (

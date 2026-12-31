@@ -200,9 +200,10 @@
   white-space: nowrap;
 }
 
+/* Two buttons of the same width (they were two different sizes side by side). */
 .product-sheet-actions {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr auto;
   gap: 8px;
   margin-top: 12px;
 }
@@ -210,11 +211,87 @@
   padding: 0 14px;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
+  min-width: 0;
+}
+.product-sheet-actions .chip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .product-sheet-action-note {
   font-size: 12px;
   font-weight: 700;
   color: var(--color-muted);
   margin-top: 6px;
+}
+
+/* One store's price in the product card. */
+.product-sheet-store {
+  align-items: flex-start;
+}
+.product-sheet-store .icon-tile {
+  margin-top: 2px;
+}
+.product-sheet-store-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.product-sheet-store-name {
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.product-sheet-store-price {
+  flex: none;
+  font-size: 15px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.product-sheet-store-price small {
+  font-size: 12px;
+  font-weight: 700;
+}
+.product-sheet-store-price.is-out {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--color-muted);
+}
+.product-sheet-store-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-muted);
+}
+.product-sheet-store-meta .product-sheet-flavour {
+  display: inline;
+  width: auto;
+}
+.product-sheet-store-change {
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.product-sheet-store-change.is-down {
+  color: var(--color-primary);
+}
+.product-sheet-store-change.is-up {
+  color: var(--color-danger);
+}
+.product-sheet-store-change span {
+  font-weight: 700;
+  color: var(--color-muted);
 }
