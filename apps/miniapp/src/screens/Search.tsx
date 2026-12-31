@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, SlidersHorizontal, Search as SearchIcon, X } from 'lucide-react';
+import { ChevronLeft, SlidersHorizontal, Search as SearchIcon, X } from 'lucide-react';
 import { SHOPPER_CATEGORIES, productCategoryLabel, type ProductCategoryId, type ProductWithFromPriceDto, type StoreDto } from '@arzonbor/shared';
 import { localizedProductName } from '../displayName.js';
 import { api } from '../api.js';
 import { QuantityStepper } from '../components/QuantityStepper.js';
+import { FamilyAddButton } from '../components/FamilyAddButton.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { PriceLabel } from '../components/PriceLabel.js';
 import { PriceChangeCorner, PriceChangeText } from '../components/PriceChangeCorner.js';
@@ -14,7 +15,7 @@ import { useProductDetails } from '../state/ProductDetailsContext.js';
 import { useTypewriter } from '../hooks/useTypewriter.js';
 import { useTelegramBackButton } from '../telegram.js';
 import { CATEGORY_ICONS } from '../components/categoryIcons.js';
-import { addButtonStyle } from '../designPrefs.js';
+import { variesByStore } from '@arzonbor/shared';
 
 // Short names like "Un" or "Go'sht" must be findable, so search from 2 letters.
 const MIN_QUERY_LENGTH = 2;
@@ -444,13 +445,12 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
             const open = () => openProduct(p, isSearching ? 'search' : 'open');
             return (
               <div key={p.id} className="card result-row">
-                <ProductImage src={p.imageUrl} alt={localizedProductName(p, language)} isApproximate={p.isApproximate} category={p.category} size={64} radius={12} onClick={open} corner={<PriceChangeCorner change={p.priceChange} compact />} />
+                <ProductImage src={p.imageUrl} alt={localizedProductName(p, language)} isApproximate={variesByStore(p)} category={p.category} size={64} radius={12} onClick={open} corner={<PriceChangeCorner change={p.priceChange} compact />} />
                 {/* The text opens the product: full name, price in every store, similar products. */}
                 <div style={{ flex: 1, minWidth: 0 }} onClick={open}>
                   <div style={{ fontSize: 14, fontWeight: 500, lineHeight: 1.3, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{localizedProductName(p, language)}</div>
                   <div style={{ fontSize: 12, color: 'var(--color-muted)', marginTop: 3 }}>
                     {t.search.storesCount(p.storeCount)}
-                    {family && <> · {t.product.flavourCount(p.variantCount!)}</>}
                     {p.inStock && p.priceChange && <> · <PriceChangeText change={p.priceChange} /></>}
                   </div>
                   <div style={{ marginTop: 4 }}>
@@ -458,15 +458,7 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
                   </div>
                 </div>
                 {family ? (
-                  addButtonStyle() === 'plus' ? (
-                    <button className="row-open-btn" onClick={open} aria-label={t.product.chooseFlavour}>
-                      <ChevronRight size={20} />
-                    </button>
-                  ) : (
-                    <button className="chip" style={{ flex: 'none', height: 40 }} onClick={open}>
-                      {t.product.chooseFlavour}
-                    </button>
-                  )
+                  <FamilyAddButton product={p} />
                 ) : (
                   <QuantityStepper product={p} size="sm" icon />
                 )}

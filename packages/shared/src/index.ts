@@ -20,3 +20,4 @@ export * from './kindData.js';
 export * from './sectionLearner.js';
 export * from './storeName.js';
 export * from './mergeChain.js';
+export * from './variesByStore.js';
