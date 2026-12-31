@@ -16,6 +16,7 @@ interface P {
   category: string;
   variantLabel?: string | null;
   familyName?: string | null;
+  searchExtra?: string;
   storeCount: number;
   searchKey: string;
 }
@@ -25,6 +26,7 @@ const p = (name: string, category: string, storeCount = 1, more: Partial<Omit<P,
   category,
   storeCount,
   ...more,
+  searchExtra: more.extra ?? '',
   searchKey: buildSearchKey([name, more.nameRu, more.extra]),
 });
 
@@ -48,6 +50,7 @@ const catalogue: P[] = [
   p("Sarimsoq, yog'li", 'MEVA_SABZAVOT', 2),
   p("Flint sarimsoq va piyoz ta'mli 60 g", 'SHIRINLIK_GAZAK', 5, { brand: 'Flint', familyName: 'Flint 60 g', variantLabel: 'Sarimsoq va piyoz' }),
   p('Suxariki Flint sarimsoq', 'SHIRINLIK_GAZAK', 2, { nameRu: 'Сухарики Флинт чеснок' }),
+  p('Suxariki Grizzon Kroutons sarimsoq 30 g', 'SHIRINLIK_GAZAK', 2, { familyName: 'Grizzon Kroutons 30 g', variantLabel: 'Sarimsoq Grenki', extra: 'сухарики grizzon kroutons чеснок 30г гренки' }),
   p('Grenki sarimsoq 100 g', 'SHIRINLIK_GAZAK', 2, { extra: 'greenki chesnok 100g' }),
   p('Veranda chili sousi, sarimsoq va qalampirli 190 ml', 'YORMA_DON', 2, { nameRu: 'Veranda соус чили чеснок и перец 190 мл' }),
   p('Ketshup Picnic sarimsoqli 500 g', 'YORMA_DON', 3, { brand: 'Picnic' }),
@@ -85,6 +88,8 @@ const catalogue: P[] = [
   p('Alpen Gold sutli shokolad 85 g', 'SHIRINLIK_GAZAK', 6, { brand: 'Alpen Gold' }),
   p('Nutrilak bolalar suti 350 g', 'BOLALAR', 3, { brand: 'Nutrilak' }),
   p('Sadaf sut smetana 20%', 'SUT_TUXUM', 2),
+  p('Bolalar uchun tish pastasi 50 ml', 'BOLALAR', 3),
+  p('Bolalar suti 400 g', 'BOLALAR', 2),
   // other searches must stay as they were
   p("Lipton ko'k choy 25 paket", 'ICHIMLIK', 6, { brand: 'Lipton', familyName: 'Lipton choy 25 paket', variantLabel: "Ko'k" }),
   p('Artek vafli 200 g', 'SHIRINLIK_GAZAK', 3),
@@ -123,12 +128,13 @@ test('"kartoshka": potatoes, not potato chips; the pastry stays, lower', () => {
       'Yashkino kartoshka, kg',
       'Somsa kartoshkali',
       'Magic Spice kartoshka kraxmali 50 g',
-      'Rollton ziravor kartoshka uchun 70 g',
       'Santa bremor seledochka k kartoshka 350 g',
     ]),
     [],
   );
   assert.ok(r.includes('Kartoshka pirojnoe'));
+  // spice "for potatoes" is a potato-related form: kept, after the potatoes
+  assert.ok(r.indexOf('Rollton ziravor kartoshka uchun 70 g') > 1);
 });
 
 test('"sarimsoq": garlic and garlic spice, no croutons, chips, ketchup or shampoo', () => {
@@ -178,5 +184,9 @@ test('kinds and brands still find their own products', () => {
   assert.ok(search('lays').includes("Lay's tabiiy kartoshka chipsi 70 g"));
   assert.deepEqual(search('choy'), ["Lipton ko'k choy 25 paket"]);
   assert.deepEqual(search('vafli'), ['Artek vafli 200 g']);
+  // "uchun" (for kids) is who it's for, not a flavour
+  assert.ok(search('bolalar').includes('Bolalar uchun tish pastasi 50 ml'));
   assert.ok(search('ketchup').includes('Tanho pomidor ketchupi 330 g'));
+  // a family's variantLabel that names the kind ("Sarimsoq Grenki") is not only a flavour
+  assert.ok(search('grenki').includes('Suxariki Grizzon Kroutons sarimsoq 30 g'));
 });

@@ -8,11 +8,11 @@
  *
  * For every product found, its words are split into what the product IS
  * (type noun, brand, the flavour family's own name) and its flavour:
- *  - the family's variantLabel, and name words the family name doesn't have;
+ *  - the family's variantLabel (unless it is the kind: "Sarimsoq Grenki");
  *  - words with the Uzbek "-li"/"-lik" suffix (kartoshkali, sarimsoqli,
  *    smetana-piyozli; "-ли", "-лик" in Cyrillic);
- *  - the word before "ta'mli", "ta'mi", "ta'm", "qo'shilgan", "uchun", the
- *    words after Russian "со вкусом", "с", "для" (and "va"/"и" chains);
+ *  - the word before "ta'mli", "ta'mi", "ta'm", "qo'shilgan", the words
+ *    after Russian "со вкусом", "с" (and "va"/"и" chains);
  *  - their dictionary translations (sarimsoq ↔ чеснок).
  * A typed word that matches only flavour words doesn't make the product a
  * match, unless another typed word matched what the product is.
@@ -26,7 +26,7 @@
  * All of this runs on the products the search already loaded: no extra
  * queries, nothing stored.
  */
-import { getTranslations } from './searchRank.js';
+import { getTranslations, productTypeWords } from './searchRank.js';
 import { normalizeSearchText } from './search.js';
 
 export interface FlavourSource {
@@ -40,6 +40,8 @@ export interface FlavourSource {
   variantLabel?: string | null;
   /** The flavour family's name: the product without its flavour ("Flint 60 g"). */
   familyName?: string | null;
+  /** Other spellings and the product's type ("chips чипсы"), as imported. */
+  searchExtra?: string | null;
   searchKey: string;
   /** Number of stores selling it: weighs which section the searched thing lives in. */
   storeCount?: number;
@@ -50,8 +52,9 @@ const STAPLE_SECTIONS = new Set(['MEVA_SABZAVOT', 'SUT_TUXUM', 'GOSHT_KOLBASA'])
 
 /** "-lik" nouns that are a product kind, never a flavour. */
 const LIK_NOUNS = new Set(['ichimlik', 'shirinlik', 'tozalik', 'gozalik', 'kunlik', 'haftalik', 'oylik', 'yilik', 'bolalik']);
-const TASTE_BEFORE = new Set(['tam', 'tamli', 'tami', 'tamida', 'tamlari', 'koshilgan', 'uchun']);
-const TASTE_AFTER = new Set(['vkus', 'vkusom', 'vkusa', 'vkuse', 's', 'so', 'dla', 'dlya']);
+// "uchun" / "для" (for kids, for cats) say who it's for: that is what people search, so not a flavour.
+const TASTE_BEFORE = new Set(['tam', 'tamli', 'tami', 'tamida', 'tamlari', 'koshilgan']);
+const TASTE_AFTER = new Set(['vkus', 'vkusom', 'vkusa', 'vkuse', 's', 'so']);
 const AND = new Set(['va', 'i', 'bilan']);
 /** Dried, canned or spice forms of a fruit or vegetable: still the thing for "olma", "sarimsoq". */
 const FORM_WORD = /^(kuritilgan|kuruk|koki(si)?$|sushen|ziravor|spesi|priprav|kukun|konserv|marin|pasta(si)?$|tuzlang|solen|kvashen|muzlatilgan|zamorojen)/;
@@ -101,7 +104,7 @@ function flavourWordsIn(words: string[]): Set<string> {
   };
   words.forEach((w, i) => {
     if (TASTE_BEFORE.has(w)) {
-      if (w !== 'uchun' && w !== 'koshilgan') out.add(w);
+      if (w !== 'koshilgan') out.add(w);
       markBack(i - 1);
     } else if (TASTE_AFTER.has(w)) {
       markForward(i + 1);
@@ -127,17 +130,16 @@ interface Analysis {
 function analyse(p: FlavourSource): Analysis {
   const primary = wordsOf(p.nameLatin ?? p.name);
   const family = wordsOf(p.familyName);
-  const familySet = new Set(family);
   const brand = new Set(wordsOf(p.brand).filter(isWord));
   const others = [p.name, p.nameCyrillic, p.nameRu, p.nameOriginal].map(wordsOf);
 
   const flavour = new Set<string>();
   for (const words of [primary, ...others]) for (const w of flavourWordsIn(words)) flavour.add(w);
   if (p.familyName) {
-    for (const w of wordsOf(p.variantLabel)) if (isWord(w) && !familySet.has(w)) flavour.add(w);
-    // A family's name is the product without its flavour: the rest of the name is the flavour
-    // (but "ketchupi" is still the family's "ketchup").
-    for (const w of primary) if (isWord(w) && !family.some((f) => sameStem(f, w)) && !brand.has(w) && !AND.has(w)) flavour.add(w);
+    // The flavour inside a family card, unless the word is the product's kind
+    // (in the family name, or among its type words: "Sarimsoq Grenki" → grenki stays).
+    const kinds = [...family, ...productTypeWords({ ...p, searchExtra: p.searchExtra ?? '' })];
+    for (const w of wordsOf(p.variantLabel)) if (isWord(w) && !kinds.some((k) => sameStem(k, w) || sameStem(w, k))) flavour.add(w);
   }
   for (const w of [...flavour]) if (AND.has(w) || TASTE_AFTER.has(w)) flavour.delete(w);
 
