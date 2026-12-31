@@ -83,7 +83,7 @@ function Lines({ tab, lines, choices, choose }: { tab: Tab; lines: ImportLineDto
               )}
               {(tab === 'linked' || tab === 'review') && <td>{fmt(l.otherPrice)}</td>}
               {tab === 'linked' && (
-                <td style={{ color: 'var(--color-muted)' }}>{l.via === 'master' ? 'asosiy bazadan' : l.via === 'review' ? 'siz belgilagansiz' : 'nomidan'}</td>
+                <td style={{ color: 'var(--color-muted)' }}>{l.via === 'master' ? 'asosiy bazadan' : l.via === 'review' ? 'siz belgilagansiz' : l.via === 'merged' ? "birlashtirilgan koddan" : 'nomidan'}</td>
               )}
               {tab === 'review' && (
                 <td style={{ color: 'var(--color-muted)' }}>

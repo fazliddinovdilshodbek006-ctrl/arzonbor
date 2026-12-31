@@ -24,6 +24,7 @@ import {
 } from '@arzonbor/shared';
 import { prisma } from '../db.js';
 import { planNewRows, type AutoRow, type FamilyPlan } from './autoPlan.js';
+import { loadMergedCodes } from './mergedCodes.js';
 import { loadNameContext, refreshOutdatedNames } from '../names/pipeline.js';
 import { planChangeStates, priceKey, writePriceHistory, type PriceChange } from '../pricing/history.js';
 
@@ -181,22 +182,15 @@ export async function planImport(storeId: string, input: ImportRowDto[], opts: I
       name: c.name,
       names: [c.nameOriginal, c.nameLatin, c.nameCyrillic, c.nameRu].filter((n): n is string => !!n),
       prices: c.prices.map((p) => p.amount),
+      category: c.category,
     })),
   );
   const catalogueName = new Map(catalogue.map((c) => [c.id, c.name]));
   const otherPrice = new Map(catalogue.map((c) => [c.id, c.prices.find((p) => p.storeId !== storeId)?.amount]));
 
   // Codes this store listed twice that were merged into one card (reason 'instore', see dedupe.ts):
-  // such a code in the file is that card again, never a new product.
-  const mergedCodes = new Map(
-    (onlyKnown ? [] : (
-      await prisma.$queryRaw<Array<{ code: string; intoId: string }>>`
-        SELECT DISTINCT ON (code) code, "intoId" FROM (
-          SELECT ("product"::json)->'price'->>'externalCode' AS code, "intoId", "createdAt"
-          FROM "ProductMerge" WHERE "reason" = 'instore' AND ("product"::json)->'price'->>'storeId' = ${storeId}
-        ) m WHERE code IS NOT NULL ORDER BY code, "createdAt" DESC`
-    )).map((r) => [r.code, r.intoId]),
-  );
+  // such a code in the file is that card again, never a new product (followed through later merges).
+  const mergedCodes = onlyKnown ? new Map<string, string>() : await loadMergedCodes(storeId);
   const choices = opts.reviewChoices ?? {};
 
   const dto: ImportPlanDto = {
@@ -260,9 +254,16 @@ export async function planImport(storeId: string, input: ImportRowDto[], opts: I
     }
 
     // A second code of a card this store already has (merged earlier): count it, open nothing.
+    // When the store no longer prices that card, the code's price goes back onto it.
     const mergedInto = code ? mergedCodes.get(code) : undefined;
-    if (mergedInto && (ownProducts.has(mergedInto) || joined.has(mergedInto))) {
-      dto.skipped += 1;
+    if (mergedInto) {
+      if (ownProducts.has(mergedInto) || joined.has(mergedInto)) {
+        dto.skipped += 1;
+        continue;
+      }
+      joined.add(mergedInto);
+      dto.linked.push({ code, name, price, productId: mergedInto, productName: catalogueName.get(mergedInto), otherPrice: otherPrice.get(mergedInto), via: 'merged' });
+      plan.linkPrices.push({ productId: mergedInto, amount: price, code });
       continue;
     }
 
@@ -322,7 +323,7 @@ export async function planImport(storeId: string, input: ImportRowDto[], opts: I
       continue;
     }
 
-    const match = index.find([clean, name], price);
+    const match = index.find([clean, name], price, undefined, cls?.section);
     if (match && match.verdict === 'same' && ownProducts.has(match.productId)) {
       // the store lists the same product twice (another code): keep the one it has
       dto.skipped += 1;
