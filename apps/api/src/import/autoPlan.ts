@@ -125,7 +125,7 @@ export function planNewRows(
   },
 ): AutoResult {
   const matcher = new AutoMatcher(
-    catalogue.map((c) => ({ id: c.id, name: c.name, names: [c.nameOriginal, c.nameLatin, c.nameCyrillic, c.nameRu], prices: c.prices.map((p) => p.amount), byWeight: c.unit === 'kg' })),
+    catalogue.map((c) => ({ id: c.id, name: c.name, names: [c.nameOriginal, c.nameLatin, c.nameCyrillic, c.nameRu], prices: c.prices.map((p) => p.amount), byWeight: c.unit === 'kg', category: c.category })),
   );
   const learner = new SectionLearner(
     catalogue.map((c) => ({ names: [c.name, c.nameOriginal, c.nameLatin, c.nameRu], section: c.category as ProductCategoryId })),
@@ -226,7 +226,7 @@ export function planNewRows(
     };
     newById.set(product.id, product);
     res.created.push(product);
-    matcher.add({ id: product.id, name: clean, names: [app, name], prices: [price], byWeight });
+    matcher.add({ id: product.id, name: clean, names: [app, name], prices: [price], byWeight, category: product.category });
     const line = { code, name, price, label, appName: app, flavourOf: match ? shownName(match.productId) : undefined, via: 'name' as const };
     dto.created.push(line);
     if (!section) dto.unknown.push(line);

@@ -225,7 +225,7 @@ const ROWS: Row[] = [
   ['попкорн', 'popkorn', m],
   // ── Drinks ──
   ['чай', 'choy', { g: 'm', gen: 'чая' }],
-  ['зеленый чай', "ko'k choy", m],
+  ['зеленый чай', 'yashil choy', { g: 'm', uzAlt: ["ko'k choy"] }],
   ['черный чай', 'qora choy', m],
   ['кофе', 'qahva', { g: 'm', gen: 'кофе' }],
   ['растворимый', 'eruvchan', { adj: true, uzAlt: ['eriydigan'] }],
@@ -301,6 +301,8 @@ const ROWS: Row[] = [
   ['грибы', "qo'ziqorin", { g: 'p', gen: 'грибов', ins: 'грибами' }],
   ['зелень', "ko'kat", f],
   ['укроп', 'shivit', m],
+  ['рукола', 'rukola', f],
+  ['руккола', 'rukola', f],
   ['мята', 'yalpiz', { g: 'f', gen: 'мяты', ins: 'мятой' }],
   ['корица', 'dolchin', { g: 'f', gen: 'корицы', ins: 'корицей' }],
   ['имбирь', 'zanjabil', { g: 'm', gen: 'имбиря', ins: 'имбирем' }],

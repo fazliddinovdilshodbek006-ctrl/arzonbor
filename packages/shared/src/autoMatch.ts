@@ -12,7 +12,7 @@
  * MatchIndex.find (importRules.ts) also returns pairs "to look at"; here a
  * doubt is never joined: a wrong pair shows a shopper another product's price.
  */
-import { DESCRIPTION_WORDS, FLAVOR_SYNONYMS, PURPOSE_WORDS, VARIANT_WORDS } from './importData.js';
+import { DESCRIPTION_WORDS, FLAVOR_SYNONYMS, IMPORT_BRANDS, MATCH_SPELLINGS, PURPOSE_WORDS, VARIANT_WORDS } from './importData.js';
 import { PRODUCE, alike, importKey, lookupKeys, matchParts, nameSizes, soundKey, type CatalogueItem } from './importRules.js';
 
 /** What kind of thing a word names, as importKey stems. Two names saying different kinds are never one product. */
@@ -273,12 +273,97 @@ export function nameFeatures(name: string): NameFeatures {
   }
   const sizes = nameSizes(key);
   const quals = [...new Set(parts.words.filter((w) => QUAL.has(w)))].sort().join();
-  const core = words.some((w) => PRODUCE.has(w)) || [...flavours].some((w) => FRUIT.has(w));
   // "MEVA OLMA QIZIL", "мева нок лимонка": the till's section word in front of the fruit
-  if (core) for (let i = words.length - 1; i >= 0; i--) if (SECTION_WORDS.has(words[i])) words.splice(i, 1);
-  const produce = !core || types.size ? null : words.every((w) => PRODUCE.has(w) || QUAL.has(w)) ? 'strict' : 'loose';
+  if (produceCore(words, flavours)) for (let i = words.length - 1; i >= 0; i--) if (SECTION_WORDS.has(words[i])) words.splice(i, 1);
+  const produce = produceOf(words, types, flavours);
   return { words, types, flavours, whom: [...whom].sort().join(), sizeWord, pack, sizes, nums: sizes.map((x) => x.v).join('|'), quals, unit: unitHint(key), produce };
 }
+
+const produceCore = (words: string[], flavours: Set<string>) => words.some((w) => PRODUCE.has(w)) || [...flavours].some((w) => FRUIT.has(w));
+function produceOf(words: string[], types: Set<string>, flavours: Set<string>): NameFeatures['produce'] {
+  if (!produceCore(words, flavours) || types.size) return null;
+  return words.every((w) => PRODUCE.has(w) || QUAL.has(w)) ? 'strict' : 'loose';
+}
+
+// ── one word written two ways ──────────────────────────────────────────────
+
+/** importKey of a till misspelling → the word it means (MATCH_SPELLINGS). */
+const SPELLING_OF = new Map<string, string>();
+for (const [word, forms] of Object.entries(MATCH_SPELLINGS)) {
+  const k = importKey(word);
+  SPELLING_OF.set(k, k);
+  for (const f of forms) SPELLING_OF.set(importKey(f), k);
+}
+/** Every spelling of a built-in brand: a brand written another way is not a "slip" (see nearWord). */
+const BRAND_WORDS = new Set<string>();
+for (const [latin, forms] of IMPORT_BRANDS) for (const f of [latin, ...forms]) for (const w of importKey(f).split(' ')) if (w.length >= 3) BRAND_WORDS.add(w);
+/**
+ * A word with the sounds a till mixes up folded together: o/u, e/i/y, z/s,
+ * g/k, b/p, d/t, v/f ("Ayzberk" and "Aysberg" both give "aispirk").
+ */
+const looseWord = (w: string) =>
+  w.replace(/u/g, 'o').replace(/[eiy]/g, 'i').replace(/z/g, 's').replace(/g/g, 'k').replace(/b/g, 'p').replace(/d/g, 't').replace(/v/g, 'f').replace(/(.)\1+/g, '$1');
+/** Candidate key for a word written with such a slip (consonants of the loose form). */
+const slipKey = (w: string) => {
+  const l = looseWord(w);
+  return `%${l[0]}${l.slice(1).replace(/[aoi]/g, '')}`;
+};
+/** Edits (insert, delete, change, swap two letters) between two words, or max+1 once it is more. */
+function edits(a: string, b: string, max: number): number {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  const d: number[][] = [];
+  for (let i = 0; i <= a.length; i++) d.push([i, ...new Array<number>(b.length).fill(0)]);
+  for (let j = 0; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    let low = Infinity;
+    for (let j = 1; j <= b.length; j++) {
+      const c = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+      low = Math.min(low, d[i][j]);
+    }
+    if (low > max) return max + 1;
+  }
+  return d[a.length][b.length];
+}
+
+/**
+ * One word written two ways by two tills: listed in MATCH_SPELLINGS, or (5+
+ * letters each) one slip apart once mixed-up sounds are folded, and at most two
+ * letters apart as written. Never two different brands, produce, colours,
+ * grades or origins, and never two words the catalogue uses often (both real
+ * words). 'list' / 'slip': how it was found.
+ */
+function nearWord(a: string, b: string, ownWord: (w: string) => boolean): 'list' | 'slip' | null {
+  if (a === b) return null;
+  const sa = SPELLING_OF.get(a);
+  if (sa && sa === SPELLING_OF.get(b)) return 'list';
+  if (a.length < 5 || b.length < 5 || /\d/.test(a + b)) return null;
+  if (BRAND_WORDS.has(a) || BRAND_WORDS.has(b)) return null;
+  if ((PRODUCE.has(a) && PRODUCE.has(b)) || [a, b].some((w) => COLOUR.has(w) || QUAL.has(w) || SIZE_WORD.test(w))) return null;
+  if (ownWord(a) && ownWord(b)) return null;
+  return edits(looseWord(a), looseWord(b), 1) <= 1 && edits(a, b, 2) <= 2 ? 'slip' : null;
+}
+
+/**
+ * What kind of goods each section sells, by the kind words of TYPE_STEMS: a
+ * name that only adds such a word to a card's name ("Pamidor roziviy" against
+ * the card "Roziviy") names the card's own kind when it fits the card's section.
+ */
+const TYPE_SECTIONS: Record<string, string[]> = {
+  SUT_TUXUM: ['milk', 'kefir', 'katik', 'ayran', 'yogurt', 'smetana', 'curd', 'sirok', 'cheese', 'butter', 'cream', 'condensed', 'margarine'],
+  ICHIMLIK: ['drink', 'juice', 'water', 'tea', 'coffee', 'cocoa'],
+  SHIRINLIK_GAZAK: ['icecream', 'cookie', 'wafer', 'choco', 'candy', 'marmalade', 'zefir', 'gum', 'chips', 'suhari', 'cake'],
+  NON: ['cake'],
+  YORMA_DON: ['cereal', 'tea', 'coffee', 'cocoa', 'mayo', 'ketchup', 'tomato', 'sauce', 'oil', 'pasta', 'noodle', 'flour', 'sugar', 'salt', 'spice', 'vinegar', 'jam', 'honey', 'canned', 'stew'],
+  GOSHT_KOLBASA: ['sausage', 'dumpling'],
+  BOLALAR: ['diaper', 'babyfood', 'puree'],
+  GIGIYENA: ['shampoo', 'balm', 'mask', 'soap', 'gel', 'cream2', 'deo', 'perfume', 'toothbrush', 'toothpaste', 'pads', 'wipes', 'razor', 'tpaper'],
+  MAISHIY_KIMYO: ['powder', 'softener', 'bleach', 'dish', 'cleaner', 'freshener', 'gel', 'sponge'],
+};
+/** Produce words that say a variety or colour, not which vegetable ("pushti" = pink). */
+const NOT_KIND = new Set(['pusti']);
+const typeFitsSection = (t: string, section: string | null | undefined) => !!section && (TYPE_SECTIONS[section] ?? []).includes(t);
 
 export interface AutoMatch {
   productId: string;
@@ -294,7 +379,8 @@ export interface AutoMatch {
   diff?: string[];
 }
 
-type Item = NameFeatures & { id: string; key: string; prices: number[] };
+type Item = NameFeatures & { id: string; key: string; prices: number[]; category: string | null };
+type Diff = { a: string[]; b: string[]; shared: string[] };
 
 /** From here on a likely pair is not even shown to a person. */
 const REVIEW_GAP = 1.3;
@@ -311,14 +397,23 @@ function typesClash(a: Set<string>, b: Set<string>): boolean {
   return true;
 }
 
-/** Same pack: every number agrees and weight is not compared with volume above a litre/kilo. */
-function sameSizes(a: NameFeatures, b: NameFeatures): boolean {
-  if (a.nums !== b.nums) return false;
-  return a.sizes.every((x, i) => {
+/**
+ * Same pack: every number agrees, sizes read in base units ("0,9 L" = "900 ml",
+ * "0,06 kg" = "60 g"). Weight against volume below a litre / kilo counts as
+ * the same pack ("Sting 449 g" = "0,449 L"); a litre against a kilo and above
+ * ("Kefir 1 L" / "Kefir 1 kg") is 'unit': likely one pack, a person checks.
+ */
+function sameSizes(a: NameFeatures, b: NameFeatures): 'same' | 'unit' | null {
+  if (a.nums !== b.nums) return null;
+  let unit = false;
+  for (let i = 0; i < a.sizes.length; i++) {
+    const x = a.sizes[i];
     const y = b.sizes[i];
-    if (!x.c || !y.c || x.c === y.c) return true;
-    return x.c !== 'c' && y.c !== 'c' && Number(x.v) < 1000;
-  });
+    if (!x.c || !y.c || x.c === y.c) continue;
+    if (x.c === 'c' || y.c === 'c') return null;
+    if (Number(x.v) >= 1000) unit = true;
+  }
+  return unit ? 'unit' : 'same';
 }
 const measured = (f: NameFeatures) => f.sizes.some((x) => x.c === 'm' || x.c === 'v' || x.c === 'c');
 
@@ -353,6 +448,15 @@ const symDiff = (a: string, b: string) => {
   return [...[...x].filter((w) => !y.has(w)), ...[...y].filter((w) => !x.has(w))];
 };
 
+/** More candidate keys for a word: the word its misspelling means, and its slip key (see nearWord). */
+function extraKeys(w: string): string[] {
+  const out: string[] = [];
+  const meant = SPELLING_OF.get(w);
+  if (meant && meant !== w) out.push(...lookupKeys(meant));
+  if (w.length >= 5 && !/\d/.test(w)) out.push(slipKey(w));
+  return out;
+}
+
 export class AutoMatcher {
   private items: Item[] = [];
   private byWord = new Map<string, number[]>();
@@ -378,7 +482,7 @@ export class AutoMatcher {
       seen.add(key);
       const f = nameFeatures(name);
       for (const w of f.words) used.add(w);
-      const i = this.items.push({ ...f, unit, id: c.id, key, prices: c.prices }) - 1;
+      const i = this.items.push({ ...f, unit, id: c.id, key, prices: c.prices, category: c.category ?? null }) - 1;
       for (const w of f.words.slice(0, 2)) {
         if (!isBrandWord(w) || !f.types.size) continue;
         const kinds = this.brandKinds.get(w) ?? new Map<string, number>();
@@ -388,7 +492,7 @@ export class AutoMatcher {
       // names made only of kind and flavour words ("Banan", "Qora choy") are found by those
       const keys = f.words.length ? f.words : [...f.flavours, ...f.types].map((x) => `=${x}`);
       for (const w of new Set(keys)) {
-        for (const k of w[0] === '=' ? [w] : lookupKeys(w)) {
+        for (const k of w[0] === '=' ? [w] : [...lookupKeys(w), ...extraKeys(w)]) {
           const list = this.byWord.get(k);
           if (list) list.push(i);
           else this.byWord.set(k, [i]);
@@ -410,40 +514,129 @@ export class AutoMatcher {
       const f = { ...nameFeatures(name), unit };
       const keys = f.words.length ? f.words : [...f.flavours, ...f.types].map((x) => `=${x}`);
       const cand = new Set<number>();
-      for (const w of new Set(keys)) for (const k of w[0] === '=' ? [w] : lookupKeys(w)) for (const i of this.byWord.get(k) ?? []) cand.add(i);
+      // found only through a misspelling's key: at most "to look at"
+      const slipOnly = new Set<number>();
+      for (const w of new Set(keys)) {
+        if (w[0] === '=') {
+          for (const i of this.byWord.get(w) ?? []) cand.add(i);
+          continue;
+        }
+        for (const k of lookupKeys(w)) for (const i of this.byWord.get(k) ?? []) cand.add(i);
+        for (const k of extraKeys(w)) for (const i of this.byWord.get(k) ?? []) if (!cand.has(i)) (cand.add(i), slipOnly.add(i));
+      }
       for (const i of cand) {
         const it = this.items[i];
         if (!it.prices.length || skip?.(it.id)) continue;
-        if (!sameSizes(f, it)) continue;
-        // by the kilo against by the piece / bunch: never one product
-        if (f.unit && it.unit && f.unit !== it.unit) continue;
-        const produce = !!f.produce && !!it.produce;
-        // "kichik" / "katta": another product, except produce, where a person decides
-        if (f.whom !== it.whom || (f.sizeWord !== it.sizeWord && !produce)) continue;
-        if (f.pack && it.pack && f.pack !== it.pack) continue;
-        if (typesClash(f.types, it.types)) continue;
-        const gap = Math.min(...it.prices.map((p) => ratio(price, p)), ratio(price, median(it.prices)));
-        const d = subtract(f.words, it.words, this.ownWord);
-        const fa = [...f.flavours].filter((x) => !it.flavours.has(x));
-        const fb = [...it.flavours].filter((x) => !f.flavours.has(x));
-        const sized = measured(f) && measured(it);
-        const qualDiff = produce && (f.quals !== it.quals || f.sizeWord !== it.sizeWord);
-        let res: AutoMatch['kind'] | null;
-        if (key === it.key && gap <= 1.2 && (sized || f.words.length > 1 || produce)) res = 'same';
-        else if (produce && !sized) res = this.judgeProduce(f, it, d, fa, fb, gap, qualDiff, byWeight);
-        else {
-          res = this.judge(f, it, d, fa, fb, gap, sized, byWeight);
-          if (res === 'same' && qualDiff) res = gap <= REVIEW_GAP ? 'review' : null;
+        const r = this.decide(f, it, key, price, byWeight);
+        if (!r) continue;
+        let { res } = r;
+        const { d, fa, fb, gap } = r;
+        let diff: string[] | undefined;
+        if (slipOnly.has(i) && res !== 'review') {
+          if (res !== 'same') continue;
+          res = 'review';
+          // the words as each till wrote them
+          diff = [...f.words.filter((w) => !it.words.includes(w)), ...it.words.filter((w) => !f.words.includes(w))];
         }
-        // one says "by the piece / bunch", the other doesn't say: a person checks it is the same way of selling
-        if (res === 'same' && produce && !f.unit !== !it.unit && (f.unit ?? it.unit) === 'pc') res = 'review';
-        if (!res) continue;
+        if (r.slips.length) diff = [...new Set(r.slips.flat())];
         const score = (res === 'same' ? 1000 : res === 'flavour' ? 500 : res === 'review' ? 100 : 0) + d.shared.length * 20 - (d.a.length + d.b.length) * 15 - (fa.length + fb.length) * 6 - (gap - 1) * 30;
-        const diff = res === 'review' || res === 'price' ? [...new Set([...d.a, ...d.b, ...fa, ...fb, ...symDiff(f.quals, it.quals), ...symDiff(f.sizeWord, it.sizeWord)])] : undefined;
+        if (res === 'review' || res === 'price') diff = [...new Set([...(diff ?? []), ...d.a, ...d.b, ...fa, ...fb, ...symDiff(f.quals, it.quals), ...symDiff(f.sizeWord, it.sizeWord), ...r.extra])];
         if (!best || score > best.score) best = { score, res: { productId: it.id, kind: res, gap, ...(diff ? { diff } : {}) } };
       }
     }
     return best?.res ?? null;
+  }
+
+  /**
+   * One candidate: the verdict and how the names differ. When the plain
+   * rules say "not the same", two more doubts are handed to a person:
+   *  - a word written two ways (MATCH_SPELLINGS, or a one-letter slip) on a
+   *    name that otherwise agrees — brand, size and price;
+   *  - the card's name without its kind word ("Roziviy" / "Pamidor roziviy"),
+   *    when that one word is the kind the card's section sells.
+   */
+  private decide(
+    f: NameFeatures,
+    it: Item,
+    key: string,
+    price: number,
+    byWeight: boolean,
+  ): { res: AutoMatch['kind']; d: Diff; fa: string[]; fb: string[]; gap: number; slips: string[][]; extra: string[] } | null {
+    const sizes = sameSizes(f, it);
+    if (!sizes) return null;
+    // by the kilo against by the piece / bunch: never one product
+    if (f.unit && it.unit && f.unit !== it.unit) return null;
+    const produce = !!f.produce && !!it.produce;
+    // "kichik" / "katta": another product, except produce, where a person decides
+    if (f.whom !== it.whom || (f.sizeWord !== it.sizeWord && !produce)) return null;
+    if (f.pack && it.pack && f.pack !== it.pack) return null;
+    if (typesClash(f.types, it.types)) return null;
+    const gap = Math.min(...it.prices.map((p) => ratio(price, p)), ratio(price, median(it.prices)));
+    const d = subtract(f.words, it.words, this.ownWord);
+    const fa = [...f.flavours].filter((x) => !it.flavours.has(x));
+    const fb = [...it.flavours].filter((x) => !f.flavours.has(x));
+    let res = this.verdict(f, it, key, d, fa, fb, gap, byWeight);
+    // "1 L" against "1 kg": the same pack in most shops, but a person says so
+    if (sizes === 'unit' && res === 'same') res = gap <= REVIEW_GAP ? 'review' : null;
+    else if (sizes === 'unit' && res !== 'review') res = null;
+    if (res) return { res, d, fa, fb, gap, slips: [], extra: [] };
+    if (gap > REVIEW_GAP) return null;
+
+    // a word written two ways: read the name with the card's spelling and judge again
+    if (d.a.length && d.b.length) {
+      const slips: string[][] = [];
+      const swap = new Map<string, string>();
+      const left = [...d.b];
+      let listed = false;
+      for (const w of d.a) {
+        const j = left.findIndex((x) => nearWord(w, x, this.ownWord));
+        if (j < 0) continue;
+        listed ||= nearWord(w, left[j], this.ownWord) === 'list';
+        swap.set(w, left[j]);
+        slips.push([w, left[j]]);
+        left.splice(j, 1);
+      }
+      // a slip (not a listed spelling) only beside a brand both write alike, or in produce
+      const anchored = listed || d.shared.some(isBrandWord) || !!f.produce || !!it.produce;
+      if (slips.length && anchored) {
+        const words = f.words.map((w) => swap.get(w) ?? w);
+        const g: NameFeatures = { ...f, words, produce: produceOf(words, f.types, f.flavours) };
+        const d2 = subtract(g.words, it.words, this.ownWord);
+        let again = this.verdict(g, it, '', d2, fa, fb, gap, byWeight);
+        if (again === 'same' && sizes === 'unit') again = 'review';
+        if (again === 'same' || again === 'review') return { res: 'review', d: d2, fa, fb, gap, slips, extra: [] };
+      }
+    }
+
+    // the card's name without its kind word: the one word more must be the kind its section sells
+    if (!d.b.length && !fb.length && (d.shared.length || f.flavours.size > fa.length)) {
+      const more = [...d.a, ...fa];
+      const typesMore = [...f.types].filter((t) => !it.types.has(t));
+      // the card names no vegetable or fruit itself ("Roziviy", "Shoda"), the row adds exactly one
+      const cardKind = it.words.some((w) => PRODUCE.has(w) && !NOT_KIND.has(w)) || [...it.flavours].some((w) => FRUIT.has(w));
+      const produceWord = !cardKind && more.length === 1 && !typesMore.length && ((PRODUCE.has(more[0]) && !NOT_KIND.has(more[0])) || FRUIT.has(more[0]));
+      const kindWord = !more.length && typesMore.length === 1 && !it.types.size && typeFitsSection(typesMore[0], it.category);
+      const fits = (produceWord && (it.category === 'MEVA_SABZAVOT' || !!it.produce)) || kindWord;
+      if (fits && sizes === 'same' && f.quals === it.quals) return { res: 'review', d, fa, fb, gap, slips: [], extra: typesMore };
+    }
+    return null;
+  }
+
+  /** The plain rules: same / flavour / price / review, or null. */
+  private verdict(f: NameFeatures, it: Item, key: string, d: Diff, fa: string[], fb: string[], gap: number, byWeight: boolean): AutoMatch['kind'] | null {
+    const produce = !!f.produce && !!it.produce;
+    const sized = measured(f) && measured(it);
+    const qualDiff = produce && (f.quals !== it.quals || f.sizeWord !== it.sizeWord);
+    let res: AutoMatch['kind'] | null;
+    if (key === it.key && gap <= 1.2 && (sized || f.words.length > 1 || produce)) res = 'same';
+    else if (produce && !sized) res = this.judgeProduce(f, it, d, fa, fb, gap, qualDiff, byWeight);
+    else {
+      res = this.judge(f, it, d, fa, fb, gap, sized, byWeight);
+      if (res === 'same' && qualDiff) res = gap <= REVIEW_GAP ? 'review' : null;
+    }
+    // one says "by the piece / bunch", the other doesn't say: a person checks it is the same way of selling
+    if (res === 'same' && produce && !f.unit !== !it.unit && (f.unit ?? it.unit) === 'pc') res = 'review';
+    return res;
   }
 
   /**

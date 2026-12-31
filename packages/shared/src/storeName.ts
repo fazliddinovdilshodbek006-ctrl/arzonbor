@@ -11,7 +11,7 @@
 import { cleanProductName } from './importRules.js';
 import { kindRegex } from './kindData.js';
 import { LEADING_KINDS, SHOP_BRAND_WORDS, SHOP_SHORT, SHOP_SPELLING, SHOP_STEMS, SHOP_WORDS } from './storeWords.js';
-import { translateProductName, type CompiledDictionary } from './translate.js';
+import { fixGreenWord, greenReading, translateProductName, type CompiledDictionary } from './translate.js';
 
 const CYR = /[А-Яа-яЁёЎўҚқҒғҲҳ]/;
 const LETTERS: Record<string, string> = {
@@ -73,6 +73,9 @@ export function fixShopSpelling(name: string): string {
 
 function wordByWord(name: string): string {
   let s = tight(name);
+  // "зелень / зелёный": greens only among produce ("ОВ. ЗЕЛЕН"), otherwise the colour
+  const reading = greenReading(name);
+  const greensWord = (w: string) => reading === 'greens' || (reading === 'unknown' && /^зелень$/i.test(w));
   let kind = '';
   for (const [rx, uz] of KINDS) {
     const m = rx.exec(s);
@@ -91,7 +94,9 @@ function wordByWord(name: string): string {
     .replace(/(?<!\p{L})б\/с(?!\p{L})/giu, 'tuzsiz')
     .replace(new RegExp(`(?<!\\p{L})без (${RU}+)`, 'giu'), (_a, w: string) => `${word(w) || latin(w)}siz`)
     .replace(/(\d)в(\d)/g, '$1v$2')
-    .replace(/(?<!\d)[A-Za-zА-Яа-яЁёЎўҚқҒғҲҳ']+|(?<=\d)[а-яё]{2,}/g, (w) => (CYR.test(w) ? word(w) ?? latin(w) : w));
+    .replace(/(?<!\d)[A-Za-zА-Яа-яЁёЎўҚқҒғҲҳ']+|(?<=\d)[а-яё]{2,}/g, (w) =>
+      !CYR.test(w) ? w : /^зел[её]н/i.test(w) ? (greensWord(w) ? "ko'kat" : 'yashil') : word(w) ?? latin(w),
+    );
   s = tight(s).replace(/^[ ,.-]+|[ ,.-]+$/g, '');
   s = tight(kind ? `${kind} ${s}` : s);
   return s ? s[0].toUpperCase() + s.slice(1) : s;
@@ -104,7 +109,7 @@ export function storeNameToUzbek(raw: string, brands: Array<{ latin: string; cyr
   const clean = cleanProductName(fixShopSpelling(raw), brands);
   if (!DICTIONARY_WRONG.test(clean)) {
     const uz = translateProductName(clean, dict).uzLatin;
-    if (uz && !CYR.test(uz)) return finish(uz);
+    if (uz && !CYR.test(uz)) return finish(fixGreenWord(uz));
   }
-  return finish(wordByWord(clean) || clean);
+  return finish(fixGreenWord(wordByWord(clean) || clean));
 }

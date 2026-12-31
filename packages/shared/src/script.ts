@@ -20,7 +20,7 @@
 import { FOREIGN_WORDS, readForeignWord } from './foreignWords.js';
 
 // Raise when the rules or the built-in dictionary change: every product is rebuilt automatically.
-export const NAMES_VERSION = 6;
+export const NAMES_VERSION = 7;
 
 const APOSTROPHES = /[‘’ʻʼ`´′‛]/g;
 
@@ -78,6 +78,8 @@ export const BUILTIN_EXCEPTIONS: ReadonlyArray<readonly [string, string]> = [
   ['vitsin', 'вицин'], ['ofitsiant', 'официант'], ['ofitsial', 'официал'],
   // Russian loanwords with ь before е/ю/ё
   ['pechenye', 'печенье'], ['varenye', 'варенье'], ['kompyuter', 'компьютер'],
+  // Russian -ое endings the rules would write «-оэ»
+  ['pirojnoye', 'пирожное'], ['pirojnoe', 'пирожное'],
   ['yogurt', 'йогурт'], ['yod', 'йод'], ['bulyon', 'бульон'], ['kalyan', 'кальян'], ['medalyon', 'медальон'], ['konyak', 'коньяк'],
   // ъ before е
   ['obyekt', 'объект'], ['subyekt', 'субъект'], ['podyezd', 'подъезд'], ['syezd', 'съезд'],
