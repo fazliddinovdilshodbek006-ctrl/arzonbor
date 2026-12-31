@@ -8,6 +8,7 @@ export * from './script.js';
 export * from './glossary.js';
 export * from './translate.js';
 export * from './searchRank.js';
+export * from './searchFlavour.js';
 export * from './importData.js';
 export * from './importRules.js';
 export * from './priceFile.js';
