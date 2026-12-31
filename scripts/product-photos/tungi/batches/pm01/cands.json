@@ -1,0 +1,156 @@
+{
+"job": {
+"mode": "search",
+"batch": "pm01",
+"start": 0,
+"end": 2,
+"queue": "queue_pom.json"
+},
+"stats": {
+"yandex": 7,
+"yandex_captcha": 0,
+"bing": 0,
+"errors": 0
+},
+"cands": {
+"zl_21480": [
+{
+"img": "https://avatars.mds.yandex.net/get-mpic/5022937/2a0000019579f71934125a2969b101b7be96/orig",
+"page": "",
+"title": "",
+"score": 0,
+"file": "6fc195e90d46.jpg",
+"size": [
+1200,
+1200
+]
+},
+{
+"img": "https://img3.procvetok.com/2d/e3/2de33e15b58930585908e3dc1eef68a8.png",
+"page": "",
+"title": "",
+"score": 0,
+"file": "e8befb4f37a8.jpg",
+"size": [
+1040,
+1040
+]
+},
+{
+"img": "https://ferma.expert/wp-content/uploads/2026/02/rozovyy-limon-main-170575.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "e612289e8aaf.jpg",
+"size": [
+1588,
+1588
+]
+},
+{
+"img": "https://img.7dach.ru/image/1200/00/00/70/2013/09/14/f17f8e.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "db6a411d993a.jpg",
+"size": [
+1200,
+900
+]
+},
+{
+"img": "https://www.azseeds.az/uploads/1594980854pinkheart.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "db8421faf09e.jpg",
+"size": [
+1417,
+1417
+]
+},
+{
+"img": "https://www.vhoz.ru/upload/medialibrary/570/qjhq0gublb2p3io3q3dp4tsyzlenc5xy.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "1a6ba01d3d58.jpg",
+"size": [
+768,
+1024
+]
+}
+],
+"p_20591057feeb4930b7ac": [
+{
+"img": "https://agrokomplexshop.ru/upload/resize_cache/iblock/3d7/4ectlavyqocdztekr19a7d0ocfa394kf/800_800_140cd750bba9870f18aada2478b24840a/38258d0a-a2aa-11f0-8936-00155d0aa500_8b7f80be-f089-11f0-ac8c-00155d0a8412.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "44e637b81e22.jpg",
+"size": [
+800,
+800
+]
+},
+{
+"img": "https://fruitinfo.biz/data/tradeboard/114956/tradeboarda0g3wC_img.webp",
+"page": "",
+"title": "",
+"score": 0,
+"file": "28d2ebc27fab.jpg",
+"size": [
+768,
+1024
+]
+},
+{
+"img": "https://agro-turkmenistan.com/imgs/board/15/1215-1.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "81af6555638b.jpg",
+"size": [
+800,
+800
+]
+},
+{
+"img": "https://customsonline.ru/uploads/posts/2024-04/1713439708_img_3642m.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "144201e38105.jpg",
+"size": [
+800,
+600
+]
+},
+{
+"img": "https://paluba.media/wp-content/uploads/2024/04/IMG_3656-scaled-e1713423452445.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "1516766befb2.jpg",
+"size": [
+952,
+634
+]
+},
+{
+"img": "https://thumbs.dreamstime.com/b/none-300987750.jpg",
+"page": "",
+"title": "",
+"score": 0,
+"file": "13c28d7733e5.jpg",
+"size": [
+800,
+805
+]
+}
+]
+},
+"off_info": {},
+"no_candidates": [],
+"not_reached": []
+}

@@ -1,0 +1,83 @@
+{
+"done": [
+{
+"id": "apple-red",
+"source": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Red_Apple.jpg/960px-Red_Apple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+},
+{
+"id": "pomegranate",
+"source": "https://commons.wikimedia.org/wiki/File:Pomegranate_fruit_-_whole_and_piece_with_arils.jpg",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Pomegranate_fruit_-_whole_and_piece_with_arils.jpg/960px-Pomegranate_fruit_-_whole_and_piece_with_arils.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+},
+{
+"id": "raspberry",
+"source": "https://commons.wikimedia.org/wiki/File:Three_Raspberries.jpg",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Three_Raspberries.jpg/960px-Three_Raspberries.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+},
+{
+"id": "tomato",
+"source": "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Tomato_je.jpg/960px-Tomato_je.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+}
+],
+"failed": [
+"apple-yellow",
+"pear",
+"lime",
+"avocado",
+"pepper-red",
+"turnip",
+"celery",
+"lettuce",
+"raisins",
+"chicken-breast",
+"zl_12997",
+"zl_21487",
+"zl_21485",
+"zl_21494",
+"zl_21484",
+"zl_21482",
+"zl_12781",
+"zl_21502",
+"zl_13283",
+"zl_21495",
+"zl_21486",
+"zl_21553",
+"zl_18305",
+"zl_13169",
+"zl_13161",
+"zl_21792",
+"zl_21504",
+"zl_13432",
+"zl_13068",
+"zl_13005",
+"zl_13095",
+"zl_21491",
+"zl_13096",
+"zl_13340",
+"zl_13158",
+"zl_21499",
+"zl_21554",
+"zl_13090",
+"zl_21716",
+"zl_21497",
+"zl_22246",
+"zl_22905",
+"zl_22767",
+"zl_13131",
+"zl_13102",
+"zl_14862",
+"zl_10736",
+"zl_10727",
+"zl_21469",
+"zl_21246",
+"zl_10758",
+"zl_21239",
+"zl_21238",
+"zl_21461",
+"zl_10761",
+"zl_14863",
+"zl_12951"
+]
+}
