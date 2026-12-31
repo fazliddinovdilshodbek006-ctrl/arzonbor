@@ -21,7 +21,7 @@ export function Welcome({ onNext }: { onNext: () => void }) {
       </div>
 
       <ProgressDots total={4} activeIndex={1} />
-      <div style={{ padding: '14px 20px 26px' }}>
+      <div style={{ padding: '0 20px 26px' }}>
         <button className="btn btn-primary" onClick={onNext}>
           {t.onboarding.welcome.next}
         </button>

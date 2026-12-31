@@ -170,6 +170,9 @@ function AppShell() {
       {tab === 'profile' && <Profile onConnectPhone={() => setScreen({ kind: 'login-phone' })} />}
 
       <BottomTabBar active={tab} onChange={changeTab} />
+      {/* Holiday snow only on Home: over the search box, lists and the cart it
+          was just moving dots on top of the text (design review, 31 Dec 2026). */}
+      {tab === 'home' && isNewYearLook() && <Snowfall />}
 
     </>
   );
@@ -187,7 +190,6 @@ export function App() {
                   <div className="app-shell">
                     <AppShell />
                   </div>
-                  {isNewYearLook() && <Snowfall />}
                 </ProductDetailsProvider>
               </CartFlyProvider>
             </CartProvider>

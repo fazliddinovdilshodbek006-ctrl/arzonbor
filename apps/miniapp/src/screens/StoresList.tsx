@@ -178,7 +178,7 @@ export function StoresList({ cityId, onBack }: StoresListProps) {
           <button onClick={onBack} aria-label={t.storesList.title} style={{ background: 'none', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', width: 44, height: 44, margin: '-11px -6px -11px -14px', padding: 0, color: 'var(--color-ink)' }}>
             <ChevronLeft size={22} />
           </button>
-          <h1 style={{ fontSize: 18, fontWeight: 900, margin: 0 }}>{t.storesList.title}</h1>
+          <h1 style={{ fontSize: 22, fontWeight: 900, margin: 0 }}>{t.storesList.title}</h1>
         </div>
         <div className="search-field">
           <SearchIcon size={17} color="var(--color-primary)" />
@@ -186,28 +186,21 @@ export function StoresList({ cityId, onBack }: StoresListProps) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t.storesList.searchPlaceholder}
-            style={{ border: 'none', outline: 'none', background: 'none', fontSize: 14, flex: 1, color: 'var(--color-ink)' }}
+            style={{ border: 'none', outline: 'none', background: 'none', fontSize: 16, minWidth: 0, flex: 1, color: 'var(--color-ink)' }}
           />
         </div>
 
-        <div className="pill-row" style={{ marginTop: 12 }}>
-          <div style={{ display: 'flex', background: 'var(--color-surface-alt)', borderRadius: 999, padding: 3 }}>
-            {(['list', 'map'] as const).map((v) => (
-              <button
-                key={v}
-                onClick={() => setView(v)}
-                style={{
-                  display: 'flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 999, border: 'none',
-                  background: view === v ? 'var(--color-primary)' : 'transparent',
-                  color: view === v ? 'var(--color-on-primary)' : 'var(--color-muted-dark)',
-                  fontWeight: 800, fontSize: 13, whiteSpace: 'nowrap',
-                }}
-              >
-                {v === 'list' ? <List size={13} /> : <MapIcon size={13} />}
-                {v === 'list' ? t.storesList.listView : t.storesList.mapView}
-              </button>
-            ))}
-          </div>
+        {/* List / map as one full-width switch, and the sorting pills on their
+            own row under it: in one row they ran off the right edge. */}
+        <div className="segmented" style={{ marginTop: 12 }}>
+          {(['list', 'map'] as const).map((v) => (
+            <button key={v} onClick={() => setView(v)} className={view === v ? 'active' : undefined} aria-pressed={view === v}>
+              {v === 'list' ? <List size={14} /> : <MapIcon size={14} />}
+              {v === 'list' ? t.storesList.listView : t.storesList.mapView}
+            </button>
+          ))}
+        </div>
+        <div className="pill-row" style={{ marginTop: 10 }}>
           <button onClick={() => setSortMode('nearest')} className={`filter-pill${sortMode === 'nearest' ? ' active' : ''}`}>
             {t.storesList.nearestSort}
           </button>

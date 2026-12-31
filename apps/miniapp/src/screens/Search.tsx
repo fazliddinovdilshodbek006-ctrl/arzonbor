@@ -6,7 +6,7 @@ import { api } from '../api.js';
 import { QuantityStepper } from '../components/QuantityStepper.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { PriceLabel } from '../components/PriceLabel.js';
-import { PriceChangeCorner } from '../components/PriceChangeCorner.js';
+import { PriceChangeCorner, PriceChangeText } from '../components/PriceChangeCorner.js';
 import { ProductImage } from '../components/ProductImage.js';
 import { PhotosFootnote } from '../components/PhotosFootnote.js';
 import { FilterSheet, EMPTY_FILTERS, countActiveFilters, type SearchFilters } from '../components/FilterSheet.js';
@@ -449,13 +449,14 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
                   <div style={{ fontSize: 12, color: 'var(--color-muted)', marginTop: 2 }}>
                     {t.search.storesCount(p.storeCount)}
                     {(p.variantCount ?? 1) > 1 && <> · {t.product.flavourCount(p.variantCount!)}</>}
+                    {p.inStock && p.priceChange && <> · <PriceChangeText change={p.priceChange} /></>}
                   </div>
                   <div style={{ marginTop: 4 }}>
                     <PriceLabel product={p} size={16} />
                   </div>
                 </div>
                 {(p.variantCount ?? 1) > 1 ? (
-                  <button className="chip" style={{ flex: 'none' }} onClick={() => openProduct(p, isSearching ? 'search' : 'open')}>
+                  <button className="chip" style={{ flex: 'none', height: 40, padding: '0 12px' }} onClick={() => openProduct(p, isSearching ? 'search' : 'open')}>
                     {t.product.chooseFlavour}
                   </button>
                 ) : (

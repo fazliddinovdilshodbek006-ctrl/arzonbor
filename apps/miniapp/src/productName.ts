@@ -14,6 +14,8 @@ export interface ProductNameParts {
 
 const SIZE_AT_END = /[\s,]+(\d+(?:[.,]\d+)?\s?(?:kg|gr|g|ml|litr|l|dona|sht|кг|гр|г|мл|л|шт|дона)\.?)$/i;
 
+const UNIT_ONLY = /^(?:kg|кг|dona|дона|шт|sht|litr|литр|l|л)\.?$/i;
+
 export function splitProductName(name: string): ProductNameParts {
   let rest = name.trim();
   let size = '';
@@ -24,5 +26,9 @@ export function splitProductName(name: string): ProductNameParts {
   }
   const comma = rest.indexOf(', ');
   if (comma <= 0) return { title: rest, size, details: '' };
-  return { title: rest.slice(0, comma).trim(), size, details: rest.slice(comma + 2).trim() };
+  const details = rest.slice(comma + 2).trim();
+  // "Snickers assorti, kg": a bare unit says nothing the price ("so'm / kg")
+  // doesn't, and showed as a lonely "kg" line under the name.
+  if (UNIT_ONLY.test(details)) return { title: rest.slice(0, comma).trim(), size, details: '' };
+  return { title: rest.slice(0, comma).trim(), size, details };
 }

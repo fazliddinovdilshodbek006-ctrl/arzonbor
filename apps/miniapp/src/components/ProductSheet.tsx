@@ -200,54 +200,48 @@ export function ProductSheet({ product, onOpenOther, onBack, onClose }: ProductS
             const cheapest = cheapestIds.includes(r.storeId) && r.inStock && r.amount === Math.min(...inStockAmounts);
             const nearest = r.storeId === nearestId;
             return (
-              <div key={`${r.storeId}-${r.variant?.id ?? ''}`} className="product-sheet-row" style={{ opacity: r.inStock ? 1 : 0.55 }}>
+              <div key={`${r.storeId}-${r.variant?.id ?? ''}`} className="product-sheet-row product-sheet-store" style={{ opacity: r.inStock ? 1 : 0.55 }}>
                 <div className="icon-tile" style={{ width: 36, height: 36, borderRadius: 12, flex: 'none' }}>
                   <Store size={17} />
                 </div>
+                {/* Name and price on one line, everything else under them at full
+                    width (it was squeezed into narrow columns and wrapped into
+                    four or five short lines). */}
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  {/* Badges drop to a second line when the row is narrow, so they
-                      never squeeze the store's name down to nothing. */}
-                  <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', columnGap: 6, rowGap: 3 }}>
-                    <span style={{ fontSize: 14, fontWeight: 800, minWidth: '3em', maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.storeName}</span>
+                  <div className="product-sheet-store-top">
+                    <span className="product-sheet-store-name">{r.storeName}</span>
+                    {r.inStock ? (
+                      <span className="product-sheet-store-price">
+                        {formatSum(r.amount)} <small>{t.common.currency}{unitSuffix}</small>
+                      </span>
+                    ) : (
+                      <span className="product-sheet-store-price is-out">{t.common.outOfStock}</span>
+                    )}
+                  </div>
+                  <div className="product-sheet-store-meta">
                     {cheapest && <span className="product-sheet-best">{t.storesList.bestPriceBadge}</span>}
                     {nearest && <span className="product-sheet-handy">{t.cart.nearestBadge}</span>}
-                    {r.inStock && r.priceChange && (
-                      <span className={r.priceChange.direction === 'down' ? 'price-drop-badge' : 'price-up-badge'}>
-                        {r.priceChange.direction === 'down' ? t.common.priceDownBadge : t.common.priceUpBadge}
-                      </span>
+                    {r.variant && flavour === null && flavours.length > 1 && (
+                      <button className="product-sheet-flavour" onClick={() => setFlavour(flavourKey(r.variant!))}>{labelOf(r.variant)}</button>
                     )}
-                  </div>
-                  {r.variant && flavour === null && flavours.length > 1 && (
-                    <button className="product-sheet-flavour" onClick={() => setFlavour(flavourKey(r.variant!))}>{labelOf(r.variant)}</button>
-                  )}
-                  <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--color-muted)', marginTop: 1, display: 'flex', alignItems: 'center', gap: 3 }}>
-                    {km != null && (
-                      <>
-                        <MapPin size={11} /> {t.cart.distanceAway(formatKm(km))} ·
-                      </>
-                    )}
-                    <span style={isStale(r.updatedAt) ? { color: 'var(--color-warning)' } : undefined}>{freshness(r.updatedAt)}</span>
-                  </div>
-                </div>
-                <div style={{ flex: '0 1 auto', maxWidth: '48%', textAlign: 'right', fontSize: 15, fontWeight: 900, color: r.inStock ? 'var(--color-ink)' : 'var(--color-muted)' }}>
-                  {r.inStock ? (
-                    <>
-                      {formatSum(r.amount)} <span style={{ fontSize: 12, fontWeight: 700 }}>{t.common.currency}{unitSuffix}</span>
-                      {r.priceChange && (
+                    <span>
+                      {km != null && (
                         <>
-                          <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--color-muted)' }}>
-                            {t.common.priceWas(formatSum(r.priceChange.from), formatDay(r.priceChange.since, t.common.dayMonth))}
-                          </div>
-                          <div style={{ fontSize: 11, fontWeight: 800, color: r.priceChange.direction === 'down' ? 'var(--color-primary)' : 'var(--color-danger)' }}>
-                            {r.priceChange.direction === 'down'
-                              ? t.common.priceDownBy(formatSum(r.priceChange.amount), formatPercent(r.priceChange.percent, language))
-                              : t.common.priceUpBy(formatSum(r.priceChange.amount), formatPercent(r.priceChange.percent, language))}
-                          </div>
+                          <MapPin size={11} style={{ verticalAlign: -1 }} /> {t.cart.distanceAway(formatKm(km))} ·{' '}
                         </>
                       )}
-                    </>
-                  ) : (
-                    <span style={{ fontSize: 13 }}>{t.common.outOfStock}</span>
+                      <span style={isStale(r.updatedAt) ? { color: 'var(--color-warning)' } : undefined}>{freshness(r.updatedAt)}</span>
+                    </span>
+                  </div>
+                  {/* The coloured line already says up or down, so the extra
+                      "Arzonladi" / "Qimmatladi" pill next to the name is gone. */}
+                  {r.inStock && r.priceChange && (
+                    <div className={`product-sheet-store-change ${r.priceChange.direction === 'down' ? 'is-down' : 'is-up'}`}>
+                      {r.priceChange.direction === 'down'
+                        ? t.common.priceDownBy(formatSum(r.priceChange.amount), formatPercent(r.priceChange.percent, language))
+                        : t.common.priceUpBy(formatSum(r.priceChange.amount), formatPercent(r.priceChange.percent, language))}
+                      <span> · {t.common.priceWas(formatSum(r.priceChange.from), formatDay(r.priceChange.since, t.common.dayMonth))}</span>
+                    </div>
                   )}
                 </div>
               </div>

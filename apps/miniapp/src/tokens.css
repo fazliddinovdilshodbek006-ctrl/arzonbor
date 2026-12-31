@@ -107,6 +107,13 @@ button {
   cursor: pointer;
 }
 
+/* Typed text used the phone's system font while everything else is Nunito. */
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
 .app-shell {
   max-width: 480px;
   margin: 0 auto;
@@ -642,6 +649,35 @@ button {
   color: var(--color-primary);
 }
 
+/* Two-way switch (list / map): one track, the picked half filled. */
+.segmented {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--color-surface-alt);
+}
+.segmented > button {
+  height: 36px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-muted-dark);
+  font-weight: 800;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.segmented > button.active {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
 .info-row {
   display: flex;
   align-items: flex-start;
@@ -853,11 +889,13 @@ button {
 }
 
 .price-corner-compact {
-  top: 3px;
-  right: 3px;
-  padding: 1px 4px 1px 3px;
-  font-size: 9px;
-  gap: 1px;
+  top: 2px;
+  right: 2px;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 50%;
 }
 
 .price-corner-down {
@@ -877,15 +915,19 @@ button {
   pointer-events: none;
   z-index: 0;
 }
+.top-header.ny-on {
+  /* Room for the garland under the search box (it used to touch its edge). */
+  padding-bottom: 26px;
+}
 .top-header.ny-on > *:not(.ny-decor) {
   position: relative;
   z-index: 1;
 }
 .ny-garland {
   position: absolute;
-  left: 18px;
-  right: 18px;
-  bottom: 5px;
+  left: 22px;
+  right: 22px;
+  bottom: 9px;
   display: flex;
   justify-content: space-between;
   align-items: center;

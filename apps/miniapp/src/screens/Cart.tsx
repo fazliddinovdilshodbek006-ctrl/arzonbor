@@ -143,7 +143,6 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
         {items.map(({ product, quantity }) => {
           const selected = isSelected(product.id);
           const name = localizedProductName(product, language);
-          const qtyText = `${formatQuantityNumber(quantity, language)} ${isWeighedUnit(product.unit) ? unitShortLabel(product.unit, t) : t.qty.pcs}`;
           // With a store picked, each line shows that store's price (the cheapest
           // price anywhere made the lines disagree with the total below).
           const atChosen = selectedStore ? (pricesByProduct[product.id] ?? []).find((p) => p.storeId === selectedStore.storeId)?.amount : undefined;
@@ -198,8 +197,8 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
               </button>
               <div style={{ flexBasis: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, paddingLeft: 32 }}>
                 <div style={{ fontSize: 14, fontWeight: 900, whiteSpace: 'nowrap' }}>
-                  {lineTotal != null && quantity !== 1 ? `${formatSum(lineTotal)} ${t.common.currency}` : ''}
-                  {lineTotal != null && quantity !== 1 && <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--color-muted)' }}> · {qtyText}</span>}
+                  {/* Always the line's sum (the amount is in the stepper next to it): with one item this row used to be empty on the left. */}
+                  {lineTotal != null ? `${formatSum(lineTotal)} ${t.common.currency}` : ''}
                 </div>
                 <QuantityStepper product={product} size="sm" separateRemove />
               </div>
