@@ -45,7 +45,7 @@ export function sameWord(token: string, word: string): boolean {
 
 // Uzbek ↔ Russian single words from the built-in dictionary: "sut" ↔ "moloko", "gosht" ↔ "myaso".
 let translations: Map<string, Set<string>> | null = null;
-function getTranslations(): Map<string, Set<string>> {
+export function getTranslations(): Map<string, Set<string>> {
   if (translations) return translations;
   translations = new Map();
   const link = (a: string, b: string) => {
