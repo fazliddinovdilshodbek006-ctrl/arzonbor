@@ -14,6 +14,7 @@ import { useProductDetails } from '../state/ProductDetailsContext.js';
 import { useTypewriter } from '../hooks/useTypewriter.js';
 import { useTelegramBackButton } from '../telegram.js';
 import { CATEGORY_ICONS } from '../components/categoryIcons.js';
+import { addButtonStyle } from '../designPrefs.js';
 
 // Short names like "Un" or "Go'sht" must be findable, so search from 2 letters.
 const MIN_QUERY_LENGTH = 2;
@@ -457,10 +458,15 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
                   </div>
                 </div>
                 {family ? (
-                  // A flavour card opens to pick one (the button said "Turini tanlash").
-                  <button className="row-open-btn" onClick={open} aria-label={t.product.chooseFlavour}>
-                    <ChevronRight size={20} />
-                  </button>
+                  addButtonStyle() === 'plus' ? (
+                    <button className="row-open-btn" onClick={open} aria-label={t.product.chooseFlavour}>
+                      <ChevronRight size={20} />
+                    </button>
+                  ) : (
+                    <button className="chip" style={{ flex: 'none', height: 40 }} onClick={open}>
+                      {t.product.chooseFlavour}
+                    </button>
+                  )
                 ) : (
                   <QuantityStepper product={p} size="sm" icon />
                 )}
