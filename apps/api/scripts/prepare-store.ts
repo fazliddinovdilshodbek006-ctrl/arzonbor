@@ -1,5 +1,7 @@
 /**
  * New store's raw file -> prepared .json for admin "Fayl yuklash", plus lists to read by hand.
+ * export*.txt rows: [id, name, nameOriginal, nameLatin, nameCyrillic, nameRu, category, familyId, variantLabel, [[storeId, amount]], barcode, unit?]
+ * (unit = Product.unit, optional: with it a row sold by the piece never joins a product sold by the kilo).
  * Never touches the database. Work folder: store.json, raw.json, export1.txt.., qaror.json (optional).
  *   cd apps/api && npx tsx --max-old-space-size=6000 scripts/prepare-store.ts <folder>
  * The folder holds partners' data: keep it outside this public repo.
@@ -19,7 +21,7 @@ const bc13 = (b: string) => b.padStart(13, '0'); const byBarcode = new Map<strin
 for (let i = 1; existsSync(`${D}/export${i}.txt`); i++) {
   let x = J(`export${i}.txt`); x = (x.data?.rows ?? x)[0].x;
   for (const r of x) if (r[10]) { codeOf.set(r[0], bc13(r[10])); byBarcode.set(bc13(r[10]), r[0]); }
-  for (const r of x) cat.push({ id: r[0], name: r[1], nameOriginal: r[2], nameLatin: r[3], nameCyrillic: r[4], nameRu: r[5], category: r[6], familyId: r[7], variantLabel: r[8], prices: (r[9] ?? []).map((p: any) => ({ storeId: p[0], amount: p[1] })) });
+  for (const r of x) cat.push({ id: r[0], name: r[1], nameOriginal: r[2], nameLatin: r[3], nameCyrillic: r[4], nameRu: r[5], category: r[6], familyId: r[7], variantLabel: r[8], prices: (r[9] ?? []).map((p: any) => ({ storeId: p[0], amount: p[1] })), unit: r[11] ?? null });
 }
 if (cat.some((c) => c.prices.some((p) => p.storeId === store.id))) throw new Error("Bu do'kon bazada bor: bu yo'l faqat yangi do'kon uchun");
 const byId = new Map(cat.map((c) => [c.id, c]));
@@ -93,12 +95,14 @@ writeFileSync(`${D}/${store.name.replace(/[^\p{L}\p{N} ._-]/gu, '')}.json`, JSON
 const T = (f: string, L: string[]) => { writeFileSync(`${D}/${f}`, L.join('\n')); stat[f] = L.length; };
 T('1_boglangan.txt', dto.linked.map((l: any) => `${l.code} | ${l.name} | ${l.price} → ${show(l.productId)}${bar.has(l.code) && codeOf.has(l.productId) && bc13(bar.get(l.code)!) !== codeOf.get(l.productId) ? ' | SHTRIX-KODI BOSHQA' : ''}`));
 T('2_tam.txt', rows.filter((r) => r.flavourOf).map((r) => `${r.code} | ${r.original} | ${r.price} → ${show(r.flavourOf)} | ta'm: ${r.label ?? '-'}`));
-T('3_narxi_keskin.txt', dto.review.map((l: any) => `${l.code} | ${l.name} | ${l.price} → ${l.productId ?? ''} ${l.productName} (${l.otherPrice})`));
+T('3_narxi_keskin.txt', dto.review.filter((l: any) => l.why === 'price').map((l: any) => `${l.code} | ${l.name} | ${l.price} → ${l.productId ?? ''} ${l.productName} (${l.otherPrice})`));
+// bir xil bo'lishi ehtimoli katta, lekin bitta so'z farq qiladi (navi, kattaligi, kelib chiqishi, brendsiz juftlik): qaror.json same/notSame
+T('3b_ehtimoliy.txt', dto.review.filter((l: any) => l.why !== 'price').map((l: any) => `${l.code} | ${l.name} | ${l.price} → ${l.productId ?? ''} ${l.productName} (${l.otherPrice}) | farq: ${(l.diff ?? []).join(' ')}`));
 T('4_qoshilmaydi.txt', [...junk, ...dto.held.map((l: any) => `${l.code} | ${l.name} | ${l.price} | ${l.label}`)]);
 T('5_bolimi_noaniq.txt', rows.filter((r) => r.category === 'ANIQLANMAGAN').map((r) => `${r.code} | ${r.original} | ${r.price}`));
 T('8_kod_boyicha.txt', byCode);
 T('9_kod_ziddiyat.txt', clash);
-const ix = new MatchIndex(cat.map((c) => ({ id: c.id, name: c.name, names: [c.nameOriginal, c.nameLatin, c.nameCyrillic, c.nameRu], prices: c.prices.map((p) => p.amount) })));
+const ix = new MatchIndex(cat.map((c) => ({ id: c.id, name: c.name, names: [c.nameOriginal, c.nameLatin, c.nameCyrillic, c.nameRu], prices: c.prices.map((p) => p.amount), byWeight: c.unit === 'kg' })));
 const used = new Set(rows.map((r) => r.sameAs).filter(Boolean)); const cand: Array<[number, string]> = [];
 for (const r of rows) {
   if (r.sameAs || r.flavourOf || notSame.has(r.code)) continue;
