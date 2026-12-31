@@ -481,6 +481,50 @@ def run_process(job):
     print('process done', len(done), 'failed', failed, flush=True)
 
 
+def run_regrade(job):
+    """Redo photos made by the old prepare.py polish step (it boosted colour
+    18%, contrast 10%) from the untouched source, with no colour change."""
+    items = json.load(open(os.path.join(HERE, job.get('list', 'regrade.json'))))
+    out = os.path.join(HERE, 'out', 'regrade')
+    bdir = os.path.join(HERE, 'batches', job['batch'])
+    os.makedirs(out, exist_ok=True)
+    os.makedirs(bdir, exist_ok=True)
+    done, failed = [], []
+    for it in items:
+        z = it['key']
+        try:
+            url = it.get('img')
+            if not url:
+                h = fetch(it['page'], timeout=20)
+                m = re.search(r'property="og:image"\s+content="([^"]+)"', h) or \
+                    re.search(r'content="([^"]+)"\s+property="og:image"', h) or \
+                    re.search(r'(https://img\d*\.zakaz\.ua/[^"\s]+?\.(?:jpg|jpeg|png|webp))', h)
+                if not m:
+                    raise ValueError('no image on page')
+                url = html.unescape(m.group(1))
+            b = fetch(url, binary=True, timeout=25)
+            im = Image.open(io.BytesIO(b))
+            if im.mode in ('RGBA', 'LA', 'P'):
+                im = im.convert('RGBA')
+                bg = Image.new('RGBA', im.size, 'white')
+                bg.alpha_composite(im)
+                im = bg
+            im = im.convert('RGB')
+            rgb, a = white_cut(im) if border_white(im) > 0.96 else rembg_cut(im)
+            res = on_white(rgb, a)
+            if res is None:
+                raise ValueError('empty cut')
+            res.save(os.path.join(out, f'{z}.webp'), 'WEBP', quality=90, method=6)
+            done.append({'id': z, 'source': it['page'], 'img': url})
+            print('ok', z, flush=True)
+        except Exception as e:
+            print('ERR', z, e, flush=True)
+            failed.append(z)
+    json.dump({'done': done, 'failed': failed}, open(os.path.join(bdir, 'done.json'), 'w'),
+              ensure_ascii=False, indent=0)
+    print('regrade done', len(done), 'failed', failed, flush=True)
+
+
 OFF_DUMP = 'https://static.openfoodfacts.org/data/en.openfoodfacts.org.products.csv.gz'
 
 
@@ -564,6 +608,8 @@ def main(job):
         run_offdump(job)
     elif job['mode'] == 'process':
         run_process(job)
+    elif job['mode'] == 'regrade':
+        run_regrade(job)
     elif job['mode'] == 'both':
         for j in job['jobs']:
             main(j)

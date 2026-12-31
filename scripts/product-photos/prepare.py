@@ -8,7 +8,7 @@ Output: apps/miniapp/public/products/<item>.jpg and credits.json (author/licence
 import json
 import os
 
-from PIL import Image, ImageEnhance, ImageFilter
+from PIL import Image, ImageFilter
 from rembg import new_session, remove
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -20,15 +20,12 @@ FILL = 0.84  # product takes up to 84% of the square
 
 
 def polish(img: Image.Image) -> Image.Image:
-    """Shop-window look: livelier colour, a bit more contrast and crispness,
-    clean (slightly feathered) edges."""
+    """Clean (slightly feathered) edges only. Colours, brightness and contrast
+    stay exactly as in the source photo: boosting them made products look
+    artificial (e.g. pink tomatoes turned candy pink)."""
     alpha = img.getchannel('A')
     alpha = alpha.point(lambda a: 0 if a < 24 else a).filter(ImageFilter.GaussianBlur(0.7))
     rgb = img.convert('RGB')
-    rgb = ImageEnhance.Brightness(rgb).enhance(1.04)
-    rgb = ImageEnhance.Contrast(rgb).enhance(1.10)
-    rgb = ImageEnhance.Color(rgb).enhance(1.18)
-    rgb = rgb.filter(ImageFilter.UnsharpMask(radius=2, percent=70, threshold=2))
     out = rgb.convert('RGBA')
     out.putalpha(alpha)
     return out
