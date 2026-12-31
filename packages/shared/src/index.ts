@@ -19,3 +19,4 @@ export * from './autoMatch.js';
 export * from './kindData.js';
 export * from './sectionLearner.js';
 export * from './storeName.js';
+export * from './mergeChain.js';

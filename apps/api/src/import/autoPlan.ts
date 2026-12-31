@@ -184,7 +184,7 @@ export function planNewRows(
     const section = learner.decide(name, cls);
     const label = section ? productCategoryLabel(section) : undefined;
 
-    let match = matcher.find([clean, name, app], price, byWeight);
+    let match = matcher.find([clean, name, app], price, byWeight, undefined, section);
     // a plain name ("Coca-Cola 0,5 L") matched as another flavour of a card that already has its
     // plain product: that product or nothing, never a second plain one on the card — a person decides
     if (match?.kind === 'flavour') {

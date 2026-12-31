@@ -4,6 +4,7 @@ import { buildSearchKey, buildProductNameForms, isJunkPrice, realBarcode, type P
 import { prisma } from '../db.js';
 import { loadExceptions, refreshOutdatedNames } from '../names/pipeline.js';
 import { writePriceHistory } from '../pricing/history.js';
+import { loadMergedCodes } from './mergedCodes.js';
 import { MASTER_SECTION, nextBarcode } from './plan.js';
 
 /** The admin page sends the file in parts: a Vercel request can carry 4.5 MB and run 60 seconds. */
@@ -55,10 +56,18 @@ export function checkPreparedPart(store: PreparedStoreDto, rows: PreparedRowDto[
  * only get this store's price; new ones are added with the given name and
  * section, joined to their flavour card, and entered in the master base.
  */
-export async function applyPreparedPart(store: PreparedStoreDto, rows: PreparedRowDto[]): Promise<PreparedResultDto> {
-  checkPreparedPart(store, rows);
+export async function applyPreparedPart(store: PreparedStoreDto, input: PreparedRowDto[]): Promise<PreparedResultDto> {
+  checkPreparedPart(store, input);
   const storeId = store.id;
   const at = new Date();
+  // A code this store listed twice, whose second price was dropped (ProductMerge 'instore'): that card
+  // again, followed through later merges. Already priced by this store → nothing to add; otherwise the
+  // price goes back onto that card, never onto a product made again from the file (the removed one).
+  const mergedCodes = await loadMergedCodes(storeId);
+  const rows = input.map((r): PreparedRowDto => {
+    const into = mergedCodes.get(r.code);
+    return into ? { ...r, sameAs: into, flavourOf: undefined, familyKey: undefined } : r;
+  });
 
   const targets = [...new Set(rows.flatMap((r) => [r.sameAs, r.flavourOf]).filter((x): x is string => !!x))];
   const known = new Map(
@@ -73,7 +82,16 @@ export async function applyPreparedPart(store: PreparedStoreDto, rows: PreparedR
   const ownProducts = new Set(own.map((p) => p.productId));
   // A placeholder price (999 999, 999 990, 86 so'm...) is not written: the row is left out and counted.
   const junk = rows.filter((r) => isJunkPrice(r.price));
-  const fresh = rows.filter((r) => !isJunkPrice(r.price) && !ownCodes.has(r.code) && !(r.sameAs && ownProducts.has(r.sameAs)));
+  const linked = new Set<string>();
+  const fresh = rows.filter((r) => {
+    if (isJunkPrice(r.price) || ownCodes.has(r.code) || (r.sameAs && ownProducts.has(r.sameAs))) return false;
+    // one store, one price per card: a second row for the same card in this part adds nothing
+    if (r.sameAs) {
+      if (linked.has(r.sameAs)) return false;
+      linked.add(r.sameAs);
+    }
+    return true;
+  });
   const productIdOf = (r: PreparedRowDto) => r.sameAs ?? preparedProductId(storeId, r.code);
   const added = fresh.filter((r) => !r.sameAs);
   const exceptions = await loadExceptions();
