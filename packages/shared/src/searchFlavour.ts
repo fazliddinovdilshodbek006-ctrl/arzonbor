@@ -213,8 +213,9 @@ export function rankByFlavour<T extends FlavourSource>(products: T[], tokens: st
   let home: string | null = null;
   let best = 0;
   for (const [c, n] of votes) if (n > best) [home, best] = [c, n];
-  // Fruit and vegetables win when they're a real share: "kartoshka" means potatoes even if many snacks open with it.
-  if ((votes.get('MEVA_SABZAVOT') ?? 0) >= best * 0.3 && votes.has('MEVA_SABZAVOT')) home = 'MEVA_SABZAVOT';
+  // Fruit and vegetables win even as a small share: "banan" means bananas even
+  // when many sweets and drinks end with the word.
+  if ((votes.get('MEVA_SABZAVOT') ?? 0) >= best * 0.15 && votes.has('MEVA_SABZAVOT')) home = 'MEVA_SABZAVOT';
   const staple = home !== null && STAPLE_SECTIONS.has(home);
 
   const out = new Map<T, 0 | 1 | 2 | 3>();
