@@ -355,7 +355,7 @@ for (const [name, forms] of Object.entries(PRODUCE_SYNONYMS)) {
 export const PRODUCE = new Set(PRODUCE_OF.values());
 const HERB = new Set(HERB_WORDS.map(importKey));
 /** "zelen" / "ko'kat" next to a herb's name: the till's section word, not part of the name. */
-const GREENS = new Set(['zelen', 'zelenyy', 'kokat', 'kokati', 'kokatlar']);
+const GREENS = new Set(['zelen', 'zelenyy', "ko'kat", "ko'kati", "ko'katlar"].map(importKey));
 /** Produce written as two words, or with a word that adds nothing ("osh ko'k", "rayhon bargi"). */
 const PRODUCE_PHRASES: Array<[RegExp, string]> = [
   [/(^| )os kok( |$)/g, '$1kasnic$2'],
@@ -559,6 +559,47 @@ export function nameSizes(key: string): Array<{ v: string; c?: string }> {
   }
   return [...out.values()].sort((a, b) => (a.v < b.v ? -1 : 1));
 }
+/** A decimal written with no unit after it ("0,5", "1.5"), not a fat or juice percentage. */
+const BARE_DECIMAL = new RegExp(`(?<!\\d|\\d[.,])(\\d+[.,]\\d+)(?!\\d|[.,]\\d)(?!\\s*%)(?!\\s*(?:${UNIT_NAMES})(?![a-z]))`, 'g');
+/** Milk drinks sold in bottles by the litre (only together with the dairy section). */
+const MILK_DRINK = /(?<![a-z])(kefir|sut|suti|moloko|ayran|ayron|katik|katigi|tan|bifidok)(?![a-z])/;
+
+/**
+ * A drink: water, soda, juice, energy drink, or a bottled milk drink (kefir,
+ * sut, ayran). `section` is the product's own section when known (the card's
+ * category, the row's section); otherwise the name's words decide.
+ */
+export function isDrinkName(key: string, section?: string | null): boolean {
+  const sec = section && section !== 'ANIQLANMAGAN' ? section : classifyProduct(key)?.section;
+  if (sec === 'ICHIMLIK') return true;
+  return sec === 'SUT_TUXUM' && MILK_DRINK.test(key);
+}
+
+/**
+ * Drinks written with no unit in the till file: "Coca-Cola 0,5", "0.5 ж/б",
+ * "Pepsi 1,5", "Fanta 0.33". On a drink a lone decimal from 0.2 to 3.0 is
+ * litres, so it is read as millilitres ("0,5" → 500 ml) and `bare` is true: a
+ * match made through it is only a lead (see AutoMatcher / MatchIndex).
+ * Nothing changes when the name already gives a weight or volume, has no such
+ * number or has two, or is not a drink ("Non 3500", "Uzum 66-068", tea "95").
+ */
+export function drinkSizes(
+  key: string,
+  sizes: Array<{ v: string; c?: string }>,
+  section?: string | null,
+): { sizes: Array<{ v: string; c?: string }>; bare: boolean } {
+  if (sizes.some((x) => x.c === 'v' || x.c === 'm')) return { sizes, bare: false };
+  const hits = [...key.matchAll(BARE_DECIMAL)].map((m) => m[1]).filter((n) => {
+    const v = Number(n.replace(',', '.'));
+    return v >= 0.2 && v <= 3;
+  });
+  if (hits.length !== 1 || !isDrinkName(key, section)) return { sizes, bare: false };
+  const from = numKey(hits[0]);
+  const ml = String(+(Number(from) * 1000).toFixed(3));
+  if (sizes.some((x) => x.v === ml)) return { sizes, bare: false };
+  const out = sizes.map((x) => (x.v === from && !x.c ? { v: ml, c: 'v' } : x)).sort((a, b) => (a.v < b.v ? -1 : 1));
+  return { sizes: out, bare: true };
+}
 /**
  * Pack size and every other number in the name (fat %, count): all must
  * agree — "0,5 l" = "500 ml" = "500"; but "5 l" ≠ "5 kg".
@@ -687,7 +728,7 @@ const soundSet = (s: Set<string>) => new Set([...s].map((w) => (w.length >= 4 ? 
  * A clearly different price (more than 50% apart) keeps them apart.
  */
 export class MatchIndex {
-  private items: Array<{ id: string; words: Set<string>; sound: Set<string>; wordList: string[]; soundList: string[]; pack: string | null; packs: string | null; nums: string; sizes: Array<{ v: string; c?: string }>; prices: number[] }> = [];
+  private items: Array<{ id: string; words: Set<string>; sound: Set<string>; wordList: string[]; soundList: string[]; pack: string | null; packs: string | null; nums: string; sizes: Array<{ v: string; c?: string }>; bare: boolean; prices: number[] }> = [];
   private byWord = new Map<string, number[]>();
 
   constructor(catalogue: CatalogueItem[]) {
@@ -702,17 +743,17 @@ export class MatchIndex {
       const key = importKey(name);
       if (!key || seen.has(key)) continue;
       seen.add(key);
-      this.addForm(c.id, key, c.prices);
+      this.addForm(c.id, key, c.prices, c.category);
     }
   }
 
-  private addForm(id: string, key: string, prices: number[]): void {
+  private addForm(id: string, key: string, prices: number[], category?: string | null): void {
     const parts = matchParts(key);
     const words = new Set(parts.words);
     if (!words.size) return;
-    const sizes = nameSizes(key);
+    const { sizes, bare } = drinkSizes(key, nameSizes(key), category);
     const sound = soundSet(words);
-    const i = this.items.push({ id, words, sound, wordList: sorted(words), soundList: sorted(sound), pack: parts.pack, packs: parts.packs, nums: sizes.map((x) => x.v).join('|'), sizes, prices }) - 1;
+    const i = this.items.push({ id, words, sound, wordList: sorted(words), soundList: sorted(sound), pack: parts.pack, packs: parts.packs, nums: sizes.map((x) => x.v).join('|'), sizes, bare, prices }) - 1;
     for (const w of words) {
       if (DESCRIPTION.has(w) && words.size > 1) continue;
       // whole word, its first three letters (a misspelt word still finds it) and how it sounds (Koka = Coca)
@@ -724,8 +765,11 @@ export class MatchIndex {
     }
   }
 
-  /** `names`: the cleaned name and the store's original text; both are tried. */
-  find(names: string[], price?: number | null, skip?: (productId: string) => boolean): MatchResult | null {
+  /**
+   * `names`: the cleaned name and the store's original text; both are tried.
+   * `section`: the row's section when known (a drink's bare "0,5" is litres, see drinkSizes).
+   */
+  find(names: string[], price?: number | null, skip?: (productId: string) => boolean, section?: string | null): MatchResult | null {
     let best: { rank: [number, number]; res: MatchResult } | null = null;
     const RANK: Record<MatchVerdict, number> = { same: 2, unsure: 1, different: 0 };
     for (const name of names) {
@@ -737,7 +781,7 @@ export class MatchIndex {
       const sound = soundSet(set);
       const setList = sorted(set);
       const soundList = sorted(sound);
-      const sizes = nameSizes(key);
+      const { sizes, bare } = drinkSizes(key, nameSizes(key), section);
       const nums = sizes.map((x) => x.v).join('|');
       // candidate → how the sizes compare ('same' | 'unit' | 'one' = only one name gives a size)
       const cand = new Map<number, 'same' | 'unit' | 'one'>();
@@ -879,6 +923,12 @@ export class MatchIndex {
           if (plain) [verdict, reason, unsure] = ['unsure', diff.length ? 'description' : 'equal', 'words'];
         }
         if (packClash && verdict === 'unsure') diff.push(packLabel(parts.packs!), packLabel(item.packs!));
+        // a drink's size written with no unit ("Pepsi 1,5") against one with litres: joined straight
+        // away only when every word agrees and the price is within 30%; otherwise a person looks
+        if (verdict === 'same' && bare !== item.bare) {
+          const close = price != null && item.prices.length > 0 && Math.min(...item.prices.map((p) => Math.max(price / p, p / price))) <= 1.3;
+          if (!(level === 'equal' && !diff.length && real >= 1 && close)) [verdict, unsure] = ['unsure', 'size'];
+        }
         const rank: [number, number] = [RANK[verdict], sr2 + sr + (sizeKind === 'same' ? 5 : 0) + (parts.packs === item.packs ? 3 : 0)];
         if (!best || rank[0] > best.rank[0] || (rank[0] === best.rank[0] && rank[1] > best.rank[1])) {
           best = { rank, res: { productId: item.id, verdict, reason, unsure, diff, score: Math.round(Math.max(sr, sr2)) } };

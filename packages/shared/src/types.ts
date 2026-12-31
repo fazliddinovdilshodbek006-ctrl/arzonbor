@@ -233,8 +233,11 @@ export interface ImportLineDto {
   oldPrice?: number;
   /** Another store's price for the same product. */
   otherPrice?: number;
-  /** How a new row was tied to a product: by the master base (store code already mapped) or by its name. */
-  via?: 'master' | 'name' | 'review';
+  /**
+   * How a new row was tied to a product: by the master base (store code already mapped), by its
+   * name, by a person, or 'merged' (a code this store listed twice, merged into one card earlier).
+   */
+  via?: 'master' | 'name' | 'review' | 'merged';
   /** New products: the name it gets in the app. */
   appName?: string;
   /** New products: the card it joins as another flavour. */

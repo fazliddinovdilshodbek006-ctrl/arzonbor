@@ -13,7 +13,7 @@
  * doubt is never joined: a wrong pair shows a shopper another product's price.
  */
 import { DESCRIPTION_WORDS, FLAVOR_SYNONYMS, IMPORT_BRANDS, MATCH_SPELLINGS, PURPOSE_WORDS, VARIANT_WORDS } from './importData.js';
-import { PRODUCE, alike, importKey, lookupKeys, matchParts, nameSizes, packLabel, packsCompare, soundKey, type CatalogueItem } from './importRules.js';
+import { PRODUCE, alike, drinkSizes, importKey, lookupKeys, matchParts, nameSizes, packLabel, packsCompare, soundKey, type CatalogueItem } from './importRules.js';
 
 /** What kind of thing a word names, as importKey stems. Two names saying different kinds are never one product. */
 const TYPE_STEMS: Array<[type: string, pattern: string]> = [
@@ -181,8 +181,16 @@ const pick = (f: NameFeatures, set: Set<string> | Map<string, string>) => {
 const saysOther = (a: string, b: string) => !!a && !!b && a !== b;
 /** "Fruit", "vegetables": on a name that already says which fruit, only the till's section. */
 const SECTION_WORDS = new Set('meva mevasi mevalar sabzavot sabzavotlar ovos ovosi frukt frukti'.split(' ').map((w) => importKey(w)));
-/** A word saying the row is sold by the piece, bunch or pack (not by the kilo). */
-const PIECE_WORDS = new Set('st sht dona upk upak packa pack paket bog vog boglam boglamda bogli vogli boglamli vakum vakuum kadokli kadoklangan'.split(' '));
+/**
+ * A word saying the row is sold by the piece, bunch or pack (not by the kilo).
+ * Written as on the till and folded with importKey, as the names are: "pachka"
+ * folds to "paka", "vakuum" to "vakum", so a list of hand-folded keys misses them.
+ */
+export const PIECE_WORDS = new Set(
+  "st sht шт штук dona дона upk upak упак upakovka упаковка pachka пачка pack paket пакет bog' бог vog boglam bog'lam bog'lamda bog'li vogli bog'lamli vakum vakuum вакуум qadoqli qadoqlangan"
+    .split(' ')
+    .map((w) => importKey(w)),
+);
 
 /**
  * How the name says it is sold, when it says it without a number: "KG" alone =
@@ -228,6 +236,8 @@ export interface NameFeatures {
   packs: string | null;
   sizes: Array<{ v: string; c?: string }>;
   nums: string;
+  /** A drink's size written with no unit ("Coca-Cola 0,5"), read as litres: see drinkSizes. */
+  bare: boolean;
   /** Grade / origin words, sorted ("katta,turkiya"): see QUAL. */
   quals: string;
   /** "kg" or "pc" when the name says how it is sold (see unitHint). */
@@ -240,7 +250,8 @@ export interface NameFeatures {
   produce: 'strict' | 'loose' | null;
 }
 
-export function nameFeatures(name: string): NameFeatures {
+/** `section`: the product's section when known (only used to tell a drink's bare "0,5" litres). */
+export function nameFeatures(name: string, section?: string | null): NameFeatures {
   const key = importKey(name);
   const parts = matchParts(key);
   const words: string[] = [];
@@ -271,12 +282,12 @@ export function nameFeatures(name: string): NameFeatures {
     if (NOISE.has(w) || w.length < 2) continue;
     words.push(w);
   }
-  const sizes = nameSizes(key);
+  const { sizes, bare } = drinkSizes(key, nameSizes(key), section);
   const quals = [...new Set(parts.words.filter((w) => QUAL.has(w)))].sort().join();
   // "MEVA OLMA QIZIL", "мева нок лимонка": the till's section word in front of the fruit
   if (produceCore(words, flavours)) for (let i = words.length - 1; i >= 0; i--) if (SECTION_WORDS.has(words[i])) words.splice(i, 1);
   const produce = produceOf(words, types, flavours);
-  return { words, types, flavours, whom: [...whom].sort().join(), sizeWord, pack, packs, sizes, nums: sizes.map((x) => x.v).join('|'), quals, unit: unitHint(key), produce };
+  return { words, types, flavours, whom: [...whom].sort().join(), sizeWord, pack, packs, sizes, nums: sizes.map((x) => x.v).join('|'), bare, quals, unit: unitHint(key), produce };
 }
 
 const produceCore = (words: string[], flavours: Set<string>) => words.some((w) => PRODUCE.has(w)) || [...flavours].some((w) => FRUIT.has(w));
@@ -457,6 +468,13 @@ function extraKeys(w: string): string[] {
   return out;
 }
 
+/** On the review list: one name gives the drink's size with no unit. */
+export const BARE_NOTE = 'litr yozilmagan';
+const sameList = (a: Iterable<string>, b: Iterable<string>) => [...new Set(a)].sort().join(' ') === [...new Set(b)].sort().join(' ');
+/** Every word, flavour, kind and grade the same, as written (no misspelling paired). */
+const sameWords = (a: NameFeatures, b: NameFeatures) =>
+  sameList(a.words, b.words) && sameList(a.flavours, b.flavours) && sameList(a.types, b.types) && a.quals === b.quals && a.whom === b.whom && a.sizeWord === b.sizeWord;
+
 export class AutoMatcher {
   private items: Item[] = [];
   private byWord = new Map<string, number[]>();
@@ -480,7 +498,7 @@ export class AutoMatcher {
       const key = importKey(name);
       if (!key || seen.has(key)) continue;
       seen.add(key);
-      const f = nameFeatures(name);
+      const f = nameFeatures(name, c.category);
       for (const w of f.words) used.add(w);
       const i = this.items.push({ ...f, unit, id: c.id, key, prices: c.prices, category: c.category ?? null }) - 1;
       for (const w of f.words.slice(0, 2)) {
@@ -502,8 +520,11 @@ export class AutoMatcher {
     for (const w of used) this.freq.set(w, (this.freq.get(w) ?? 0) + 1);
   }
 
-  /** `byWeight`: sold by the kilo, so the size is the kilo itself. */
-  find(names: string[], price: number, byWeight = false, skip?: (productId: string) => boolean): AutoMatch | null {
+  /**
+   * `byWeight`: sold by the kilo, so the size is the kilo itself. `section`: the
+   * row's section when known (a drink's bare "0,5" is litres, see drinkSizes).
+   */
+  find(names: string[], price: number, byWeight = false, skip?: (productId: string) => boolean, section?: string | null): AutoMatch | null {
     let best: { score: number; res: AutoMatch } | null = null;
     const done = new Set<string>();
     const unit = byWeight ? 'kg' : oneUnit(names);
@@ -511,7 +532,7 @@ export class AutoMatcher {
       const key = importKey(name);
       if (!key || done.has(key)) continue;
       done.add(key);
-      const f = { ...nameFeatures(name), unit };
+      const f = { ...nameFeatures(name, section), unit };
       const keys = f.words.length ? f.words : [...f.flavours, ...f.types].map((x) => `=${x}`);
       const cand = new Set<number>();
       // found only through a misspelling's key: at most "to look at"
@@ -532,6 +553,17 @@ export class AutoMatcher {
         let { res } = r;
         const { d, fa, fb, gap } = r;
         let diff: string[] | undefined;
+        const notes: string[] = [];
+        // a drink's size written with no unit on one name only ("Pepsi 1,5" / "Pepsi 1,5 L"): joined
+        // straight away only when brand and every other word agree exactly and the price is within 30%
+        if (f.bare !== it.bare && (res === 'same' || res === 'flavour')) {
+          const exact = res === 'same' && !slipOnly.has(i) && !r.slips.length && sameWords(f, it) && f.words.some(isBrandWord) && gap <= REVIEW_GAP;
+          if (!exact) {
+            if (gap >= CLEARLY_DIFFERENT && res !== 'same') continue;
+            res = gap < CLEARLY_DIFFERENT ? 'review' : 'price';
+            notes.push(BARE_NOTE);
+          }
+        }
         if (slipOnly.has(i) && res !== 'review') {
           if (res !== 'same') continue;
           res = 'review';
@@ -542,7 +574,7 @@ export class AutoMatcher {
         const score = (res === 'same' ? 1000 : res === 'flavour' ? 500 : res === 'review' ? 100 : 0) + d.shared.length * 20 - (d.a.length + d.b.length) * 15 - (fa.length + fb.length) * 6 - (gap - 1) * 30 +
           // a plain name goes to the plain card, a PET one to the PET card, when both are there
           (f.packs === it.packs ? 10 : 0);
-        if (res === 'review' || res === 'price') diff = [...new Set([...(diff ?? []), ...d.a, ...d.b, ...fa, ...fb, ...symDiff(f.quals, it.quals), ...symDiff(f.sizeWord, it.sizeWord), ...r.extra])];
+        if (res === 'review' || res === 'price') diff = [...new Set([...(diff ?? []), ...d.a, ...d.b, ...fa, ...fb, ...symDiff(f.quals, it.quals), ...symDiff(f.sizeWord, it.sizeWord), ...r.extra, ...notes])];
         if (!best || score > best.score) best = { score, res: { productId: it.id, kind: res, gap, ...(diff ? { diff } : {}) } };
       }
     }
