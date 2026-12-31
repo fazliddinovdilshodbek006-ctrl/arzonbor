@@ -1,0 +1,55 @@
+{
+"done": [
+{
+"id": "apple-yellow",
+"source": "https://commons.wikimedia.org/wiki/File:Golden_Delicious_apples.jpg",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Golden_Delicious_apples.jpg/960px-Golden_Delicious_apples.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+},
+{
+"id": "pear",
+"source": "https://commons.wikimedia.org/wiki/File:D%27anjou_pear.jpg",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/D%27anjou_pear.jpg/960px-D%27anjou_pear.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+},
+{
+"id": "lime",
+"source": "https://commons.wikimedia.org/wiki/File:Lime-Whole-Split.jpg",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Lime-Whole-Split.jpg/960px-Lime-Whole-Split.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+},
+{
+"id": "avocado",
+"source": "https://commons.wikimedia.org/wiki/File:Avocado_Hass_-_single_and_halved.jpg",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Avocado_Hass_-_single_and_halved.jpg/960px-Avocado_Hass_-_single_and_halved.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+},
+{
+"id": "pepper-red",
+"source": "https://commons.wikimedia.org/wiki/File:Red_bell_pepper.jpg",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Red_bell_pepper.jpg/960px-Red_bell_pepper.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+},
+{
+"id": "turnip",
+"source": "https://commons.wikimedia.org/wiki/File:Turnip_2622027.jpg",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Turnip_2622027.jpg/960px-Turnip_2622027.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+},
+{
+"id": "celery",
+"source": "https://commons.wikimedia.org/wiki/File:C%C3%A9leri.jpg",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/C%C3%A9leri.jpg/960px-C%C3%A9leri.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+},
+{
+"id": "lettuce",
+"source": "https://commons.wikimedia.org/wiki/File:Romaine_lettuce.jpg",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Romaine_lettuce.jpg/960px-Romaine_lettuce.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+},
+{
+"id": "raisins",
+"source": "https://commons.wikimedia.org/wiki/File:2023_Rodzynki_(1).jpg",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/2023_Rodzynki_%281%29.jpg/960px-2023_Rodzynki_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+},
+{
+"id": "chicken-breast",
+"source": "https://commons.wikimedia.org/wiki/File:Raw_chicken_slices.jpg",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Raw_chicken_slices.jpg/960px-Raw_chicken_slices.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+}
+],
+"failed": []
+}
