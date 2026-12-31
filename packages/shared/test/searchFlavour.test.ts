@@ -79,6 +79,13 @@ const catalogue: P[] = [
   p('Banan', 'MEVA_SABZAVOT', 8, { nameRu: 'Банан' }),
   p('Yurtim banan 0,5 L', 'ICHIMLIK', 7, { familyName: 'Yurtim 0,5 L', variantLabel: 'Banan' }),
   p('Barni biskvit pirojnoe bananli 150 g', 'SHIRINLIK_GAZAK', 5, { familyName: 'Barni biskvit pirojnoe 150 g', variantLabel: 'Bananli' }),
+  p('Mimister Banan 100 g', 'SHIRINLIK_GAZAK', 3),
+  p('Van Vantsi Keks 330 g Banan-Mango', 'SHIRINLIK_GAZAK', 3),
+  p('Sutli kokteyl Nesquik banan 2% 1 L', 'SUT_TUXUM', 3, { brand: 'Nesquik' }),
+  p('Chupa Chups konfet banan', 'SHIRINLIK_GAZAK', 9, { brand: 'Chupa Chups' }),
+  p('Bebeto marmelad banan', 'SHIRINLIK_GAZAK', 9, { brand: 'Bebeto' }),
+  p('Mentos saqich banan', 'SHIRINLIK_GAZAK', 9, { brand: 'Mentos' }),
+  p('Fruto Nyanya bolalar uchun etli banan sharbati 200 ml', 'BOLALAR', 3),
   // sut
   p('Lactel sut 3,2% 1 L', 'SUT_TUXUM', 8, { brand: 'Lactel', nameRu: 'Лактель молоко 3,2% 1 л' }),
   p('Musaffo sut 3,2% 950 ml', 'SUT_TUXUM', 5, { nameRu: 'Мусаффо молоко 3,2% 950 мл' }),
@@ -162,7 +169,8 @@ test('"pomidor": tomatoes and tomato paste, no ketchup or canned fish', () => {
 
 test('"olma" and "banan": the fruit, not juices or cakes with that flavour', () => {
   assert.deepEqual(search('olma'), ['Olma Golden', 'Baxmal olma', 'Quritilgan olma 200 g']);
-  assert.deepEqual(search('banan'), ['Banan']);
+  // many sweets and drinks end with "banan"; the fruit still decides (baby juice stays, after it)
+  assert.deepEqual(search('banan'), ['Banan', 'Fruto Nyanya bolalar uchun etli banan sharbati 200 ml']);
 });
 
 test('"sut": milk (and baby milk), not milk chocolate, biscuits or ice cream', () => {
