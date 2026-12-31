@@ -28,7 +28,7 @@
  * in stock.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
-import { buildSearchKey, guessProductCategory, type ProductCategoryId } from '../packages/shared/src/index.js';
+import { buildSearchKey, cleanSearchExtra, guessProductCategory, type ProductCategoryId } from '../packages/shared/src/index.js';
 
 interface Row {
   category: string;
@@ -151,7 +151,8 @@ for (const r of byName.values()) {
   if (!category) unknown.add(r.category);
   const id = `${store.idPrefix}_${r.code}`;
   const extraWords = [r.nameCyr, r.typeUz, r.typeUzCyr, r.typeRu, r.typeEn, r.keywords, r.original].filter(Boolean).join(' ').split(/\s+/);
-  const extra = [...new Set(extraWords.map((w) => w.toLowerCase()))].join(' ');
+  // a kind's keyword list may name other products ("укроп кинза" on every greens card): keep only this product's
+  const extra = cleanSearchExtra([...new Set(extraWords.map((w) => w.toLowerCase()))].join(' '), [r.name, r.original, r.nameCyr]);
   const isFeatured = featured.has(r.name.trim().toLowerCase());
   if (isFeatured) featuredCount += 1;
   // Loose produce/meat sold by weight: price and quality vary by batch.
