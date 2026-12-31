@@ -293,6 +293,25 @@ export const PACKAGE_WORDS: Record<string, string[]> = {
   carton: ["tetra", "тетра", "tetrapak", "тетрапак"],
 };
 
+/**
+ * Containers named by a noun: "butilka", "banka", "stakan", "paket"… They say
+ * less than PACKAGE_WORDS: "butilka" alone is plastic or glass, so it is its
+ * own kind ("bottle") and never equal to "pet" or "glass"; "banka" on a drink
+ * is the tin can. Said on one name only, such a word is no difference (the
+ * owner's rule: "Coca-Cola 0,5 L" = "Coca-Cola, PET butilka 0,5 L"); both
+ * names saying different ones go to a person. A noun at the start of a name
+ * is the product itself ("Paket mayka", "Stakan bir martalik"), not its pack.
+ */
+export const PACKAGE_NOUNS: Record<string, string[]> = {
+  bottle: ["butilka", "бутилка", "бутылка", "butilkali", "бутилкали", "but", "бут"],
+  can: ["banka", "банка", "bank", "банк", "bankali", "банкали", "banish", "баниш"],
+  cup: ["stakan", "стакан", "stakanli", "стаканли"],
+  bag: ["paket", "пакет", "paketli", "пакетли"],
+  pack: ["pachka", "пачка", "pachkali", "пачкали"],
+  box: ["karobka", "коробка", "korobka", "карабка", "karobkali", "коробкали", "quti", "қути", "кути"],
+  vacuum: ["vakum", "vakuum", "вакуум", "vakumli", "vakuumli", "вакуумли", "вакуумная", "вакуумной"],
+};
+
 /** The flavour a brand's plain product has ("Fanta" = orange). */
 export const BRAND_DEFAULT_FLAVOR: Record<string, string> = {
   fanta: "apelsin",

@@ -13,7 +13,7 @@
  * doubt is never joined: a wrong pair shows a shopper another product's price.
  */
 import { DESCRIPTION_WORDS, FLAVOR_SYNONYMS, IMPORT_BRANDS, MATCH_SPELLINGS, PURPOSE_WORDS, VARIANT_WORDS } from './importData.js';
-import { PRODUCE, alike, importKey, lookupKeys, matchParts, nameSizes, soundKey, type CatalogueItem } from './importRules.js';
+import { PRODUCE, alike, importKey, lookupKeys, matchParts, nameSizes, packLabel, packsCompare, soundKey, type CatalogueItem } from './importRules.js';
 
 /** What kind of thing a word names, as importKey stems. Two names saying different kinds are never one product. */
 const TYPE_STEMS: Array<[type: string, pattern: string]> = [
@@ -224,6 +224,8 @@ export interface NameFeatures {
   whom: string;
   sizeWord: string;
   pack: string | null;
+  /** All the name says about its package (matchParts().packs): one-sided is no difference. */
+  packs: string | null;
   sizes: Array<{ v: string; c?: string }>;
   nums: string;
   /** Grade / origin words, sorted ("katta,turkiya"): see QUAL. */
@@ -246,9 +248,7 @@ export function nameFeatures(name: string): NameFeatures {
   const flavours = new Set<string>();
   const whom = new Set<string>();
   let sizeWord = '';
-  let pack = parts.pack;
-  if (/(^| )(c b|s b)( |$)/.test(key)) pack ??= 'glass';
-  if (/(^| )(j b|banis)( |$)/.test(key)) pack ??= 'can';
+  const { pack, packs } = parts;
   for (const raw of parts.words) {
     // a digit stuck to a name by the till ("Musaffo1", "Flint1")
     const w = /^[a-z]{4,}\d$/.test(raw) ? raw.slice(0, -1) : raw;
@@ -276,7 +276,7 @@ export function nameFeatures(name: string): NameFeatures {
   // "MEVA OLMA QIZIL", "мева нок лимонка": the till's section word in front of the fruit
   if (produceCore(words, flavours)) for (let i = words.length - 1; i >= 0; i--) if (SECTION_WORDS.has(words[i])) words.splice(i, 1);
   const produce = produceOf(words, types, flavours);
-  return { words, types, flavours, whom: [...whom].sort().join(), sizeWord, pack, sizes, nums: sizes.map((x) => x.v).join('|'), quals, unit: unitHint(key), produce };
+  return { words, types, flavours, whom: [...whom].sort().join(), sizeWord, pack, packs, sizes, nums: sizes.map((x) => x.v).join('|'), quals, unit: unitHint(key), produce };
 }
 
 const produceCore = (words: string[], flavours: Set<string>) => words.some((w) => PRODUCE.has(w)) || [...flavours].some((w) => FRUIT.has(w));
@@ -539,7 +539,9 @@ export class AutoMatcher {
           diff = [...f.words.filter((w) => !it.words.includes(w)), ...it.words.filter((w) => !f.words.includes(w))];
         }
         if (r.slips.length) diff = [...new Set(r.slips.flat())];
-        const score = (res === 'same' ? 1000 : res === 'flavour' ? 500 : res === 'review' ? 100 : 0) + d.shared.length * 20 - (d.a.length + d.b.length) * 15 - (fa.length + fb.length) * 6 - (gap - 1) * 30;
+        const score = (res === 'same' ? 1000 : res === 'flavour' ? 500 : res === 'review' ? 100 : 0) + d.shared.length * 20 - (d.a.length + d.b.length) * 15 - (fa.length + fb.length) * 6 - (gap - 1) * 30 +
+          // a plain name goes to the plain card, a PET one to the PET card, when both are there
+          (f.packs === it.packs ? 10 : 0);
         if (res === 'review' || res === 'price') diff = [...new Set([...(diff ?? []), ...d.a, ...d.b, ...fa, ...fb, ...symDiff(f.quals, it.quals), ...symDiff(f.sizeWord, it.sizeWord), ...r.extra])];
         if (!best || score > best.score) best = { score, res: { productId: it.id, kind: res, gap, ...(diff ? { diff } : {}) } };
       }
@@ -569,13 +571,19 @@ export class AutoMatcher {
     const produce = !!f.produce && !!it.produce;
     // "kichik" / "katta": another product, except produce, where a person decides
     if (f.whom !== it.whom || (f.sizeWord !== it.sizeWord && !produce)) return null;
-    if (f.pack && it.pack && f.pack !== it.pack) return null;
+    // a package said on one name only is no difference; both saying different ones (glass / can,
+    // "butilka" / "PET") is at most a doubt for a person, never one product straight away
+    const packs = packsCompare(f.packs, it.packs);
     if (typesClash(f.types, it.types)) return null;
     const gap = Math.min(...it.prices.map((p) => ratio(price, p)), ratio(price, median(it.prices)));
     const d = subtract(f.words, it.words, this.ownWord);
     const fa = [...f.flavours].filter((x) => !it.flavours.has(x));
     const fb = [...it.flavours].filter((x) => !f.flavours.has(x));
     let res = this.verdict(f, it, key, d, fa, fb, gap, byWeight);
+    if (packs === 'differ') {
+      if ((res === 'same' || res === 'review') && sizes === 'same' && gap <= REVIEW_GAP) return { res: 'review', d, fa, fb, gap, slips: [], extra: [packLabel(f.packs!), packLabel(it.packs!)] };
+      return null;
+    }
     // "1 L" against "1 kg": the same pack in most shops, but a person says so
     if (sizes === 'unit' && res === 'same') res = gap <= REVIEW_GAP ? 'review' : null;
     else if (sizes === 'unit' && res !== 'review') res = null;

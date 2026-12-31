@@ -23,6 +23,7 @@ import {
   SPELLING_FIXES,
   VARIANT_WORDS,
   FLAVOR_SYNONYMS,
+  PACKAGE_NOUNS,
   PACKAGE_WORDS,
   BRAND_DEFAULT_FLAVOR,
   PRODUCT_KIND_WORDS,
@@ -329,6 +330,9 @@ for (const [name, forms] of Object.entries(FLAVOR_SYNONYMS)) {
 const PACKAGE_OF = new Map<string, string>();
 const KIND_OF = new Map<string, string>();
 for (const [kind, forms] of Object.entries(PACKAGE_WORDS)) for (const f of forms) PACKAGE_OF.set(importKey(f), kind);
+/** Container nouns ("butilka", "banka", "stakan"…) → their kind: see PACKAGE_NOUNS. */
+const CONTAINER_OF = new Map<string, string>();
+for (const [kind, forms] of Object.entries(PACKAGE_NOUNS)) for (const f of forms) CONTAINER_OF.set(importKey(f), kind);
 const KIND = new Set<string>();
 for (const [name, forms] of Object.entries(PRODUCT_KIND_WORDS)) {
   const canon = importKey(name);
@@ -360,15 +364,26 @@ const PRODUCE_PHRASES: Array<[RegExp, string]> = [
 
 /**
  * Words of a name as matching sees them: flavour words in any language fold to
- * one form ("orange" = "apelsin" = "апельсиновый"), the Uzbek "-da" ending on
- * packaging words is dropped ("bankada" = "banka"), and the package kind is
- * taken out as its own field — plastic bottle, glass, can, carton, bag or cup.
- * Two different kinds make two products; a name that doesn't say the kind
- * fits either (price decides). A name that names two kinds says nothing sure.
+ * one form ("orange" = "apelsin" = "апельсиновый"), the Uzbek "-da" / "-li"
+ * endings on packaging words are dropped ("bankada" = "banka"), and the
+ * package is taken out of the words:
+ *  - `pack`: the kind a material word says for sure — plastic bottle, glass,
+ *    can or carton (two different kinds make two products);
+ *  - `packs`: everything the name says about its package, as one label
+ *    ("pet", "glass", "can", "carton", or a container noun's kind: "bottle",
+ *    "cup", "bag", "pack", "box", "vacuum"); a material wins over a noun
+ *    ("PET butilka" = "pet", "shisha banka" = "glass"). Null when the name says
+ *    nothing, or names two materials (nothing sure).
+ * A name that doesn't say the package fits any (see packsCompare).
  */
-export function matchParts(key: string): { words: string[]; pack: string | null } {
+export function matchParts(key: string): { words: string[]; pack: string | null; packs: string | null } {
   const kinds = new Set<string>();
-  if (/(^| )(j|z) ?b(anka)?( |$)/.test(key)) kinds.add('can');
+  const nouns = new Set<string>();
+  // "ж/б", "ж.б", "ж/банка": the tin can; "с/б", "ст/бут": glass; "пл/бут": plastic bottle
+  if (/(^| )(j|z) ?[./]?b(anka)?\.?( |$)/.test(key)) kinds.add('can');
+  if (/(^| )(c|s) [./]?b\.?( |$)|(^| )(c|s)\/b\.?( |$)|(^| )st ?[./]?but\.?( |$)/.test(key)) kinds.add('glass');
+  if (/(^| )pl ?[./]?but\.?( |$)/.test(key)) kinds.add('pet');
+  key = key.replace(/(^| )(st|pl) ?[./]?(but\.?)(?= |$)/g, '$1$3');
   const words: string[] = [];
   // "без сахара", "sugar free": the sugar-free drink, written out
   key = key.replace(/(^| )bez sahar[a-z]*/g, '$1zero').replace(/(^| )sugar ?fr(ee|i)\b/g, '$1zero');
@@ -381,10 +396,16 @@ export function matchParts(key: string): { words: string[]; pack: string | null 
   for (const raw of nameWords(key.replace(/([a-z])\.(?=[a-z])/g, '$1 '))) {
     let w = raw.replace(/\.+$/, '');
     if (!w || FILLER.has(w)) continue;
-    if (w.length > 5 && w.endsWith('da') && (PACKAGE_OF.has(w.slice(0, -2)) || DESCRIPTION.has(w.slice(0, -2)))) w = w.slice(0, -2);
+    if (w.length > 5 && w.endsWith('da') && (PACKAGE_OF.has(w.slice(0, -2)) || CONTAINER_OF.has(w.slice(0, -2)) || DESCRIPTION.has(w.slice(0, -2)))) w = w.slice(0, -2);
     const kind = PACKAGE_OF.get(w);
     if (kind) {
       kinds.add(kind);
+      continue;
+    }
+    // a container after the product's own words is its pack; first in the name it is the product ("Paket mayka")
+    const noun = CONTAINER_OF.get(w);
+    if (noun && words.length) {
+      nouns.add(noun);
       continue;
     }
     if (w === 'j' || w === 'z') continue;
@@ -392,7 +413,24 @@ export function matchParts(key: string): { words: string[]; pack: string | null 
   }
   const out = new Set(words);
   if (words.some((w) => HERB.has(w))) for (const g of GREENS) out.delete(g);
-  return { words: [...out], pack: kinds.size === 1 ? [...kinds][0] : null };
+  const pack = kinds.size === 1 ? [...kinds][0] : null;
+  const packs = kinds.size ? pack : nouns.size ? [...nouns].sort().join('+') : null;
+  return { words: [...out], pack, packs };
+}
+
+/** Uzbek words for the package labels of matchParts().packs, for the review list. */
+const PACK_LABEL: Record<string, string> = { pet: 'plastik', glass: 'shisha', can: 'banka', carton: 'tetrapak', bottle: 'butilka', cup: 'stakan', bag: 'paket', pack: 'pachka', box: 'karobka', vacuum: 'vakuum' };
+export const packLabel = (packs: string) => packs.split('+').map((p) => PACK_LABEL[p] ?? p).join(' ');
+
+/**
+ * Two names' packages (matchParts().packs): 'same' — both say the same;
+ * 'one' — only one name, or neither, says it (no difference: the owner's rule);
+ * 'differ' — both say it and say different things (glass against can, or
+ * "butilka" against "PET"): never one product without a person.
+ */
+export function packsCompare(a: string | null, b: string | null): 'same' | 'one' | 'differ' {
+  if (!a || !b) return 'one';
+  return a === b ? 'same' : 'differ';
 }
 
 /**
@@ -649,7 +687,7 @@ const soundSet = (s: Set<string>) => new Set([...s].map((w) => (w.length >= 4 ? 
  * A clearly different price (more than 50% apart) keeps them apart.
  */
 export class MatchIndex {
-  private items: Array<{ id: string; words: Set<string>; sound: Set<string>; wordList: string[]; soundList: string[]; pack: string | null; nums: string; sizes: Array<{ v: string; c?: string }>; prices: number[] }> = [];
+  private items: Array<{ id: string; words: Set<string>; sound: Set<string>; wordList: string[]; soundList: string[]; pack: string | null; packs: string | null; nums: string; sizes: Array<{ v: string; c?: string }>; prices: number[] }> = [];
   private byWord = new Map<string, number[]>();
 
   constructor(catalogue: CatalogueItem[]) {
@@ -674,7 +712,7 @@ export class MatchIndex {
     if (!words.size) return;
     const sizes = nameSizes(key);
     const sound = soundSet(words);
-    const i = this.items.push({ id, words, sound, wordList: sorted(words), soundList: sorted(sound), pack: parts.pack, nums: sizes.map((x) => x.v).join('|'), sizes, prices }) - 1;
+    const i = this.items.push({ id, words, sound, wordList: sorted(words), soundList: sorted(sound), pack: parts.pack, packs: parts.packs, nums: sizes.map((x) => x.v).join('|'), sizes, prices }) - 1;
     for (const w of words) {
       if (DESCRIPTION.has(w) && words.size > 1) continue;
       // whole word, its first three letters (a misspelt word still finds it) and how it sounds (Koka = Coca)
@@ -735,8 +773,9 @@ export class MatchIndex {
         dropDefaultFlavor(mine, theirs);
         const onlyA = new Set([...mine].filter((w) => !theirs.has(w)));
         const onlyB = new Set([...theirs].filter((w) => !mine.has(w)));
-        // plastic bottle, glass and can are different products even with one name
-        const packClash = !!parts.pack && !!item.pack && parts.pack !== item.pack;
+        // plastic bottle, glass and can, or "butilka" against "PET": both names say the package and
+        // say different things — never joined, at most asked (a package on one name only is no difference)
+        const packClash = packsCompare(parts.packs, item.packs) === 'differ';
         // a misspelt word, or a brand written as it sounds, cancels its pair on the other side
         const misspelt: string[] = [];
         for (const w of [...onlyA]) {
@@ -834,7 +873,13 @@ export class MatchIndex {
         } else if (level && sizeKind === 'unit') {
           if (level !== 'main' && (gap == null || gap <= 0.2)) [verdict, reason, unsure] = ['unsure', level, 'unit'];
         }
-        const rank: [number, number] = [RANK[verdict], sr2 + sr + (sizeKind === 'same' ? 5 : 0)];
+        // the words agree and only the packages differ: a person decides
+        if (packClash && verdict === 'different' && sizeKind === 'same' && !risky && !typeClash && anchored && (gap == null || gap <= 0.2)) {
+          const plain = diff.every((d) => DESCRIPTION.has(d)) || (shared >= 2 && extra.length < shared);
+          if (plain) [verdict, reason, unsure] = ['unsure', diff.length ? 'description' : 'equal', 'words'];
+        }
+        if (packClash && verdict === 'unsure') diff.push(packLabel(parts.packs!), packLabel(item.packs!));
+        const rank: [number, number] = [RANK[verdict], sr2 + sr + (sizeKind === 'same' ? 5 : 0) + (parts.packs === item.packs ? 3 : 0)];
         if (!best || rank[0] > best.rank[0] || (rank[0] === best.rank[0] && rank[1] > best.rank[1])) {
           best = { rank, res: { productId: item.id, verdict, reason, unsure, diff, score: Math.round(Math.max(sr, sr2)) } };
         }
