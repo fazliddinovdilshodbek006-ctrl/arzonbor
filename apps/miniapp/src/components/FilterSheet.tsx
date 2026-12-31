@@ -48,7 +48,7 @@ function CheckboxRow({ checked, label, onClick }: { checked: boolean; label: str
           </svg>
         )}
       </span>
-      <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--color-ink)' }}>{label}</span>
+      <span style={{ fontSize: 14, fontWeight: 500, color: 'var(--color-ink)' }}>{label}</span>
     </button>
   );
 }
@@ -108,27 +108,27 @@ export function FilterSheet({ stores, value, onApply, onClose }: FilterSheetProp
     >
       <div style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 24 }}>
         <div>
-          <div style={{ fontSize: 14, fontWeight: 800, marginBottom: 10 }}>{t.filters.priceLabel}</div>
+          <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 10 }}>{t.filters.priceLabel}</div>
           <div style={{ display: 'flex', gap: 10 }}>
             <input
               value={minPrice}
               onChange={(e) => setMinPrice(e.target.value.replace(/[^0-9]/g, ''))}
               placeholder={t.filters.priceFrom}
               inputMode="numeric"
-              style={{ flex: 1, minWidth: 0, height: 48, borderRadius: 16, border: '1.5px solid var(--color-border)', background: 'var(--color-surface-alt)', padding: '0 14px', fontSize: 14, fontWeight: 700, color: 'var(--color-ink)' }}
+              style={{ flex: 1, minWidth: 0, height: 48, borderRadius: 14, border: '1px solid var(--color-border)', background: 'var(--color-surface-alt)', padding: '0 14px', fontSize: 16, fontWeight: 500, color: 'var(--color-ink)' }}
             />
             <input
               value={maxPrice}
               onChange={(e) => setMaxPrice(e.target.value.replace(/[^0-9]/g, ''))}
               placeholder={t.filters.priceTo}
               inputMode="numeric"
-              style={{ flex: 1, minWidth: 0, height: 48, borderRadius: 16, border: '1.5px solid var(--color-border)', background: 'var(--color-surface-alt)', padding: '0 14px', fontSize: 14, fontWeight: 700, color: 'var(--color-ink)' }}
+              style={{ flex: 1, minWidth: 0, height: 48, borderRadius: 14, border: '1px solid var(--color-border)', background: 'var(--color-surface-alt)', padding: '0 14px', fontSize: 16, fontWeight: 500, color: 'var(--color-ink)' }}
             />
           </div>
         </div>
 
         <div>
-          <div style={{ fontSize: 14, fontWeight: 800, marginBottom: 10 }}>{t.filters.categoryLabel}</div>
+          <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 10 }}>{t.filters.categoryLabel}</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {SHOPPER_CATEGORIES.map((c) => (
               <CheckboxRow key={c.id} checked={categoryIds.includes(c.id)} label={productCategoryLabel(c.id, language)} onClick={() => toggleCategory(c.id)} />
@@ -137,7 +137,7 @@ export function FilterSheet({ stores, value, onApply, onClose }: FilterSheetProp
         </div>
 
         <div>
-          <div style={{ fontSize: 14, fontWeight: 800, marginBottom: 10 }}>{t.filters.storeLabel}</div>
+          <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 10 }}>{t.filters.storeLabel}</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {stores.map((store) => (
               <CheckboxRow key={store.id} checked={storeIds.includes(store.id)} label={store.name} onClick={() => toggleStore(store.id)} />

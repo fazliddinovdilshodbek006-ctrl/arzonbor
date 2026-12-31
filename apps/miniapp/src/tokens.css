@@ -1,39 +1,45 @@
 :root {
-  --color-primary: #2F6B4F;
-  --color-primary-hover: #245740;
-  --color-primary-tint: #E8F1EC;
-  --color-ink: #1B1D1F;
-  --color-muted-dark: #585D62;
-  --color-muted: #8A8F94;
-  --color-disabled-bg: #DCE4E1;
-  --color-disabled-text: #9AA8A2;
+  /* Calm palette (31 Dec 2026 redesign): neutral greys for every surface,
+     one clean green for actions and prices, amber only for the cheapest
+     price, red only for a price that went up. */
+  --color-primary: #1E7A4E;
+  --color-primary-hover: #186640;
+  --color-primary-tint: #E8F3EC;
+  --color-ink: #15181A;
+  --color-muted-dark: #4E565B;
+  --color-muted: #7A8287;
+  --color-disabled-bg: #E6E8E6;
+  --color-disabled-text: #A0A7AB;
   --color-surface: #ffffff;
-  --color-surface-alt: #F6F6FA;
-  --color-page-bg: #F6F6FA;
-  --color-background: #EEF0EF;
-  --color-border: #ECEFEE;
-  --color-border-alt: #F0F0F3;
-  --color-border-strong: #D9DCDB;
-  --color-tab-inactive: #9AA1A6;
-  --color-danger: #E5484D;
-  --color-warning: #92400E;
+  --color-surface-alt: #F2F3F1;
+  --color-page-bg: #F4F5F3;
+  --color-background: #F4F5F3;
+  --color-border: #E7E9E6;
+  --color-border-alt: #EFF0EE;
+  --color-border-strong: #D6DAD6;
+  --color-tab-inactive: #8C9398;
+  --color-danger: #D6383F;
+  --color-danger-tint: #FCEBEC;
+  --color-warning: #9A5B00;
   /* Amber is reserved for the cheapest price, the "Jami" total and discount
-     emphasis ONLY — never a general UI color or a button. See design
-     handoff README, Revision 5. */
+     emphasis ONLY — never a general UI color or a button. */
   --color-amber: #F5B93C;
-  --color-amber-tint: #FFEFD6;
-  --color-amber-tint-soft: #FFF7EA;
-  --color-on-amber: #4A3200;
+  --color-amber-tint: #FFF1D6;
+  --color-amber-tint-soft: #FFF8EB;
+  --color-on-amber: #6B4300;
   --color-on-primary: #ffffff;
-  --color-drag-handle: #E4E4E7;
-  --color-neutral-tile: #E9EBEC;
+  --color-drag-handle: #DCDFDC;
+  --color-neutral-tile: #ECEEEB;
+  /* Behind product photos: their white backgrounds blend into it (multiply). */
+  --color-photo-bg: #F3F4F2;
+  --shadow-card: 0 1px 2px rgba(16, 24, 20, 0.05), 0 1px 1px rgba(16, 24, 20, 0.03);
 
-  --radius-sm: 12px;
-  --radius-md: 16px;
-  --radius-lg: 20px;
-  --radius-xl: 26px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
 
-  --font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   /* Fallback until BottomTabBar measures its real height on mount. */
   --tab-bar-height: 78px;
 
@@ -59,30 +65,35 @@
    (hover states, tints, disabled colors) are derived to stay consistent
    with the anchor colors it does specify. */
 :root[data-theme='dark'] {
-  --color-primary: #4E9B76;
-  --color-primary-hover: #3F8262;
-  --color-primary-tint: #1E3229;
-  --color-ink: #E8EDEE;
-  --color-muted-dark: #C3CBC5;
-  --color-muted: #99A29A;
-  --color-disabled-bg: #232B25;
-  --color-disabled-text: #5C665F;
-  --color-surface: #1A211C;
-  --color-surface-alt: #28312A;
-  --color-page-bg: #111713;
-  --color-background: #111713;
-  --color-border: #28312A;
-  --color-border-alt: #232B25;
-  --color-border-strong: #3A443C;
-  --color-tab-inactive: #7C8880;
-  --color-warning: #F0A73D;
+  /* Graphite, not green: the old dark theme tinted every surface green. */
+  --color-primary: #3FAF78;
+  --color-primary-hover: #36996A;
+  --color-primary-tint: #1B2A22;
+  --color-ink: #EDEFF0;
+  --color-muted-dark: #BEC4C8;
+  --color-muted: #8D959A;
+  --color-disabled-bg: #24272A;
+  --color-disabled-text: #5F666B;
+  --color-surface: #17191B;
+  --color-surface-alt: #212427;
+  --color-page-bg: #0E1011;
+  --color-background: #0E1011;
+  --color-border: #26292C;
+  --color-border-alt: #1F2224;
+  --color-border-strong: #363A3E;
+  --color-tab-inactive: #7D858A;
+  --color-danger: #F0646A;
+  --color-danger-tint: #3A1E20;
+  --color-warning: #E9A94A;
   --color-amber: #F5B93C;
-  --color-amber-tint: #FFEFD6;
-  --color-amber-tint-soft: #FFF7EA;
-  --color-on-amber: #4A3200;
-  --color-on-primary: #0E2119;
-  --color-drag-handle: #3A443C;
-  --color-neutral-tile: #28312A;
+  --color-amber-tint: #3A2E14;
+  --color-amber-tint-soft: #2A2416;
+  --color-on-amber: #F7CD72;
+  --color-on-primary: #06180F;
+  --color-drag-handle: #3A3E42;
+  --color-neutral-tile: #24272A;
+  --color-photo-bg: #E4E6E3;
+  --shadow-card: none;
 }
 
 * {
@@ -96,6 +107,9 @@ html, body, #root {
 body {
   margin: 0;
   font-family: var(--font-family);
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.005em;
   color: var(--color-ink);
   background: var(--color-background);
   -webkit-tap-highlight-color: transparent;
@@ -107,7 +121,7 @@ button {
   cursor: pointer;
 }
 
-/* Typed text used the phone's system font while everything else is Nunito. */
+/* Typed text used the phone's system font while everything else used the app font. */
 input,
 textarea,
 select {
@@ -160,11 +174,11 @@ select {
 
 .btn {
   width: 100%;
-  height: 56px;
+  height: 52px;
   border: none;
-  border-radius: 16px;
-  font-size: 17px;
-  font-weight: 800;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 600;
   font-family: inherit;
 }
 
@@ -233,8 +247,7 @@ select {
   background: var(--color-surface);
   display: flex;
   justify-content: space-around;
-  padding: 12px 0 max(20px, calc(var(--safe-bottom) + 8px));
-  border-radius: 20px 20px 0 0;
+  padding: 8px 0 max(12px, calc(var(--safe-bottom) + 6px));
   flex: none;
   position: sticky;
   bottom: 0;
@@ -260,16 +273,15 @@ select {
   background: var(--color-danger);
   color: #fff;
   font-size: 10px;
-  font-weight: 800;
+  font-weight: 600;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .page-header {
-  background: var(--color-surface);
-  padding: 10px 20px 18px;
-  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  background: var(--color-page-bg);
+  padding: 10px 16px 12px;
   position: sticky;
   top: 0;
   z-index: 15;
@@ -280,10 +292,11 @@ select {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
+  min-width: 64px;
   color: var(--color-tab-inactive);
-  font-size: 12px;
-  font-weight: 800;
+  font-size: 11px;
+  font-weight: 500;
   background: none;
   border: none;
   position: relative;
@@ -296,19 +309,19 @@ select {
 
 .tab-item.active {
   color: var(--color-primary);
-  font-weight: 900;
+  font-weight: 600;
 }
 
 .card {
   background: var(--color-surface);
   border-radius: var(--radius-lg);
   padding: 20px;
+  box-shadow: var(--shadow-card);
 }
 
 .top-header {
-  background: var(--color-surface);
-  padding: 8px 20px 16px;
-  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  background: var(--color-page-bg);
+  padding: 8px 16px 12px;
   position: sticky;
   top: 0;
   z-index: 15;
@@ -316,14 +329,19 @@ select {
 }
 
 .search-field {
-  height: 52px;
-  border: 2px solid var(--color-primary);
+  height: 46px;
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   display: flex;
   align-items: center;
-  padding: 0 16px;
+  padding: 0 14px;
   gap: 10px;
   background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.search-field:focus-within {
+  border-color: var(--color-primary);
 }
 
 .sheet-scrim {
@@ -426,8 +444,8 @@ select {
   bottom: 0;
   top: max(6%, calc(var(--safe-top) + 8px));
   background: var(--color-surface);
-  border-radius: 26px 26px 0 0;
-  padding: 10px 20px calc(20px + var(--safe-bottom));
+  border-radius: 24px 24px 0 0;
+  padding: 8px 16px calc(16px + var(--safe-bottom));
   z-index: 41;
   display: flex;
   flex-direction: column;
@@ -466,8 +484,8 @@ select {
 }
 
 .sheet-title {
-  font-size: 20px;
-  font-weight: 900;
+  font-size: 18px;
+  font-weight: 700;
   margin: 0;
   min-width: 0;
 }
@@ -512,10 +530,10 @@ select {
 /* ---- Add-to-cart button and quantity stepper (same size everywhere) ---- */
 .add-btn {
   border: none;
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   background: var(--color-primary);
   color: var(--color-on-primary);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 13px;
   flex: none;
 }
@@ -529,7 +547,7 @@ select {
   display: flex;
   align-items: center;
   background: var(--color-surface-alt);
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   flex: none;
   overflow: hidden;
 }
@@ -552,7 +570,25 @@ select {
 .stepper-btn.primary {
   background: var(--color-primary);
   color: var(--color-on-primary);
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
+}
+
+/* Round "+" next to a price in lists and cards: one quiet button per
+   product instead of a row of big green "Savatga" bars. */
+.add-icon-btn {
+  flex: none;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.add-icon-btn:disabled {
+  background: var(--color-surface-alt);
+  color: var(--color-muted);
 }
 
 .stepper-value {
@@ -561,7 +597,7 @@ select {
   height: 100%;
   border: none;
   background: none;
-  font-weight: 900;
+  font-weight: 700;
   font-size: 14px;
   color: var(--color-ink);
   white-space: nowrap;
@@ -573,17 +609,18 @@ select {
 }
 
 .chip {
-  height: 42px;
-  border-radius: 12px;
-  border: 1.5px solid var(--color-border);
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-strong);
   background: var(--color-surface);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 13px;
   color: var(--color-ink);
+  padding: 0 12px;
 }
 
 .chip.active {
-  border: 2px solid var(--color-primary);
+  border-color: var(--color-primary);
   background: var(--color-primary-tint);
   color: var(--color-primary);
 }
@@ -594,8 +631,8 @@ select {
   gap: 10px;
   height: 50px;
   padding: 0 14px;
-  border-radius: 16px;
-  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
   background: var(--color-surface-alt);
 }
 
@@ -606,7 +643,7 @@ select {
   outline: none;
   background: none;
   font-size: 16px;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--color-ink);
 }
 
@@ -616,8 +653,8 @@ select {
   gap: 8px;
   overflow-x: auto;
   scrollbar-width: none;
-  margin: 0 -20px;
-  padding: 0 20px;
+  margin: 0 -16px;
+  padding: 0 16px;
 }
 
 .pill-row::-webkit-scrollbar {
@@ -630,13 +667,13 @@ select {
 }
 
 .filter-pill {
-  min-height: 40px;
-  padding: 8px 14px;
+  min-height: 36px;
+  padding: 6px 14px;
   border-radius: 999px;
-  border: 1.5px solid transparent;
+  border: 1px solid var(--color-border);
   background: var(--color-surface-alt);
   color: var(--color-muted-dark);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 13px;
   display: flex;
   align-items: center;
@@ -665,7 +702,7 @@ select {
   border-radius: 10px;
   background: transparent;
   color: var(--color-muted-dark);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 13px;
   display: flex;
   align-items: center;
@@ -693,7 +730,7 @@ select {
 .info-icon {
   width: 36px;
   height: 36px;
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   background: var(--color-primary-tint);
   color: var(--color-primary);
   display: flex;
@@ -711,13 +748,13 @@ select {
 
 .info-label {
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--color-muted);
 }
 
 .info-value {
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--color-ink);
   margin-top: 2px;
   line-height: 1.35;
@@ -725,7 +762,7 @@ select {
 
 .status-chip {
   font-size: 12px;
-  font-weight: 900;
+  font-weight: 700;
   padding: 4px 10px;
   border-radius: 999px;
 }
@@ -742,7 +779,7 @@ select {
 
 .soon-badge {
   font-size: 10px;
-  font-weight: 900;
+  font-weight: 700;
   padding: 2px 7px;
   border-radius: 999px;
   background: var(--color-amber-tint);
@@ -751,8 +788,8 @@ select {
 
 /* ---- Product photo: placeholder, "price may vary" dot and its tooltip ---- */
 .photo-placeholder {
-  background: var(--color-primary-tint);
-  color: var(--color-primary);
+  background: var(--color-photo-bg);
+  color: var(--color-muted);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -774,12 +811,12 @@ select {
 .approx-badge {
   border-radius: 50%;
   /* Quiet on purpose: a dark glass dot that doesn't add colour to the photo. */
-  background: rgba(17, 23, 19, 0.72);
+  background: rgba(21, 24, 26, 0.45);
   color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 900;
+  font-weight: 700;
   font-style: normal;
   line-height: 1;
   font-family: Georgia, 'Times New Roman', serif;
@@ -791,7 +828,7 @@ select {
   background: #2b2d30;
   color: #fff;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.4;
   border-radius: 12px;
   padding: 9px 11px;
@@ -803,20 +840,22 @@ select {
 
 /* ---- Product card (home carousel): price + button always sit at the bottom ---- */
 .product-card {
-  width: 168px;
+  width: 152px;
   flex: none;
   display: flex;
   flex-direction: column;
   background: var(--color-surface);
-  border-radius: 20px;
-  padding: 14px;
+  border-radius: var(--radius-lg);
+  padding: 8px 8px 10px;
+  box-shadow: var(--shadow-card);
 }
 
 .product-card-title {
-  font-size: 15px;
-  font-weight: 800;
+  font-size: 14px;
+  font-weight: 500;
   line-height: 1.3;
-  margin-top: 12px;
+  margin-top: 10px;
+  padding: 0 4px;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -826,14 +865,15 @@ select {
 
 .product-size {
   font-size: 0.82em;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--color-muted-dark);
   white-space: nowrap;
 }
 
 .product-card-details {
-  font-size: 13px;
-  font-weight: 600;
+  padding: 0 4px;
+  font-size: 12px;
+  font-weight: 500;
   line-height: 1.35;
   color: var(--color-muted-dark);
   margin-top: 3px;
@@ -853,7 +893,7 @@ select {
   border-radius: 999px;
   padding: 1px 7px;
   font-size: 10px;
-  font-weight: 900;
+  font-weight: 700;
   white-space: nowrap;
 }
 
@@ -865,7 +905,7 @@ select {
   border-radius: 999px;
   padding: 1px 7px;
   font-size: 10px;
-  font-weight: 900;
+  font-weight: 700;
   white-space: nowrap;
 }
 
@@ -880,12 +920,10 @@ select {
   padding: 2px 6px 2px 4px;
   border-radius: 999px;
   font-size: 11px;
-  font-weight: 900;
+  font-weight: 600;
   line-height: 1.3;
-  color: #fff;
   white-space: nowrap;
   pointer-events: none;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
 }
 
 .price-corner-compact {
@@ -899,11 +937,13 @@ select {
 }
 
 .price-corner-down {
-  background: #2F9E62;
+  background: #E3F2E9;
+  color: #17683F;
 }
 
 .price-corner-up {
-  background: #E5484D;
+  background: #FCE8E9;
+  color: #B4262D;
 }
 
 /* ---------- New Year look (seasonal.ts switches it on and off) ---------- */
@@ -917,7 +957,7 @@ select {
 }
 .top-header.ny-on {
   /* Room for the garland under the search box (it used to touch its edge). */
-  padding-bottom: 26px;
+  padding-bottom: 22px;
 }
 .top-header.ny-on > *:not(.ny-decor) {
   position: relative;
@@ -925,9 +965,9 @@ select {
 }
 .ny-garland {
   position: absolute;
-  left: 22px;
-  right: 22px;
-  bottom: 9px;
+  left: 20px;
+  right: 20px;
+  bottom: 8px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -942,8 +982,9 @@ select {
 }
 .ny-bulb {
   position: relative;
-  width: 6px;
-  height: 6px;
+  width: 4px;
+  height: 4px;
+  opacity: 0.75;
   border-radius: 50%;
   animation: ny-twinkle 1.8s ease-in-out infinite;
 }
@@ -1039,4 +1080,64 @@ select {
   78% { opacity: 0.85; transform: translateY(0); }
   84% { opacity: 0; transform: translateY(34px); }
   100% { opacity: 0; transform: translateY(34px); }
+}
+
+/* Section title above a row or list ("Arzonlashganlar", "Turkumlar"). */
+.section-title {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+/* Rows that scroll sideways (home carousels, flavour chips). */
+.h-scroll {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 -16px;
+  padding: 2px 16px 6px;
+  scroll-padding: 0 16px;
+}
+.h-scroll::-webkit-scrollbar {
+  display: none;
+}
+.h-scroll > * {
+  flex: none;
+}
+
+/* Search: one product per row. */
+.result-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px 10px 10px;
+  border-radius: var(--radius-md);
+}
+.row-open-btn {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border-strong);
+  background: none;
+  color: var(--color-muted-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+/* Search: section tiles. */
+.category-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  min-height: 108px;
+  border: none;
+  border-radius: var(--radius-md);
+  text-align: left;
 }

@@ -31,11 +31,11 @@ export function Profile({ onConnectPhone }: { onConnectPhone: () => void }) {
   return (
     <div className="screen" style={{ background: 'var(--color-page-bg)' }}>
       <div className="page-header" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <h2 style={{ fontSize: 22, fontWeight: 900, margin: 0 }}>{t.profile.title}</h2>
+        <h2 style={{ fontSize: 22, fontWeight: 700, margin: 0 }}>{t.profile.title}</h2>
         <button
           onClick={toggleTheme}
           aria-label={t.profile.themeToggle}
-          style={{ width: 36, height: 36, background: 'var(--color-surface-alt)', border: 'none', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-primary)' }}
+          style={{ width: 36, height: 36, background: 'var(--color-surface)', border: 'none', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-primary)' }}
         >
           {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
         </button>
@@ -46,7 +46,7 @@ export function Profile({ onConnectPhone }: { onConnectPhone: () => void }) {
             <CircleUserRound size={26} />
           </div>
           <div>
-            <div style={{ fontSize: 16, fontWeight: 900 }}>
+            <div style={{ fontSize: 16, fontWeight: 700 }}>
               {user ? [user.firstName, user.lastName].filter(Boolean).join(' ') || t.common.user : t.common.guest}
             </div>
             <div style={{ fontSize: 13, color: 'var(--color-muted)', marginTop: 2 }}>
@@ -63,7 +63,7 @@ export function Profile({ onConnectPhone }: { onConnectPhone: () => void }) {
               style={{ display: 'flex', alignItems: 'center', gap: 12, padding: 16, border: 'none', textAlign: 'left', width: '100%' }}
             >
               <Phone size={18} color="var(--color-primary)" />
-              <span style={{ fontWeight: 700, fontSize: 14 }}>{t.orders.connectPhone}</span>
+              <span style={{ fontWeight: 500, fontSize: 14 }}>{t.orders.connectPhone}</span>
               <ChevronRight size={16} color="var(--color-muted)" style={{ marginLeft: 'auto' }} />
             </button>
           )}
@@ -73,7 +73,7 @@ export function Profile({ onConnectPhone }: { onConnectPhone: () => void }) {
             style={{ display: 'flex', alignItems: 'center', gap: 12, padding: 16, border: 'none', textAlign: 'left', width: '100%' }}
           >
             <Globe size={18} color="var(--color-primary)" />
-            <span style={{ fontWeight: 700, fontSize: 14 }}>{t.profile.languageLabel}</span>
+            <span style={{ fontWeight: 500, fontSize: 14 }}>{t.profile.languageLabel}</span>
             <span style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 4, fontSize: 14, color: 'var(--color-muted)' }}>
               {LANGUAGE_CHOICE_LABELS[choice]}
               <ChevronRight size={16} color="var(--color-muted)" />
@@ -86,7 +86,7 @@ export function Profile({ onConnectPhone }: { onConnectPhone: () => void }) {
             style={{ display: 'flex', alignItems: 'center', gap: 12, padding: 16, border: 'none', textAlign: 'left' }}
           >
             <FileText size={18} color="var(--color-primary)" />
-            <span style={{ fontWeight: 700, fontSize: 14 }}>{t.profile.termsLink}</span>
+            <span style={{ fontWeight: 500, fontSize: 14 }}>{t.profile.termsLink}</span>
           </button>
 
           <button
@@ -95,7 +95,7 @@ export function Profile({ onConnectPhone }: { onConnectPhone: () => void }) {
             style={{ display: 'flex', alignItems: 'center', gap: 12, padding: 16, border: 'none', textAlign: 'left' }}
           >
             <ShieldCheck size={18} color="var(--color-primary)" />
-            <span style={{ fontWeight: 700, fontSize: 14 }}>{t.profile.privacyLink}</span>
+            <span style={{ fontWeight: 500, fontSize: 14 }}>{t.profile.privacyLink}</span>
           </button>
 
           {/* Inside Telegram the app signs in again by itself on the next open,
@@ -107,7 +107,7 @@ export function Profile({ onConnectPhone }: { onConnectPhone: () => void }) {
               style={{ display: 'flex', alignItems: 'center', gap: 12, padding: 16, border: 'none', textAlign: 'left', color: 'var(--color-danger)' }}
             >
               <LogOut size={18} />
-              <span style={{ fontWeight: 800, fontSize: 14 }}>{t.profile.logout}</span>
+              <span style={{ fontWeight: 600, fontSize: 14 }}>{t.profile.logout}</span>
             </button>
           )}
         </div>

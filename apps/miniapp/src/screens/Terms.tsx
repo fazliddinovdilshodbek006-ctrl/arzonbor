@@ -43,7 +43,7 @@ function CheckboxRow({ label, checked, onToggle, onOpen }: { label: string; chec
         >
           {checked && '✓'}
         </span>
-        <span style={{ fontWeight: 700, fontSize: 15, color: 'var(--color-ink)' }}>{label}</span>
+        <span style={{ fontWeight: 500, fontSize: 15, color: 'var(--color-ink)' }}>{label}</span>
       </button>
       <button
         onClick={onOpen}
@@ -87,8 +87,8 @@ export function Terms({ onNext, onBack }: { onNext: () => void; onBack: () => vo
         <div className="icon-tile" style={{ width: 64, height: 64 }}>
           <ShieldCheck size={26} />
         </div>
-        <h1 style={{ fontSize: 24, fontWeight: 900, margin: '16px 0 20px' }}>{t.onboarding.terms.title}</h1>
-        <div style={{ width: '100%', textAlign: 'left', fontSize: 14, fontWeight: 800, marginBottom: 10 }}>
+        <h1 style={{ fontSize: 24, fontWeight: 700, margin: '16px 0 20px' }}>{t.onboarding.terms.title}</h1>
+        <div style={{ width: '100%', textAlign: 'left', fontSize: 14, fontWeight: 600, marginBottom: 10 }}>
           {t.onboarding.terms.sectionLabel}
         </div>
         <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 10 }}>

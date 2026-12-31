@@ -59,6 +59,9 @@ export function ProductSheet({ product, onOpenOther, onBack, onClose }: ProductS
   const [similar, setSimilar] = useState<ProductWithFromPriceDto[]>([]);
   const [history, setHistory] = useState<ProductPriceHistoryDto[]>([]);
   const [sortBy, setSortBy] = useState<ProductStoreSort>('price');
+  // The first few stores; the rest behind "Yana N ta do'kon" so the card stays short.
+  const [allStores, setAllStores] = useState(false);
+  const STORES_SHOWN = 5;
   // Flavours of one product share one card (David, 25 Dec 2026): the card
   // opens on all flavours in all stores; picking one shows only its prices.
   const [variants, setVariants] = useState<ProductVariantDto[]>([]);
@@ -107,6 +110,7 @@ export function ProductSheet({ product, onOpenOther, onBack, onClose }: ProductS
     api.getProductPrices(shown.id).then((p) => !cancelled && setPrices(p)).catch(() => !cancelled && setPrices([]));
     setHistory([]);
     setSortBy('price');
+    setAllStores(false);
     api.getPriceHistory(shown.id).then((h) => !cancelled && setHistory(h)).catch(() => {});
     return () => {
       cancelled = true;
@@ -116,8 +120,30 @@ export function ProductSheet({ product, onOpenOther, onBack, onClose }: ProductS
   const fullName = localizedProductName(product, language);
   const { title, size, details } = splitProductName(fullName);
 
-  const listed: Array<ProductPriceDto & { variant?: ProductVariantDto }> | null =
+  const rawListed: Array<ProductPriceDto & { variant?: ProductVariantDto }> | null =
     variants.length > 0 ? picked.flatMap((v) => v.prices.map((p) => ({ ...p, variant: v }))) : prices;
+  // One row per store (David, 31 Dec 2026): with all flavours shown, a store
+  // that sells two of them (or the same one twice in the base) used to come
+  // twice in a row. The row keeps the store's lowest in-stock price, and the
+  // flavours it sells, each at its own lowest price, for a short line under it.
+  const listed = useMemo(() => {
+    if (!rawListed) return null;
+    const byStore = new Map<string, { row: (typeof rawListed)[number]; kinds: Map<string, { label: string; amount: number; key: string }> }>();
+    for (const r of rawListed) {
+      const cur = byStore.get(r.storeId);
+      const better = !cur || (r.inStock && (!cur.row.inStock || r.amount < cur.row.amount));
+      const entry = cur ?? { row: r, kinds: new Map() };
+      if (better) entry.row = r;
+      if (r.variant && r.inStock) {
+        const key = flavourKey(r.variant);
+        const k = entry.kinds.get(key);
+        if (!k || r.amount < k.amount) entry.kinds.set(key, { key, label: labelOf(r.variant), amount: r.amount });
+      }
+      byStore.set(r.storeId, entry);
+    }
+    return [...byStore.values()].map(({ row, kinds }) => ({ ...row, kinds: [...kinds.values()].sort((a, b) => a.amount - b.amount) }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [prices, variants, flavour, language]);
   // In stock first; the shopper picks cheapest first or nearest first.
   const { rows, cheapestIds, nearestId } = orderProductStores(listed ?? [], stores, coords, sortBy);
   const inStockAmounts = rows.filter((r) => r.inStock).map((r) => r.amount);
@@ -132,12 +158,12 @@ export function ProductSheet({ product, onOpenOther, onBack, onClose }: ProductS
       </div>
     }>
       <div className="product-sheet-photo">
-        <ProductImage src={shown.imageUrl ?? product.imageUrl} alt={fullName} category={product.category} size={200} radius={18} corner={<PriceChangeCorner change={shown.priceChange} />} />
+        <ProductImage src={shown.imageUrl ?? product.imageUrl} alt={fullName} category={product.category} size={200} radius={14} corner={<PriceChangeCorner change={shown.priceChange} />} />
       </div>
 
-      <div style={{ fontSize: 20, fontWeight: 900, lineHeight: 1.25, marginTop: 14 }}>
+      <div style={{ fontSize: 20, fontWeight: 700, lineHeight: 1.25, marginTop: 14, letterSpacing: '-0.015em' }}>
         {title}
-        {size && <span style={{ fontSize: 15, fontWeight: 700, color: 'var(--color-muted-dark)' }}> {size}</span>}
+        {size && <span style={{ fontSize: 15, fontWeight: 500, color: 'var(--color-muted-dark)' }}> {size}</span>}
       </div>
       {details && <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--color-muted-dark)', lineHeight: 1.4, marginTop: 4 }}>{details}</div>}
 
@@ -171,11 +197,11 @@ export function ProductSheet({ product, onOpenOther, onBack, onClose }: ProductS
 
       <div className="product-sheet-heading">{t.product.storePrices}</div>
       {nearestId && (
-        <div className="product-sheet-sort">
-          <button className={`chip${sortBy === 'price' ? ' active' : ''}`} onClick={() => setSortBy('price')}>
+        <div className="product-sheet-sort segmented">
+          <button className={sortBy === 'price' ? 'active' : undefined} aria-pressed={sortBy === 'price'} onClick={() => setSortBy('price')}>
             {t.storesList.bestPriceBadge}
           </button>
-          <button className={`chip${sortBy === 'distance' ? ' active' : ''}`} onClick={() => setSortBy('distance')}>
+          <button className={sortBy === 'distance' ? 'active' : undefined} aria-pressed={sortBy === 'distance'} onClick={() => setSortBy('distance')}>
             {t.cart.nearestBadge}
           </button>
         </div>
@@ -193,7 +219,7 @@ export function ProductSheet({ product, onOpenOther, onBack, onClose }: ProductS
         <div style={{ fontSize: 13, color: 'var(--color-muted)' }}>{t.common.noPrice}</div>
       ) : (
         <div className="product-sheet-list">
-          {rows.map((r) => {
+          {(allStores ? rows : rows.slice(0, STORES_SHOWN)).map((r) => {
             const store = stores.find((s) => s.id === r.storeId);
             const km = coords && store?.lat != null && store?.lng != null ? distanceKm(coords, { lat: store.lat, lng: store.lng }) : null;
             // A store can sell several flavours: only its lowest price carries the badge.
@@ -221,9 +247,6 @@ export function ProductSheet({ product, onOpenOther, onBack, onClose }: ProductS
                   <div className="product-sheet-store-meta">
                     {cheapest && <span className="product-sheet-best">{t.storesList.bestPriceBadge}</span>}
                     {nearest && <span className="product-sheet-handy">{t.cart.nearestBadge}</span>}
-                    {r.variant && flavour === null && flavours.length > 1 && (
-                      <button className="product-sheet-flavour" onClick={() => setFlavour(flavourKey(r.variant!))}>{labelOf(r.variant)}</button>
-                    )}
                     <span>
                       {km != null && (
                         <>
@@ -233,6 +256,18 @@ export function ProductSheet({ product, onOpenOther, onBack, onClose }: ProductS
                       <span style={isStale(r.updatedAt) ? { color: 'var(--color-warning)' } : undefined}>{freshness(r.updatedAt)}</span>
                     </span>
                   </div>
+                  {/* All flavours shown and this store sells more than one: their
+                      prices in one short line, each opens that flavour. */}
+                  {flavour === null && r.kinds.length > 1 && (
+                    <div className="product-sheet-store-kinds">
+                      {r.kinds.slice(0, 2).map((k) => (
+                        <button key={k.key} className="product-sheet-flavour" onClick={() => setFlavour(k.key)}>
+                          {k.label} <span>{formatSum(k.amount)}</span>
+                        </button>
+                      ))}
+                      {r.kinds.length > 2 && <span className="product-sheet-flavour">+{t.product.flavourCount(r.kinds.length - 2)}</span>}
+                    </div>
+                  )}
                   {/* The coloured line already says up or down, so the extra
                       "Arzonladi" / "Qimmatladi" pill next to the name is gone. */}
                   {r.inStock && r.priceChange && (
@@ -247,6 +282,11 @@ export function ProductSheet({ product, onOpenOther, onBack, onClose }: ProductS
               </div>
             );
           })}
+          {rows.length > STORES_SHOWN && (
+            <button className="product-sheet-more" onClick={() => setAllStores((v) => !v)}>
+              {allStores ? t.product.fewerStores : t.product.moreStores(rows.length - STORES_SHOWN)}
+            </button>
+          )}
         </div>
       )}
 
@@ -261,13 +301,13 @@ export function ProductSheet({ product, onOpenOther, onBack, onClose }: ProductS
               return (
                 <div key={p.id} className="product-sheet-row">
                   <button className="product-sheet-open" onClick={() => onOpenOther(p)}>
-                    <ProductImage src={p.imageUrl} alt={name} category={p.category} size={48} radius={12} onClick={() => onOpenOther(p)} corner={<PriceChangeCorner change={p.priceChange} compact />} />
+                    <ProductImage src={p.imageUrl} alt={name} category={p.category} size={52} radius={10} onClick={() => onOpenOther(p)} corner={<PriceChangeCorner change={p.priceChange} compact />} />
                     <span style={{ flex: 1, minWidth: 0 }}>
                       <span className="product-sheet-similar-name">{name}</span>
                       <PriceLabel product={p} size={14} />
                     </span>
                   </button>
-                  <QuantityStepper product={p} size="sm" />
+                  <QuantityStepper product={p} size="sm" icon />
                 </div>
               );
             })}

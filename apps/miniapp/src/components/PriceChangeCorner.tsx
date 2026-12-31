@@ -36,7 +36,7 @@ export function PriceChangeText({ change }: { change: PriceChangeDto | null | un
   if (!change) return null;
   const down = change.direction === 'down';
   return (
-    <span style={{ fontWeight: 800, color: down ? 'var(--color-primary)' : 'var(--color-danger)', whiteSpace: 'nowrap' }}>
+    <span style={{ fontWeight: 600, color: down ? 'var(--color-primary)' : 'var(--color-danger)', whiteSpace: 'nowrap' }}>
       {down ? '↓' : '↑'} {formatPercent(change.percent, language)}%
     </span>
   );

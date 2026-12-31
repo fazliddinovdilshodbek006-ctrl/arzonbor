@@ -15,6 +15,8 @@ interface QuantityStepperProps {
   block?: boolean;
   /** The row has its own delete button (cart): keep a plain minus here, greyed out at the smallest amount. */
   separateRemove?: boolean;
+  /** A round "+" until the product is in the cart (lists and cards), instead of the "Savatga" bar. */
+  icon?: boolean;
 }
 
 /**
@@ -23,7 +25,7 @@ interface QuantityStepperProps {
  * minus above it. Weighed goods move in 0.5 steps; tapping the number opens
  * a picker for typing an exact amount like 3.5 kg.
  */
-export function QuantityStepper({ product, size = 'md', block = false, separateRemove = false }: QuantityStepperProps) {
+export function QuantityStepper({ product, size = 'md', block = false, separateRemove = false, icon = false }: QuantityStepperProps) {
   const { items, addToCart, setQuantity, removeFromCart } = useCart();
   const { flyToCart } = useCartFly();
   const { t, language } = useLanguage();
@@ -35,6 +37,24 @@ export function QuantityStepper({ product, size = 'md', block = false, separateR
   // Tall enough for a thumb: 44px on cards, 40px in tight list rows.
   const height = size === 'md' ? 44 : 40;
   const inStock = product.inStock !== false;
+
+  if (quantity === 0 && icon) {
+    const d = size === 'md' ? 40 : 36;
+    return (
+      <button
+        disabled={!inStock}
+        aria-label={t.common.addToCart}
+        onClick={(e) => {
+          addToCart(product);
+          flyToCart(e.currentTarget, product.imageUrl);
+        }}
+        className="add-icon-btn"
+        style={{ width: d, height: d }}
+      >
+        <Plus size={size === 'md' ? 20 : 18} strokeWidth={2.4} />
+      </button>
+    );
+  }
 
   if (quantity === 0) {
     return (
@@ -65,7 +85,7 @@ export function QuantityStepper({ product, size = 'md', block = false, separateR
           onClick={() => (atMinimum ? removeFromCart(product.id) : setQuantity(product.id, quantity - step))}
           style={{ width: height, opacity: atMinimum && separateRemove ? 0.35 : 1 }}
         >
-          {atMinimum && !separateRemove ? <Trash2 size={size === 'md' ? 17 : 15} /> : <Minus size={size === 'md' ? 18 : 16} strokeWidth={2.6} />}
+          {atMinimum && !separateRemove ? <Trash2 size={size === 'md' ? 17 : 15} /> : <Minus size={size === 'md' ? 18 : 16} strokeWidth={2.2} />}
         </button>
         <button className="stepper-value" onClick={() => setPickerOpen(true)} aria-label={t.qty.sheetTitle}>
           {label}
@@ -76,7 +96,7 @@ export function QuantityStepper({ product, size = 'md', block = false, separateR
           onClick={() => setQuantity(product.id, quantity + step)}
           style={{ width: height }}
         >
-          <Plus size={size === 'md' ? 18 : 16} strokeWidth={2.6} />
+          <Plus size={size === 'md' ? 18 : 16} strokeWidth={2.2} />
         </button>
       </div>
       {pickerOpen && (

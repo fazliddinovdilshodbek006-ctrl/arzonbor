@@ -22,7 +22,7 @@ export function LocationPermission({ onStart, onBack }: { onStart: () => void; o
         <div className="icon-tile" style={{ width: 80, height: 80, borderRadius: '50%' }}>
           <MapPin size={32} />
         </div>
-        <h1 style={{ fontSize: 24, fontWeight: 900, margin: '18px 0 10px' }}>{t.onboarding.location.title}</h1>
+        <h1 style={{ fontSize: 24, fontWeight: 700, margin: '18px 0 10px' }}>{t.onboarding.location.title}</h1>
         <p style={{ fontSize: 14, color: 'var(--color-muted)', lineHeight: 1.5 }}>
           {t.onboarding.location.body}
         </p>
@@ -46,12 +46,12 @@ export function LocationPermission({ onStart, onBack }: { onStart: () => void; o
         )}
 
         {status === 'checking' && (
-          <div style={{ marginTop: 20, color: 'var(--color-muted)', fontSize: 14, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6 }}>
+          <div style={{ marginTop: 20, color: 'var(--color-muted)', fontSize: 14, fontWeight: 500, display: 'flex', alignItems: 'center', gap: 6 }}>
             <RotateCw size={16} className="spin" /> {t.onboarding.location.checking}
           </div>
         )}
         {status === 'granted' && (
-          <div style={{ marginTop: 20, color: 'var(--color-primary)', fontSize: 14, fontWeight: 800 }}>
+          <div style={{ marginTop: 20, color: 'var(--color-primary)', fontSize: 14, fontWeight: 600 }}>
             {t.onboarding.location.granted}
           </div>
         )}
@@ -65,7 +65,7 @@ export function LocationPermission({ onStart, onBack }: { onStart: () => void; o
               background: 'var(--color-surface-alt)',
               border: 'none',
               padding: '12px 20px',
-              fontWeight: 800,
+              fontWeight: 600,
               fontSize: 14,
             }}
           >

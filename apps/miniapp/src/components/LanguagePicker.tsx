@@ -28,7 +28,7 @@ export function LanguagePicker({ onClose }: { onClose: () => void }) {
               }}
               style={{ color: isSelected ? 'var(--color-primary)' : 'var(--color-ink)' }}
             >
-              <span style={{ display: 'flex', alignItems: 'center', gap: 12, fontWeight: 800, fontSize: 16 }}>
+              <span style={{ display: 'flex', alignItems: 'center', gap: 12, fontWeight: 600, fontSize: 16 }}>
                 <Flag />
                 {label}
                 {hint && <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--color-muted)' }}>{hint}</span>}

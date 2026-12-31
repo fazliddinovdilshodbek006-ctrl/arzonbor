@@ -100,7 +100,7 @@ export function CityPicker({ onClose, onSelect, selectedRegionId }: CityPickerPr
           marginBottom: 4,
         }}
       >
-        <span style={{ fontWeight: 900, color: 'var(--color-primary)' }}>{t.cityPicker.country}</span>
+        <span style={{ fontWeight: 700, color: 'var(--color-primary)' }}>{t.cityPicker.country}</span>
         <Check size={16} color="var(--color-primary)" strokeWidth={3} />
       </div>
 
