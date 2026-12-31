@@ -298,6 +298,9 @@ export interface PreparedRowDto {
   sameAs?: string;
   /** New products: the app name (Uzbek Latin) and section. */
   name?: string;
+  /** Checked Uzbek Cyrillic and Russian forms of `name`; made from `name` and `original` when absent. */
+  nameCyrillic?: string;
+  nameRu?: string | null;
   category?: string;
   /** Another flavour of this app product: shown on its card. */
   flavourOf?: string;

@@ -17,6 +17,10 @@ export const preparedFamilyId = (storeId: string, familyKey: string) => `fam_${h
 const fail = (message: string) => Object.assign(new Error(message), { statusCode: 400 });
 const isText = (v: unknown): v is string => typeof v === 'string' && v.trim() !== '';
 
+/** The checked Russian name of the file (null: there is none); an older file has only the store's own text. */
+export const russianName = (r: Pick<PreparedRowDto, 'nameRu' | 'original'>): string | null =>
+  r.nameRu !== undefined ? r.nameRu?.trim() || null : /\p{Script=Cyrillic}/u.test(r.original) ? r.original.replace(/\s+/g, ' ').trim() : null;
+
 /** Rejects a part with anything unclear in it, before a single row is written. */
 export function checkPreparedPart(store: PreparedStoreDto, rows: PreparedRowDto[]): void {
   if (!store || !/^[a-z0-9-]{3,60}$/.test(store.id ?? '')) throw fail("Do'kon ID noto'g'ri");
@@ -38,6 +42,8 @@ export function checkPreparedPart(store: PreparedStoreDto, rows: PreparedRowDto[
       same.add(r.sameAs);
     } else {
       if (!isText(r.name)) throw fail(`${at}ilovadagi nomi yo'q`);
+      if (r.nameCyrillic != null && !isText(r.nameCyrillic)) throw fail(`${at}kirillcha nomi noto'g'ri`);
+      if (r.nameRu != null && typeof r.nameRu !== 'string') throw fail(`${at}ruscha nomi noto'g'ri`);
       if (!r.category || !(r.category in ProductCategory)) throw fail(`${at}bo'limi noto'g'ri`);
       if ((r.flavourOf || r.familyKey) && !isText(r.familyName)) throw fail(`${at}umumiy kartochka nomi yo'q`);
     }
@@ -133,14 +139,14 @@ export async function applyPreparedPart(store: PreparedStoreDto, rows: PreparedR
               name,
               nameOriginal: r.original,
               nameLatin: name,
-              nameCyrillic: forms(name).nameCyrillic,
+              nameCyrillic: r.nameCyrillic?.trim() || forms(name).nameCyrillic,
               // checked by hand before the upload: the automatic name step must not redo it
               nameLocked: true,
-              nameRu: /\p{Script=Cyrillic}/u.test(r.original) ? r.original.replace(/\s+/g, ' ').trim() : null,
+              nameRu: russianName(r),
               unit: r.unit,
               category: category as ProductCategory,
               isApproximate: r.unit === 'kg' && (category === 'MEVA_SABZAVOT' || category === 'GOSHT_KOLBASA'),
-              searchKey: buildSearchKey([name, r.original]),
+              searchKey: buildSearchKey([name, r.original, r.nameRu ?? '']),
               searchExtra: r.original.toLowerCase(),
               barcode: barcodeFor.get(r.code) ?? null,
               barcodeSource: barcodeFor.has(r.code) ? `${storeId}:file` : null,
