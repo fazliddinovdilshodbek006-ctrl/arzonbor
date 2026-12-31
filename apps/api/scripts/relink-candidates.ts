@@ -73,6 +73,7 @@ async function main() {
       names: r.names,
       prices: r.prices.map((p) => p.amount),
       byWeight: r.unit === 'kg',
+      category: r.category,
     })),
   );
   const show = (r: Row, own?: boolean) =>

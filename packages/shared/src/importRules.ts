@@ -492,16 +492,26 @@ const numKey = (x: string) => {
   const s = x.replace(',', '.');
   return s.includes('.') ? s.replace(/0+$/, '').replace(/\.$/, '') : s;
 };
+/**
+ * Every way a till writes a unit (as importKey gives it) → kind and how many
+ * base units it holds: grams (m), millilitres (v) or pieces (c). "0,9 L" and
+ * "900 ml" both come out as 900 ml, "0,06 kg" and "60 gr" as 60 g, "1 000 ml"
+ * as 1000 ml.
+ */
 const UNIT_BASE: Record<string, [string, number]> = {
-  g: ['m', 1], gr: ['m', 1], gram: ['m', 1], kg: ['m', 1000], mg: ['m', 0.001],
+  g: ['m', 1], gr: ['m', 1], gram: ['m', 1], grm: ['m', 1], kg: ['m', 1000], kgr: ['m', 1000], mg: ['m', 0.001],
   ml: ['v', 1], l: ['v', 1000], lt: ['v', 1000], ltr: ['v', 1000], litr: ['v', 1000],
   dona: ['c', 1], sht: ['c', 1], ta: ['c', 1], tali: ['c', 1], li: ['c', 1],
 };
-const SIZE_TOKEN = /(\d+(?:[.,]\d+)?)\s*(kg|mg|gram|gr|g|ml|litr|ltr|lt|l|dona|sht|tali|ta|li)?(?![a-z])/g;
+const UNIT_NAMES = 'kgr|kg|mg|gram|grm|gr|g|ml|litr|ltr|lt|l|dona|sht|tali|ta|li';
+const SIZE_TOKEN = new RegExp(`(\\d+(?:[.,]\\d+)?)\\s*(${UNIT_NAMES})?(?![a-z])`, 'g');
+/** "1 000 ml", "1 500 g": a thousands gap inside a gram / millilitre size. */
+const THOUSANDS = /(?<![\d.,])([1-9]\d?) (\d{3})(?=\s*(?:ml|g|gr|gram|grm)(?![a-z]))/g;
 
 /** Numbers in the name with their kind (m = weight, v = volume, c = count), in base units. */
 export function nameSizes(key: string): Array<{ v: string; c?: string }> {
   const out = new Map<string, { v: string; c?: string }>();
+  key = key.replace(THOUSANDS, '$1$2');
   for (const m of key.matchAll(SIZE_TOKEN)) {
     const n = Number(m[1].replace(',', '.'));
     const unit = m[2] ? UNIT_BASE[m[2]] : undefined;
@@ -567,7 +577,7 @@ function soundOf(w: string): string {
     .replace(/ea/g, 'e')
     .replace(/(.)\1+/g, '$1');
 }
-const GLUED_SIZE = /^[\d.,]+(kg|mg|gram|gr|g|ml|litr|ltr|lt|l|dona|sht|tali|ta|li)$/;
+const GLUED_SIZE = new RegExp(`^[\\d.,]+(${UNIT_NAMES})$`);
 export function nameWords(key: string): string[] {
   return key.split(/[^a-z0-9%.]+/).filter((w) => w && !FILLER.has(w) && !/^[\d.,%]+$/.test(w) && !GLUED_SIZE.test(w));
 }
@@ -585,6 +595,8 @@ export interface CatalogueItem {
   prices: number[];
   /** Sold by the kilo (Product.unit "kg"); left out when unknown. */
   byWeight?: boolean;
+  /** The product's section (Product.category, e.g. "MEVA_SABZAVOT"), when known. */
+  category?: string | null;
 }
 
 /**
