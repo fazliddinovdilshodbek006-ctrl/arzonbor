@@ -24,9 +24,10 @@ import { Cart } from './screens/Cart.js';
 import { StoresList } from './screens/StoresList.js';
 import { Profile } from './screens/Profile.js';
 import { LoginPhone } from './screens/LoginPhone.js';
+import { Login } from './screens/Login.js';
 
 type OnboardingStep = 'language' | 'welcome' | 'terms' | 'location';
-type Screen = { kind: 'onboarding'; step: OnboardingStep } | { kind: 'main' } | { kind: 'login-phone' };
+type Screen = { kind: 'onboarding'; step: OnboardingStep } | { kind: 'main' } | { kind: 'login-phone' } | { kind: 'login' };
 
 const ONBOARDING_KEY = 'arzonbor_onboarding_complete';
 // For now ArzonBor only works in Namangan city, so that is the only place
@@ -134,6 +135,10 @@ function AppShell() {
     }
   }
 
+  if (screen.kind === 'login') {
+    return <Login onDone={() => setScreen({ kind: 'main' })} onBack={() => setScreen({ kind: 'main' })} />;
+  }
+
   if (screen.kind === 'login-phone') {
     return <LoginPhone onDone={() => setScreen({ kind: 'main' })} onBack={() => setScreen({ kind: 'main' })} />;
   }
@@ -173,7 +178,7 @@ function AppShell() {
         </div>
       )}
       {tab === 'cart' && <Cart onGoToSearch={() => changeTab('search')} onOpenStoresList={() => setStoresListOpen(true)} />}
-      {tab === 'profile' && <Profile onConnectPhone={() => setScreen({ kind: 'login-phone' })} />}
+      {tab === 'profile' && <Profile onConnectPhone={() => setScreen({ kind: 'login-phone' })} onLogin={() => setScreen({ kind: 'login' })} />}
 
       <BottomTabBar active={tab} onChange={changeTab} />
       {/* Holiday snow only on Home: over the search box, lists and the cart it

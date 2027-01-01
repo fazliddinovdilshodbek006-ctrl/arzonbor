@@ -8,10 +8,9 @@ import { PhotoCredits } from './PhotoCredits.js';
 import { LanguagePicker } from '../components/LanguagePicker.js';
 import { useTheme } from '../state/ThemeContext.js';
 import { useScrollReset } from '../hooks/useScrollReset.js';
-import { getTelegramInitData } from '../telegram.js';
 
-export function Profile({ onConnectPhone }: { onConnectPhone: () => void }) {
-  const { user, logout } = useAuth();
+export function Profile({ onConnectPhone, onLogin }: { onConnectPhone: () => void; onLogin: () => void }) {
+  const { user, loading, logout } = useAuth();
   const { choice, t } = useLanguage();
   const { theme, toggleTheme } = useTheme();
   const [openDoc, setOpenDoc] = useState<LegalDocKind | null>(null);
@@ -45,18 +44,24 @@ export function Profile({ onConnectPhone }: { onConnectPhone: () => void }) {
           <div className="icon-tile" style={{ width: 56, height: 56, borderRadius: '50%' }}>
             <CircleUserRound size={26} />
           </div>
-          <div>
+          <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontSize: 16, fontWeight: 700 }}>
               {user ? [user.firstName, user.lastName].filter(Boolean).join(' ') || t.common.user : t.common.guest}
             </div>
             <div style={{ fontSize: 13, color: 'var(--color-muted)', marginTop: 2 }}>
-              {user?.phone ?? (user ? t.profile.viaTelegram : t.profile.guestSubtitle)}
+              {user ? (user.phone ? `${user.phone} · Telegram` : t.login.signedInVia) : t.profile.guestSubtitle}
             </div>
           </div>
+          {/* Guests (after "Chiqish", or in a browser) sign in from here: one tap in Telegram, a code sent in Telegram elsewhere. */}
+          {!user && !loading && (
+            <button className="add-btn" style={{ height: 40, padding: '0 18px', flex: 'none' }} onClick={onLogin}>
+              {t.login.signIn}
+            </button>
+          )}
         </div>
 
         <div style={{ marginTop: 14, display: 'flex', flexDirection: 'column', gap: 10 }}>
-          {!user?.phone && (
+          {user && !user.phone && (
             <button
               onClick={onConnectPhone}
               className="card"
@@ -98,9 +103,9 @@ export function Profile({ onConnectPhone }: { onConnectPhone: () => void }) {
             <span style={{ fontWeight: 500, fontSize: 14 }}>{t.profile.privacyLink}</span>
           </button>
 
-          {/* Inside Telegram the app signs in again by itself on the next open,
-              so "Chiqish" did nothing lasting — it only shows outside Telegram. */}
-          {user && !getTelegramInitData() && (
+          {/* "Chiqish" now lasts inside Telegram too: the app stays signed out
+              until "Kirish" is tapped (AuthContext keeps a signed-out mark). */}
+          {user && (
             <button
               onClick={logout}
               className="card"
