@@ -176,7 +176,7 @@ export function StoresList({ cityId, onBack }: StoresListProps) {
   const otherStores = hasCartItems && pricesReady ? stores.filter((st) => st.status === 'ACTIVE' && !comparisonRowsById.has(st.id) && (!openNowOnly || isOpenNow(st)) && (!query.trim() || st.name.toLowerCase().includes(query.trim().toLowerCase()) || st.address.toLowerCase().includes(query.trim().toLowerCase()))) : [];
 
   return (
-    <div className="screen" style={{ background: 'var(--color-page-bg)', flex: 'none', height: 'var(--tg-viewport-stable-height, 100vh)', minHeight: 0, overflow: 'hidden' }}>
+    <div className="screen" style={{ background: 'var(--color-page-bg)', position: 'fixed', inset: 0, maxWidth: 480, marginInline: 'auto', minHeight: 0, overflow: 'hidden', paddingBottom: 'var(--safe-bottom)' }}>
       <div className="top-header" style={{ position: 'relative' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
           {!usesTelegramBackButton() && (

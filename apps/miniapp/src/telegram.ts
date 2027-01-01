@@ -37,6 +37,9 @@ interface TelegramWebApp {
   platform?: string;
   /** Bot API 8.0+: true when the Mini App covers the whole screen. */
   isFullscreen?: boolean;
+  /** Bot API 8.0+: space taken by the phone's bars / Telegram's own buttons, in px. */
+  safeAreaInset?: { top: number; bottom: number; left: number; right: number };
+  contentSafeAreaInset?: { top: number; bottom: number; left: number; right: number };
   requestFullscreen?(): void;
   exitFullscreen?(): void;
   isVersionAtLeast?(version: string): boolean;
@@ -90,6 +93,7 @@ export function initTelegram(): void {
   webApp.ready();
   webApp.expand();
   goFullscreen(webApp);
+  keepClearOfNavBar(webApp);
   // Scrolling a long list down used to pull the whole app closed.
   if (webApp.disableVerticalSwipes && (!webApp.isVersionAtLeast || webApp.isVersionAtLeast('7.7'))) {
     webApp.disableVerticalSwipes();
@@ -144,6 +148,26 @@ function goFullscreen(webApp: TelegramWebApp): void {
   } catch {
     // refused: the normal expanded window stays
   }
+}
+
+/**
+ * Full screen on Android draws the page under the phone's navigation bar
+ * (the ||| O < buttons). Telegram is meant to report that bar's height, but
+ * on some Android phones it reports 0, so lists and the tab bar ended up
+ * under the buttons (seen on two Samsung phones, Jan 1 2027). When that
+ * happens, keep 48 px (the usual button bar) clear instead. Phones that
+ * report a real height, iPhones and computers are left alone.
+ */
+function keepClearOfNavBar(webApp: TelegramWebApp): void {
+  const update = () => {
+    const reported = (webApp.safeAreaInset?.bottom ?? 0) + (webApp.contentSafeAreaInset?.bottom ?? 0);
+    const needsFallback = webApp.platform === 'android' && webApp.isFullscreen === true && reported <= 0;
+    document.documentElement.style.setProperty('--safe-bottom-fallback', needsFallback ? '48px' : '0px');
+  };
+  update();
+  webApp.onEvent?.('fullscreenChanged', update);
+  webApp.onEvent?.('safeAreaChanged', update);
+  webApp.onEvent?.('contentSafeAreaChanged', update);
 }
 
 /**
