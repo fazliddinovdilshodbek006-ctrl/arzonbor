@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ChevronLeft, Phone, ShieldCheck, ShoppingBag } from 'lucide-react';
-import { useTelegramBackButton } from '../telegram.js';
+import { useTelegramBackButton, usesTelegramBackButton } from '../telegram.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { useAuth, type SharePhoneResult } from '../state/AuthContext.js';
 
@@ -29,9 +29,11 @@ export function LoginPhone({ onDone, onBack }: { onDone: () => void; onBack: () 
   return (
     <div className="screen">
       <div style={{ padding: '16px 24px 0' }}>
-        <button onClick={onBack} style={{ background: 'none', border: 'none', display: 'flex', padding: 0 }}>
-          <ChevronLeft size={22} />
-        </button>
+        {!usesTelegramBackButton() && (
+          <button onClick={onBack} style={{ background: 'none', border: 'none', display: 'flex', padding: 0 }}>
+            <ChevronLeft size={22} />
+          </button>
+        )}
       </div>
       <div style={{ flex: 1, padding: '0 24px' }}>
         <h1 style={{ fontSize: 24, fontWeight: 700, margin: '0 0 8px', lineHeight: 1.25 }}>{t.loginPhone.title}</h1>

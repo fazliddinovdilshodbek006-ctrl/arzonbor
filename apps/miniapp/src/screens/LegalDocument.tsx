@@ -2,7 +2,7 @@ import { ChevronLeft } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { PRIVACY_POLICY, TERMS_OF_USE } from '../legal/content.js';
 import { deepToCyrillic } from '../i18n/cyrillic.js';
-import { useTelegramBackButton } from '../telegram.js';
+import { useTelegramBackButton, usesTelegramBackButton } from '../telegram.js';
 
 export type LegalDocKind = 'terms' | 'privacy';
 
@@ -24,9 +24,11 @@ export function LegalDocument({
   return (
     <div className="screen">
       <div style={{ padding: '16px 20px 0', display: 'flex', alignItems: 'center', gap: 8 }}>
-        <button onClick={onBack} style={{ background: 'none', border: 'none', display: 'flex', padding: 0 }}>
-          <ChevronLeft size={22} />
-        </button>
+        {!usesTelegramBackButton() && (
+          <button onClick={onBack} style={{ background: 'none', border: 'none', display: 'flex', padding: 0 }}>
+            <ChevronLeft size={22} />
+          </button>
+        )}
         <h1 style={{ fontSize: 18, fontWeight: 700, margin: 0 }}>{doc.title}</h1>
       </div>
 

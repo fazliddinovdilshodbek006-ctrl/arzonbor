@@ -14,7 +14,7 @@ import { PhotosFootnote } from '../components/PhotosFootnote.js';
 import { FilterSheet, EMPTY_FILTERS, countActiveFilters, type SearchFilters } from '../components/FilterSheet.js';
 import { useProductDetails } from '../state/ProductDetailsContext.js';
 import { useTypewriter } from '../hooks/useTypewriter.js';
-import { useTelegramBackButton } from '../telegram.js';
+import { useTelegramBackButton, usesTelegramBackButton } from '../telegram.js';
 import { CATEGORY_ICONS } from '../components/categoryIcons.js';
 import { variesByStore } from '@arzonbor/shared';
 
@@ -351,7 +351,7 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
               onClick={goBack}
               style={{ display: 'flex', alignItems: 'center', gap: 4, minWidth: 0, flex: 1, height: 40, background: 'none', border: 'none', padding: 0, color: 'var(--color-ink)', fontWeight: 600, fontSize: 14, textAlign: 'left' }}
             >
-              <ChevronLeft size={20} style={{ flex: 'none', marginLeft: -4 }} />
+              {!usesTelegramBackButton() && <ChevronLeft size={20} style={{ flex: 'none', marginLeft: -4 }} />}
               <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {selectedCategory ? productCategoryLabel(selectedCategory, language) : t.search.back}
               </span>

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ChevronLeft, Send } from 'lucide-react';
-import { getTelegramInitData, useTelegramBackButton } from '../telegram.js';
+import { getTelegramInitData, useTelegramBackButton, usesTelegramBackButton } from '../telegram.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { useAuth } from '../state/AuthContext.js';
 
@@ -53,9 +53,11 @@ export function Login({ onDone, onBack }: { onDone: () => void; onBack: () => vo
   return (
     <div className="screen" style={{ background: 'var(--color-page-bg)' }}>
       <div style={{ padding: '16px 20px 0' }}>
-        <button onClick={onBack} aria-label="back" style={{ background: 'none', border: 'none', display: 'flex', padding: 0, color: 'var(--color-ink)' }}>
-          <ChevronLeft size={24} />
-        </button>
+        {!usesTelegramBackButton() && (
+          <button onClick={onBack} aria-label="back" style={{ background: 'none', border: 'none', display: 'flex', padding: 0, color: 'var(--color-ink)' }}>
+            <ChevronLeft size={24} />
+          </button>
+        )}
       </div>
       <div style={{ flex: 1, padding: '8px 24px 0' }}>
         <div className="icon-tile" style={{ width: 52, height: 52, borderRadius: 16, marginBottom: 18 }}>

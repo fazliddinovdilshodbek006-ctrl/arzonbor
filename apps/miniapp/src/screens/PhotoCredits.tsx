@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ChevronLeft } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext.js';
-import { useTelegramBackButton } from '../telegram.js';
+import { useTelegramBackButton, usesTelegramBackButton } from '../telegram.js';
 
 interface Credit {
   source: string;
@@ -31,9 +31,11 @@ export function PhotoCredits({ onBack }: { onBack: () => void }) {
   return (
     <div className="screen">
       <div style={{ padding: '16px 20px 0', display: 'flex', alignItems: 'center', gap: 8 }}>
-        <button onClick={onBack} style={{ background: 'none', border: 'none', display: 'flex', padding: 0 }}>
-          <ChevronLeft size={22} />
-        </button>
+        {!usesTelegramBackButton() && (
+          <button onClick={onBack} style={{ background: 'none', border: 'none', display: 'flex', padding: 0 }}>
+            <ChevronLeft size={22} />
+          </button>
+        )}
         <h1 style={{ fontSize: 18, fontWeight: 700, margin: 0 }}>{t.profile.photoCredits}</h1>
       </div>
       <div style={{ flex: 1, overflowY: 'auto', padding: '14px 20px 24px' }}>
