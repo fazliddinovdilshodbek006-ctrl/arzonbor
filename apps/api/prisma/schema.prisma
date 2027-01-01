@@ -315,6 +315,7 @@ model User {
   nearStoreIds String?    // the 3 nearest stores at that location, comma-separated, nearest first
   events       UserEvent[]
   botMessages  BotMessage[]
+  supportMessages SupportMessage[]
   createdAt    DateTime   @default(now())
 
   @@index([lastSeenAt])
@@ -482,4 +483,29 @@ model YesposRelinkPlan {
   appliedAt DateTime?
 
   @@index([storeId])
+}
+
+// Support bot chat: what users write to the separate support bot, and the answers.
+model SupportMessage {
+  id         String    @id @default(cuid())
+  userId     String?
+  user       User?     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  telegramId String
+  direction  String    @db.VarChar(3) // in | out
+  text       String
+  // Where the message was copied to admins' Telegram chats ("chatId:messageId,..."),
+  // so a reply there goes back to this user.
+  forwards   String?
+  readAt     DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([userId, createdAt])
+  @@index([createdAt])
+}
+
+// Small key/value settings kept in the database (e.g. which Telegram chats get support messages).
+model AppSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
 }

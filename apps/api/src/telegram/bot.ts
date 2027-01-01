@@ -1,20 +1,12 @@
 import { env } from '../env.js';
 import { prisma } from '../db.js';
 import { normalizePhone } from '../auth/telegram.js';
+import { supportUsername } from './support.js';
+import { TelegramApiError } from './errors.js';
+
+export { TelegramApiError };
 
 const apiBase = () => `https://api.telegram.org/bot${env.telegramBotToken}`;
-
-/** A refused Telegram call; `code` 403 means the user blocked the bot or never started it. */
-export class TelegramApiError extends Error {
-  constructor(
-    public method: string,
-    public code: number,
-    public description: string,
-    public retryAfter?: number,
-  ) {
-    super(`Telegram API ${method} failed: ${description}`);
-  }
-}
 
 export async function callTelegram<T>(method: string, params: Record<string, unknown>): Promise<T> {
   const res = await fetch(`${apiBase()}/${method}`, {
@@ -45,12 +37,15 @@ export function miniappLink(productId?: string): string | null {
   return productId ? `${env.miniappUrl}/?product=${encodeURIComponent(productId)}` : env.miniappUrl;
 }
 
-const webAppKeyboard = (buttonText: string, url: string | null) =>
-  url && buttonText ? { inline_keyboard: [[{ text: buttonText, web_app: { url } }]] } : undefined;
+type Row = ({ text: string; web_app: { url: string } } | { text: string; url: string })[];
+const webAppKeyboard = (buttonText: string, url: string | null, extra: Row[] = []) => {
+  const rows: Row[] = url && buttonText ? [[{ text: buttonText, web_app: { url } }], ...extra] : extra;
+  return rows.length ? { inline_keyboard: rows } : undefined;
+};
 
 /** A message with one button that opens the Mini App at `url` (plain message when url is null). */
-export async function sendMessageWithButton(chatId: string | number, text: string, buttonText: string, url: string | null): Promise<void> {
-  await callTelegram('sendMessage', { chat_id: chatId, text, reply_markup: webAppKeyboard(buttonText, url) });
+export async function sendMessageWithButton(chatId: string | number, text: string, buttonText: string, url: string | null, extra: Row[] = []): Promise<void> {
+  await callTelegram('sendMessage', { chat_id: chatId, text, reply_markup: webAppKeyboard(buttonText, url, extra) });
 }
 
 export type BotMessageKind = 'start' | 'direct' | 'broadcast' | 'price_drop' | 'user_text';
@@ -70,13 +65,13 @@ export interface SendResult {
 export async function sendToUser(
   user: { id: string; telegramId: string | null },
   text: string,
-  opts: { kind: BotMessageKind; buttonText?: string | null; productId?: string; broadcastId?: string },
+  opts: { kind: BotMessageKind; buttonText?: string | null; productId?: string; broadcastId?: string; extra?: Row[] },
 ): Promise<SendResult> {
   if (!user.telegramId) return { ok: false, blocked: false, error: 'no telegram id' };
   const url = opts.buttonText ? miniappLink(opts.productId) : null;
   let result: SendResult;
   try {
-    await sendMessageWithButton(user.telegramId, text, opts.buttonText ?? '', url);
+    await sendMessageWithButton(user.telegramId, text, opts.buttonText ?? '', url, opts.extra);
     result = { ok: true, blocked: false };
   } catch (e) {
     const tg = e instanceof TelegramApiError ? e : null;
@@ -177,7 +172,13 @@ async function handleStart(message: NonNullable<TelegramUpdate['message']>): Pro
     ...(existing?.botStartedAt ? {} : { botStartedAt: new Date() }),
     ...(payload && !existing?.startParam ? { startParam: payload } : {}),
   });
-  await sendToUser(user, startText(from.first_name), { kind: 'start', buttonText: START_BUTTON });
+  // Second row: "Yordam" opens the support bot, once it is set up.
+  const support = await supportUsername();
+  await sendToUser(user, startText(from.first_name), {
+    kind: 'start',
+    buttonText: START_BUTTON,
+    extra: support ? [[{ text: 'Yordam', url: `https://t.me/${support}` }]] : [],
+  });
 }
 
 /**

@@ -4,10 +4,12 @@ import { UserList } from './users/UserList.js';
 import { UserDetail } from './users/UserDetail.js';
 import { Broadcast } from './users/Broadcast.js';
 import { Inbox } from './users/Inbox.js';
+import { Support } from './users/Support.js';
 
 const TABS = [
   ['/users', 'Umumiy', true],
   ['/users/list', "Ro'yxat", false],
+  ['/users/support', 'Yordam', false],
   ['/users/message', 'Xabar yuborish', false],
   ['/users/inbox', 'Botga yozganlar', false],
 ] as const;
@@ -29,6 +31,8 @@ export function Users() {
         <Route path="list" element={<UserList />} />
         <Route path="message" element={<Broadcast />} />
         <Route path="inbox" element={<Inbox />} />
+        <Route path="support" element={<Support />} />
+        <Route path="support/:telegramId" element={<Support />} />
         <Route path=":id" element={<UserDetail />} />
       </Routes>
     </div>

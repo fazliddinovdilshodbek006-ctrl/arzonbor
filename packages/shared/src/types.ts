@@ -475,3 +475,32 @@ export interface InboxMessageDto {
   userId: string | null;
   name: string;
 }
+
+// ---- Support bot (admin "Foydalanuvchilar → Yordam", /admin/support/*) ----
+
+export interface SupportStatusDto {
+  enabled: boolean;
+  username: string | null;
+  webhookOk: boolean;
+  adminChats: number;
+  connectCode: string | null;
+}
+
+export interface SupportConversationDto {
+  telegramId: string;
+  userId: string | null;
+  name: string;
+  username: string | null;
+  last: string;
+  lastFromUser: boolean;
+  at: string;
+  unread: number;
+}
+
+export interface SupportThreadDto {
+  telegramId: string;
+  userId: string | null;
+  name: string;
+  username: string | null;
+  messages: { id: string; direction: 'in' | 'out'; text: string; at: string }[];
+}

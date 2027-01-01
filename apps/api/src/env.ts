@@ -20,6 +20,9 @@ export const env = {
   jwtSecret,
   telegramBotToken: process.env.TELEGRAM_BOT_TOKEN ?? '',
   telegramWebhookSecret: process.env.TELEGRAM_WEBHOOK_SECRET ?? '',
+  // The separate support bot (made in @BotFather). Empty = support bot off.
+  supportBotToken: process.env.SUPPORT_BOT_TOKEN ?? '',
+  apiPublicUrl: (process.env.API_PUBLIC_URL ?? 'https://arzonbor-api.vercel.app').replace(/\/$/, ''),
   // The bot's "open" buttons. Telegram only takes https links; on Jan 1 2027 this
   // held an email by mistake and every /start reply failed, so anything that
   // isn't an https address falls back to the live Mini App.

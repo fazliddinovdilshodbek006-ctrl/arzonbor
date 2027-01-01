@@ -1,4 +1,4 @@
-import type { BroadcastDto, InboxMessageDto, MonitorOverviewDto, MonitorUserDetailDto, MonitorUserRow, BrandEntry, DashboardStatsDto, ImportOptionsDto, ImportPlanDto, ImportResultDto, ImportRowDto, GlossaryEntry, PreparedResultDto, PreparedRowDto, PreparedStoreDto, ProductCategoryId, ProductWithFromPriceDto, SavedMapping } from '@arzonbor/shared';
+import type { SupportConversationDto, SupportStatusDto, SupportThreadDto, BroadcastDto, InboxMessageDto, MonitorOverviewDto, MonitorUserDetailDto, MonitorUserRow, BrandEntry, DashboardStatsDto, ImportOptionsDto, ImportPlanDto, ImportResultDto, ImportRowDto, GlossaryEntry, PreparedResultDto, PreparedRowDto, PreparedStoreDto, ProductCategoryId, ProductWithFromPriceDto, SavedMapping } from '@arzonbor/shared';
 
 const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:4000';
 const TOKEN_KEY = 'arzonbor_admin_token';
@@ -171,6 +171,11 @@ export const api = {
   countAudience: (audience: string) => request<{ count: number }>(`/admin/broadcasts/count?audience=${audience}`),
   createBroadcast: (b: { text: string; withButton: boolean; buttonText?: string; audience: string }) =>
     request<BroadcastDto>('/admin/broadcasts', { method: 'POST', body: JSON.stringify(b) }),
+  getSupportStatus: () => request<SupportStatusDto>('/admin/support/status'),
+  getSupportConversations: () => request<SupportConversationDto[]>('/admin/support/conversations'),
+  getSupportThread: (telegramId: string) => request<SupportThreadDto>(`/admin/support/conversations/${encodeURIComponent(telegramId)}`),
+  sendSupportReply: (telegramId: string, text: string) =>
+    request<{ ok: boolean }>('/admin/support/reply', { method: 'POST', body: JSON.stringify({ telegramId, text }) }),
   sendBroadcastPart: (id: string) => request<BroadcastDto>(`/admin/broadcasts/${id}/send`, { method: 'POST', body: '{}' }),
   getStores: () => request<AdminStoreDto[]>('/stores'),
   addStore: (store: {

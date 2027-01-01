@@ -2,6 +2,7 @@ import { timingSafeEqual } from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
 import { env } from '../env.js';
 import { handleUpdate, type TelegramUpdate } from '../telegram/bot.js';
+import { handleSupportUpdate, supportEnabled, supportSecretMatches, type SupportUpdate } from '../telegram/support.js';
 
 const isProduction = process.env.NODE_ENV === 'production' || Boolean(process.env.VERCEL);
 
@@ -34,6 +35,18 @@ export async function registerTelegramRoutes(app: FastifyInstance) {
       await handleUpdate(req.body);
     } catch (err) {
       req.log.error({ err }, 'telegram update failed');
+    }
+    return { ok: true };
+  });
+
+  // The separate support bot (see telegram/support.ts). Its secret is derived, never set by hand.
+  app.post<{ Body: SupportUpdate }>('/telegram/support-webhook', async (req, reply) => {
+    if (!supportEnabled()) return reply.code(404).send({ error: 'Support bot is off' });
+    if (!supportSecretMatches(req.headers['x-telegram-bot-api-secret-token'])) return reply.code(401).send({ error: 'Invalid secret token' });
+    try {
+      await handleSupportUpdate(req.body);
+    } catch (err) {
+      req.log.error({ err }, 'support update failed');
     }
     return { ok: true };
   });
