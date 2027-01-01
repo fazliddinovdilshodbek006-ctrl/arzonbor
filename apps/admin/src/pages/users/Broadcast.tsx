@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { BroadcastDto } from '@arzonbor/shared';
 import { api } from '../../api.js';
 import { MessageBox } from './MessageBox.js';
+import { clock, dayLabel } from './format.js';
 
 const AUDIENCES = [
   ['all', 'Hammaga'],
@@ -96,7 +97,7 @@ export function Broadcast() {
               <tbody>
                 {history.map((b) => (
                   <tr key={b.id}>
-                    <td style={{ whiteSpace: 'nowrap' }}>{new Date(b.createdAt).toLocaleString('uz-UZ', { timeZone: 'Asia/Tashkent' })}</td>
+                    <td style={{ whiteSpace: 'nowrap' }}>{dayLabel(b.createdAt)} {clock(b.createdAt)}</td>
                     <td style={{ maxWidth: 320, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{b.text}</td>
                     <td>{AUDIENCES.find(([v]) => v === b.audience)?.[1] ?? b.audience}</td>
                     <td>{b.sent}</td>

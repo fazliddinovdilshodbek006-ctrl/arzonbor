@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import type { MonitorUserDetailDto } from '@arzonbor/shared';
 import { api } from '../../api.js';
-import { ago, clock, dayLabel, EVENT_LABEL, LANGUAGE, mapsLink, MESSAGE_KIND, platformName, TAB_LABEL } from './format.js';
+import { ago, clock, dateLabel, dayLabel, EVENT_LABEL, LANGUAGE, mapsLink, MESSAGE_KIND, platformName, TAB_LABEL } from './format.js';
 import { MessageBox } from './MessageBox.js';
 
 type Ev = MonitorUserDetailDto['events'][number];
@@ -73,7 +73,7 @@ export function UserDetail() {
           <Row k="Qurilma" v={platformName(u.platform)} />
           <Row k="Telegram tili" v={u.language ? LANGUAGE[u.language] ?? u.language : "noma'lum"} />
           <Row k="Qayerdan kelgan" v={u.source ?? "to'g'ridan-to'g'ri"} />
-          <Row k="Birinchi kirgan" v={new Date(u.createdAt).toLocaleDateString('uz-UZ')} />
+          <Row k="Birinchi kirgan" v={dateLabel(u.createdAt)} />
           <Row k="Oxirgi kirgan" v={ago(u.lastSeenAt)} />
           <Row k="Kirishlar soni" v={u.sessions} />
           <Row

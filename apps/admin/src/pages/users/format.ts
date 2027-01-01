@@ -10,15 +10,27 @@ export function ago(iso: string | null): string {
   const h = Math.round(min / 60);
   if (h < 24) return `${h} soat oldin`;
   const d = Math.round(h / 24);
-  return d < 30 ? `${d} kun oldin` : new Date(iso).toLocaleDateString('uz-UZ');
+  return d < 30 ? `${d} kun oldin` : dateLabel(iso);
 }
 
 /** Tashkent time, e.g. "14:05". */
 export const clock = (iso: string) =>
   new Date(iso).toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Tashkent' });
 
-export const dayLabel = (iso: string) =>
-  new Date(iso).toLocaleDateString('uz-UZ', { day: 'numeric', month: 'short', timeZone: 'Asia/Tashkent' });
+const MONTHS = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
+/** The date in Tashkent (UTC+5 all year), e.g. "1-yanvar". The browser's uz-UZ dates read "M01 1". */
+function tashkent(iso: string) {
+  const d = new Date(new Date(iso).getTime() + 5 * 3600_000);
+  return { y: d.getUTCFullYear(), m: d.getUTCMonth(), d: d.getUTCDate() };
+}
+export const dayLabel = (iso: string) => {
+  const t = tashkent(iso);
+  return `${t.d}-${MONTHS[t.m]}`;
+};
+export const dateLabel = (iso: string) => {
+  const t = tashkent(iso);
+  return `${t.d}-${MONTHS[t.m]} ${t.y}`;
+};
 
 export const PLATFORM: Record<string, string> = {
   android: 'Android',
