@@ -195,8 +195,18 @@ async function findProducts(tokens: string[], skip = 0, take = SEARCH_PAGE, cate
   // only mention it (biscuits "sut ta'mli", smetana "Sadaf sut").
   const typeRank = rankByType(scored.map((x) => x.p), stemTokens);
 
+  // A product whose own name is exactly what was typed ("Piyoz" for "piyoz",
+  // pack size aside) comes before longer names that only contain it
+  // ("Qizil piyoz", "Piyoz ispan").
+  const wanted = [tokens.join(' '), stemTokens.join(' ')];
+  const exactName = (key: string) =>
+    key
+      .split(' | ')
+      .slice(0, 3)
+      .some((seg) => wanted.includes(seg.split(' ').filter((w) => w && !/^\d/.test(w) && !/^(kg|g|gr|l|ml|dona|sht)$/.test(w)).join(' ')));
+
   const ranked = scored
-    .map(({ p, score }) => ({ p, dto: toProductDto(p), score, fit: fit(p), type: typeRank.get(p) ?? 1 }))
+    .map(({ p, score }) => ({ p, dto: toProductDto(p), score, fit: fit(p), exact: exactName(p.searchKey), type: typeRank.get(p) ?? 1 }))
     // the product itself before another section's product that only opens
     // with the word, then main match, then closer match, then found in the product's own name,
     // then in stock, then sold in more stores (more to compare, and what most
@@ -205,6 +215,9 @@ async function findProducts(tokens: string[], skip = 0, take = SEARCH_PAGE, cate
     .sort(
       (a, b) =>
         b.fit - a.fit ||
+        Number(b.exact) - Number(a.exact) ||
+        // two exact names (loose "Piyoz" and "Piyoz 5 kg"): the one sold in more stores
+        (a.exact && b.exact ? b.dto.storeCount - a.dto.storeCount : 0) ||
         b.type - a.type ||
         b.score.tier - a.score.tier ||
         Number(b.score.inName) - Number(a.score.inName) ||
