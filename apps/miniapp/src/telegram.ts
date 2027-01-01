@@ -329,3 +329,13 @@ export function requestBotWriteAccess(): Promise<boolean> {
     }
   });
 }
+
+/** Opens a t.me link: inside Telegram without leaving the app, elsewhere in a new tab. */
+export function openTelegramChat(url: string): void {
+  const webApp = getTelegramWebApp();
+  if (webApp?.openTelegramLink) {
+    webApp.openTelegramLink(url);
+    return;
+  }
+  window.open(url, '_blank', 'noopener');
+}

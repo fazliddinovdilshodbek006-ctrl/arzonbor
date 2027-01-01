@@ -1219,3 +1219,23 @@ select {
 .tab-bar {
   box-shadow: 0 40px 0 var(--color-surface), 0 76px 0 var(--color-surface);
 }
+
+/* The 6-digit sign-in code field (screens/Login.tsx). */
+.code-input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 58px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0.4em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+.code-input:focus {
+  border-color: var(--color-primary);
+}
