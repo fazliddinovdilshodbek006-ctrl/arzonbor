@@ -4,6 +4,8 @@ import type { SupportConversationDto, SupportStatusDto, SupportThreadDto } from 
 import { api } from '../../api.js';
 import { ago, clock, dayLabel } from './format.js';
 
+const TOPIC: Record<string, string> = { question: 'savol', suggestion: 'taklif', complaint: 'shikoyat', price_error: 'narx xato', off_topic: 'mavzudan tashqari' };
+
 const ENV_PAGE = 'https://vercel.com/fazliddinovdilshodbek006-ctrls-projects/arzonbor-api/settings/environment-variables';
 
 function Setup({ status }: { status: SupportStatusDto }) {
@@ -36,6 +38,7 @@ function Setup({ status }: { status: SupportStatusDto }) {
         </div>
         <div style={{ fontSize: 12, fontWeight: 700, color: status.webhookOk ? 'var(--color-primary)' : 'var(--color-danger)', marginTop: 2 }}>
           {status.webhookOk ? 'Ishlayapti' : 'Ulanishda xato, tokenni tekshiring'}
+          {status.webhookOk && (status.ai ? " · AI birinchi javob beradi" : ' · AI o\'chiq, hamma xabar sizga keladi')}
         </div>
       </div>
       <div style={{ flex: '1 1 260px', fontSize: 13, fontWeight: 700 }}>
@@ -144,7 +147,12 @@ export function Support() {
                       {showDay && <div className="mon-chat-day">{day}</div>}
                       <div className={`mon-bubble ${m.direction === 'in' ? 'in' : 'out'}`}>
                         <div style={{ whiteSpace: 'pre-wrap' }}>{m.text}</div>
-                        <div className="mon-bubble-time">{clock(m.at)}</div>
+                        <div className="mon-bubble-time">
+                          {m.byAi && 'AI · '}
+                          {m.direction === 'in' && m.escalated && 'sizga yuborildi · '}
+                          {m.direction === 'in' && m.topic && TOPIC[m.topic] ? `${TOPIC[m.topic]} · ` : ''}
+                          {clock(m.at)}
+                        </div>
                       </div>
                     </div>
                   );

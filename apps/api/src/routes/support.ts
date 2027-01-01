@@ -3,6 +3,7 @@ import { prisma } from '../db.js';
 import { requireAdmin } from '../auth/middleware.js';
 import { adminChats, ensureSupportWebhook, sendSupportReply, supportConnectCode, supportEnabled, supportUsername } from '../telegram/support.js';
 import { TelegramApiError } from '../telegram/bot.js';
+import { supportAiEnabled } from '../telegram/supportAi.js';
 
 const userName = (u: { firstName: string | null; lastName: string | null; username: string | null } | null) =>
   u ? [u.firstName, u.lastName].filter(Boolean).join(' ') || (u.username ? `@${u.username}` : 'Nomsiz') : 'Nomsiz';
@@ -11,9 +12,9 @@ const userName = (u: { firstName: string | null; lastName: string | null; userna
 export async function registerSupportRoutes(app: FastifyInstance) {
   app.get('/admin/support/status', async (req, reply) => {
     if (!(await requireAdmin(req, reply))) return;
-    if (!supportEnabled()) return { enabled: false, username: null, webhookOk: false, adminChats: 0, connectCode: null };
+    if (!supportEnabled()) return { enabled: false, username: null, webhookOk: false, adminChats: 0, connectCode: null, ai: supportAiEnabled() };
     const [webhookOk, username, chats] = await Promise.all([ensureSupportWebhook(req.log), supportUsername(), adminChats()]);
-    return { enabled: true, username, webhookOk, adminChats: chats.length, connectCode: supportConnectCode() };
+    return { enabled: true, username, webhookOk, adminChats: chats.length, connectCode: supportConnectCode(), ai: supportAiEnabled() };
   });
 
   app.get('/admin/support/conversations', async (req, reply) => {
@@ -54,7 +55,7 @@ export async function registerSupportRoutes(app: FastifyInstance) {
       userId: user?.id ?? null,
       name: userName(user),
       username: user?.username ?? null,
-      messages: messages.map((m) => ({ id: m.id, direction: m.direction, text: m.text, at: m.createdAt })),
+      messages: messages.map((m) => ({ id: m.id, direction: m.direction, text: m.text, at: m.createdAt, byAi: m.byAi, topic: m.topic, escalated: m.escalated })),
     };
   });
 

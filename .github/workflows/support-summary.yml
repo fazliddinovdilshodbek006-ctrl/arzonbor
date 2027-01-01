@@ -1,0 +1,27 @@
+name: Support bot kunlik xulosa
+
+# Every evening at 21:00 Tashkent (16:00 UTC) the API sends the admins' Telegram
+# chats a short summary of what people wrote to the support bot that day.
+# Uses the same repo secret as the YesPos sync. Public repo: Actions minutes are free.
+on:
+  schedule:
+    - cron: '0 16 * * *'
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: 'Necha soatlik xabarlar'
+        default: '24'
+
+jobs:
+  summary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Send summary
+        env:
+          SECRET: ${{ secrets.ARZONBOR_SYNC_SECRET }}
+          HOURS: ${{ inputs.hours || '24' }}
+        run: |
+          if [ -z "$SECRET" ]; then echo "ARZONBOR_SYNC_SECRET hali qo'yilmagan"; exit 0; fi
+          curl -sS --max-time 90 -X POST "https://arzonbor-api.vercel.app/telegram/support-summary?hours=$HOURS" \
+            -H "X-Sync-Secret: $SECRET" -w '\nhttp=%{http_code}\n'
