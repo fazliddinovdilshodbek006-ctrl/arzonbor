@@ -5,8 +5,9 @@ import { env } from '../env.js';
 import { normalizePhone, verifyTelegramContact, verifyTelegramInitData } from '../auth/telegram.js';
 import { requireUser } from '../auth/middleware.js';
 import { signToken } from '../auth/jwt.js';
-import { adminLoginRateLimit } from '../auth/rateLimit.js';
-import { sendMessage } from '../telegram/bot.js';
+import { adminLoginRateLimit, codeLoginRateLimit } from '../auth/rateLimit.js';
+import { botUsername, sendMessage } from '../telegram/bot.js';
+import { LOGIN_PREFIX, isNonce, newNonce } from '../auth/codeLogin.js';
 
 const OTP_TTL_MS = 5 * 60 * 1000;
 
@@ -204,6 +205,34 @@ export async function registerAuthRoutes(app: FastifyInstance) {
       return { error: 'Phone not received yet' };
     }
     return { token: signToken({ kind: 'user', userId: existing.id }), user: toAuthUser(existing) };
+  });
+
+  // Signing in from a browser with a code sent in Telegram (see auth/codeLogin.ts).
+  app.post('/auth/code/start', async (_req, reply) => {
+    const bot = env.telegramBotToken ? await botUsername() : null;
+    if (!bot) {
+      reply.code(501);
+      return { error: 'Telegram bot is not set up on the server' };
+    }
+    const nonce = newNonce();
+    return { nonce, link: `https://t.me/${bot}?start=${LOGIN_PREFIX}${nonce}` };
+  });
+
+  app.post<{ Body: { nonce?: string; code?: string } }>('/auth/code/verify', codeLoginRateLimit, async (req, reply) => {
+    const { nonce, code } = req.body ?? {};
+    if (!isNonce(nonce) || typeof code !== 'string' || !/^\d{6}$/.test(code.trim())) {
+      reply.code(400);
+      return { error: 'Invalid code' };
+    }
+    const user = await prisma.user.findFirst({
+      where: { otpCode: `L:${nonce}:${code.trim()}`, otpExpiresAt: { gt: new Date() } },
+    });
+    if (!user) {
+      reply.code(401);
+      return { error: 'Invalid or expired code' };
+    }
+    const updated = await prisma.user.update({ where: { id: user.id }, data: { otpCode: null, otpExpiresAt: null } });
+    return { token: signToken({ kind: 'user', userId: updated.id }), user: toAuthUser(updated) };
   });
 
   app.get('/auth/me', async (req, reply) => {
