@@ -1,3 +1,4 @@
+import { snowAllowed } from './designPrefs.js';
 /**
  * Holiday look (snow and a garland on the Home header).
  *
@@ -9,5 +10,5 @@ export const NEW_YEAR_LOOK = true;
 export const NEW_YEAR_LOOK_UNTIL = '2027-01-15T00:00:00+05:00';
 
 export function isNewYearLook(now: Date = new Date()): boolean {
-  return NEW_YEAR_LOOK && now.getTime() < Date.parse(NEW_YEAR_LOOK_UNTIL);
+  return NEW_YEAR_LOOK && snowAllowed() && now.getTime() < Date.parse(NEW_YEAR_LOOK_UNTIL);
 }

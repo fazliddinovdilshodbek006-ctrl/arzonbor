@@ -13,17 +13,19 @@ import type { ProductWithFromPriceDto } from '@arzonbor/shared';
 import { localizedProductName } from '../displayName.js';
 import { api } from '../api.js';
 import { QuantityStepper } from '../components/QuantityStepper.js';
+import { FamilyAddButton } from '../components/FamilyAddButton.js';
 import { useCart } from '../state/CartContext.js';
 import { addButtonStyle } from '../designPrefs.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { PriceLabel } from '../components/PriceLabel.js';
 import { PriceChangeCorner } from '../components/PriceChangeCorner.js';
 import { useProductDetails } from '../state/ProductDetailsContext.js';
-import { splitProductName } from '../productName.js';
+import { splitProductName, withoutPackaging } from '../productName.js';
 import { ProductImage } from '../components/ProductImage.js';
 import { PhotosFootnote } from '../components/PhotosFootnote.js';
 import { BannerCarousel } from '../components/BannerCarousel.js';
 import { NewYearDecor } from '../components/NewYearDecor.js';
+import { variesByStore } from '@arzonbor/shared';
 import { isNewYearLook } from '../seasonal.js';
 
 interface HomeProps {
@@ -172,6 +174,8 @@ function ProductCard({ product }: { product: ProductWithFromPriceDto }) {
   const { items } = useCart();
   const fullName = localizedProductName(product, language);
   const { title, size, details } = splitProductName(fullName);
+  // Packaging words ("PET butilka", "qutida") made names run long; the product sheet still has them.
+  const shownDetails = withoutPackaging(details);
   const family = (product.variantCount ?? 1) > 1;
   const inCart = items.some((i) => i.product.id === product.id);
   const plus = addButtonStyle() === 'plus';
@@ -179,7 +183,7 @@ function ProductCard({ product }: { product: ProductWithFromPriceDto }) {
   return (
     <div className="product-card">
       <div style={{ position: 'relative' }}>
-        <ProductImage src={product.imageUrl} alt={fullName} isApproximate={product.isApproximate} category={product.category} width={136} height={136} radius={12} onClick={() => openProduct(product)} corner={<PriceChangeCorner change={product.priceChange} />} />
+        <ProductImage src={product.imageUrl} alt={fullName} isApproximate={variesByStore(product)} category={product.category} width={136} height={136} radius={12} onClick={() => openProduct(product)} corner={<PriceChangeCorner change={product.priceChange} />} />
         {plus && !family && !inCart && (
           <div style={{ position: 'absolute', right: 6, bottom: 6 }}>
             <QuantityStepper product={product} size="sm" icon />
@@ -191,17 +195,16 @@ function ProductCard({ product }: { product: ProductWithFromPriceDto }) {
           {title}
           {size && <span className="product-size"> {size}</span>}
         </div>
-        {details && <div className="product-card-details">{details}</div>}
-        {family && <div className="product-card-details" style={{ color: 'var(--color-primary)', fontWeight: 600 }}>{t.product.flavourCount(product.variantCount!)}</div>}
+        {shownDetails && <div className="product-card-details">{shownDetails}</div>}
       </div>
       <div style={{ marginTop: 8, padding: '0 4px' }} onClick={() => openProduct(product)}>
         <PriceLabel product={product} size={16} />
       </div>
-      {/* "Savatga" under every card (David asked for it back); a flavour card opens to pick one. */}
+      {/* "Savatga" under every card; a flavour card adds its cheapest flavour (FamilyAddButton). */}
       {family ? (
-        <button className="chip" style={{ width: '100%', height: 40, marginTop: 8 }} onClick={() => openProduct(product)}>
-          {t.product.chooseFlavour}
-        </button>
+        <div style={{ marginTop: 8 }}>
+          <FamilyAddButton product={product} block />
+        </div>
       ) : (
         (!plus || inCart) && (
           <div style={{ marginTop: 8 }}>

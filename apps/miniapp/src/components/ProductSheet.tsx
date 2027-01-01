@@ -19,6 +19,7 @@ import { Sheet } from './Sheet.js';
 import './ProductSheet.css';
 import { useAuth } from '../state/AuthContext.js';
 import { useWatch } from '../state/watches.js';
+import { variesByStore } from '@arzonbor/shared';
 import { getTelegramInitData, haptic, productLink, requestBotWriteAccess, shareText } from '../telegram.js';
 
 interface ProductSheetProps {
@@ -193,7 +194,7 @@ export function ProductSheet({ product, onOpenOther, onBack, onClose }: ProductS
 
       <div className="product-sheet-note">
         <Info size={14} style={{ flex: 'none', marginTop: 1 }} />
-        <span>{product.isApproximate ? t.search.variablePriceNote : t.common.photoNote}</span>
+        <span>{variesByStore(shown) ? t.search.variablePriceNote : t.common.photoNote}</span>
       </div>
 
       <div className="product-sheet-heading">{t.product.storePrices}</div>

@@ -41,7 +41,8 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 async function readResponse<T>(res: Response): Promise<T> {
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));
-    throw new Error(body.error ?? `Request failed: ${res.status}`);
+    // status lets callers tell a wrong code (401) from a network problem.
+    throw Object.assign(new Error(body.error ?? `Request failed: ${res.status}`), { status: res.status });
   }
   if (res.status === 204) return undefined as T;
   return res.json() as Promise<T>;
@@ -136,4 +137,8 @@ export const api = {
   shareContact: (initData: string, contact: string | null) =>
     request<AuthResponse>('/auth/phone/contact', { method: 'POST', body: JSON.stringify({ initData, contact }) }),
   me: () => request<AuthResponse['user']>('/auth/me'),
+  /** Browser sign-in: a link to the bot, which answers with a 6-digit code. */
+  codeStart: () => request<{ nonce: string; link: string }>('/auth/code/start', { method: 'POST', body: '{}' }),
+  codeVerify: (nonce: string, code: string) =>
+    request<AuthResponse>('/auth/code/verify', { method: 'POST', body: JSON.stringify({ nonce, code }) }),
 };

@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import type { ProductCategoryId } from '@arzonbor/shared';
 import { AuthProvider } from './state/AuthContext.js';
 import { CartProvider } from './state/CartContext.js';
 import { CartFlyProvider } from './state/CartFlyContext.js';
 import { ProductDetailsProvider, useProductDetails } from './state/ProductDetailsContext.js';
 import { Snowfall } from './components/Snowfall.js';
+import { DESIGN_PANEL } from './designPrefs.js';
 import { isNewYearLook } from './seasonal.js';
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext.js';
 import { LocationProvider, useLocation } from './state/LocationContext.js';
@@ -24,9 +25,13 @@ import { Cart } from './screens/Cart.js';
 import { StoresList } from './screens/StoresList.js';
 import { Profile } from './screens/Profile.js';
 import { LoginPhone } from './screens/LoginPhone.js';
+import { Login } from './screens/Login.js';
+
+// Preview builds only (see vite.config.ts); the live app never loads it.
+const DesignPanel = __DESIGN_PANEL__ ? lazy(() => import('./components/DesignPanel.js').then((m) => ({ default: m.DesignPanel }))) : null;
 
 type OnboardingStep = 'language' | 'welcome' | 'terms' | 'location';
-type Screen = { kind: 'onboarding'; step: OnboardingStep } | { kind: 'main' } | { kind: 'login-phone' };
+type Screen = { kind: 'onboarding'; step: OnboardingStep } | { kind: 'main' } | { kind: 'login-phone' } | { kind: 'login' };
 
 const ONBOARDING_KEY = 'arzonbor_onboarding_complete';
 // For now ArzonBor only works in Namangan city, so that is the only place
@@ -134,6 +139,10 @@ function AppShell() {
     }
   }
 
+  if (screen.kind === 'login') {
+    return <Login onDone={() => setScreen({ kind: 'main' })} onBack={() => setScreen({ kind: 'main' })} />;
+  }
+
   if (screen.kind === 'login-phone') {
     return <LoginPhone onDone={() => setScreen({ kind: 'main' })} onBack={() => setScreen({ kind: 'main' })} />;
   }
@@ -173,9 +182,14 @@ function AppShell() {
         </div>
       )}
       {tab === 'cart' && <Cart onGoToSearch={() => changeTab('search')} onOpenStoresList={() => setStoresListOpen(true)} />}
-      {tab === 'profile' && <Profile onConnectPhone={() => setScreen({ kind: 'login-phone' })} />}
+      {tab === 'profile' && <Profile onConnectPhone={() => setScreen({ kind: 'login-phone' })} onLogin={() => setScreen({ kind: 'login' })} />}
 
       <BottomTabBar active={tab} onChange={changeTab} />
+      {DESIGN_PANEL && DesignPanel && (
+        <Suspense fallback={null}>
+          <DesignPanel />
+        </Suspense>
+      )}
       {/* Holiday snow only on Home: over the search box, lists and the cart it
           was just moving dots on top of the text (design review, 31 Dec 2026). */}
       {tab === 'home' && isNewYearLook() && <Snowfall />}
