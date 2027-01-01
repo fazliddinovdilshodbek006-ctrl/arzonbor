@@ -3,6 +3,7 @@ import { ChevronLeft, SlidersHorizontal, Search as SearchIcon, X } from 'lucide-
 import { SHOPPER_CATEGORIES, productCategoryLabel, type ProductCategoryId, type ProductWithFromPriceDto, type StoreDto } from '@arzonbor/shared';
 import { localizedProductName } from '../displayName.js';
 import { api } from '../api.js';
+import { track } from '../track.js';
 import { QuantityStepper } from '../components/QuantityStepper.js';
 import { FamilyAddButton } from '../components/FamilyAddButton.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
@@ -85,6 +86,9 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
 
   const searchCategoriesKey = filters.categoryIds.join(',');
   useEffect(() => {
+    if (searchCategoriesKey) track('category', { text: searchCategoriesKey.slice(0, 120) });
+  }, [searchCategoriesKey]);
+  useEffect(() => {
     const q = query.trim();
     const request = ++searchRequest.current;
     setSearchHasMore(false);
@@ -105,6 +109,7 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
         .then((r) => {
           if (cancelled || request !== searchRequest.current) return;
           setResults(r);
+          track('search', { text: q, num: r.length });
           setSearchHasMore(r.length >= SEARCH_PAGE_SIZE);
         })
         .catch(() => {

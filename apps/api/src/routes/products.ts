@@ -1,7 +1,7 @@
 import type { FastifyInstance } from 'fastify';
 import { Prisma, type Price, type Product } from '@prisma/client';
 import { JUNK_PRICE_MAX, JUNK_PRICE_MIN, PLACEHOLDER_PRICES, PRODUCT_CATEGORIES, REAL_PRICE_FILTER, isJunkPrice, priceSteps, type ProductCategoryId, type ProductPriceHistoryDto } from '@arzonbor/shared';
-import { correctToken, guessProductCategory, pickAlternatives, rankByType, scoreSearchMatch, searchTokens, shouldHidePrefixOnlyMatches, shownPriceChange } from '@arzonbor/shared';
+import { correctToken, guessProductCategory, pickAlternatives, queryForms, rankByFlavour, rankByType, scoreSearchMatch, searchTokens, shouldHidePrefixOnlyMatches, shownPriceChange } from '@arzonbor/shared';
 import { prisma } from '../db.js';
 import { isAdminRequest, requireAdmin } from '../auth/middleware.js';
 import { translateProductName } from '../ai/translateProductName.js';
@@ -145,14 +145,21 @@ async function findProducts(tokens: string[], skip = 0, take = SEARCH_PAGE, cate
   // Searching inside one or more departments (typed in a category): filter here,
   // not on the phone, so a page isn't eaten by products from other departments.
   const inCategories = categories.length ? { category: { in: categories as ProductCategoryId[] } } : {};
+  // A word typed with "-li" ("sarimsoqli") also finds its stem ("Lay's sarimsoq").
+  const stemTokens = tokens.map((t) => queryForms(t).at(-1)!);
   // Candidates: products where every typed word starts some word.
   const candidates = await prisma.product.findMany({
-    where: { ...inCategories, AND: tokens.map((t) => ({ OR: [{ searchKey: { startsWith: t } }, { searchKey: { contains: ` ${t}` } }] })) },
-    include: { prices: true },
+    where: {
+      ...inCategories,
+      AND: tokens.map((t) => ({
+        OR: queryForms(t).flatMap((f) => [{ searchKey: { startsWith: f } }, { searchKey: { contains: ` ${f}` } }]),
+      })),
+    },
+    include: { prices: true, family: { select: { name: true } } },
     take: 1500,
   });
   let scored = candidates
-    .map((p) => ({ p, score: scoreSearchMatch(p.searchKey, tokens) }))
+    .map((p) => ({ p, score: scoreSearchMatch(p.searchKey, tokens) ?? scoreSearchMatch(p.searchKey, stemTokens) }))
     .filter((x): x is { p: (typeof candidates)[number]; score: NonNullable<ReturnType<typeof scoreSearchMatch>> } => x.score !== null);
 
   // For short words, if the typed word exists as a real word ("un" → flour),
@@ -168,24 +175,36 @@ async function findProducts(tokens: string[], skip = 0, take = SEARCH_PAGE, cate
   if (scored.length === 0 && tokens.every((t) => t.length >= 4)) {
     const anywhere = await prisma.product.findMany({
       where: { ...inCategories, AND: tokens.map((t) => ({ searchKey: { contains: t } })) },
-      include: { prices: true },
+      include: { prices: true, family: { select: { name: true } } },
       take: 60,
     });
     scored = anywhere.map((p) => ({ p, score: { tier: 1 as const, inName: false } }));
   }
 
+  // A word that is only the product's flavour doesn't make it a match:
+  // "kartoshka" lists potatoes, not Lay's potato chips; "sarimsoq" lists
+  // garlic, not garlic croutons. "Lays sarimsoqli" still finds Lay's.
+  const flavourOf = new Map(
+    scored.map(({ p }) => [p, { ...p, familyName: p.family?.name ?? null, storeCount: p.prices.filter((pr) => pr.inStock && !isJunkPrice(pr.amount)).length }] as const),
+  );
+  const fitBySource = rankByFlavour([...flavourOf.values()], tokens);
+  const fit = (p: (typeof scored)[number]['p']) => fitBySource.get(flavourOf.get(p)!) ?? 2;
+  if (scored.some((x) => fit(x.p) > 0)) scored = scored.filter((x) => fit(x.p) > 0);
+
   // The searched thing itself first (milk for "sut"), then products that
   // only mention it (biscuits "sut ta'mli", smetana "Sadaf sut").
-  const typeRank = rankByType(scored.map((x) => x.p), tokens);
+  const typeRank = rankByType(scored.map((x) => x.p), stemTokens);
 
   const ranked = scored
-    .map(({ p, score }) => ({ p, dto: toProductDto(p), score, type: typeRank.get(p) ?? 1 }))
-    // main match first, then closer match, then found in the product's own name,
+    .map(({ p, score }) => ({ p, dto: toProductDto(p), score, fit: fit(p), type: typeRank.get(p) ?? 1 }))
+    // the product itself before another section's product that only opens
+    // with the word, then main match, then closer match, then found in the product's own name,
     // then in stock, then sold in more stores (more to compare, and what most
     // shoppers mean), then cheaper. A–Z of the store's raw name (mixed Latin and
     // Cyrillic, so not a useful order for shoppers) only breaks the last ties.
     .sort(
       (a, b) =>
+        b.fit - a.fit ||
         b.type - a.type ||
         b.score.tier - a.score.tier ||
         Number(b.score.inName) - Number(a.score.inName) ||

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { track } from '../track.js';
 import { Bell, BellRing, Info, MapPin, Share2, Store } from 'lucide-react';
 import { productCategoryLabel, type ProductPriceDto, type ProductPriceHistoryDto, type ProductVariantDto, type ProductWithFromPriceDto, type StoreDto } from '@arzonbor/shared';
 import { api } from '../api.js';
@@ -342,6 +343,7 @@ function ProductActions({ productId, name, fromPrice }: { productId: string; nam
   };
 
   const onShare = () => {
+    track('share', { productId });
     const text = fromPrice != null ? t.product.shareText(name, formatSum(fromPrice)) : name;
     void shareText(text, productLink(productId));
   };

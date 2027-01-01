@@ -5,6 +5,7 @@ import { useAdminAuth } from '../state/AdminAuthContext.js';
 
 const LINKS = [
   { to: '/', label: 'Statistika', Icon: BarChart3, end: true },
+  { to: '/users', label: 'Foydalanuvchilar', Icon: Users, end: false },
   { to: '/stores', label: "Do'konlar", Icon: Store, end: false },
   { to: '/import', label: 'Fayl yuklash', Icon: Upload, end: false },
   { to: '/catalog', label: 'Katalog', Icon: LayoutGrid, end: false },
@@ -24,7 +25,7 @@ export function Sidebar() {
     setOpen(false);
     window.scrollTo(0, 0);
   }, [pathname]);
-  const current = LINKS.find((l) => l.to === pathname)?.label;
+  const current = LINKS.find((l) => (l.end ? l.to === pathname : pathname === l.to || pathname.startsWith(`${l.to}/`)))?.label;
 
   return (
     <div className={`sidebar${open ? ' open' : ''}`}>
@@ -49,11 +50,6 @@ export function Sidebar() {
           {label}
         </NavLink>
       ))}
-
-      <div className="sidebar-link disabled">
-        <Users size={17} />
-        Foydalanuvchilar
-      </div>
 
       <button onClick={logout} style={{ marginTop: 'auto', padding: '12px 14px', fontSize: 13, fontWeight: 800, color: 'var(--color-danger)', background: 'none', border: 'none', textAlign: 'left' }}>
         Chiqish

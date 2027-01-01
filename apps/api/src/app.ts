@@ -16,6 +16,10 @@ import { registerPartnerAdminRoutes } from './routes/partnerAdmin.js';
 import { registerYesposRoutes } from './routes/yespos.js';
 import { registerWatchRoutes } from './routes/watches.js';
 import { registerPublicCache } from './publicCache.js';
+import { registerEventRoutes } from './routes/events.js';
+import { registerMonitorRoutes } from './routes/monitor.js';
+import { registerSupportRoutes } from './routes/support.js';
+import { ensureSupportWebhook } from './telegram/support.js';
 
 export async function buildApp() {
   const app = Fastify({ logger: true });
@@ -42,6 +46,11 @@ export async function buildApp() {
   await registerImportRoutes(app);
   await registerYesposRoutes(app);
   await registerWatchRoutes(app);
+  await registerEventRoutes(app);
+  await registerMonitorRoutes(app);
+  await registerSupportRoutes(app);
+  // Points the support bot at this API (once per server start, no-op when SUPPORT_BOT_TOKEN is empty).
+  void ensureSupportWebhook(app.log);
 
   return app;
 }

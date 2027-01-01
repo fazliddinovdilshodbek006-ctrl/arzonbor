@@ -2,8 +2,8 @@ import type { FastifyInstance } from 'fastify';
 import { REAL_PRICE_FILTER } from '@arzonbor/shared';
 import { prisma } from '../db.js';
 import { requireUser } from '../auth/middleware.js';
-import { env } from '../env.js';
-import { sendMessageWithButton } from '../telegram/bot.js';
+import { sendToUser } from '../telegram/bot.js';
+import { recordEvent } from '../monitor/events.js';
 
 /** Lowest in-stock price of a product right now, or null when no store has it. */
 async function lowestPrice(productId: string): Promise<number | null> {
@@ -60,13 +60,14 @@ export async function notifyPriceWatches(log?: { warn: (o: object, m: string) =>
     if (now.amount >= w.basePrice) continue;
     if (w.user.telegramId && sent < 300) {
       const text = `Narx tushdi: ${name}\nEndi ${formatSum(now.amount)} so'm${now.store ? ` (${now.store})` : ''}, oldin ${formatSum(w.basePrice)} so'm edi.`;
-      try {
-        await sendMessageWithButton(w.user.telegramId, text, "Mahsulotni ochish", env.miniappUrl ? `${env.miniappUrl.replace(/\/$/, '')}/?product=${encodeURIComponent(w.productId)}` : null);
-        sent += 1;
-      } catch (e) {
-        // The shopper never started the bot or blocked it: keep the watch, just move the base.
-        log?.warn({ watch: w.id, err: (e as Error).message }, 'price watch message failed');
-      }
+      // Logged in BotMessage; a shopper who blocked the bot keeps the watch, only the base moves.
+      const res = await sendToUser({ id: w.userId, telegramId: w.user.telegramId }, text, {
+        kind: 'price_drop',
+        buttonText: 'Mahsulotni ochish',
+        productId: w.productId,
+      });
+      if (res.ok) sent += 1;
+      else log?.warn({ watch: w.id, err: res.error }, 'price watch message failed');
     }
     await prisma.priceWatch.update({ where: { id: w.id }, data: { basePrice: now.amount, notifiedAt: new Date() } });
   }
@@ -96,13 +97,15 @@ export async function registerWatchRoutes(app: FastifyInstance) {
       create: { userId, productId, basePrice },
       update: { basePrice },
     });
+    await recordEvent(userId, { type: 'watch_add', productId }, req.log);
     return { ok: true };
   });
 
   app.delete<{ Params: { productId: string } }>('/watches/:productId', async (req, reply) => {
     const userId = await requireUser(req, reply);
     if (!userId) return;
-    await prisma.priceWatch.deleteMany({ where: { userId, productId: req.params.productId } });
+    const { count } = await prisma.priceWatch.deleteMany({ where: { userId, productId: req.params.productId } });
+    if (count) await recordEvent(userId, { type: 'watch_remove', productId: req.params.productId }, req.log);
     return { ok: true };
   });
 }

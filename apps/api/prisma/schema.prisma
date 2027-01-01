@@ -300,7 +300,74 @@ model User {
   otpExpiresAt DateTime?
   cartItems    CartItem[]
   priceWatches PriceWatch[]
+  // Test-week monitoring (admin "Foydalanuvchilar" page).
+  username     String?
+  platform     String?    // Telegram client: android, ios, tdesktop, web...
+  startParam   String?    // where they first came from: /start or startapp payload
+  lastSeenAt   DateTime?
+  sessions     Int        @default(0)
+  botStartedAt DateTime?  // pressed /start in the bot chat
+  botBlockedAt DateTime?  // Telegram said the bot is blocked; cleared on the next /start
+  // Only when the user shares it (Telegram asks them first).
+  lastLat      Float?
+  lastLng      Float?
+  locationAt   DateTime?
+  nearStoreIds String?    // the 3 nearest stores at that location, comma-separated, nearest first
+  events       UserEvent[]
+  botMessages  BotMessage[]
+  supportMessages SupportMessage[]
   createdAt    DateTime   @default(now())
+
+  @@index([lastSeenAt])
+}
+
+// One row per thing a user did in the Mini App (kept small: no JSON blobs).
+model UserEvent {
+  id        BigInt   @id @default(autoincrement())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      String   @db.VarChar(24)
+  productId String?
+  storeId   String?
+  text      String?  @db.VarChar(120) // search words, screen, category
+  num       Int?                       // result count, distance in metres
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([userId, createdAt])
+  @@index([type, createdAt])
+}
+
+// Messages between the bot and users: /start replies, admin messages, price-drop
+// alerts, and what users write to the bot.
+model BotMessage {
+  id          String   @id @default(cuid())
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  direction   String   @db.VarChar(3)  // out | in
+  kind        String   @db.VarChar(16) // start, direct, broadcast, price_drop, user_text
+  text        String
+  ok          Boolean  @default(true)
+  error       String?
+  broadcastId String?
+  createdAt   DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([userId, createdAt])
+  @@index([broadcastId])
+}
+
+model Broadcast {
+  id         String    @id @default(cuid())
+  text       String
+  buttonText String?   // null = no Mini App button
+  audience   String    @default("all")
+  total      Int       @default(0)
+  sent       Int       @default(0)
+  failed     Int       @default(0)
+  blocked    Int       @default(0)
+  createdAt  DateTime  @default(now())
+  finishedAt DateTime?
 }
 
 /// "Narx tushsa xabar ber": a shopper follows a product; when its lowest
@@ -416,4 +483,32 @@ model YesposRelinkPlan {
   appliedAt DateTime?
 
   @@index([storeId])
+}
+
+// Support bot chat: what users write to the separate support bot, and the answers.
+model SupportMessage {
+  id         String    @id @default(cuid())
+  userId     String?
+  user       User?     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  telegramId String
+  direction  String    @db.VarChar(3) // in | out
+  text       String
+  // Where the message was copied to admins' Telegram chats ("chatId:messageId,..."),
+  // so a reply there goes back to this user.
+  forwards   String?
+  byAi       Boolean   @default(false) // answer written by the AI
+  topic      String?   @db.VarChar(16) // AI's label: question, suggestion, complaint, price_error, off_topic, other
+  escalated  Boolean   @default(false) // sent on to the team (AI couldn't or shouldn't answer)
+  readAt     DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([userId, createdAt])
+  @@index([createdAt])
+}
+
+// Small key/value settings kept in the database (e.g. which Telegram chats get support messages).
+model AppSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
 }
