@@ -109,7 +109,10 @@ export async function setupMenuButton(): Promise<void> {
 }
 
 /** The /start reply. Change the words here; the button always opens the Mini App. */
-export const START_TEXT = "ArzonBor'ga xush kelibsiz! Eng arzon narxlarni ko'rish uchun quyidagi tugmani bosing.";
+export const startText = (firstName?: string | null) =>
+  `Assalomu alaykum${firstName ? `, ${firstName}` : ''}!\n\n` +
+  "ArzonBor Namangandagi do'konlar narxini solishtiradi: kerakli mahsulot qaysi do'konda arzonroq ekanini bir joyda ko'rasiz.\n\n" +
+  'Boshlash uchun pastdagi tugmani bosing.';
 export const START_BUTTON = "ArzonBor'ni ochish";
 
 interface TelegramFrom {
@@ -160,7 +163,7 @@ async function upsertFromTelegram(from: TelegramFrom, extra: Record<string, unkn
 async function handleStart(message: NonNullable<TelegramUpdate['message']>): Promise<void> {
   const { from, chat } = message;
   if (!from) {
-    await sendMessageWithButton(chat.id, START_TEXT, START_BUTTON, miniappLink());
+    await sendMessageWithButton(chat.id, startText(), START_BUTTON, miniappLink());
     return;
   }
   // "/start abc" comes from a t.me/<bot>?start=abc link: keep the first one as where they came from.
@@ -174,7 +177,7 @@ async function handleStart(message: NonNullable<TelegramUpdate['message']>): Pro
     ...(existing?.botStartedAt ? {} : { botStartedAt: new Date() }),
     ...(payload && !existing?.startParam ? { startParam: payload } : {}),
   });
-  await sendToUser(user, START_TEXT, { kind: 'start', buttonText: START_BUTTON });
+  await sendToUser(user, startText(from.first_name), { kind: 'start', buttonText: START_BUTTON });
 }
 
 /**
