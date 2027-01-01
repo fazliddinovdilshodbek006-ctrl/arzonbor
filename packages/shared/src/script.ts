@@ -80,6 +80,10 @@ export const BUILTIN_EXCEPTIONS: ReadonlyArray<readonly [string, string]> = [
   ['pechenye', 'печенье'], ['varenye', 'варенье'], ['kompyuter', 'компьютер'],
   // Russian -ое endings the rules would write «-оэ»
   ['pirojnoye', 'пирожное'], ['pirojnoe', 'пирожное'],
+  ['aloe', 'алоэ'], ['pekoe', 'пекоэ'], ['jubileynoe', 'юбилейное'],
+  // Russian -ие / -ье endings the rules would write «-иэ»
+  ['sobranie', 'собрание'], ['olivie', 'оливье'], ['olivye', 'оливье'],
+  ['marinovannie', 'маринованные'], ['marinovannye', 'маринованные'],
   ['yogurt', 'йогурт'], ['yod', 'йод'], ['bulyon', 'бульон'], ['kalyan', 'кальян'], ['medalyon', 'медальон'], ['konyak', 'коньяк'],
   // ъ before е
   ['obyekt', 'объект'], ['subyekt', 'субъект'], ['podyezd', 'подъезд'], ['syezd', 'съезд'],
@@ -195,6 +199,11 @@ function latinWordToCyrillicLower(w: string): string {
       out += map[next];
       i++;
       continue;
+    }
+    // Russian neuter endings written in Latin: -noe/-noye, -roe … → -ное, -рое (pirojnoe, yubileynoe, chernoe, dobroe)
+    if (ch === 'o' && i >= 3 && /^y?e$/.test(w.slice(i + 1)) && /[bvgdjzklmnprstfxcq]/.test(prev)) {
+      out += 'ое';
+      break;
     }
     if (ch === 'e') {
       // э at the start of a word or after a vowel (elektr → электр, shoir… poeziya → поэзия)
@@ -416,26 +425,56 @@ function render(tokens: Token[], target: 'lat' | 'cyr', idx: ExceptionIndex): st
   // rather than guess their Cyrillic form. Lowercase Latin words are Uzbek
   // words typed in Latin ("dumaloq", "tuzli") and are converted.
   const hasCyrillicWords = tokens.some((t) => t.kind === 'word' && CYR.test(t.text));
-  let out = '';
+  const parts: string[] = [];
   for (let i = 0; i < tokens.length; i++) {
     const t = tokens[i];
-    if (t.kind !== 'word') { out += t.text; continue; }
+    if (t.kind !== 'word') { parts.push(t.text); continue; }
     const unit = isUnitAfterNumber(tokens, i);
     if (unit) {
       // always "200 g" / "200 г": one space between number and unit
-      if (tokens[i - 1].kind === 'number') out += ' ';
-      out += UNIT_FORMS[unit][target];
+      parts.push((tokens[i - 1].kind === 'number' ? ' ' : '') + UNIT_FORMS[unit][target]);
       continue;
     }
     const isCyr = CYR.test(t.text);
-    if (target === 'lat') out += isCyr ? cyrillicWordToLatin(t.text, idx) : t.text;
+    if (target === 'lat') parts.push(isCyr ? cyrillicWordToLatin(t.text, idx) : t.text);
     else if (isCyr || isForeignLatinWord(t.text) || (hasCyrillicWords && (/^[A-Z]/.test(t.text) || ENGLISH_WORDS.has(t.text.toLowerCase())))) {
       const mixed = isCyr || hasCyrillicWords;
-      out += mixed ? t.text : foreignWordToCyrillic(t.text, idx);
+      parts.push(mixed ? t.text : foreignWordToCyrillic(t.text, idx));
     }
-    else out += foreignWordToCyrillic(t.text, idx);
+    else parts.push(foreignWordToCyrillic(t.text, idx));
   }
-  return out.replace(/\s+/g, ' ').trim();
+  if (target === 'cyr') keepCompoundsInOneScript(tokens, parts);
+  return parts.join('').replace(/\s+/g, ' ').trim();
+}
+
+/**
+ * One compound joined by - & . + / must not mix scripts: "Type-C" stays
+ * "Type-C" (not «Тайп-C»), "Coca-Cola", "R.O.C.S", "YL201307/Y", "27-G".
+ * A Latin word next to a part that stayed in Latin keeps its Latin form when
+ * it is a brand-like capitalised word or a single letter. Uzbek words
+ * (o', g', sh, ch, q, x) are still converted: "Quvvatlagich-KDK".
+ */
+function keepCompoundsInOneScript(tokens: Token[], parts: string[]): void {
+  const JOIN = /^[-&.+/]$/;
+  const SEP_SOFT = /^[-&.+]$/;
+  const staysLatin = (k: number) => k >= 0 && k < tokens.length && (
+    (tokens[k].kind === 'word' && !CYR.test(tokens[k].text) && parts[k] === tokens[k].text) ||
+    tokens[k].kind === 'number');
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (let i = 0; i < tokens.length; i++) {
+      const t = tokens[i];
+      if (t.kind !== 'word' || CYR.test(t.text) || parts[i] === t.text) continue;
+      const single = /^[A-Za-z]$/.test(t.text);
+      const brandLike = /[A-Z]/.test(t.text) && !/(o'|g'|sh|ch|q|x|')/i.test(t.text);
+      if (!single && !brandLike) continue;
+      const near = (k: number, sep: number) => tokens[sep]?.kind === 'other' &&
+        (single ? JOIN.test(tokens[sep].text) : SEP_SOFT.test(tokens[sep].text)) &&
+        staysLatin(k) && (single || tokens[k].kind === 'word');
+      if (near(i - 2, i - 1) || near(i + 2, i + 1)) { parts[i] = t.text; changed = true; }
+    }
+  }
 }
 
 /** Any text → Uzbek Latin (Latin words are kept, apostrophes unified). */
