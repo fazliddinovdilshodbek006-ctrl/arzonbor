@@ -23,7 +23,7 @@ export function Login() {
   return (
     <div className="login-page">
       <form className="login-card" onSubmit={handleSubmit}>
-        <div style={{ fontSize: 22, fontWeight: 900, color: 'var(--color-primary)' }}>ArzonBor</div>
+        <img src="/brand/logo-kunduzgi.svg" alt="ArzonBor" style={{ height: 72, width: 'auto', alignSelf: 'flex-start' }} />
         <div style={{ fontSize: 14, color: 'var(--color-muted)', marginBottom: 8 }}>Boshqaruv paneliga kirish</div>
         <input className="input" placeholder="Email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
         <input className="input" placeholder="Parol" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
