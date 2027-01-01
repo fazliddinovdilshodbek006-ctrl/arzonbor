@@ -77,12 +77,18 @@ let homeCache: { ids: string[]; at: number } | null = null;
 export async function homeProductIds(): Promise<string[]> {
   if (homeCache && Date.now() - homeCache.at < 60_000) return homeCache.ids;
   const popular = await popularProductIds(HOME_SIZE);
-  const picks = await prisma.product.findMany({
-    where: { isFeatured: true, imageUrl: { not: null }, id: { notIn: popular }, prices: { some: { inStock: true } } },
-    select: { id: true },
-    orderBy: { name: 'asc' },
-  });
-  const ids = [...popular, ...picks.map((p) => p.id)].slice(0, HOME_SIZE);
+  // The owner's picks, the ones sold in the most stores first.
+  const picks = await prisma.$queryRawUnsafe<{ id: string }[]>(
+    `SELECT p."id"
+       FROM "Product" p
+       JOIN "Price" pr ON pr."productId" = p."id" AND pr."inStock"
+        AND pr."amount" BETWEEN ${JUNK_PRICE_MIN} AND ${JUNK_PRICE_MAX} AND pr."amount" <> ALL(ARRAY[${PLACEHOLDER_PRICES.join(',')}])
+      WHERE p."isFeatured" AND p."imageUrl" IS NOT NULL
+      GROUP BY p."id"
+      ORDER BY count(DISTINCT pr."storeId") DESC, p."id"`,
+  );
+  const shown = new Set(popular);
+  const ids = [...popular, ...picks.map((p) => p.id).filter((id) => !shown.has(id))].slice(0, HOME_SIZE);
   homeCache = { ids, at: Date.now() };
   return ids;
 }

@@ -105,17 +105,6 @@ export function Home({ cityName, onGoToSearch, onGoToProfile, onOpenStoresList }
           ]}
         />
 
-        {dropsShown.length > 0 && (
-          <section style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 4 }}>
-            <h2 className="section-title">{t.home.priceDrops}</h2>
-            <div className="h-scroll">
-              {dropsShown.map((p) => (
-                <ProductCard key={p.id} product={p} />
-              ))}
-            </div>
-          </section>
-        )}
-
         {/* No heading over an empty row when the list couldn't load. */}
         <section style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 4 }}>
           {(productsLoading || products.length > 0) && <h2 className="section-title">{t.home.popular}</h2>}
@@ -133,6 +122,18 @@ export function Home({ cityName, onGoToSearch, onGoToProfile, onOpenStoresList }
             ))}
           </div>
         </section>
+        {/* Price drops come second, under the everyday products. */}
+        {dropsShown.length > 0 && (
+          <section style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 4 }}>
+            <h2 className="section-title">{t.home.priceDrops}</h2>
+            <div className="h-scroll">
+              {dropsShown.map((p) => (
+                <ProductCard key={p.id} product={p} />
+              ))}
+            </div>
+          </section>
+        )}
+
         {!productsLoading && products.length > 0 && <PhotosFootnote style={{ marginTop: -4 }} />}
         {/* With no connection Home was just empty rows; say so and offer to try again. */}
         {!productsLoading && loadFailed && (

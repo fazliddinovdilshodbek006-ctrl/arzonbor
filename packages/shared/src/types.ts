@@ -378,6 +378,13 @@ export interface MonitorStoreRow {
   opened: number;
 }
 
+export interface MonitorSearchedProductRow {
+  id: string;
+  label: string;
+  searches: number;
+  stores: { id: string; name: string; amount: number }[];
+}
+
 export interface MonitorOverviewDto {
   asOf: string;
   days: number;
@@ -401,6 +408,10 @@ export interface MonitorOverviewDto {
   openedProducts: MonitorCountRow[];
   cartProducts: MonitorCountRow[];
   watchedProducts: MonitorCountRow[];
+  /** Products people opened from a search, most searched first, with the stores that have them in stock (cheapest first). */
+  searchedProducts: MonitorSearchedProductRow[];
+  /** Per store: how many of those searched products it has in stock. */
+  searchedByStore: { id: string; name: string; have: number; of: number }[];
   stores: MonitorStoreRow[];
   storePoints: { id: string; name: string; lat: number | null; lng: number | null }[];
   userPoints: { lat: number; lng: number; count: number }[];

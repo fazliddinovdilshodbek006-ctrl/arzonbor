@@ -237,9 +237,9 @@ interface CategoryPageQuery {
 }
 
 /**
- * One page of one or more categories: in stock first, then cheapest first
- * (the order the Mini App always showed), filtered by price range and by
- * stores. Only the ids of the page are worked out in SQL; then just those
+ * One page of one or more categories: in stock first, then the products
+ * sold in the most stores (recent shopper interest lifts a product up),
+ * filtered by price range and by stores. Only the ids of the page are worked out in SQL; then just those
  * products are loaded.
  */
 async function categoryPage(q: CategoryPageQuery) {
@@ -252,33 +252,54 @@ async function categoryPage(q: CategoryPageQuery) {
   const maxPrice = num(q.maxPrice);
 
   const rows = await prisma.$queryRaw<Array<{ id: string; total: bigint }>>`
+    WITH m AS (
+      -- every product of the categories, with its cheapest in-stock price
+      SELECT p."id", coalesce(p."familyId", p."id") AS k, (p."imageUrl" IS NOT NULL) AS ph,
+             min(pr."amount") FILTER (WHERE pr."inStock") AS mp
+        FROM "Product" p
+        LEFT JOIN "Price" pr ON pr."productId" = p."id" AND ${realPriceSql('pr')}
+       WHERE p."category"::text = ANY(${categories}::text[])
+         AND (cardinality(${storeIds}::text[]) = 0 OR EXISTS (
+               SELECT 1 FROM "Price" s WHERE s."productId" = p."id" AND s."storeId" = ANY(${storeIds}::text[])))
+       GROUP BY p."id"
+    ), f AS (
+      -- per card (flavour family or lone product): lowest price over all its
+      -- flavours and how many stores have it in stock
+      SELECT coalesce(p2."familyId", p2."id") AS k,
+             min(pr2."amount") FILTER (WHERE pr2."inStock") AS mp,
+             count(DISTINCT pr2."storeId") FILTER (WHERE pr2."inStock") AS n
+        FROM "Product" p2
+        JOIN "Price" pr2 ON pr2."productId" = p2."id" AND ${realPriceSql('pr2')}
+       WHERE coalesce(p2."familyId", p2."id") IN (SELECT k FROM m)
+       GROUP BY 1
+    ), i AS (
+      -- recent interest (search, cart, open), newer days count more
+      SELECT coalesce(p3."familyId", p3."id") AS k,
+             SUM(it."points" / (1 + (CURRENT_DATE - it."day") / 7.0))::float AS sc
+        FROM "ProductInterest" it
+        JOIN "Product" p3 ON p3."id" = it."productId"
+       WHERE it."day" > CURRENT_DATE - 14
+         AND p3."category"::text = ANY(${categories}::text[])
+       GROUP BY 1
+    )
     SELECT x.id, count(*) OVER () AS total
       FROM (
-        -- one row per flavour family (or per product without one), shown
-        -- by its cheapest in-stock flavour
-        -- the price is the family's lowest over all its flavours, as the card shows it
-        SELECT (array_agg(m."id" ORDER BY (m.mp IS NULL), m.mp, m."id"))[1] AS id, coalesce(min(f.mp), min(m.mp)) AS mp
-          FROM (
-            SELECT p."id", p."familyId", min(pr."amount") FILTER (WHERE pr."inStock") AS mp
-              FROM "Product" p
-              LEFT JOIN "Price" pr ON pr."productId" = p."id" AND ${realPriceSql('pr')}
-             WHERE p."category"::text = ANY(${categories}::text[])
-               AND (cardinality(${storeIds}::text[]) = 0 OR EXISTS (
-                     SELECT 1 FROM "Price" s WHERE s."productId" = p."id" AND s."storeId" = ANY(${storeIds}::text[])))
-             GROUP BY p."id"
-          ) m
-          LEFT JOIN (
-            SELECT p2."familyId", min(pr2."amount") FILTER (WHERE pr2."inStock") AS mp
-              FROM "Product" p2
-              JOIN "Price" pr2 ON pr2."productId" = p2."id" AND ${realPriceSql('pr2')}
-             WHERE p2."familyId" IS NOT NULL
-             GROUP BY p2."familyId"
-          ) f ON f."familyId" = m."familyId"
-         GROUP BY coalesce(m."familyId", m."id")
+        SELECT (array_agg(m."id" ORDER BY (m.mp IS NULL), m.ph DESC, m.mp, m."id"))[1] AS id,
+               coalesce(min(f.mp), min(m.mp)) AS mp,
+               coalesce(max(f.n), 0) AS n,
+               coalesce(max(i.sc), 0) AS sc,
+               bool_or(m.ph) AS ph
+          FROM m
+          LEFT JOIN f ON f.k = m.k
+          LEFT JOIN i ON i.k = m.k
+         GROUP BY m.k
       ) x
      WHERE (${minPrice}::int IS NULL OR x.mp >= ${minPrice}::int)
        AND (${maxPrice}::int IS NULL OR x.mp <= ${maxPrice}::int)
-     ORDER BY (x.mp IS NULL), x.mp, x.id
+     -- in stock first; then products sold in the most stores, with shoppers'
+     -- recent interest lifting a product up (5 points ≈ one more store, at
+     -- most 9); photo first among equals, then the cheaper
+     ORDER BY (x.mp IS NULL), (x.n + least(x.sc / 5.0, 9)) DESC, x.ph DESC, x.mp, x.id
      LIMIT ${take} OFFSET ${skip}`;
   const total = rows.length > 0 ? Number(rows[0].total) : skip > 0 ? null : 0;
   const ids = rows.map((r) => r.id);
