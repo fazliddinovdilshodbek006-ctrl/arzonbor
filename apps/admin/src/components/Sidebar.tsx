@@ -30,12 +30,7 @@ export function Sidebar() {
   return (
     <div className={`sidebar${open ? ' open' : ''}`}>
       <div className="sidebar-head">
-        <div style={{ width: 28, height: 28, background: 'var(--color-primary)', borderRadius: 9, display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none' }}>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M6 8h12l-1 12H7L6 8z" />
-            <path d="M9 8a3 3 0 0 1 6 0" />
-          </svg>
-        </div>
+        <img src="/brand/belgi-oddiy-bor.svg" width={28} height={28} alt="" style={{ borderRadius: 7, flex: 'none' }} />
         <div style={{ fontSize: 19, fontWeight: 900, color: 'var(--color-primary)' }}>ArzonBor</div>
         <div className="sidebar-current">{current}</div>
         <button className="sidebar-toggle" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? 'Menyuni yopish' : 'Menyuni ochish'}>

@@ -1141,3 +1141,10 @@ select {
   border-radius: var(--radius-md);
   text-align: left;
 }
+
+/* Brand logo: day file by default, night file in the dark theme. */
+.brand-logo { display: inline-flex; align-items: center; }
+.brand-logo img { display: block; width: auto; }
+.brand-logo-night { display: none !important; }
+:root[data-theme='dark'] .brand-logo-day { display: none !important; }
+:root[data-theme='dark'] .brand-logo-night { display: block !important; }
