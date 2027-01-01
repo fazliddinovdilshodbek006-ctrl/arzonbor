@@ -189,7 +189,7 @@ export const api = {
     lat?: number | null;
     lng?: number | null;
   }) => request<AdminStoreDto>('/stores', { method: 'POST', body: JSON.stringify(store) }),
-  updateStore: (id: string, patch: Partial<{ lat: number | null; lng: number | null; phone: string | null }>) =>
+  updateStore: (id: string, patch: Partial<{ lat: number | null; lng: number | null; phone: string | null; workingHoursStart: string; workingHoursEnd: string }>) =>
     request<AdminStoreDto>(`/stores/${id}`, { method: 'PATCH', body: JSON.stringify(patch) }),
   getRegions: () => request<{ id: string; name: string; children: { id: string; name: string }[] }[]>('/regions'),
   getProductPage: (params: { q?: string; category?: string; storeId?: string; missing?: boolean; skip?: number; take?: number }) => {
