@@ -1,4 +1,5 @@
 import { env } from '../env.js';
+import { CODE_TTL_MS, codeMessage, newCode, nonceFromStartPayload, storedCode } from '../auth/codeLogin.js';
 import { prisma } from '../db.js';
 import { normalizePhone } from '../auth/telegram.js';
 import { supportUsername } from './support.js';
@@ -163,6 +164,18 @@ async function handleStart(message: NonNullable<TelegramUpdate['message']>): Pro
   }
   // "/start abc" comes from a t.me/<bot>?start=abc link: keep the first one as where they came from.
   const payload = message.text?.split(/\s+/)[1]?.slice(0, 64) || null;
+  // "/start login_<nonce>": someone signing in to the Mini App in a browser (auth/codeLogin.ts).
+  const loginNonce = nonceFromStartPayload(payload);
+  if (loginNonce) {
+    const code = newCode();
+    await upsertFromTelegram(from, {
+      botBlockedAt: null,
+      otpCode: storedCode(loginNonce, code),
+      otpExpiresAt: new Date(Date.now() + CODE_TTL_MS),
+    });
+    await sendMessage(chat.id, codeMessage(code));
+    return;
+  }
   const existing = await prisma.user.findUnique({
     where: { telegramId: String(from.id) },
     select: { botStartedAt: true, startParam: true },
@@ -243,4 +256,17 @@ export async function setWebhook(url: string): Promise<void> {
     // my_chat_member tells us when someone blocks the bot.
     allowed_updates: ['message', 'my_chat_member'],
   });
+}
+
+let mainUsername: string | null = null;
+/** The main bot's @username (for sign-in links), cached after the first ask. */
+export async function botUsername(): Promise<string | null> {
+  if (mainUsername) return mainUsername;
+  try {
+    const me = await callTelegram<{ username?: string }>('getMe', {});
+    mainUsername = me.username ?? null;
+  } catch {
+    mainUsername = null;
+  }
+  return mainUsername;
 }

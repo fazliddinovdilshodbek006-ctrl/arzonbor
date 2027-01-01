@@ -19,6 +19,8 @@ export const LIMITS = {
   ipPerMinute: 300,
   /** Admin login attempts per IP. */
   adminLoginPer15Minutes: 10,
+  /** Browser sign-in code attempts per IP (a 6-digit code, valid 5 minutes). */
+  codeLoginPer15Minutes: 10,
 };
 
 /** The visitor's IP. On Vercel the platform sets x-real-ip / x-forwarded-for itself. */
@@ -57,6 +59,17 @@ export const adminLoginRateLimit = {
       max: LIMITS.adminLoginPer15Minutes,
       timeWindow: '15 minutes',
       keyGenerator: (req: FastifyRequest) => `admin-login:${clientIp(req)}`,
+    },
+  },
+};
+
+/** Route option for the browser sign-in code: few tries per IP, so the code can't be guessed. */
+export const codeLoginRateLimit = {
+  config: {
+    rateLimit: {
+      max: LIMITS.codeLoginPer15Minutes,
+      timeWindow: '15 minutes',
+      keyGenerator: (req: FastifyRequest) => `code-login:${clientIp(req)}`,
     },
   },
 };
