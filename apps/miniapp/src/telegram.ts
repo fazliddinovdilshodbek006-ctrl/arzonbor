@@ -37,6 +37,7 @@ interface TelegramWebApp {
   platform?: string;
   /** Bot API 8.0+: true when the Mini App covers the whole screen. */
   isFullscreen?: boolean;
+  requestFullscreen?(): void;
   exitFullscreen?(): void;
   isVersionAtLeast?(version: string): boolean;
   onEvent?(event: string, cb: () => void): void;
@@ -88,7 +89,7 @@ export function initTelegram(): void {
   if (!webApp) return;
   webApp.ready();
   webApp.expand();
-  leaveFullscreen(webApp);
+  goFullscreen(webApp);
   // Scrolling a long list down used to pull the whole app closed.
   if (webApp.disableVerticalSwipes && (!webApp.isVersionAtLeast || webApp.isVersionAtLeast('7.7'))) {
     webApp.disableVerticalSwipes();
@@ -125,22 +126,36 @@ export function haptic(style: 'light' | 'medium' = 'light'): void {
 }
 
 /**
- * The "Ochish" button next to the bot in the chat list opens the Main Mini
- * App, which Telegram may launch in fullscreen mode. In fullscreen Telegram
- * draws its own Close/menu buttons on top of the page and the phone's system
- * bars cover the edges, so our header and tab bar end up hidden underneath.
- * Switching back to the normal (expanded) mode gives the same layout as
- * opening the app from the bot's menu button. Older clients without
- * fullscreen support simply skip this.
+ * On phones the app covers the whole screen, as it did when opened with
+ * the "Ochish" button. Telegram then draws its own back/close and menu
+ * buttons over the top of the page and the phone's bars cover the edges;
+ * telegram-web-app.js reports how much space they take in the
+ * --tg-safe-area-* and --tg-content-safe-area-* variables, and --safe-top /
+ * --safe-bottom in tokens.css keep the header and tab bar clear of them.
+ * Computers keep the normal window. Clients older than Bot API 8.0 skip it.
  */
-function leaveFullscreen(webApp: TelegramWebApp): void {
-  if (!webApp.exitFullscreen) return;
+function goFullscreen(webApp: TelegramWebApp): void {
+  if (!webApp.requestFullscreen) return;
   if (webApp.isVersionAtLeast && !webApp.isVersionAtLeast('8.0')) return;
-  if (webApp.isFullscreen) webApp.exitFullscreen();
-  // Some clients report fullscreen a moment after ready(); catch that too.
-  webApp.onEvent?.('fullscreenChanged', () => {
-    if (webApp.isFullscreen) webApp.exitFullscreen?.();
-  });
+  if (webApp.platform !== 'android' && webApp.platform !== 'ios') return;
+  if (webApp.isFullscreen) return;
+  try {
+    webApp.requestFullscreen();
+  } catch {
+    // refused: the normal expanded window stays
+  }
+}
+
+/**
+ * True inside the Telegram app, where Telegram's own back arrow (top left)
+ * takes the user back. Screens then hide their own back arrow, so there is
+ * only one. In a plain browser telegram-web-app.js still loads, but with no
+ * initData, so the app's own arrow stays there.
+ */
+export function usesTelegramBackButton(): boolean {
+  const webApp = getTelegramWebApp();
+  if (!webApp || !webApp.initData) return false;
+  return !webApp.isVersionAtLeast || webApp.isVersionAtLeast('6.1');
 }
 
 export function getTelegramUser(): TelegramWebAppUser | null {

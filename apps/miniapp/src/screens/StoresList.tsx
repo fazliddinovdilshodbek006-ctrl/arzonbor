@@ -8,7 +8,7 @@ import { useCart } from '../state/CartContext.js';
 import { computeStoreComparisonTable } from '../cartCompare.js';
 import { StoreMap } from '../components/LazyStoreMap.js';
 import { StoreCompareCard } from '../components/StoreCompareCard.js';
-import { useTelegramBackButton } from '../telegram.js';
+import { useTelegramBackButton, usesTelegramBackButton } from '../telegram.js';
 import { StoreSheet } from '../components/StoreSheet.js';
 import { formatKm, isOpenNow } from '../stores.js';
 
@@ -172,12 +172,14 @@ export function StoresList({ cityId, onBack }: StoresListProps) {
   const otherStores = hasCartItems && pricesReady ? stores.filter((st) => st.status === 'ACTIVE' && !comparisonRowsById.has(st.id) && (!openNowOnly || isOpenNow(st)) && (!query.trim() || st.name.toLowerCase().includes(query.trim().toLowerCase()) || st.address.toLowerCase().includes(query.trim().toLowerCase()))) : [];
 
   return (
-    <div className="screen" style={{ background: 'var(--color-page-bg)', height: 'var(--tg-viewport-stable-height, 100vh)', overflow: 'hidden' }}>
-      <div className="top-header" style={{ position: 'static' }}>
+    <div className="screen" style={{ background: 'var(--color-page-bg)', flex: 'none', height: 'var(--tg-viewport-stable-height, 100vh)', minHeight: 0, overflow: 'hidden' }}>
+      <div className="top-header" style={{ position: 'relative' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
-          <button onClick={onBack} aria-label={t.storesList.title} style={{ background: 'none', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', width: 44, height: 44, margin: '-11px -6px -11px -14px', padding: 0, color: 'var(--color-ink)' }}>
-            <ChevronLeft size={22} />
-          </button>
+          {!usesTelegramBackButton() && (
+            <button onClick={onBack} aria-label={t.storesList.title} style={{ background: 'none', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', width: 44, height: 44, margin: '-11px -6px -11px -14px', padding: 0, color: 'var(--color-ink)' }}>
+              <ChevronLeft size={22} />
+            </button>
+          )}
           <h1 style={{ fontSize: 22, fontWeight: 700, margin: 0 }}>{t.storesList.title}</h1>
         </div>
         <div className="search-field">
