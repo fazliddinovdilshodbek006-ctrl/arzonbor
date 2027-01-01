@@ -290,10 +290,12 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
       if (filters.categoryIds.length > 0 && !filters.categoryIds.includes(p.category)) return false;
       return true;
     });
-    // Typed searches keep the server's best-match order; category browsing is
-    // sorted by price. Out-of-stock items stay visible (labelled), after the rest.
+    // Typed searches keep the server's best-match order; category browsing
+    // keeps the server's order too (sold in the most stores first, lifted by
+    // shoppers' interest). Out-of-stock items stay visible (labelled), after
+    // the rest; sort is stable, so the server order holds within each group.
     if (!isSearching) {
-      list = [...list].sort((a, b) => Number(b.inStock) - Number(a.inStock) || (a.fromPrice ?? Infinity) - (b.fromPrice ?? Infinity));
+      list = [...list].sort((a, b) => Number(b.inStock) - Number(a.inStock));
     }
     return list;
   }, [baseList, filters, storePricesByProduct, isSearching]);
@@ -442,7 +444,7 @@ export function Search({ autoFocus = false, initialCategory = null, onBackToHome
           )}
           {!isSearching && visibleResults.length > 0 && (
             <div style={{ fontSize: 12, fontWeight: 500, color: 'var(--color-muted)', padding: '0 2px' }}>
-              {t.search.categoryCount(Math.max(categoryTotal, visibleResults.length))} · {t.search.sortedCheapestFirst}
+              {t.search.categoryCount(Math.max(categoryTotal, visibleResults.length))} · {t.search.sortedByStores}
             </div>
           )}
           {visibleResults.map((p) => {

@@ -1,5 +1,6 @@
 import type { FastifyInstance } from 'fastify';
 import { Prisma } from '@prisma/client';
+import { REAL_PRICE_FILTER } from '@arzonbor/shared';
 import { prisma } from '../db.js';
 import { requireAdmin } from '../auth/middleware.js';
 import { sendToUser, START_BUTTON } from '../telegram/bot.js';
@@ -133,8 +134,22 @@ export async function registerMonitorRoutes(app: FastifyInstance) {
                pg_database_size(current_database()) AS db`,
     ]);
 
+    // Products opened from a search in the period, most searched first, and
+    // which stores have them in stock.
+    const searched = await prisma.$queryRaw<{ id: string; searches: number }[]>`
+      SELECT "productId" AS id, sum("searches")::int AS searches FROM "ProductInterest"
+      WHERE "day" > CURRENT_DATE - ${days}::int AND "searches" > 0
+      GROUP BY 1 ORDER BY searches DESC, sum("points") DESC, 1 LIMIT 20`;
+    const searchedPrices = searched.length
+      ? await prisma.price.findMany({
+          where: { productId: { in: searched.map((r) => r.id) }, inStock: true, amount: REAL_PRICE_FILTER },
+          select: { productId: true, storeId: true, amount: true },
+          orderBy: { amount: 'asc' },
+        })
+      : [];
+
     const stores = await storeNames();
-    const products = await productNames([...new Set([...opened, ...carted, ...watched].map((r) => r.key).filter(Boolean) as string[])]);
+    const products = await productNames([...new Set([...opened, ...carted, ...watched, ...searched.map((r) => ({ key: r.id }))].map((r) => r.key).filter(Boolean) as string[])]);
     const num = (v: bigint | number) => Number(v);
     const list = (rows: Count[], name?: (k: string) => string) =>
       rows.map((r) => ({ key: r.key, label: r.key ? (name ? name(r.key) : r.key) : 'Noma\'lum', count: num(r.n), users: num(r.users) }));
@@ -191,6 +206,26 @@ export async function registerMonitorRoutes(app: FastifyInstance) {
       openedProducts: list(opened, (k) => products.get(k) ?? k),
       cartProducts: list(carted, (k) => products.get(k) ?? k),
       watchedProducts: list(watched, (k) => products.get(k) ?? k),
+      searchedProducts: searched.map((r) => {
+        const seen = new Set<string>();
+        return {
+          id: r.id,
+          label: products.get(r.id) ?? r.id,
+          searches: r.searches,
+          stores: searchedPrices
+            .filter((p) => p.productId === r.id && !seen.has(p.storeId) && seen.add(p.storeId))
+            .map((p) => ({ id: p.storeId, name: stores.get(p.storeId) ?? p.storeId, amount: p.amount })),
+        };
+      }),
+      searchedByStore: [...stores.entries()]
+        .map(([id, name]) => ({
+          id,
+          name,
+          have: new Set(searchedPrices.filter((p) => p.storeId === id).map((p) => p.productId)).size,
+          of: searched.length,
+        }))
+        .filter((r) => r.of > 0)
+        .sort((a, b) => b.have - a.have || a.name.localeCompare(b.name)),
       stores: storeRows,
       storePoints: (await prisma.store.findMany({ where: { lat: { not: null } }, select: { id: true, name: true, lat: true, lng: true } })),
       userPoints: points.map((p) => ({ lat: p.lat, lng: p.lng, count: num(p.n) })),

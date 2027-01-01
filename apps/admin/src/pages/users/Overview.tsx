@@ -197,6 +197,47 @@ export function Overview() {
         </div>
       </div>
 
+      <div className="card">
+        <Title hint="Qidiruvdan ochilgan mahsulotlar, eng ko'p qidirilgani tepada. Yonida: qaysi do'konlarda bor (arzonidan boshlab)">
+          Qidirilayotgan mahsulotlar va do'konlari
+        </Title>
+        {data.searchedProducts.length === 0 ? (
+          <div className="mon-empty">Hali qidiruvdan ochilgan mahsulot yo'q.</div>
+        ) : (
+          <>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 12 }}>
+              {data.searchedByStore.map((s) => (
+                <span key={s.id} className="mon-chip" title="Qidirilgan mahsulotlardan nechtasi shu do'konda bor">
+                  {s.name}: {s.have}/{s.of}
+                </span>
+              ))}
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Mahsulot</th>
+                  <th>Qidirildi</th>
+                  <th>Qaysi do'konlarda bor</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.searchedProducts.map((p) => (
+                  <tr key={p.id}>
+                    <td>{p.label}</td>
+                    <td>{fmt(p.searches)} marta</td>
+                    <td style={{ fontSize: 12 }}>
+                      {p.stores.length === 0
+                        ? <span style={{ color: 'var(--color-muted)' }}>Hech qayerda yo'q</span>
+                        : `${p.stores.length} ta: ${p.stores.map((s) => `${s.name} (${fmt(s.amount)})`).join(', ')}`}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </>
+        )}
+      </div>
+
       <div className="mon-grid-3">
         <div className="card">
           <Title>Ko'p ko'rilgan mahsulotlar</Title>
