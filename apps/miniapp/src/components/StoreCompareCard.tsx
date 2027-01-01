@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, ChevronDown, Clock, MapPin, Store } from 'lucide-react';
+import { Check, ChevronDown, Clock, MapPin } from 'lucide-react';
 import type { StoreDto } from '@arzonbor/shared';
 import { localizedProductName } from '../displayName.js';
 import type { CartLine, StoreComparisonRow } from '../cartCompare.js';
@@ -7,6 +7,7 @@ import { useLanguage } from '../i18n/LanguageContext.js';
 import { formatQuantityNumber, formatSum, isWeighedUnit, unitShortLabel } from '../i18n/format.js';
 import { formatKm, isOpenNow } from '../stores.js';
 import './StoreCompareCard.css';
+import { StoreLogo } from '../components/StoreLogo.js';
 
 interface StoreCompareCardProps {
   store: StoreDto;
@@ -48,9 +49,7 @@ export function StoreCompareCard({
   return (
     <div className={`card store-compare${isCheapest ? ' best' : ''}${isSelected ? ' selected' : ''}`}>
       <button className="store-compare-head" onClick={onOpenDetails}>
-        <div className="icon-tile" style={{ width: 40, height: 40, borderRadius: 12, flex: 'none' }}>
-          <Store size={19} />
-        </div>
+        <StoreLogo storeId={store.id} size={40} />
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', columnGap: 8, rowGap: 3 }}>
             <span style={{ fontSize: 16, fontWeight: 700, minWidth: '3em', maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{store.name}</span>

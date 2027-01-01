@@ -9,6 +9,7 @@ import { directionsLinks, formatKm, isOpenNow } from '../stores.js';
 import { openExternalLink } from '../telegram.js';
 import { Sheet } from './Sheet.js';
 import { StoreMap } from './LazyStoreMap.js';
+import { StoreLogo } from './StoreLogo.js';
 
 export interface StoreCartSummary {
   total: number;
@@ -61,6 +62,7 @@ export function StoreSheet({ store, coords, cart, isSelected, onChoose, onBackTo
   return (
     <Sheet title={store.name} onClose={onClose} footer={footer}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+        <StoreLogo storeId={store.id} size={44} />
         <span className={`status-chip ${open ? 'open' : 'closed'}`}>{open ? t.store.openNow : t.store.closedNow}</span>
         {dist != null && <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--color-muted-dark)' }}>{t.store.distanceFromYou(formatKm(dist))}</span>}
       </div>

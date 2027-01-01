@@ -11,6 +11,7 @@ import { StoreCompareCard } from '../components/StoreCompareCard.js';
 import { useTelegramBackButton, usesTelegramBackButton } from '../telegram.js';
 import { StoreSheet } from '../components/StoreSheet.js';
 import { formatKm, isOpenNow } from '../stores.js';
+import { StoreLogo } from '../components/StoreLogo.js';
 
 interface StoresListProps {
   cityId: string;
@@ -139,8 +140,11 @@ export function StoresList({ cityId, onBack }: StoresListProps) {
     const dist = coords && s.lat != null && s.lng != null ? distanceKm(coords, { lat: s.lat, lng: s.lng }) : null;
     return (
       <button key={s.id} className="card" onClick={() => setSheetStoreId(s.id)} style={{ padding: 14, textAlign: 'left', width: '100%', border: 'none', display: 'block' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
-          <div style={{ fontSize: 15, fontWeight: 700 }}>{s.name}</div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+            <StoreLogo storeId={s.id} size={36} />
+            <div style={{ fontSize: 15, fontWeight: 700 }}>{s.name}</div>
+          </div>
           {dist != null && (
             <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--color-primary)', flex: 'none' }}>
               {t.home.distanceLabel(formatKm(dist))}
