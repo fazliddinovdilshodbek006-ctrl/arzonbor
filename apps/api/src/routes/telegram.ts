@@ -2,7 +2,9 @@ import { timingSafeEqual } from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
 import { env } from '../env.js';
 import { handleUpdate, type TelegramUpdate } from '../telegram/bot.js';
-import { ensureSupportWebhook, handleSupportUpdate, supportEnabled, supportSecretMatches, type SupportUpdate } from '../telegram/support.js';
+import { dailySummary } from '../telegram/supportAi.js';
+import { timingSafeEqual as tse } from 'node:crypto';
+import { adminChats, sendToAdmins, ensureSupportWebhook, handleSupportUpdate, supportEnabled, supportSecretMatches, type SupportUpdate } from '../telegram/support.js';
 
 const isProduction = process.env.NODE_ENV === 'production' || Boolean(process.env.VERCEL);
 
@@ -42,6 +44,20 @@ export async function registerTelegramRoutes(app: FastifyInstance) {
   // Connects the support bot now (the start-up call may not finish on a serverless instance).
   // Safe to open: it only points the bot at this API, and says nothing secret.
   app.get('/telegram/support-setup', async (req) => ({ enabled: supportEnabled(), connected: await ensureSupportWebhook(req.log) }));
+
+  // Daily summary of support messages to the admins' Telegram chats. Called by the
+  // GitHub workflow support-summary.yml with X-Sync-Secret = YESPOS_SYNC_SECRET.
+  app.post<{ Querystring: { hours?: string; dry?: string } }>('/telegram/support-summary', async (req, reply) => {
+    const secret = process.env.YESPOS_SYNC_SECRET ?? '';
+    const got = req.headers['x-sync-secret'];
+    const ok = secret.length >= 16 && typeof got === 'string' && got.length === secret.length && tse(Buffer.from(got), Buffer.from(secret));
+    if (!ok) return reply.code(401).send({ error: 'Unauthorized' });
+    if (!supportEnabled()) return { sent: 0, reason: 'support bot off' };
+    const hours = Math.min(72, Math.max(1, Number(req.query.hours) || 24));
+    const text = await dailySummary(new Date(Date.now() - hours * 3600_000));
+    if (req.query.dry === '1') return { sent: 0, chats: (await adminChats()).length };
+    return { sent: await sendToAdmins(text) };
+  });
 
   // The separate support bot (see telegram/support.ts). Its secret is derived, never set by hand.
   app.post<{ Body: SupportUpdate }>('/telegram/support-webhook', async (req, reply) => {

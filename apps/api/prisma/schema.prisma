@@ -496,6 +496,9 @@ model SupportMessage {
   // Where the message was copied to admins' Telegram chats ("chatId:messageId,..."),
   // so a reply there goes back to this user.
   forwards   String?
+  byAi       Boolean   @default(false) // answer written by the AI
+  topic      String?   @db.VarChar(16) // AI's label: question, suggestion, complaint, price_error, off_topic, other
+  escalated  Boolean   @default(false) // sent on to the team (AI couldn't or shouldn't answer)
   readAt     DateTime?
   createdAt  DateTime  @default(now())
 

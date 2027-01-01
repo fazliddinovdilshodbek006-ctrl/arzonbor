@@ -22,6 +22,8 @@ export const env = {
   telegramWebhookSecret: process.env.TELEGRAM_WEBHOOK_SECRET ?? '',
   // The separate support bot (made in @BotFather). Empty = support bot off.
   supportBotToken: process.env.SUPPORT_BOT_TOKEN ?? '',
+  // Free key from https://aistudio.google.com/apikey: the support bot's AI answers. Empty = every message goes to the team.
+  geminiApiKey: process.env.GEMINI_API_KEY ?? '',
   apiPublicUrl: (process.env.API_PUBLIC_URL ?? 'https://arzonbor-api.vercel.app').replace(/\/$/, ''),
   // The bot's "open" buttons. Telegram only takes https links; on Jan 1 2027 this
   // held an email by mistake and every /start reply failed, so anything that

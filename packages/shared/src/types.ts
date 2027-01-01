@@ -484,6 +484,8 @@ export interface SupportStatusDto {
   webhookOk: boolean;
   adminChats: number;
   connectCode: string | null;
+  /** GEMINI_API_KEY is set: the AI answers first. */
+  ai: boolean;
 }
 
 export interface SupportConversationDto {
@@ -502,5 +504,5 @@ export interface SupportThreadDto {
   userId: string | null;
   name: string;
   username: string | null;
-  messages: { id: string; direction: 'in' | 'out'; text: string; at: string }[];
+  messages: { id: string; direction: 'in' | 'out'; text: string; at: string; byAi: boolean; topic: string | null; escalated: boolean }[];
 }

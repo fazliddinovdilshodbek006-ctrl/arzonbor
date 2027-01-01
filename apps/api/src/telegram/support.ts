@@ -2,6 +2,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 import { env } from '../env.js';
 import { prisma } from '../db.js';
 import { TelegramApiError } from './errors.js';
+import { decide } from './supportAi.js';
 
 /**
  * The separate support bot. Users write to it; every message is saved
@@ -56,6 +57,20 @@ async function addAdminChat(chatId: string): Promise<void> {
   chats.add(chatId);
   const value = [...chats].join(',');
   await prisma.appSetting.upsert({ where: { key: ADMIN_KEY }, create: { key: ADMIN_KEY, value }, update: { value } });
+}
+
+/** Sends a plain message to every connected admin chat; returns how many got it. */
+export async function sendToAdmins(text: string): Promise<number> {
+  let sent = 0;
+  for (const chat of await adminChats()) {
+    try {
+      await call('sendMessage', { chat_id: chat, text: text.slice(0, 4000) });
+      sent += 1;
+    } catch {
+      /* blocked or gone */
+    }
+  }
+  return sent;
 }
 
 let username: string | null = null;
@@ -205,22 +220,65 @@ export async function handleSupportUpdate(update: SupportUpdate): Promise<void> 
     data: { userId: user.id, telegramId: chatId, direction: 'in', text: describe(m) },
   });
 
-  // Copy to every connected admin chat: a header with who wrote, then the message itself.
+  // The AI answers first. It stays out when the team answered this person in
+  // the last 12 hours (a person is already on it) and for photos or voice,
+  // which it can't read; then the message goes straight to the team.
+  const teamRecently = await prisma.supportMessage.findFirst({
+    where: { telegramId: chatId, direction: 'out', byAi: false, createdAt: { gte: new Date(Date.now() - 12 * 3600_000) } },
+    select: { id: true },
+  });
+  let decision = null;
+  if (!teamRecently && (m.text || m.caption) && !m.photo && !m.voice && !m.video && !m.document) {
+    const history = await prisma.supportMessage.findMany({
+      where: { telegramId: chatId },
+      orderBy: { createdAt: 'desc' },
+      take: 10,
+      select: { direction: true, text: true },
+    });
+    decision = await decide(history.reverse());
+  }
+
+  if (decision && !decision.escalate) {
+    await call('sendMessage', { chat_id: m.chat.id, text: decision.reply });
+    await prisma.$transaction([
+      prisma.supportMessage.update({ where: { id: saved.id }, data: { topic: decision.topic, readAt: new Date() } }),
+      prisma.supportMessage.create({
+        data: { userId: user.id, telegramId: chatId, direction: 'out', text: decision.reply, byAi: true, topic: decision.topic, readAt: new Date() },
+      }),
+    ]);
+    return;
+  }
+
+  // To the team: copy to every connected admin chat, a header with who wrote, then the message itself.
   const forwards: string[] = [];
   for (const admin of admins) {
     try {
-      const head = await call<{ message_id: number }>('sendMessage', { chat_id: admin, text: `${display(m.from)} yozdi:` });
+      const head = await call<{ message_id: number }>('sendMessage', {
+        chat_id: admin,
+        text: `${display(m.from)} yozdi${decision ? ' (AI o\'zi javob bermadi)' : ''}:`,
+      });
       const copy = await call<{ message_id: number }>('copyMessage', { chat_id: admin, from_chat_id: m.chat.id, message_id: m.message_id });
       forwards.push(`${admin}:${head.message_id}`, `${admin}:${copy.message_id}`);
     } catch {
       /* that admin blocked the bot; the panel still has the message */
     }
   }
-  if (forwards.length) await prisma.supportMessage.update({ where: { id: saved.id }, data: { forwards: forwards.join(',') } });
+  await prisma.supportMessage.update({
+    where: { id: saved.id },
+    data: { escalated: true, topic: decision?.topic ?? null, forwards: forwards.length ? forwards.join(',') : null },
+  });
 
-  // Thank them once per hour at most, so a burst of messages gets one reply.
-  const recentThanks = await prisma.supportMessage.count({
+  if (decision) {
+    await call('sendMessage', { chat_id: m.chat.id, text: decision.reply });
+    await prisma.supportMessage.create({
+      data: { userId: user.id, telegramId: chatId, direction: 'out', text: decision.reply, byAi: true, topic: decision.topic, readAt: new Date() },
+    });
+    return;
+  }
+  if (teamRecently) return; // a person is already answering: no automatic line
+  // AI off or failed: thank them once per hour at most, so a burst of messages gets one reply.
+  const recent = await prisma.supportMessage.count({
     where: { telegramId: chatId, direction: 'in', createdAt: { gte: new Date(Date.now() - 3600_000) } },
   });
-  if (recentThanks <= 1) await call('sendMessage', { chat_id: m.chat.id, text: THANKS });
+  if (recent <= 1) await call('sendMessage', { chat_id: m.chat.id, text: THANKS });
 }
