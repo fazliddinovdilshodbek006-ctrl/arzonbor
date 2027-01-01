@@ -155,14 +155,15 @@ function goFullscreen(webApp: TelegramWebApp): void {
  * (the ||| O < buttons). Telegram is meant to report that bar's height, but
  * on some Android phones it reports 0, so lists and the tab bar ended up
  * under the buttons (seen on two Samsung phones, Jan 1 2027). When that
- * happens, keep 48 px (the usual button bar) clear instead. Phones that
+ * happens, keep 40 px clear instead (48 px looked squeezed; the tab bar
+ * labels may sit a little into the bar's empty top edge). Phones that
  * report a real height, iPhones and computers are left alone.
  */
 function keepClearOfNavBar(webApp: TelegramWebApp): void {
   const update = () => {
     const reported = (webApp.safeAreaInset?.bottom ?? 0) + (webApp.contentSafeAreaInset?.bottom ?? 0);
     const needsFallback = webApp.platform === 'android' && webApp.isFullscreen === true && reported <= 0;
-    document.documentElement.style.setProperty('--safe-bottom-fallback', needsFallback ? '48px' : '0px');
+    document.documentElement.style.setProperty('--safe-bottom-fallback', needsFallback ? '40px' : '0px');
   };
   update();
   webApp.onEvent?.('fullscreenChanged', update);

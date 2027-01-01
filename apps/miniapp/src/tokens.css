@@ -166,11 +166,13 @@ select {
 }
 
 .screen > .top-header:first-child {
-  padding-top: calc(8px + var(--safe-top));
+  /* Telegram's reported top space already leaves a gap under its own
+     buttons, so the header doesn't add a full extra gap on top of it. */
+  padding-top: max(8px, calc(var(--safe-top) - 4px));
 }
 
 .screen > .page-header:first-child {
-  padding-top: calc(10px + var(--safe-top));
+  padding-top: max(10px, calc(var(--safe-top) - 2px));
 }
 
 .btn {
@@ -248,7 +250,7 @@ select {
   background: var(--color-surface);
   display: flex;
   justify-content: space-around;
-  padding: 8px 0 max(12px, calc(var(--safe-bottom) + 6px));
+  padding: 6px 0 max(10px, calc(var(--safe-bottom) + 2px));
   flex: none;
   position: sticky;
   bottom: 0;
