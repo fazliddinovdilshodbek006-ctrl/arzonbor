@@ -1,5 +1,8 @@
 import { createContext, useContext, useState, type ReactNode } from 'react';
 import { requestTelegramLocation } from '../telegram.js';
+import { track, trackLocation } from '../track.js';
+
+let deniedTracked = false;
 
 export interface Coords {
   lat: number;
@@ -38,9 +41,14 @@ export function LocationProvider({ children }: { children: ReactNode }) {
       setCoords(next);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
       setStatus('granted');
+      trackLocation(next.lat, next.lng);
       return next;
     }
     setStatus('unavailable');
+    if (!deniedTracked) {
+      deniedTracked = true;
+      track('location_denied');
+    }
     return null;
   };
 

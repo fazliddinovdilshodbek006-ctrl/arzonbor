@@ -2,6 +2,7 @@ import { createContext, useContext, useState, type ReactNode } from 'react';
 import type { ProductWithFromPriceDto } from '@arzonbor/shared';
 import { ProductSheet } from '../components/ProductSheet.js';
 import { api } from '../api.js';
+import { track } from '../track.js';
 
 /** Where the product was opened from: opening one from search counts most for Home's "popular" row. */
 export type OpenSource = 'search' | 'open';
@@ -25,10 +26,12 @@ export function ProductDetailsProvider({ children }: { children: ReactNode }) {
   const open = (p: ProductWithFromPriceDto, source: OpenSource = 'open') => {
     setStack([p]);
     void api.trackInterest(p.id, source);
+    track('product_open', { productId: p.id, text: source });
   };
   const openOther = (p: ProductWithFromPriceDto) => {
     setStack((prev) => [...prev.filter((x) => x.id !== p.id), p]);
     void api.trackInterest(p.id, 'open');
+    track('product_open', { productId: p.id, text: 'similar' });
   };
 
   return (

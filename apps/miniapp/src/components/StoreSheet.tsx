@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { track } from '../track.js';
 import { Check, Clock, MapPin, Navigation, Phone, ShoppingBag } from 'lucide-react';
 import type { StoreDto } from '@arzonbor/shared';
 import { useLanguage } from '../i18n/LanguageContext.js';
@@ -34,6 +35,7 @@ interface StoreSheetProps {
 export function StoreSheet({ store, coords, cart, isSelected, onChoose, onBackToCart, onClose }: StoreSheetProps) {
   const { t } = useLanguage();
   const open = isOpenNow(store);
+  useEffect(() => track('store_open', { storeId: store.id }), [store.id]);
   const dist = coords && store.lat != null && store.lng != null ? distanceKm(coords, { lat: store.lat, lng: store.lng }) : null;
   const links = directionsLinks(store, coords);
   const hasLocation = store.lat != null && store.lng != null;

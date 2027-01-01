@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { track } from '../track.js';
 import type { ProductPriceDto, StoreDto } from '@arzonbor/shared';
 import { api } from '../api.js';
 import { useLocation } from '../state/LocationContext.js';
@@ -92,6 +93,7 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
     const total = chosenNow ? chosenNow.total : plan?.recommended.productsTotal;
     const where = chosenNow && selectedStore ? ` (${selectedStore.storeName})` : '';
     const text = [t.cart.shareTitle, ...lines, ...(total ? [t.cart.shareTotal(formatSum(total)) + where] : [])].join('\n');
+    track('share', { text: 'cart' });
     void shareText(text);
   };
 
