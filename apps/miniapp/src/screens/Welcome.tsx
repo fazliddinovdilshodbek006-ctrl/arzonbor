@@ -1,4 +1,4 @@
-import { LogoMark } from '../components/Logo.js';
+import { BrandLogo } from '../components/Logo.js';
 import { ProgressDots } from '../components/ProgressDots.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 
@@ -10,8 +10,7 @@ export function Welcome({ onNext }: { onNext: () => void }) {
       {/* No "O'tkazib yuborish" here: it led to the same next screen as "Keyingisi". */}
 
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0 28px', textAlign: 'center' }}>
-        <LogoMark size={120} />
-        <div style={{ marginTop: 20, fontSize: 28, fontWeight: 700, color: 'var(--color-primary)' }}>ArzonBor</div>
+        <BrandLogo height={118} />
         <h1 style={{ fontSize: 24, fontWeight: 700, margin: '22px 0 10px', lineHeight: 1.25 }}>
           {t.onboarding.welcome.title}
         </h1>

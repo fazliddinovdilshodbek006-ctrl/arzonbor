@@ -46,7 +46,7 @@ function PartnerLogin({ onDone }: { onDone: () => void }) {
   return (
     <div className="login-page hk-login">
       <form className="login-card" onSubmit={submit}>
-        <div style={{ fontSize: 22, fontWeight: 900, color: 'var(--color-primary)' }}>ArzonBor</div>
+        <img src="/brand/logo-kunduzgi.svg" alt="ArzonBor" style={{ height: 72, width: 'auto', alignSelf: 'flex-start' }} />
         <div style={{ fontSize: 14, color: 'var(--color-muted)', marginBottom: 8 }}>Do'konlaringiz paneli</div>
         <input className="input" placeholder="Login" autoComplete="username" autoCapitalize="none" value={login} onChange={(e) => setLogin(e.target.value)} required />
         <input className="input" placeholder="Parol" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
