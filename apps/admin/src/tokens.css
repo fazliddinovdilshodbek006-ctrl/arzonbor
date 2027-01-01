@@ -437,3 +437,21 @@ td {
   .mon-grid-2, .mon-grid-3 { grid-template-columns: 1fr; }
   .mon-mini-stats { grid-template-columns: repeat(2, 1fr); }
 }
+.mon-support { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 14px; align-items: start; }
+.mon-conv { display: block; width: 100%; text-align: left; background: none; border: none; border-radius: 12px; padding: 10px; font-size: 13px; font-weight: 700; color: var(--color-ink); }
+.mon-conv:hover, .mon-conv.on { background: var(--color-surface-alt); }
+.mon-conv-last { color: var(--color-muted-dark); font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mon-unread { flex: none; background: var(--color-primary); color: #fff; border-radius: 99px; min-width: 20px; height: 20px; padding: 0 6px; font-size: 11px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; }
+.mon-chat { max-height: 60vh; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding: 4px; background: #DCE8F2; border-radius: 14px; }
+.mon-chat-day { text-align: center; font-size: 11px; font-weight: 800; color: #5b6f82; margin: 6px 0; }
+.mon-bubble { max-width: 80%; padding: 8px 11px; border-radius: 14px; font-size: 14px; font-weight: 600; word-break: break-word; }
+.mon-bubble.in { background: #fff; border-bottom-left-radius: 4px; }
+.mon-bubble.out { background: #E3F8D6; border-bottom-right-radius: 4px; margin-left: auto; }
+.mon-bubble-time { font-size: 10px; font-weight: 700; color: var(--color-muted); text-align: right; margin-top: 2px; }
+.mon-support-back { display: none; font-size: 18px; }
+@media (max-width: 1024px) {
+  .mon-support { grid-template-columns: 1fr; }
+  .mon-support.open .mon-support-list { display: none; }
+  .mon-support:not(.open) .mon-support-thread { display: none; }
+  .mon-support-back { display: inline; }
+}
