@@ -1204,3 +1204,13 @@ select {
 .code-input:focus {
   border-color: var(--color-primary);
 }
+
+/* A store's own logo: round, with a hairline so white logos keep their edge
+   on the light page. */
+.store-logo {
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--color-border);
+}

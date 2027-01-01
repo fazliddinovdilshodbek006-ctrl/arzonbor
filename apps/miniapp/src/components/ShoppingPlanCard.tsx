@@ -1,9 +1,10 @@
-import { MapPin, Store } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 import type { StoreDto } from '@arzonbor/shared';
 import type { PlanResult, ShoppingPlan } from '../shoppingPlan.js';
 import { useLanguage } from '../i18n/LanguageContext.js';
 import { formatQuantityNumber, formatSum } from '../i18n/format.js';
 import { distanceKm, type Coords } from '../state/LocationContext.js';
+import { StoreLogo } from '../components/StoreLogo.js';
 
 const fmtKm = (km: number) => (km < 10 ? km.toFixed(1) : Math.round(km).toString());
 
@@ -75,7 +76,7 @@ export function ShoppingPlanCard({
       {onlyOneStore ? (
         // Nothing to recommend or compare yet — just say whose prices these are.
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <Store size={16} color="var(--color-primary)" style={{ flex: 'none' }} />
+          <StoreLogo storeId={r.stops[0].storeId} size={24} />
           <span style={{ fontSize: 15, fontWeight: 700, flex: 1, minWidth: 0 }}>{t.cart.planOnlyStore(r.stops[0].storeName)}</span>
           {storeDistance(r.stops[0].storeId) != null && (
             <span style={{ flex: 'none', fontSize: 12, fontWeight: 600, color: 'var(--color-muted)', display: 'flex', alignItems: 'center', gap: 2 }}>
@@ -108,7 +109,7 @@ export function ShoppingPlanCard({
           return (
             <div key={stop.storeId} style={{ background: 'var(--color-surface-alt)', borderRadius: 12, padding: '10px 12px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <Store size={14} color="var(--color-primary)" />
+                <StoreLogo storeId={stop.storeId} size={22} />
                 <span style={{ fontSize: 14, fontWeight: 700, flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{stop.storeName}</span>
                 {km != null && (
                   <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--color-muted)', display: 'flex', alignItems: 'center', gap: 2 }}>

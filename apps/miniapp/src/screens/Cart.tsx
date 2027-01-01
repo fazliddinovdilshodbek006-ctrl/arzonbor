@@ -5,7 +5,7 @@ import { api } from '../api.js';
 import { useLocation } from '../state/LocationContext.js';
 import { computeShoppingPlan } from '../shoppingPlan.js';
 import { ShoppingPlanCard } from '../components/ShoppingPlanCard.js';
-import { Check, ChevronRight, Share2, ShoppingBag, Store, Trash2 } from 'lucide-react';
+import { Check, ChevronRight, Share2, ShoppingBag, Trash2 } from 'lucide-react';
 import { shareText } from '../telegram.js';
 import { Sheet } from '../components/Sheet.js';
 import { useProductDetails } from '../state/ProductDetailsContext.js';
@@ -18,6 +18,7 @@ import { QuantityStepper } from '../components/QuantityStepper.js';
 import { variesByStore } from '@arzonbor/shared';
 import { VariesMark } from '../components/VariesMark.js';
 import { localizedProductName } from '../displayName.js';
+import { StoreLogo } from '../components/StoreLogo.js';
 
 export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => void; onOpenStoresList: () => void }) {
   const { items, count, selectedStore, removeFromCart, clearCart, excluded, toggleExcluded, activeItems } = useCart();
@@ -225,9 +226,7 @@ export function Cart({ onGoToSearch, onOpenStoresList }: { onGoToSearch: () => v
             className="card"
             style={{ display: 'flex', gap: 10, alignItems: 'center', padding: '12px 14px', borderRadius: 16, width: '100%', border: '1.5px solid var(--color-primary)', background: 'var(--color-primary-tint)', textAlign: 'left', marginBottom: 12 }}
           >
-            <div style={{ width: 34, height: 34, background: 'var(--color-surface)', borderRadius: 12, flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-primary)' }}>
-              <Store size={16} />
-            </div>
+            <StoreLogo storeId={selectedStore.storeId} size={34} />
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--color-muted-dark)' }}>{t.cart.selectedStoreLabel}</div>
               <div style={{ fontSize: 13, fontWeight: 700, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>

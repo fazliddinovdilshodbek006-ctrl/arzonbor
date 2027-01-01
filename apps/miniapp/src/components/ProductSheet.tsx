@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { track } from '../track.js';
-import { Bell, BellRing, Info, MapPin, Share2, Store } from 'lucide-react';
+import { Bell, BellRing, Info, MapPin, Share2 } from 'lucide-react';
 import { productCategoryLabel, type ProductPriceDto, type ProductPriceHistoryDto, type ProductVariantDto, type ProductWithFromPriceDto, type StoreDto } from '@arzonbor/shared';
 import { api } from '../api.js';
 import { localizedProductName } from '../displayName.js';
@@ -21,6 +21,7 @@ import { useAuth } from '../state/AuthContext.js';
 import { useWatch } from '../state/watches.js';
 import { variesByStore } from '@arzonbor/shared';
 import { getTelegramInitData, haptic, productLink, requestBotWriteAccess, shareText } from '../telegram.js';
+import { StoreLogo } from '../components/StoreLogo.js';
 
 interface ProductSheetProps {
   product: ProductWithFromPriceDto;
@@ -229,9 +230,7 @@ export function ProductSheet({ product, onOpenOther, onBack, onClose }: ProductS
             const nearest = r.storeId === nearestId;
             return (
               <div key={`${r.storeId}-${r.variant?.id ?? ''}`} className="product-sheet-row product-sheet-store" style={{ opacity: r.inStock ? 1 : 0.55 }}>
-                <div className="icon-tile" style={{ width: 36, height: 36, borderRadius: 12, flex: 'none' }}>
-                  <Store size={17} />
-                </div>
+                <StoreLogo storeId={r.storeId} size={36} />
                 {/* Name and price on one line, everything else under them at full
                     width (it was squeezed into narrow columns and wrapped into
                     four or five short lines). */}
