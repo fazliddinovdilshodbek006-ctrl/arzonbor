@@ -2,7 +2,7 @@ import { timingSafeEqual } from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
 import { env } from '../env.js';
 import { handleUpdate, type TelegramUpdate } from '../telegram/bot.js';
-import { handleSupportUpdate, supportEnabled, supportSecretMatches, type SupportUpdate } from '../telegram/support.js';
+import { ensureSupportWebhook, handleSupportUpdate, supportEnabled, supportSecretMatches, type SupportUpdate } from '../telegram/support.js';
 
 const isProduction = process.env.NODE_ENV === 'production' || Boolean(process.env.VERCEL);
 
@@ -38,6 +38,10 @@ export async function registerTelegramRoutes(app: FastifyInstance) {
     }
     return { ok: true };
   });
+
+  // Connects the support bot now (the start-up call may not finish on a serverless instance).
+  // Safe to open: it only points the bot at this API, and says nothing secret.
+  app.get('/telegram/support-setup', async (req) => ({ enabled: supportEnabled(), connected: await ensureSupportWebhook(req.log) }));
 
   // The separate support bot (see telegram/support.ts). Its secret is derived, never set by hand.
   app.post<{ Body: SupportUpdate }>('/telegram/support-webhook', async (req, reply) => {
