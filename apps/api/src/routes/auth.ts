@@ -59,11 +59,15 @@ export async function registerAuthRoutes(app: FastifyInstance) {
         firstName: tgUser.first_name,
         lastName: tgUser.last_name ?? null,
         languageCode: tgUser.language_code ?? null,
+        username: tgUser.username ?? null,
+        lastSeenAt: new Date(),
       },
       update: {
         firstName: tgUser.first_name,
         lastName: tgUser.last_name ?? null,
         languageCode: tgUser.language_code ?? null,
+        username: tgUser.username ?? null,
+        lastSeenAt: new Date(),
       },
     });
     const token = signToken({ kind: 'user', userId: user.id });

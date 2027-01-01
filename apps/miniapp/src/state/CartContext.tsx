@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import type { ProductWithFromPriceDto } from '@arzonbor/shared';
 import { api } from '../api.js';
+import { track } from '../track.js';
 import { haptic } from '../telegram.js';
 import { useAuth } from './AuthContext.js';
 
@@ -124,6 +125,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
     else localStorage.removeItem(SELECTED_STORE_KEY);
   }, [selectedStore]);
 
+  const selectStore = (store: SelectedStore | null) => {
+    if (store) track('store_select', { storeId: store.storeId });
+    setSelectedStore(store);
+  };
+
   const addToCart = (product: ProductWithFromPriceDto) => {
     haptic('light');
     setItems((prev) => {
@@ -134,10 +140,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
       return [...prev, { product, quantity: 1 }];
     });
     if (user) api.addToCart(product.id).catch(() => {});
-    if (!items.some((i) => i.product.id === product.id)) void api.trackInterest(product.id, 'cart');
+    if (!items.some((i) => i.product.id === product.id)) {
+      void api.trackInterest(product.id, 'cart');
+      track('cart_add', { productId: product.id });
+    }
   };
 
   const removeFromCart = (productId: string) => {
+    track('cart_remove', { productId });
     setItems((prev) => prev.filter((i) => i.product.id !== productId));
     if (user) api.removeFromCart(productId).catch(() => {});
   };
@@ -164,7 +174,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const count = items.length;
 
   return (
-    <CartContext.Provider value={{ items, addToCart, removeFromCart, clearCart, setQuantity, count, selectedStore, selectStore: setSelectedStore, excluded, toggleExcluded, activeItems }}>
+    <CartContext.Provider value={{ items, addToCart, removeFromCart, clearCart, setQuantity, count, selectedStore, selectStore, excluded, toggleExcluded, activeItems }}>
       {children}
     </CartContext.Provider>
   );

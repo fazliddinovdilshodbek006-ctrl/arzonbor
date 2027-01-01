@@ -11,6 +11,7 @@ import { LocationProvider, useLocation } from './state/LocationContext.js';
 import { ThemeProvider } from './state/ThemeContext.js';
 import { initTelegram, takeStartProductId } from './telegram.js';
 import { api } from './api.js';
+import { track, trackSessionStart } from './track.js';
 import { useScrollReset } from './hooks/useScrollReset.js';
 import { BottomTabBar, type MainTab } from './components/BottomTabBar.js';
 import { LanguageSelect } from './screens/LanguageSelect.js';
@@ -53,6 +54,7 @@ function AppShell() {
     if (tab === 'search') searchScrollY.current = window.scrollY;
     setSearchStart(null);
     setTab(next);
+    if (next !== tab) track('screen', { text: next });
   };
   const [storesListOpen, setStoresListOpen] = useState(false);
   const city = CITY;
@@ -70,6 +72,7 @@ function AppShell() {
   }, [tab]);
 
   useEffect(() => {
+    trackSessionStart();
     initTelegram();
     // Silent on repeat opens: Telegram's LocationManager only re-prompts the
     // user if permission hasn't already been granted/denied.
@@ -152,7 +155,10 @@ function AppShell() {
             setTab('search');
           }}
           onGoToProfile={() => changeTab('profile')}
-          onOpenStoresList={() => setStoresListOpen(true)}
+          onOpenStoresList={() => {
+            track('stores_view');
+            setStoresListOpen(true);
+          }}
         />
       )}
       {(tab === 'search' || searchVisited) && (

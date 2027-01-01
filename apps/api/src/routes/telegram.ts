@@ -28,7 +28,13 @@ export async function registerTelegramRoutes(app: FastifyInstance) {
       reply.code(401);
       return { error: 'Invalid secret token' };
     }
-    await handleUpdate(req.body);
+    // Always answer 200: on an error Telegram re-sends the same update again and
+    // again (on Jan 1 2027 one broken /start reply was retried for minutes).
+    try {
+      await handleUpdate(req.body);
+    } catch (err) {
+      req.log.error({ err }, 'telegram update failed');
+    }
     return { ok: true };
   });
 }

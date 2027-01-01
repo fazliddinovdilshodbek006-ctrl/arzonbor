@@ -357,3 +357,121 @@ export interface ImportResultDto {
   /** Prices that went up with this file ("qimmatladi"). */
   pricier: number;
 }
+
+// ---- Test-week monitoring (admin "Foydalanuvchilar" page, /admin/monitor/*) ----
+
+export interface MonitorCountRow {
+  key: string | null;
+  label: string;
+  count: number;
+  users: number;
+}
+
+export interface MonitorStoreRow {
+  id: string;
+  name: string;
+  /** Users for whom this store came out nearest. */
+  nearestFirst: number;
+  /** Users who had it among their 3 nearest. */
+  nearestTop3: number;
+  selected: number;
+  opened: number;
+}
+
+export interface MonitorOverviewDto {
+  asOf: string;
+  days: number;
+  totals: {
+    users: number;
+    newUsers: number;
+    active1d: number;
+    active7d: number;
+    botStarted: number;
+    botBlocked: number;
+    withPhone: number;
+    withLocation: number;
+    watches: number;
+    watchUsers: number;
+  };
+  daily: { day: string; newUsers: number; active: number; sessions: number; searches: number }[];
+  events: Record<string, { count: number; users: number }>;
+  funnel: { opened: number; searched: number; viewed: number; carted: number; picked: number };
+  searches: MonitorCountRow[];
+  emptySearches: MonitorCountRow[];
+  openedProducts: MonitorCountRow[];
+  cartProducts: MonitorCountRow[];
+  watchedProducts: MonitorCountRow[];
+  stores: MonitorStoreRow[];
+  storePoints: { id: string; name: string; lat: number | null; lng: number | null }[];
+  userPoints: { lat: number; lng: number; count: number }[];
+  platforms: MonitorCountRow[];
+  languages: MonitorCountRow[];
+  sources: MonitorCountRow[];
+  storage: { events: number; bytes: number; dbBytes: number; dbLimitBytes: number };
+}
+
+export interface MonitorUserRow {
+  id: string;
+  name: string;
+  username: string | null;
+  phone: string | null;
+  platform: string | null;
+  language: string | null;
+  createdAt: string;
+  lastSeenAt: string | null;
+  sessions: number;
+  events: number;
+  searches: number;
+  watches: number;
+  cart: number;
+  botStarted: boolean;
+  botBlocked: boolean;
+  hasLocation: boolean;
+  nearestStore: string | null;
+  source: string | null;
+}
+
+export interface MonitorUserDetailDto {
+  id: string;
+  name: string;
+  username: string | null;
+  phone: string | null;
+  telegramId: string | null;
+  platform: string | null;
+  language: string | null;
+  source: string | null;
+  createdAt: string;
+  lastSeenAt: string | null;
+  sessions: number;
+  botStartedAt: string | null;
+  botBlockedAt: string | null;
+  location: { lat: number; lng: number; at: string | null } | null;
+  nearestStores: { id: string; name: string }[];
+  watches: { productId: string; name: string; at: string }[];
+  cart: { productId: string; name: string; quantity: number }[];
+  events: { id: string; type: string; at: string; text: string | null; num: number | null; product: string | null; store: string | null }[];
+  messages: { id: string; direction: 'in' | 'out'; kind: string; text: string; ok: boolean; error: string | null; at: string }[];
+}
+
+export interface BroadcastDto {
+  id: string;
+  text: string;
+  buttonText: string | null;
+  audience: string;
+  total: number;
+  sent: number;
+  failed: number;
+  blocked: number;
+  createdAt: string;
+  finishedAt: string | null;
+  done?: boolean;
+  left?: number;
+}
+
+export interface InboxMessageDto {
+  id: string;
+  text: string;
+  at: string;
+  userId: string | null;
+  name: string;
+}

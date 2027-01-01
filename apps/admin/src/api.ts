@@ -1,4 +1,4 @@
-import type { BrandEntry, DashboardStatsDto, ImportOptionsDto, ImportPlanDto, ImportResultDto, ImportRowDto, GlossaryEntry, PreparedResultDto, PreparedRowDto, PreparedStoreDto, ProductCategoryId, ProductWithFromPriceDto, SavedMapping } from '@arzonbor/shared';
+import type { BroadcastDto, InboxMessageDto, MonitorOverviewDto, MonitorUserDetailDto, MonitorUserRow, BrandEntry, DashboardStatsDto, ImportOptionsDto, ImportPlanDto, ImportResultDto, ImportRowDto, GlossaryEntry, PreparedResultDto, PreparedRowDto, PreparedStoreDto, ProductCategoryId, ProductWithFromPriceDto, SavedMapping } from '@arzonbor/shared';
 
 const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:4000';
 const TOKEN_KEY = 'arzonbor_admin_token';
@@ -157,6 +157,21 @@ export const api = {
   login: (email: string, password: string) =>
     request<{ token: string }>('/auth/admin', { method: 'POST', body: JSON.stringify({ email, password }) }),
   getDashboard: () => request<DashboardStatsDto>('/stats/dashboard'),
+  // Test-week monitoring ("Foydalanuvchilar")
+  getMonitorOverview: (days: number) => request<MonitorOverviewDto>(`/admin/monitor/overview?days=${days}`),
+  getMonitorUsers: (p: { q?: string; sort?: string; filter?: string; skip?: number }) =>
+    request<{ total: number; users: MonitorUserRow[] }>(
+      `/admin/monitor/users?${new URLSearchParams(Object.entries(p).filter(([, v]) => v != null && v !== '').map(([k, v]) => [k, String(v)])).toString()}`,
+    ),
+  getMonitorUser: (id: string) => request<MonitorUserDetailDto>(`/admin/monitor/users/${encodeURIComponent(id)}`),
+  getInbox: () => request<InboxMessageDto[]>('/admin/monitor/inbox'),
+  sendDirect: (b: { userId: string; text: string; withButton: boolean; buttonText?: string }) =>
+    request<{ ok: boolean }>('/admin/messages/direct', { method: 'POST', body: JSON.stringify(b) }),
+  getBroadcasts: () => request<BroadcastDto[]>('/admin/broadcasts'),
+  countAudience: (audience: string) => request<{ count: number }>(`/admin/broadcasts/count?audience=${audience}`),
+  createBroadcast: (b: { text: string; withButton: boolean; buttonText?: string; audience: string }) =>
+    request<BroadcastDto>('/admin/broadcasts', { method: 'POST', body: JSON.stringify(b) }),
+  sendBroadcastPart: (id: string) => request<BroadcastDto>(`/admin/broadcasts/${id}/send`, { method: 'POST', body: '{}' }),
   getStores: () => request<AdminStoreDto[]>('/stores'),
   addStore: (store: {
     name: string;

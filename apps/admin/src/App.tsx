@@ -12,6 +12,7 @@ import { Dictionary } from './pages/Dictionary.js';
 import { Import } from './pages/Import.js';
 import { Merges } from './pages/Merges.js';
 import { Partners } from './pages/Partners.js';
+import { Users } from './pages/Users.js';
 import { PartnerPanel } from './partner/PartnerPanel.js';
 
 function ProtectedLayout({ children }: { children: React.ReactNode }) {
@@ -39,6 +40,7 @@ function AppRoutes() {
       <Route path="/import" element={<ProtectedLayout><Import /></ProtectedLayout>} />
       <Route path="/merges" element={<ProtectedLayout><Merges /></ProtectedLayout>} />
       <Route path="/partners" element={<ProtectedLayout><Partners /></ProtectedLayout>} />
+      <Route path="/users/*" element={<ProtectedLayout><Users /></ProtectedLayout>} />
       <Route path="/dictionary" element={<ProtectedLayout><Dictionary /></ProtectedLayout>} />
     </Routes>
   );

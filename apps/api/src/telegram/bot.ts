@@ -4,15 +4,33 @@ import { normalizePhone } from '../auth/telegram.js';
 
 const apiBase = () => `https://api.telegram.org/bot${env.telegramBotToken}`;
 
-async function callTelegram<T>(method: string, params: Record<string, unknown>): Promise<T> {
+/** A refused Telegram call; `code` 403 means the user blocked the bot or never started it. */
+export class TelegramApiError extends Error {
+  constructor(
+    public method: string,
+    public code: number,
+    public description: string,
+    public retryAfter?: number,
+  ) {
+    super(`Telegram API ${method} failed: ${description}`);
+  }
+}
+
+export async function callTelegram<T>(method: string, params: Record<string, unknown>): Promise<T> {
   const res = await fetch(`${apiBase()}/${method}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(params),
   });
-  const body = (await res.json()) as { ok: boolean; description?: string; result: T };
+  const body = (await res.json()) as {
+    ok: boolean;
+    description?: string;
+    error_code?: number;
+    parameters?: { retry_after?: number };
+    result: T;
+  };
   if (!body.ok) {
-    throw new Error(`Telegram API ${method} failed: ${body.description ?? res.statusText}`);
+    throw new TelegramApiError(method, body.error_code ?? res.status, body.description ?? res.statusText, body.parameters?.retry_after);
   }
   return body.result;
 }
@@ -21,13 +39,63 @@ export async function sendMessage(chatId: string | number, text: string): Promis
   await callTelegram('sendMessage', { chat_id: chatId, text });
 }
 
+/** Mini App address, optionally opening one product. */
+export function miniappLink(productId?: string): string | null {
+  if (!env.miniappUrl) return null;
+  return productId ? `${env.miniappUrl}/?product=${encodeURIComponent(productId)}` : env.miniappUrl;
+}
+
+const webAppKeyboard = (buttonText: string, url: string | null) =>
+  url && buttonText ? { inline_keyboard: [[{ text: buttonText, web_app: { url } }]] } : undefined;
+
 /** A message with one button that opens the Mini App at `url` (plain message when url is null). */
 export async function sendMessageWithButton(chatId: string | number, text: string, buttonText: string, url: string | null): Promise<void> {
-  await callTelegram('sendMessage', {
-    chat_id: chatId,
-    text,
-    ...(url ? { reply_markup: { inline_keyboard: [[{ text: buttonText, web_app: { url } }]] } } : {}),
+  await callTelegram('sendMessage', { chat_id: chatId, text, reply_markup: webAppKeyboard(buttonText, url) });
+}
+
+export type BotMessageKind = 'start' | 'direct' | 'broadcast' | 'price_drop' | 'user_text';
+
+export interface SendResult {
+  ok: boolean;
+  blocked: boolean;
+  error?: string;
+  retryAfter?: number;
+}
+
+/**
+ * Sends one message to one user from the bot and writes it to BotMessage, so
+ * the admin panel shows every message a user got. A 403 ("bot was blocked by
+ * the user") marks the user as blocked; the next /start clears it.
+ */
+export async function sendToUser(
+  user: { id: string; telegramId: string | null },
+  text: string,
+  opts: { kind: BotMessageKind; buttonText?: string | null; productId?: string; broadcastId?: string },
+): Promise<SendResult> {
+  if (!user.telegramId) return { ok: false, blocked: false, error: 'no telegram id' };
+  const url = opts.buttonText ? miniappLink(opts.productId) : null;
+  let result: SendResult;
+  try {
+    await sendMessageWithButton(user.telegramId, text, opts.buttonText ?? '', url);
+    result = { ok: true, blocked: false };
+  } catch (e) {
+    const tg = e instanceof TelegramApiError ? e : null;
+    result = { ok: false, blocked: tg?.code === 403, error: tg?.description ?? (e as Error).message, retryAfter: tg?.retryAfter };
+  }
+  if (result.retryAfter) return result; // too fast: the caller tries this user again, nothing to record yet
+  await prisma.botMessage.create({
+    data: {
+      userId: user.id,
+      direction: 'out',
+      kind: opts.kind,
+      text,
+      ok: result.ok,
+      error: result.error?.slice(0, 300) ?? null,
+      broadcastId: opts.broadcastId ?? null,
+    },
   });
+  if (result.blocked) await prisma.user.update({ where: { id: user.id }, data: { botBlockedAt: new Date() } });
+  return result;
 }
 
 export async function setupMenuButton(): Promise<void> {
@@ -40,26 +108,76 @@ export async function setupMenuButton(): Promise<void> {
   });
 }
 
-async function handleStart(chatId: number): Promise<void> {
-  await callTelegram('sendMessage', {
-    chat_id: chatId,
-    text: "ArzonBor'ga xush kelibsiz! Eng arzon narxlarni ko'rish uchun quyidagi tugmani bosing.",
-    reply_markup: env.miniappUrl
-      ? {
-          inline_keyboard: [[{ text: "ArzonBor'ni ochish", web_app: { url: env.miniappUrl } }]],
-        }
-      : undefined,
-  });
+/** The /start reply. Change the words here; the button always opens the Mini App. */
+export const startText = (firstName?: string | null) =>
+  `Assalomu alaykum${firstName ? `, ${firstName}` : ''}!\n\n` +
+  "ArzonBor Namangandagi do'konlar narxini solishtiradi: kerakli mahsulot qaysi do'konda arzonroq ekanini bir joyda ko'rasiz.\n\n" +
+  'Boshlash uchun pastdagi tugmani bosing.';
+export const START_BUTTON = "ArzonBor'ni ochish";
+
+interface TelegramFrom {
+  id: number;
+  first_name: string;
+  last_name?: string;
+  username?: string;
+  language_code?: string;
 }
 
 export interface TelegramUpdate {
   update_id: number;
   message?: {
-    chat: { id: number };
-    from?: { id: number; first_name: string; last_name?: string; language_code?: string };
+    chat: { id: number; type?: string };
+    from?: TelegramFrom;
     text?: string;
     contact?: { phone_number: string; user_id?: number };
   };
+  /** Sent when a user blocks (status "kicked") or unblocks the bot. */
+  my_chat_member?: {
+    chat: { id: number; type?: string };
+    from: TelegramFrom;
+    new_chat_member: { status: string };
+  };
+}
+
+/** Finds or creates the user behind a bot chat, keeping name/username fresh. */
+async function upsertFromTelegram(from: TelegramFrom, extra: Record<string, unknown> = {}) {
+  return prisma.user.upsert({
+    where: { telegramId: String(from.id) },
+    create: {
+      telegramId: String(from.id),
+      firstName: from.first_name,
+      lastName: from.last_name ?? null,
+      username: from.username ?? null,
+      languageCode: from.language_code ?? null,
+      ...extra,
+    },
+    update: {
+      firstName: from.first_name,
+      lastName: from.last_name ?? null,
+      username: from.username ?? null,
+      ...extra,
+    },
+  });
+}
+
+async function handleStart(message: NonNullable<TelegramUpdate['message']>): Promise<void> {
+  const { from, chat } = message;
+  if (!from) {
+    await sendMessageWithButton(chat.id, startText(), START_BUTTON, miniappLink());
+    return;
+  }
+  // "/start abc" comes from a t.me/<bot>?start=abc link: keep the first one as where they came from.
+  const payload = message.text?.split(/\s+/)[1]?.slice(0, 64) || null;
+  const existing = await prisma.user.findUnique({
+    where: { telegramId: String(from.id) },
+    select: { botStartedAt: true, startParam: true },
+  });
+  const user = await upsertFromTelegram(from, {
+    botBlockedAt: null,
+    ...(existing?.botStartedAt ? {} : { botStartedAt: new Date() }),
+    ...(payload && !existing?.startParam ? { startParam: payload } : {}),
+  });
+  await sendToUser(user, startText(from.first_name), { kind: 'start', buttonText: START_BUTTON });
 }
 
 /**
@@ -76,17 +194,7 @@ async function handleContact(message: NonNullable<TelegramUpdate['message']>): P
     return;
   }
   const phone = normalizePhone(contact.phone_number);
-  await prisma.user.upsert({
-    where: { telegramId: String(from.id) },
-    create: {
-      telegramId: String(from.id),
-      firstName: from.first_name,
-      lastName: from.last_name ?? null,
-      languageCode: from.language_code ?? null,
-      phone,
-    },
-    update: { phone },
-  });
+  await upsertFromTelegram(from, { phone });
   await callTelegram('sendMessage', {
     chat_id: message.chat.id,
     text: `Raqamingiz tasdiqlandi: ${phone}`,
@@ -94,7 +202,26 @@ async function handleContact(message: NonNullable<TelegramUpdate['message']>): P
   });
 }
 
+/** Whatever else a user writes to the bot is kept for the admin panel. No reply yet. */
+async function handleUserText(message: NonNullable<TelegramUpdate['message']>): Promise<void> {
+  const { from, text } = message;
+  if (!from || !text) return;
+  if (message.chat.type && message.chat.type !== 'private') return;
+  const user = await upsertFromTelegram(from);
+  await prisma.botMessage.create({
+    data: { userId: user.id, direction: 'in', kind: 'user_text', text: text.slice(0, 4000) },
+  });
+}
+
 export async function handleUpdate(update: TelegramUpdate): Promise<void> {
+  const member = update.my_chat_member;
+  if (member) {
+    if (member.chat.type !== 'private') return;
+    const status = member.new_chat_member.status;
+    if (status === 'kicked') await upsertFromTelegram(member.from, { botBlockedAt: new Date() });
+    else if (status === 'member') await upsertFromTelegram(member.from, { botBlockedAt: null });
+    return;
+  }
   const message = update.message;
   if (!message) return;
   if (message.contact) {
@@ -102,13 +229,17 @@ export async function handleUpdate(update: TelegramUpdate): Promise<void> {
     return;
   }
   if (message.text?.startsWith('/start')) {
-    await handleStart(message.chat.id);
+    await handleStart(message);
+    return;
   }
+  if (message.text) await handleUserText(message);
 }
 
 export async function setWebhook(url: string): Promise<void> {
   await callTelegram('setWebhook', {
     url,
     secret_token: env.telegramWebhookSecret || undefined,
+    // my_chat_member tells us when someone blocks the bot.
+    allowed_updates: ['message', 'my_chat_member'],
   });
 }

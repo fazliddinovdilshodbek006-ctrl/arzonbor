@@ -33,6 +33,8 @@ interface TelegramWebApp {
   ready(): void;
   expand(): void;
   version?: string;
+  /** android, ios, tdesktop, macos, weba, webk... */
+  platform?: string;
   /** Bot API 8.0+: true when the Mini App covers the whole screen. */
   isFullscreen?: boolean;
   exitFullscreen?(): void;
