@@ -44,6 +44,48 @@ function PhoneCell({ store, onSaved }: { store: AdminStoreDto; onSaved: (store: 
   );
 }
 
+function HoursCell({ store, onSaved }: { store: AdminStoreDto; onSaved: (store: AdminStoreDto) => void }) {
+  const [editing, setEditing] = useState(false);
+  const [start, setStart] = useState(store.workingHoursStart);
+  const [end, setEnd] = useState(store.workingHoursEnd);
+  const [saving, setSaving] = useState(false);
+
+  if (!editing) {
+    return (
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, whiteSpace: 'nowrap' }}>
+        <span>{store.workingHoursStart}–{store.workingHoursEnd}</span>
+        <button className="btn-link" onClick={() => setEditing(true)}>
+          Tahrirlash
+        </button>
+      </div>
+    );
+  }
+
+  const valid = /^\d{2}:\d{2}$/.test(start) && /^\d{2}:\d{2}$/.test(end);
+  const handleSave = async () => {
+    if (!valid) return;
+    setSaving(true);
+    try {
+      const updated = await api.updateStore(store.id, { workingHoursStart: start, workingHoursEnd: end });
+      onSaved(updated);
+      setEditing(false);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+      <input className="input" type="time" style={{ width: 110 }} value={start} onChange={(e) => setStart(e.target.value)} />
+      <span>–</span>
+      <input className="input" type="time" style={{ width: 110 }} value={end} onChange={(e) => setEnd(e.target.value)} />
+      <button className="btn btn-primary" style={{ width: 'auto', height: 32, padding: '0 12px', fontSize: 13 }} disabled={saving || !valid} onClick={handleSave}>
+        Saqlash
+      </button>
+    </div>
+  );
+}
+
 function LocationCell({ store, onSaved }: { store: AdminStoreDto; onSaved: (store: AdminStoreDto) => void }) {
   const [editing, setEditing] = useState(false);
   const [lat, setLat] = useState(store.lat?.toString() ?? '');
@@ -197,7 +239,12 @@ export function Stores() {
                 <td>{s.name}</td>
                 <td>{s.brand}</td>
                 <td>{s.address}</td>
-                <td>{s.workingHoursStart}–{s.workingHoursEnd}</td>
+                <td>
+                  <HoursCell
+                    store={s}
+                    onSaved={(updated) => setStores((prev) => prev.map((p) => (p.id === updated.id ? { ...p, ...updated } : p)))}
+                  />
+                </td>
                 <td>
                   <PhoneCell
                     store={s}
