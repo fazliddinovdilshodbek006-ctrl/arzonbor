@@ -80,8 +80,49 @@ const SCHEMA = {
 
 export const supportAiEnabled = () => Boolean(env.geminiApiKey);
 
+/**
+ * Models to try, in order. Google retires model names (gemini-2.5-flash stopped
+ * working for this key on Jan 2 2027), so GEMINI_MODEL can name one, then the
+ * model Google's own error pointed to, then Google's "latest" names, which
+ * follow new releases. The first one that answers is kept for this instance.
+ */
+const MODELS = [process.env.GEMINI_MODEL, 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-flash-latest'].filter(
+  (m, i, a): m is string => Boolean(m) && a.indexOf(m) === i,
+);
+let workingModel: string | null = null;
+
+/** True when the error says the model itself can't be used, so the next one is worth trying. */
+const modelGone = (status: number, message: string) =>
+  status === 404 || /no longer available|not found|is not supported|deprecated|unknown name "thinking/i.test(message);
+
 async function gemini(system: string, turns: Turn[], schema: object | null, temperature = 0.2): Promise<string> {
-  const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent', {
+  const order = workingModel ? [workingModel, ...MODELS.filter((m) => m !== workingModel)] : MODELS;
+  let last: Error = new Error('Gemini: no model');
+  for (const model of order) {
+    try {
+      const text = await geminiOnce(model, system, turns, schema, temperature);
+      workingModel = model;
+      return text;
+    } catch (err) {
+      last = err as Error;
+      if (!(err instanceof ModelError) || !err.gone) throw err;
+    }
+  }
+  throw last;
+}
+
+class ModelError extends Error {
+  constructor(message: string, readonly gone: boolean) {
+    super(message);
+  }
+}
+
+export const supportAiModel = () => workingModel;
+
+async function geminiOnce(model: string, system: string, turns: Turn[], schema: object | null, temperature: number): Promise<string> {
+  // Only the 2.5 models take a thinking budget; newer ones answer without it.
+  const thinking = model.startsWith('gemini-2.5') ? { thinkingConfig: { thinkingBudget: 0 } } : {};
+  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.geminiApiKey },
     body: JSON.stringify({
@@ -90,14 +131,17 @@ async function gemini(system: string, turns: Turn[], schema: object | null, temp
       generationConfig: {
         temperature,
         maxOutputTokens: 800,
-        thinkingConfig: { thinkingBudget: 0 },
+        ...thinking,
         ...(schema ? { responseMimeType: 'application/json', responseSchema: schema } : {}),
       },
     }),
     signal: AbortSignal.timeout(20_000),
   });
   const body = (await res.json()) as { candidates?: { content?: { parts?: { text?: string }[] } }[]; error?: { message?: string } };
-  if (!res.ok) throw new Error(body.error?.message ?? `Gemini ${res.status}`);
+  if (!res.ok) {
+    const message = `${model}: ${body.error?.message ?? `Gemini ${res.status}`}`;
+    throw new ModelError(message, modelGone(res.status, message));
+  }
   const text = body.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('') ?? '';
   if (!text) throw new Error('Gemini: empty answer');
   return text;
@@ -172,4 +216,24 @@ export async function dailySummary(since: Date): Promise<string> {
   } catch {
     return head;
   }
+}
+
+
+let lastCheck: { at: number; result: { ok: boolean; model: string | null; error?: string } } | null = null;
+/**
+ * One short test question to see that the AI answers (for GET /telegram/support-ai-check).
+ * The result is kept for 10 minutes so the check can't be used to spend the free quota.
+ */
+export async function checkSupportAi(): Promise<{ ok: boolean; model: string | null; error?: string; cached?: boolean }> {
+  if (!supportAiEnabled()) return { ok: false, model: null, error: 'GEMINI_API_KEY is not set' };
+  if (lastCheck && Date.now() - lastCheck.at < 10 * 60_000) return { ...lastCheck.result, cached: true };
+  let result: { ok: boolean; model: string | null; error?: string };
+  try {
+    const text = await gemini('Answer with the single word: ok', [{ role: 'user', text: 'ping' }], null, 0);
+    result = { ok: text.trim().length > 0, model: workingModel };
+  } catch (err) {
+    result = { ok: false, model: workingModel, error: (err as Error).message.slice(0, 300) };
+  }
+  lastCheck = { at: Date.now(), result };
+  return result;
 }
