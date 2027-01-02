@@ -3,6 +3,7 @@ import type { FastifyInstance } from 'fastify';
 import { env } from '../env.js';
 import { handleUpdate, type TelegramUpdate } from '../telegram/bot.js';
 import { dailySummary } from '../telegram/supportAi.js';
+import { ensureBotProfiles } from '../telegram/profile.js';
 import { timingSafeEqual as tse } from 'node:crypto';
 import { adminChats, sendToAdmins, ensureSupportWebhook, handleSupportUpdate, supportEnabled, supportSecretMatches, type SupportUpdate } from '../telegram/support.js';
 
@@ -44,6 +45,10 @@ export async function registerTelegramRoutes(app: FastifyInstance) {
   // Connects the support bot now (the start-up call may not finish on a serverless instance).
   // Safe to open: it only points the bot at this API, and says nothing secret.
   app.get('/telegram/support-setup', async (req) => ({ enabled: supportEnabled(), connected: await ensureSupportWebhook(req.log) }));
+
+  // Puts the bots' description texts (telegram/profile.ts) on Telegram. Safe to open:
+  // it only writes those fixed texts, and only where Telegram has different ones.
+  app.get('/telegram/bot-profile', async () => ensureBotProfiles());
 
   // Daily summary of support messages to the admins' Telegram chats. Called by the
   // GitHub workflow support-summary.yml with X-Sync-Secret = YESPOS_SYNC_SECRET.
