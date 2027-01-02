@@ -2,7 +2,7 @@ import { timingSafeEqual } from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
 import { env } from '../env.js';
 import { handleUpdate, type TelegramUpdate } from '../telegram/bot.js';
-import { dailySummary } from '../telegram/supportAi.js';
+import { checkSupportAi, dailySummary } from '../telegram/supportAi.js';
 import { ensureBotProfiles } from '../telegram/profile.js';
 import { timingSafeEqual as tse } from 'node:crypto';
 import { adminChats, sendToAdmins, ensureSupportWebhook, handleSupportUpdate, supportEnabled, supportSecretMatches, type SupportUpdate } from '../telegram/support.js';
@@ -49,6 +49,9 @@ export async function registerTelegramRoutes(app: FastifyInstance) {
   // Puts the bots' description texts (telegram/profile.ts) on Telegram. Safe to open:
   // it only writes those fixed texts, and only where Telegram has different ones.
   app.get('/telegram/bot-profile', async () => ensureBotProfiles());
+
+  // Asks the support AI one short test question and says which model answered (kept 10 min).
+  app.get('/telegram/support-ai-check', async () => checkSupportAi());
 
   // Daily summary of support messages to the admins' Telegram chats. Called by the
   // GitHub workflow support-summary.yml with X-Sync-Secret = YESPOS_SYNC_SECRET.
